@@ -76,7 +76,7 @@ collection, 404, cart) carry the same content as before.
 Shared tokens the ported sections rely on live in `snippets/css-variables.liquid` (`--section-title-*`,
 `--color-text-muted`, `--color-shadow-rgb` …) and helpers in `assets/base.css` §20.
 
-## Quality (phase 4, in progress)
+## Quality (phase 4, done)
 
 - Accessibility (audited on home, product, collection, search, cart, blog, article, our story, quiz, theme
   features, contact; desktop and mobile): every control and field named, images have alt (Shopify's video
@@ -93,6 +93,38 @@ Shared tokens the ported sections rely on live in `snippets/css-variables.liquid
   setup (http on 127.0.0.1, Shop Pay and account scripts). Re-run on the live demo store before submitting.
 - Section styles that Shopify bundled into styles.css on every page were moved into per-section asset files.
 - Browsers: Chromium and WebKit (Safari engine) on desktop and phone sizes.
+- Lighthouse 12.8 on the live demo store (password page unlocked, theme 1.0 previewed), mobile / desktop:
+  performance home 73 / 90, product 68 / 97, collection 76 / 99 (average about 84); accessibility 94–97 (average
+  about 96.5). The remaining accessibility notes are Shopify's preview bar (preview only) and the product story's
+  intentionally dimmed inactive steps.
+
+## Submission (phase 5, in progress)
+
+Theme Store requirements checked against https://shopify.dev/docs/storefronts/themes/store/requirements.
+
+- Added for the requirements: Custom Liquid section (`sections/custom-liquid.liquid`); Featured product section
+  with app blocks and rich media (`sections/featured-product.liquid`); rich media (video, external video, 3D) in
+  quick view; Follow on Shop in the footer (`login_button: action: 'follow'`); gift card page with a 120px QR code,
+  Add to Apple Wallet, copy code and print (`templates/gift_card.liquid`); bold and italic variants of the
+  accent font (`font_modify` in `snippets/css-variables.liquid`); blog cards use `excerpt_or_content`.
+- Content: no Lorem Ipsum in templates or schema defaults; American English ("Moisturize"); Shopify terminology
+  in the editor (heading, main menu, footer menu).
+- Translations: every `t:` key in schemas resolves (the new arrivals showcase labels were missing and now live
+  under `sections.new_arrivals_showcase`).
+- Package: `npm run theme:package` → `dist/Whispo-1.0.0.zip` (no `markets.json`, `robots.txt.liquid`, sources or
+  demo media). `.theme-check.yml` ignores `dist/` so a kept build doesn't double the results.
+- Docs: merchant documentation draft `docs/theme-documentation.md` (host it publicly and set
+  `theme_documentation_url`), release notes `docs/release-notes/1.0.0.md`, `CHANGELOG.md`.
+- Browsers (Playwright, 28 Nov): Chromium, Edge (Chromium with Edge's user agent), Firefox desktop and phone
+  width, WebKit, and in-app webviews (Android Facebook and iOS Instagram user agents). Checked on each: menu
+  drawer, search pop-up and Escape order, variant change, add to cart, cart quantity, quick view (also 3D),
+  featured product (3D, variants, add to cart, placeholder), Custom Liquid section and block, gift card page
+  (QR 120px). Fixed: in Firefox the footer newsletter block made phone pages scroll sideways by 23px.
+  Remaining console messages come from the local dev server (http origin, cookie domain) or from Shopify's
+  account component when the store has no "customer-account-main-menu" menu.
+- Still to do outside the code: public documentation and support form URLs in `config/settings_schema.json`
+  (`theme_info`); a demo store created as a client transfer store; final demo content; test the ZIP on a clean
+  store.
 
 ## Phases
 
@@ -108,6 +140,7 @@ Shared tokens the ported sections rely on live in `snippets/css-variables.liquid
    comparison table, countdown, FAQ gallery, testimonials, 3D product, product page add-ons…).
 4. **Quality** — accessibility, Lighthouse (≥ 60 performance, ≥ 90 accessibility on home, product and
    collection pages, desktop and mobile), browsers and in-app webviews, presets, demo templates.
-5. **Submission** — documentation, support form, demo store, version and release notes.
+5. **Submission** — in progress: requirement gaps fixed, documentation and release notes drafted; support
+   form, demo store and hosting the documentation remain.
 
 The Skeleton starter sections product, collection, cart, search and hello-world are no longer used by any template.

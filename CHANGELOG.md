@@ -14,44 +14,42 @@ All notable changes to the Whispo theme are recorded here (for the team). Mercha
 
 ## [1.0.0] – Unreleased (first Theme Store submission)
 
-First public version of Whispo, built on Shopify Horizon 3.0.1.
+First public version of Whispo, built from scratch on Shopify Skeleton 1.0.0 (the Theme Store's approved base).
+The earlier Horizon-based build is not part of this release; its custom sections were ported and decoupled from
+Horizon. Architecture: `docs/ARCHITECTURE.md`.
 
 ### Added
-- Homepage: slideshow with a floating product image that flies into New Arrivals on scroll; New Arrivals showcase
-  (tabs, promo card, quick view, quick add); Shop by category bento grid; Image with text collage (collage,
-  editorial and mosaic designs, rotating badge); Ticker Duo (text / images, outline text, scroll-reactive);
-  countdown banner; bundle builder with tiered discount codes; before / after slider; 3D product viewer with
-  feature callouts and AR; product story (split, stacked, immersive); routine builder; reveal image; shop-the-look
-  bundle; FAQ with gallery; client testimonials; logo marquee; latest stories.
-- Wholesale / B2B section: tier calculator with margin at retail price, quote form pre-filled from the order,
-  Shopify B2B contract pricing and quantity rules for logged-in business customers.
-- Pages: Our Story (video hero, timeline in vertical and horizontal layouts), skin quiz, Theme features (filterable
-  showcase with banner hero), Contact (banner, contact cards, form and Google map).
-- Product page: rating, benefits, tags, social proof, icon badges, pair-with upsell, promo cards, sticky add-to-cart,
-  ingredients spotlight, routine steps, product facts, comparison table, recommendations.
-- Footer: animated wordmark, reveal on scroll, mobile accordions; announcement bar with icons and gradients.
-- Cart drawer: floating panel with spring slide-in and content cascade, free shipping progress bar (currency
-  aware), item cards with an added-item highlight, "You may also like" recommendations with quick add (Shopify
-  recommendations with a fallback collection), animated empty state. Settings in Theme settings › Cart.
-- Routine steps (product page): new default "Step by step guide" layout: large photo of the selected step with
-  story-style progress bars, numbered steps joined by a progress line, the open step shows its instructions, an
-  optional tip, time and the product used (quick add); auto-advance that pauses on hover, focus or off-screen;
-  swipe, arrows and keyboard. Carousel and grid layouts are still available.
-- Search pop-up: larger floating panel with blur backdrop, recent searches, popular search chips, optional quick
-  links menu and trending products before typing; results in two columns (products, plus suggestions, collections,
-  pages and blog posts), highlighted matches, keyboard hints and "View all results for …"; blog posts now included.
-- Search page: hero with large search field and popular searches, All / Products / Blog posts / Pages tabs, blog
-  post and page result cards, New Arrivals style product cards, friendly no-results state. The page search no
-  longer limits results to products.
-- Add to cart animation for every add to cart button in the theme: a dot (or the product image) circles on the
-  button while the cart updates, flies to the cart icon with a trail, and the icon bounces; the drawer opens after
-  it lands.
-- Shared scroll-in animations for custom sections (respecting reduced motion).
+- Foundation: JSON templates and section groups (header, footer), import-mapped ES modules (`@whispo/*`) with a
+  small `Component` base class, native `<dialog>` drawers and modals, Section Rendering API for variants and cart.
+- Theme settings: logo and favicon, color schemes, typography (heading, body and accent fonts), layout, buttons,
+  inputs and cards, animations, cart, search, social media.
+- Header: main menu with dropdowns and mega menu (with image block), sticky modes, header button, predictive
+  search pop-up with popular links, country/region and language selectors, `<shopify-account>` customer account.
+- Announcement bar with rotating messages.
+- Footer: brand, footer menu, newsletter and text blocks; social icons; payment icons; country/region and
+  language; Follow on Shop; reveal on scroll.
+- Product page (21 blocks): text, vendor, title, rating, tags, price with installments, description, benefits,
+  variant picker (buttons with swatches or dropdowns), buy buttons with accelerated checkout, pickup availability,
+  gift card recipient form, inventory status, social proof, icon badges, pair it with, collapsible rows, promo
+  cards, share, custom Liquid, app blocks. Media gallery with images, video, external video, 3D models and AR,
+  full-screen viewer; sticky details; sticky add to cart bar; product recommendations and complementary products.
+- Product page extras: ingredients spotlight, routine steps, product facts, comparison table, You may also like.
+- Featured product section (with app blocks) and quick view from product cards (images, video and 3D).
+- Cart drawer and cart page: quantity changes, order note, discount codes, cart-level discounts, selling plans.
+- Collection page: filters (drawer or sidebar), sorting, pagination, empty state; collection hero section.
+- Search results, blog, blog post with comments, page, contact form, 404, password page, collections list page,
+  gift card page (QR code, Add to Apple Wallet, copy code, print).
+- Homepage and content sections: slideshow, image banner, featured collection, icons with text, logo marquee,
+  custom Liquid, new arrivals showcase, image with text collage, ticker duo, featured collection grid, countdown
+  banner, bundle builder, before and after, 3D product, product story, routine builder, reveal image, beauty
+  bundle feature, wholesale / B2B, FAQ split gallery, client trust testimonials, store locator, featured blog
+  posts, shop by category, timeline, theme features, comparison table.
+- Page templates: Our Story, skin quiz, store locator, theme features, contact.
 
-### Changed
-- Phone and tablet layouts tuned for every custom section, footer and header.
-
-### Fixed
-- Installing the theme ZIP on another store showed the 404 page instead of the homepage: the packaged templates
-  referenced the demo store's uploaded videos. `npm run theme:package` now builds a store-independent ZIP (demo
-  images, videos and app blocks removed from the JSON files).
+### Quality
+- Accessibility: named controls, image alt text, one h1 per page, 4.5:1 text contrast, 24px touch targets,
+  focus management in drawers and modals, reduced motion respected.
+- Performance on the demo store (Lighthouse, mobile / desktop): home 73 / 90, product 68 / 97, collection
+  76 / 99; accessibility 94–97.
+- Theme Check: no offenses.
+- `npm run theme:package` builds a store-independent ZIP (demo media and app blocks removed from JSON files).
