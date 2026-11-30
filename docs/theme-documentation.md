@@ -283,7 +283,7 @@ manually so your changes aren't lost.
 
 ### How to contact us
 
-Use the support form at **[SUPPORT FORM URL]**. Include your store URL, the page and section involved, and
+Use the support form at **https://whispo-support.netlify.app/**. Include your store URL, the page and section involved, and
 screenshots or a short video if you can. We reply within **[2 business days]**, Monday to Friday,
 **[hours and time zone]**.
 
