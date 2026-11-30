@@ -775,6 +775,95 @@
       "product": "Product",
       "view_details": "View details link",
       "words": "Description length (words)"
+    },
+    "new_arrivals_showcase": {
+      "settings": {
+        "product_layout": "Product layout",
+        "heading_scribble": "Heading scribble",
+        "scribble_color": "Scribble color",
+        "tabs_a11y": "Tabs label (screen readers)",
+        "active_tab_background": "Active tab background",
+        "active_tab_text": "Active tab text",
+        "inactive_tab_background": "Inactive tab background",
+        "inactive_tab_text": "Inactive tab text",
+        "promotion_header": "Promotion column",
+        "show_promotion_column": "Show promotion column",
+        "promo_column_width": "Promotion column width",
+        "promo_media_type": {
+          "label": "Promotion media",
+          "info": "Uploaded videos play muted. A video link can be from YouTube or Vimeo."
+        },
+        "promo_image": "Image",
+        "promo_video": "Video",
+        "promo_video_url": {
+          "label": "Video link (YouTube or Vimeo)",
+          "info": "A YouTube or Vimeo link."
+        },
+        "promo_video_autoplay": "Play video automatically",
+        "promo_video_loop": "Loop video",
+        "promo_video_controls": "Show video controls",
+        "promo_badge": "Badge",
+        "promo_heading": "Heading",
+        "promo_text": "Text",
+        "promo_button": "Button label",
+        "promo_link": "Button link",
+        "products_per_tab": "Products per tab",
+        "new_badge_days": "Show the “New” badge for (days)",
+        "new_badge_text": "“New” badge text",
+        "hover_image_button": "Button on image hover",
+        "fallback_star_count": "Stars shown when a product has no rating",
+        "star_color": "Star color",
+        "yellow_cta": "Button color",
+        "demo_category": "Sample card: product type",
+        "demo_product_title": "Sample card: product title",
+        "carousel_header": "Carousel",
+        "slides_visible_mobile": "Cards visible on mobile",
+        "slides_visible_desktop": "Cards visible on desktop",
+        "gap_mobile": "Card gap on mobile",
+        "gap_desktop": "Card gap on desktop"
+      },
+      "options": {
+        "layout": {
+          "slider": "Slider",
+          "grid": "Grid"
+        },
+        "scribble": {
+          "none": "None",
+          "squiggle": "Squiggle",
+          "wave": "Wave",
+          "brush": "Brush",
+          "double": "Double line",
+          "scribble_underline": "Scribble underline",
+          "hand_drawn": "Hand drawn",
+          "sketch": "Sketch",
+          "marker": "Marker",
+          "zigzag": "Zigzag",
+          "arc": "Arc",
+          "dotted": "Dotted",
+          "erratic": "Erratic",
+          "ribbon": "Ribbon"
+        },
+        "promo_media": {
+          "image": "Image",
+          "video_upload": "Uploaded video",
+          "video_embed": "Video link"
+        }
+      },
+      "blocks": {
+        "layout_placeholder": {
+          "name": "Sample layout",
+          "paragraph": "Shows sample cards so you can preview the design. Remove it once your collection tabs are set up.",
+          "settings": {
+            "tab_label": "Tab label"
+          }
+        },
+        "collection_tab": {
+          "name": "Collection tab",
+          "settings": {
+            "tab_label": "Tab label"
+          }
+        }
+      }
     }
   },
   "bundle_builder": {
