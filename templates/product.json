@@ -12,10 +12,6 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "breadcrumbs": {
-          "type": "breadcrumbs",
-          "settings": {}
-        },
         "eyebrow": {
           "type": "text",
           "settings": {
@@ -71,15 +67,6 @@
             "show_swatches": true
           }
         },
-        "inventory": {
-          "type": "inventory",
-          "settings": {
-            "threshold": 10,
-            "show_quantity": true,
-            "show_bar": true,
-            "full_at": 30
-          }
-        },
         "buy": {
           "type": "buy_buttons",
           "settings": {
@@ -89,19 +76,13 @@
             "show_gift_card_recipient": true
           }
         },
-        "payment": {
-          "type": "payment_icons",
+        "inventory": {
+          "type": "inventory",
           "settings": {
-            "heading": "Guaranteed safe and secure checkout"
-          }
-        },
-        "delivery": {
-          "type": "delivery",
-          "settings": {
-            "min_days": 3,
-            "max_days": 6,
-            "business_days": true,
-            "returns": "<strong>Free returns</strong> within 30 days"
+            "threshold": 10,
+            "show_quantity": true,
+            "show_bar": true,
+            "full_at": 30
           }
         },
         "proof": {
@@ -150,7 +131,6 @@
             "heading": "How to use",
             "icon": "clipboard",
             "content": "<p>Apply to clean skin morning and/or evening, or as directed on the pack. Patch test before first use and follow with SPF during the day.</p>",
-            "page": "",
             "open": true
           }
         },
@@ -160,7 +140,6 @@
             "heading": "Ingredients",
             "icon": "leaf",
             "content": "<p>Made with plant-powered actives and no parabens, sulfates or synthetic fragrance. See the full ingredient list on the packaging.</p>",
-            "page": "",
             "open": false
           }
         },
@@ -170,7 +149,6 @@
             "heading": "Why you will love it",
             "icon": "heart",
             "content": "<p>Lightweight, layers easily with the rest of your routine and is made to be kind to every skin type.</p>",
-            "page": "",
             "open": false
           }
         },
@@ -180,7 +158,6 @@
             "heading": "Shipping and returns",
             "icon": "truck",
             "content": "<p>Free shipping on orders over $60. Not in love? Return it within 30 days, even if opened.</p>",
-            "page": "",
             "open": false
           }
         },
@@ -199,6 +176,25 @@
           "type": "share",
           "settings": {
             "label": "Share"
+          }
+        },
+        "breadcrumbs": {
+          "type": "breadcrumbs",
+          "settings": {}
+        },
+        "delivery": {
+          "type": "delivery",
+          "settings": {
+            "min_days": 3,
+            "max_days": 6,
+            "business_days": true,
+            "returns": "<strong>Free returns</strong> within 30 days"
+          }
+        },
+        "payment": {
+          "type": "payment_icons",
+          "settings": {
+            "heading": "Guaranteed safe and secure checkout"
           }
         }
       },
@@ -237,58 +233,6 @@
         "color_scheme": "scheme-1",
         "padding_top": 24,
         "padding_bottom": 64
-      }
-    },
-    "ticker_duo_DQJJHc": {
-      "type": "ticker-duo",
-      "blocks": {
-        "ticker_row_t7nPaW": {
-          "type": "ticker_row",
-          "settings": {
-            "content_type": "text",
-            "text": "Clean beauty",
-            "textarea": "",
-            "text_style": "alternate",
-            "outline_width": 1,
-            "type_preset": "custom",
-            "font": "var(--font-heading)",
-            "font_size": "7.5rem",
-            "line_height": "tight",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "image_height": 64,
-            "image_shape": "natural",
-            "image_grayscale": false,
-            "separator": "sparkle",
-            "icon_size": 20,
-            "item_gap": 32,
-            "link": "",
-            "direction": "reverse",
-            "speed": 30,
-            "padding_top": 10,
-            "padding_bottom": 10,
-            "rotation": 0,
-            "color_scheme": "scheme-1"
-          }
-        }
-      },
-      "block_order": [
-        "ticker_row_t7nPaW"
-      ],
-      "name": "Ticker Duo — outline",
-      "settings": {
-        "layout": "tilted",
-        "padding_top": 12,
-        "padding_bottom": 12,
-        "row_gap": 6,
-        "section_width": "full-width",
-        "color_scheme": "",
-        "scroll_boost": true,
-        "scroll_boost_strength": 5,
-        "scroll_up_behavior": "faster",
-        "pause_on_hover": false,
-        "edge_fade": true
       }
     },
     "ingredients": {
@@ -352,16 +296,16 @@
         "ing_rosehip"
       ],
       "settings": {
-        "layout": "orbit",
         "eyebrow": "Our formulas",
         "heading": "What's inside?",
         "text": "<p>The hard-working, natural actives behind our skincare.</p>",
-        "image": "{{ product.metafields.custom.ingredients_image.value }}",
         "halo_color": "#f6efe4",
         "section_width": "page-width",
         "color_scheme": "scheme-1",
         "padding_top": 80,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "layout": "orbit",
+        "image": "{{ product.metafields.custom.ingredients_image.value }}"
       }
     },
     "routine": {
@@ -375,7 +319,6 @@
             "text": "Wash your face with a gentle cleanser to remove dirt and oil.",
             "duration": "60 sec",
             "tip": "Use lukewarm water: hot water strips the skin and leaves it tight.",
-            "product": "",
             "highlight": false
           }
         },
@@ -425,26 +368,26 @@
       "settings": {
         "eyebrow": "How to use",
         "heading": "Your daily routine",
-        "intro": "Four simple steps, morning and night. Tap a step to see how.",
-        "layout": "grid",
         "step_label": "Step",
-        "start_step": 2,
-        "autoplay": true,
-        "autoplay_speed": 6,
-        "highlight_label": "This product",
-        "product_label": "Use with",
+        "start_step": 1,
         "card_radius": 24,
         "accent_color": "#f8d12f",
         "color_scheme": "scheme-3",
         "padding_top": 80,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "layout": "stepper",
+        "intro": "Four simple steps, morning and night. Tap a step to see how.",
+        "autoplay": true,
+        "autoplay_speed": 6,
+        "highlight_label": "This product",
+        "product_label": "Use with"
       }
     },
     "natural_banner": {
       "type": "reveal-image",
       "settings": {
         "media_type": "image",
-        "image": "shopify://shop_images/young-beautiful-blonde-girl-cares-face-skin-with-moisturizer-front-mirror.jpg",
+        "image": "shopify://shop_images/pdp-botanical-forest.jpg",
         "video_url": "",
         "heading": "100% natural actives",
         "subheading": "Made in harmony with nature — powered by botanicals, backed by science.",
@@ -512,12 +455,10 @@
       ],
       "settings": {
         "heading": "",
-        "text": "",
+        "alignment": "center",
         "style": "dividers",
         "icon_style": "circle",
-        "alignment": "center",
         "icon_size": 72,
-        "columns_mobile": "2",
         "color_scheme": "",
         "padding_top": 56,
         "padding_bottom": 56
@@ -618,7 +559,6 @@
         "before_caption": "Breakouts & redness",
         "after_caption": "Clear, glowing skin",
         "show_content": true,
-        "eyebrow": "Before & after",
         "heading": "Real results you can see",
         "description": "<p>Drag the slider to see the difference a consistent routine makes.</p>",
         "button_label": "",
@@ -630,6 +570,7 @@
         "stat_3_value": "8 wks",
         "stat_3_label": "to visible results",
         "footnote": "Images and results are for illustration.",
+        "eyebrow": "Before & after",
         "layout": "media_left",
         "enable_particles": false,
         "particle_opacity": 16,
@@ -697,7 +638,6 @@
         "row_price"
       ],
       "settings": {
-        "intro_position": "side",
         "heading": "Why it's different",
         "text": "Clean, effective skincare without the harsh extras — at a fair price.",
         "product": "",
@@ -864,7 +804,6 @@
       ],
       "settings": {
         "title": "Questions? Answered.",
-        "anchor_id": "faq",
         "color_scheme": "scheme-2",
         "column_layout": "faq_left",
         "swap_gallery_images": false,
@@ -884,7 +823,6 @@
         "heading": "You may also like",
         "subheading": "",
         "intent": "related",
-        "layout": "grid",
         "products_to_show": 4,
         "columns_desktop": 4,
         "add_label": "ADD TO CART",
@@ -899,7 +837,6 @@
   },
   "order": [
     "main",
-    "ticker_duo_DQJJHc",
     "ingredients",
     "routine",
     "natural_banner",

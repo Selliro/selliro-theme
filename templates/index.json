@@ -17,7 +17,6 @@
           "settings": {
             "layout": "full",
             "image_1": "shopify://shop_images/Generated_Image.jpg",
-            "video_1": "shopify://files/videos/dark_circle_treatment.mp4",
             "overlay_opacity": 35,
             "eyebrow": "Just landed",
             "heading": "New arrivals",
@@ -37,7 +36,7 @@
           "settings": {
             "layout": "split",
             "image_1": "shopify://shop_images/slipt.jpg",
-            "video_1": "shopify://files/videos/beauty_care_products.mp4",
+            "video_1": "shopify://files/videos/promo_video.mp4",
             "image_2": "shopify://shop_images/face-treatment-with-a-smile.jpg",
             "overlay_opacity": 35,
             "eyebrow": "Skin serums",
@@ -264,12 +263,10 @@
       ],
       "settings": {
         "heading": "",
-        "text": "",
+        "alignment": "center",
         "style": "dividers",
         "icon_style": "circle",
-        "alignment": "center",
         "icon_size": 72,
-        "columns_mobile": "2",
         "color_scheme": "",
         "padding_top": 56,
         "padding_bottom": 56
@@ -418,11 +415,11 @@
             "content_type": "text",
             "text": "Up to 30% off cleansers and serums",
             "textarea": "",
-            "text_style": "alternate",
+            "text_style": "solid",
             "outline_width": 1,
             "type_preset": "custom",
-            "font": "var(--font-heading)",
-            "font_size": "4.5rem",
+            "font": "var(--font-body)",
+            "font_size": "1.5rem",
             "line_height": "tight",
             "letter_spacing": "tight",
             "case": "none",
@@ -430,12 +427,12 @@
             "image_height": 64,
             "image_shape": "natural",
             "image_grayscale": false,
-            "separator": "sparkle",
+            "separator": "icon",
             "icon_size": 20,
-            "item_gap": 20,
+            "item_gap": 16,
             "link": "",
             "direction": "forward",
-            "speed": 40,
+            "speed": 24,
             "padding_top": 24,
             "padding_bottom": 24,
             "rotation": 1,
@@ -450,9 +447,9 @@
             "textarea": "",
             "text_style": "solid",
             "outline_width": 1,
-            "type_preset": "custom",
+            "type_preset": "rte",
             "font": "var(--font-body)",
-            "font_size": "1.5rem",
+            "font_size": "1rem",
             "line_height": "normal",
             "letter_spacing": "normal",
             "case": "none",
@@ -485,7 +482,7 @@
         "section_width": "full-width",
         "color_scheme": "scheme-3",
         "scroll_boost": true,
-        "scroll_boost_strength": 6,
+        "scroll_boost_strength": 5,
         "scroll_up_behavior": "faster",
         "pause_on_hover": false,
         "edge_fade": false
@@ -625,7 +622,7 @@
         "image_parallax": 36,
         "mobile_images": "show",
         "color_scheme": "scheme-3",
-        "section_width": "page-width",
+        "section_width": "full-width",
         "height": "medium",
         "heading_size": 56,
         "heading_case": "uppercase",
@@ -702,7 +699,7 @@
         "image_radius": 16,
         "show_image_labels": true,
         "before_label": "Before",
-        "before_label_vertical": "bottom",
+        "before_label_vertical": "top",
         "before_label_horizontal": "left",
         "after_label": "After",
         "after_label_vertical": "top",
@@ -710,8 +707,7 @@
         "label_inset": 16,
         "before_caption": "Breakouts & redness",
         "after_caption": "Clear, glowing skin",
-        "show_content": false,
-        "eyebrow": "Real results",
+        "show_content": true,
         "heading": "Clearer skin in eight weeks",
         "description": "<p>Our Niacinamide 10% Serum calms redness, visibly reduces blemishes and refines the look of pores, for skin that looks smooth, even and healthy. Drag the slider to see the difference.</p>",
         "button_label": "Shop Niacinamide Serum",
@@ -723,6 +719,7 @@
         "stat_3_value": "8 wks",
         "stat_3_label": "to visible results",
         "footnote": "Images and results are for illustration.",
+        "eyebrow": "Real results",
         "layout": "media_left",
         "enable_particles": false,
         "particle_opacity": 16,
@@ -890,7 +887,7 @@
         "eyebrow": "The routine",
         "heading": "Your glow ritual, step by step",
         "text": "<p>Four simple steps, one radiant result. Scroll through — and add each one as you go.</p>",
-        "layout": "stacked",
+        "layout": "split",
         "media_position": "left",
         "media_ratio": "4 / 5",
         "transition": "wipe",
@@ -903,8 +900,8 @@
         "section_width": "page-width",
         "color_scheme": "scheme-1",
         "anchor_id": "",
-        "padding_top": 44,
-        "padding_bottom": 0
+        "padding_top": 80,
+        "padding_bottom": 80
       }
     },
     "routine_builder_main": {
@@ -1073,7 +1070,7 @@
         "add_label": "ADD TO CART",
         "reset_label": "Start over",
         "remember": true,
-        "padding_top": 68,
+        "padding_top": 120,
         "padding_bottom": 120
       }
     },
@@ -1390,8 +1387,8 @@
             "verified_label": "Verified Buyer",
             "rating": 5,
             "quote": "<p>Absolutely love this product! My hair feels so much softer and healthier after just one week of use.</p>",
-            "product": "daily-moisturizing-cream",
-            "product_title": "Daily Moisturizing Cream",
+            "product": "",
+            "product_title": "Detangling Hair Spray",
             "product_link": ""
           }
         },
@@ -1402,7 +1399,7 @@
             "verified_label": "Verified Buyer",
             "rating": 5,
             "quote": "<p>Great quality and fast shipping. Will definitely order again.</p>",
-            "product": "niacinamide-10-serum",
+            "product": "",
             "product_title": "Daily Serum",
             "product_link": ""
           }
@@ -1414,7 +1411,7 @@
             "verified_label": "Verified Buyer",
             "rating": 5,
             "quote": "<p>Finally found something that works for my sensitive skin. Highly recommend!</p>",
-            "product": "hydrating-face-cleanser",
+            "product": "",
             "product_title": "Gentle Cleanser",
             "product_link": ""
           }
@@ -1426,7 +1423,7 @@
             "verified_label": "Verified Buyer",
             "rating": 5,
             "quote": "<p>Clean ingredients and visible results. Worth every penny.</p>",
-            "product": "overnight-repair-night-cream",
+            "product": "",
             "product_title": "Night Cream",
             "product_link": ""
           }
@@ -1438,8 +1435,8 @@
             "verified_label": "Verified Buyer",
             "rating": 5,
             "quote": "<p>Smells amazing and absorbs quickly. A staple in my routine now.</p>",
-            "product": "clay-detox-face-mask",
-            "product_title": "Face Mask",
+            "product": "",
+            "product_title": "Body Oil",
             "product_link": ""
           }
         },
@@ -1450,8 +1447,8 @@
             "verified_label": "Verified Buyer",
             "rating": 5,
             "quote": "<p>Customer service was excellent and the product exceeded expectations.</p>",
-            "product": "exfoliating-face-scrub",
-            "product_title": "Face Scrub",
+            "product": "",
+            "product_title": "Face Mist",
             "product_link": ""
           }
         }
@@ -1575,7 +1572,7 @@
       ],
       "settings": {
         "eyebrow": "Visit us",
-        "heading": "Find a Reform store near you",
+        "heading": "Find a Whispo store near you",
         "text": "<p>Try our bestsellers in person, book a free skin consultation and pick up online orders at our stores and partner spas.</p>",
         "show_search": true,
         "show_locate": true,
@@ -1652,7 +1649,7 @@
       "settings": {
         "blog": "skincare-journal",
         "heading": "Latest Stories",
-        "layout_mode": "split",
+        "layout_mode": "carousel",
         "grid_columns": 3,
         "mobile_columns": "2",
         "mobile_slides_per_view": "1.1",
