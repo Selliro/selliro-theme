@@ -902,8 +902,8 @@
         "section_width": "page-width",
         "color_scheme": "scheme-1",
         "anchor_id": "",
-        "padding_top": 80,
-        "padding_bottom": 80
+        "padding_top": 44,
+        "padding_bottom": 0
       }
     },
     "routine_builder_main": {
