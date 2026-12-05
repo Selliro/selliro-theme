@@ -241,49 +241,49 @@
         "ing_vitamin_c": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/ingredient-vitamin-c.jpg",
-            "name": "Vitamin C",
-            "benefit": "Brightens dull skin and evens out tone."
+            "image": "{{ product.metafields.custom.ingredient_1_image.value }}",
+            "name": "{{ product.metafields.custom.ingredient_1_name.value }}",
+            "benefit": "{{ product.metafields.custom.ingredient_1_benefit.value }}"
           }
         },
         "ing_niacinamide": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/ingredient-niacinamide.jpg",
-            "name": "Niacinamide",
-            "benefit": "Refines pores and fades dark spots."
+            "image": "{{ product.metafields.custom.ingredient_2_image.value }}",
+            "name": "{{ product.metafields.custom.ingredient_2_name.value }}",
+            "benefit": "{{ product.metafields.custom.ingredient_2_benefit.value }}"
           }
         },
         "ing_licorice": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/ingredient-licorice-root.jpg",
-            "name": "Licorice root",
-            "benefit": "Calms redness and soothes irritation."
+            "image": "{{ product.metafields.custom.ingredient_3_image.value }}",
+            "name": "{{ product.metafields.custom.ingredient_3_name.value }}",
+            "benefit": "{{ product.metafields.custom.ingredient_3_benefit.value }}"
           }
         },
         "ing_hyaluronic": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/ingredient-hyaluronic-acid.jpg",
-            "name": "Hyaluronic acid",
-            "benefit": "Pulls in moisture for plump, bouncy skin."
+            "image": "{{ product.metafields.custom.ingredient_4_image.value }}",
+            "name": "{{ product.metafields.custom.ingredient_4_name.value }}",
+            "benefit": "{{ product.metafields.custom.ingredient_4_benefit.value }}"
           }
         },
         "ing_green_tea": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/ingredient-green-tea.jpg",
-            "name": "Green tea",
-            "benefit": "Antioxidants that defend against daily stress."
+            "image": "{{ product.metafields.custom.ingredient_5_image.value }}",
+            "name": "{{ product.metafields.custom.ingredient_5_name.value }}",
+            "benefit": "{{ product.metafields.custom.ingredient_5_benefit.value }}"
           }
         },
         "ing_rosehip": {
           "type": "ingredient",
           "settings": {
-            "image": "shopify://shop_images/ingredient-rosehip-oil.jpg",
-            "name": "Rosehip oil",
-            "benefit": "Nourishes and restores a healthy glow."
+            "image": "{{ product.metafields.custom.ingredient_6_image.value }}",
+            "name": "{{ product.metafields.custom.ingredient_6_name.value }}",
+            "benefit": "{{ product.metafields.custom.ingredient_6_benefit.value }}"
           }
         }
       },
@@ -305,7 +305,7 @@
         "padding_top": 80,
         "padding_bottom": 80,
         "layout": "orbit",
-        "image": "shopify://shop_images/serum-texture-swatch.jpg"
+        "image": "{{ product.metafields.custom.ingredients_image.value }}"
       }
     },
     "routine": {
