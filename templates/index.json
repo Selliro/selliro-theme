@@ -263,10 +263,12 @@
       ],
       "settings": {
         "heading": "",
-        "alignment": "center",
+        "text": "",
         "style": "dividers",
         "icon_style": "circle",
+        "alignment": "center",
         "icon_size": 72,
+        "columns_mobile": "2",
         "color_scheme": "",
         "padding_top": 56,
         "padding_bottom": 56
@@ -708,6 +710,7 @@
         "before_caption": "Breakouts & redness",
         "after_caption": "Clear, glowing skin",
         "show_content": true,
+        "eyebrow": "Real results",
         "heading": "Clearer skin in eight weeks",
         "description": "<p>Our Niacinamide 10% Serum calms redness, visibly reduces blemishes and refines the look of pores, for skin that looks smooth, even and healthy. Drag the slider to see the difference.</p>",
         "button_label": "Shop Niacinamide Serum",
@@ -719,7 +722,6 @@
         "stat_3_value": "8 wks",
         "stat_3_label": "to visible results",
         "footnote": "Images and results are for illustration.",
-        "eyebrow": "Real results",
         "layout": "media_left",
         "enable_particles": false,
         "particle_opacity": 16,
@@ -1649,7 +1651,7 @@
       "settings": {
         "blog": "skincare-journal",
         "heading": "Latest Stories",
-        "layout_mode": "carousel",
+        "layout_mode": "split",
         "grid_columns": 3,
         "mobile_columns": "2",
         "mobile_slides_per_view": "1.1",
