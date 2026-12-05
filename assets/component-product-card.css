@@ -263,6 +263,11 @@
   box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.45);
 }
 
+/* The panel takes focus when it opens (so screen readers start there); it needs no ring of its own */
+.quick-view__panel:focus {
+  outline: none;
+}
+
 .quick-view[open] .dialog__panel {
   animation-name: quick-view-in;
 }
