@@ -889,7 +889,7 @@
         "eyebrow": "The routine",
         "heading": "Your glow ritual, step by step",
         "text": "<p>Four simple steps, one radiant result. Scroll through — and add each one as you go.</p>",
-        "layout": "immersive",
+        "layout": "stacked",
         "media_position": "left",
         "media_ratio": "4 / 5",
         "transition": "wipe",
