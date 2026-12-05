@@ -112,9 +112,12 @@
 }
 
 @media (min-width: 990px) {
-  /* Sit the collage against the text column, like an editorial spread */
-  .itc__inner:not(.itc__inner--reversed) .itc__collage-wrap { margin-inline: auto 0; }
-  .itc__inner--reversed .itc__collage-wrap                   { margin-inline: 0 auto; }
+  /* The collage fills its column, so its outer edge lines up with the page margin like every other section
+     (Media column width sets how wide it is) */
+  .itc__collage-wrap {
+    max-width: none;
+    margin-inline: 0;
+  }
 }
 
 .itc__collage-wrap--solo {
@@ -124,6 +127,13 @@
 .itc__stack {
   position: relative;
   width: 100%;
+}
+
+/* Rotated photos reach a little past their box; the inset keeps their corners inside the page margin */
+.itc--design-collage .itc__stack--2,
+.itc--design-collage .itc__stack--3 {
+  width: auto;
+  margin-inline: 2.5%;
 }
 
 /* ── 1 image: fills the column, no rotation ── */
