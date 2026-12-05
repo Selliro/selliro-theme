@@ -531,10 +531,20 @@
 }
 
 .pstory--layout-stacked .pstory__step-media {
+  position: relative;
   display: block !important;
   margin: 0;
   border-radius: 0;
   aspect-ratio: 16 / 11;
+  /* Phones: photo and text fit on one screen together, even on small phones */
+  max-height: 30svh;
+  width: 100%;
+}
+
+/* The photo fills its area instead of setting the card's height */
+.pstory--layout-stacked .pstory__step-media :is(img, svg) {
+  position: absolute;
+  inset: 0;
 }
 
 .pstory--layout-stacked .pstory__step-body {
@@ -547,15 +557,18 @@
 }
 
 @media screen and (min-width: 990px) {
+  /* Each card is as tall as the space under its sticky position (capped at 34rem), so the whole card, text
+     included, stays on screen while it is on top; longer text makes the card taller rather than being cut */
   .pstory--layout-stacked .pstory__step {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    min-height: min(70vh, 34rem) !important;
+    min-height: min(34rem, calc(100svh - var(--header-height, 0px) - 2.75rem - var(--i, 0) * 1rem)) !important;
   }
 
   .pstory--layout-stacked .pstory__step-media {
     aspect-ratio: auto;
-    height: 100%;
-    min-height: min(70vh, 34rem);
+    max-height: none;
+    height: auto;
+    min-height: 0;
   }
 
   .pstory--layout-stacked.pstory--media-right .pstory__step-media {
