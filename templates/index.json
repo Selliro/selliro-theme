@@ -435,7 +435,7 @@
             "item_gap": 20,
             "link": "",
             "direction": "forward",
-            "speed": 24,
+            "speed": 40,
             "padding_top": 24,
             "padding_bottom": 24,
             "rotation": 1,
