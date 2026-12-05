@@ -100,7 +100,7 @@
         "store_name": "",
         "store_address": "",
         "store_hours": "",
-        "directions_label": "Get directions",
+        "directions_label": "",
         "accent_color": "#f8d12f",
         "radius": 20,
         "color_scheme": "scheme-1",
