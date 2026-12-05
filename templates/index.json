@@ -17,6 +17,7 @@
           "settings": {
             "layout": "full",
             "image_1": "shopify://shop_images/Generated_Image.jpg",
+            "video_1": "shopify://files/videos/dark_circle_treatment.mp4",
             "overlay_opacity": 35,
             "eyebrow": "Just landed",
             "heading": "New arrivals",
