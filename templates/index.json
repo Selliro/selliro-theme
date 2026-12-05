@@ -1437,8 +1437,8 @@
             "verified_label": "Verified Buyer",
             "rating": 5,
             "quote": "<p>Smells amazing and absorbs quickly. A staple in my routine now.</p>",
-            "product": "",
-            "product_title": "Body Oil",
+            "product": "clay-detox-face-mask",
+            "product_title": "Face Mask",
             "product_link": ""
           }
         },
@@ -1449,8 +1449,8 @@
             "verified_label": "Verified Buyer",
             "rating": 5,
             "quote": "<p>Customer service was excellent and the product exceeded expectations.</p>",
-            "product": "",
-            "product_title": "Face Mist",
+            "product": "exfoliating-face-scrub",
+            "product_title": "Face Scrub",
             "product_link": ""
           }
         }
