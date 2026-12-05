@@ -247,40 +247,123 @@
    below it: "Quick view" on the left edge, close in the right corner.
    With a mouse, a round close badge (.quick-view__cursor) follows the pointer outside the drawer.
    ============================================================================== */
+/* Same frame as the cart drawer (assets/cart.css): a floating panel set in from the top, right and bottom edges,
+   rounded on every corner, with a serif heading and a round grey close button. On phones it is a bottom sheet.
+   The dialog's padding is outside the panel, so a click there still closes it. */
 .quick-view {
-  --drawer-width: 34rem;
-}
+  --drawer-width: 46rem;
 
-@media screen and (min-width: 750px) {
-  .quick-view {
-    --drawer-width: 46rem;
-  }
+  width: min(var(--drawer-width), 100vw);
+  padding: 0.75rem;
 }
 
 .quick-view__panel {
   position: relative;
-  border-radius: var(--radius-card) 0 0 var(--radius-card);
-  box-shadow: -24px 0 60px -30px rgb(0 0 0 / 0.45);
+  border-radius: 1.75rem;
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.45);
+}
+
+.quick-view[open] .dialog__panel {
+  animation-name: quick-view-in;
+}
+
+.quick-view[data-closing] .dialog__panel {
+  animation-name: quick-view-out;
+}
+
+@keyframes quick-view-in {
+  from {
+    translate: calc(100% + 1rem) 0;
+  }
+}
+
+@keyframes quick-view-out {
+  to {
+    translate: calc(100% + 1rem) 0;
+  }
 }
 
 .quick-view__header {
   position: sticky;
   top: 0;
   z-index: 3;
-  padding: 0.75rem 1.25rem;
+  padding: 1.1rem 1.5rem;
   background: var(--color-background);
 }
 
 .quick-view__label {
   margin: 0;
-  color: rgb(var(--color-text-rgb) / 0.75);
-  font-size: var(--text-md);
+  font-family: var(--font-heading);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
+  line-height: 1;
 }
 
-/* The 44px button's X sits on the content's right edge */
 .quick-view__close {
   flex: none;
-  margin-inline: auto -0.6875rem;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  background: rgb(var(--color-text-rgb) / 0.06);
+}
+
+.quick-view__close:hover {
+  background: rgb(var(--color-text-rgb) / 0.12);
+}
+
+.quick-view__close .icon {
+  width: 20px;
+  height: 20px;
+}
+
+@media screen and (max-width: 749px) {
+  .quick-view {
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    padding: 0;
+  }
+
+  .quick-view__panel {
+    height: auto;
+    max-height: calc(100dvh - 2.75rem);
+    border-radius: 1.5rem 1.5rem 0 0;
+    box-shadow: 0 -20px 50px -24px rgb(0 0 0 / 0.4);
+  }
+
+  .quick-view[open] .dialog__panel {
+    animation-name: quick-view-sheet-in;
+  }
+
+  .quick-view[data-closing] .dialog__panel {
+    animation-name: quick-view-sheet-out;
+  }
+
+  .quick-view__header {
+    padding: 1rem 1.25rem 0.75rem;
+  }
+
+  .quick-view__label {
+    font-size: 1.625rem;
+  }
+
+  .quick-view__close {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+@keyframes quick-view-sheet-in {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes quick-view-sheet-out {
+  to {
+    translate: 0 100%;
+  }
 }
 
 .quick-view__product {
@@ -339,10 +422,6 @@
 }
 
 @media screen and (min-width: 750px) {
-  .quick-view__header {
-    padding-inline: 1.5rem;
-  }
-
   .quick-view__product {
     grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
     gap: 0;
@@ -352,9 +431,9 @@
   /* The gallery stays in place and scrolls on its own when there are more media than fit */
   .quick-view__media {
     position: sticky;
-    top: 4.75rem;
+    top: 6.25rem;
     align-self: start;
-    max-height: calc(100dvh - 7.75rem);
+    max-height: calc(100dvh - 10.25rem);
     padding-inline-end: 1.5rem;
     overflow-y: auto;
     overscroll-behavior: contain;
