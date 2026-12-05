@@ -1406,6 +1406,10 @@ pair-with-carousel[data-overflow] .pair-with__nav {
 .pair-with--carousel .pair-with__list[role='list'] {
   --pair-gap: 0.625rem;
 
+  /* The row is the positioning parent of everything inside it, so absolutely positioned bits in the cards (such
+     as visually hidden labels) are clipped with the row instead of widening the page */
+  position: relative;
+
   grid-auto-columns: 84%;
   grid-auto-flow: column;
   gap: var(--pair-gap);
