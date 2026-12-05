@@ -239,6 +239,58 @@
         "padding_bottom": 64
       }
     },
+    "ticker_duo_DQJJHc": {
+      "type": "ticker-duo",
+      "blocks": {
+        "ticker_row_t7nPaW": {
+          "type": "ticker_row",
+          "settings": {
+            "content_type": "text",
+            "text": "Clean beauty",
+            "textarea": "",
+            "text_style": "alternate",
+            "outline_width": 1,
+            "type_preset": "custom",
+            "font": "var(--font-heading)",
+            "font_size": "7.5rem",
+            "line_height": "tight",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "image_height": 64,
+            "image_shape": "natural",
+            "image_grayscale": false,
+            "separator": "sparkle",
+            "icon_size": 20,
+            "item_gap": 32,
+            "link": "",
+            "direction": "reverse",
+            "speed": 30,
+            "padding_top": 10,
+            "padding_bottom": 10,
+            "rotation": 0,
+            "color_scheme": "scheme-1"
+          }
+        }
+      },
+      "block_order": [
+        "ticker_row_t7nPaW"
+      ],
+      "name": "Ticker Duo — outline",
+      "settings": {
+        "layout": "tilted",
+        "padding_top": 12,
+        "padding_bottom": 12,
+        "row_gap": 6,
+        "section_width": "full-width",
+        "color_scheme": "",
+        "scroll_boost": true,
+        "scroll_boost_strength": 5,
+        "scroll_up_behavior": "faster",
+        "pause_on_hover": false,
+        "edge_fade": true
+      }
+    },
     "ingredients": {
       "type": "pdp-ingredients",
       "blocks": {
@@ -548,58 +600,6 @@
         "padding_bottom": 48
       }
     },
-    "ticker_duo_DQJJHc": {
-      "type": "ticker-duo",
-      "blocks": {
-        "ticker_row_t7nPaW": {
-          "type": "ticker_row",
-          "settings": {
-            "content_type": "text",
-            "text": "Clean beauty",
-            "textarea": "",
-            "text_style": "alternate",
-            "outline_width": 1,
-            "type_preset": "custom",
-            "font": "var(--font-heading)",
-            "font_size": "7.5rem",
-            "line_height": "tight",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "image_height": 64,
-            "image_shape": "natural",
-            "image_grayscale": false,
-            "separator": "sparkle",
-            "icon_size": 20,
-            "item_gap": 32,
-            "link": "",
-            "direction": "reverse",
-            "speed": 30,
-            "padding_top": 10,
-            "padding_bottom": 10,
-            "rotation": 0,
-            "color_scheme": "scheme-1"
-          }
-        }
-      },
-      "block_order": [
-        "ticker_row_t7nPaW"
-      ],
-      "name": "Ticker Duo — outline",
-      "settings": {
-        "layout": "tilted",
-        "padding_top": 12,
-        "padding_bottom": 12,
-        "row_gap": 6,
-        "section_width": "full-width",
-        "color_scheme": "",
-        "scroll_boost": true,
-        "scroll_boost_strength": 5,
-        "scroll_up_behavior": "faster",
-        "pause_on_hover": false,
-        "edge_fade": true
-      }
-    },
     "results": {
       "type": "before-after-slider",
       "settings": {
@@ -899,12 +899,12 @@
   },
   "order": [
     "main",
+    "ticker_duo_DQJJHc",
     "ingredients",
     "routine",
     "natural_banner",
     "promises",
     "facts",
-    "ticker_duo_DQJJHc",
     "results",
     "compare",
     "reviews",
