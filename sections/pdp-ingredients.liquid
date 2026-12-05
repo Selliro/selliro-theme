@@ -1,6 +1,10 @@
 {%- comment -%}
   What's inside — key ingredients arranged around a product image (left / right columns on desktop,
   image on top and a two-column list on mobile). Each ingredient is a block with a photo, name and benefit.
+
+  Different content per product: connect the block settings (and the section image) to product metafields in the
+  theme editor (dynamic sources). Ingredients without a name are skipped, so each product can list fewer; when a
+  product has none, the section is hidden on its page (it stays visible in the theme editor).
 {%- endcomment -%}
 {{ 'section-pdp-ingredients.css' | asset_url | stylesheet_tag }}
 {{ 'section-reveal.css' | asset_url | stylesheet_tag }}
@@ -12,8 +16,17 @@
     assign product_image = product.featured_image
   endif
   assign product_alt = product_image.alt | default: product.title
-  assign half = section.blocks.size | plus: 1 | divided_by: 2
+
+  assign visible_count = 0
+  for block in section.blocks
+    if block.settings.name != blank
+      assign visible_count = visible_count | plus: 1
+    endif
+  endfor
+  assign half = visible_count | plus: 1 | divided_by: 2
 -%}
+
+{%- if visible_count > 0 or request.design_mode -%}
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <section
@@ -35,8 +48,9 @@
 
   {%- if section.settings.layout == 'orbit' -%}
     {%- liquid
-      assign orbit_count = section.blocks.size | at_most: 6
+      assign orbit_count = visible_count | at_most: 6
       assign orbit_rows = orbit_count | plus: 1 | divided_by: 2
+      assign i = -1
     -%}
     <div class="pdp-orbit pdp-orbit--rows-{{ orbit_rows }}">
       <div class="pdp-orbit__frame">
@@ -52,10 +66,13 @@
         </div>
 
         <ol class="pdp-orbit__list list-unstyled">
-          {%- for block in section.blocks limit: 6 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.name == blank or i >= 5 -%}
+              {%- continue -%}
+            {%- endif -%}
             {%- liquid
               # 1 top-left, 2 top-right, 3 middle-left … numbers sit on the ring at fixed angles
-              assign i = forloop.index0
+              assign i = i | plus: 1
               assign row = i | divided_by: 2
               assign is_right = i | modulo: 2
               case orbit_rows
@@ -96,7 +113,7 @@
               data-reveal-fade
               {{ block.shopify_attributes }}
             >
-              <span class="pdp-orbit__num" aria-hidden="true">{{ forloop.index }}</span>
+              <span class="pdp-orbit__num" aria-hidden="true">{{ i | plus: 1 }}</span>
               <div class="pdp-orbit__copy">
                 <h3 class="pdp-orbit__name">{{ block.settings.name | escape }}</h3>
                 {%- if block.settings.benefit != blank -%}
@@ -119,9 +136,14 @@
       {%- endif -%}
     </div>
 
+    {%- assign n = 0 -%}
     {%- for block in section.blocks -%}
+      {%- if block.settings.name == blank -%}
+        {%- continue -%}
+      {%- endif -%}
       {%- liquid
-        if forloop.index <= half
+        assign n = n | plus: 1
+        if n <= half
           assign side = 'left'
         else
           assign side = 'right'
@@ -146,6 +168,7 @@
   </div>
   {%- endif -%}
 </section>
+{%- endif -%}
 
 
 {% schema %}
