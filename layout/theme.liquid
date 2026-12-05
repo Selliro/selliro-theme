@@ -4,6 +4,7 @@
   head: meta and SEO (snippets/meta-tags), design tokens (snippets/css-variables), base styles, the JS module
         import map and theme data for scripts (window.Whispo: routes, money format, strings).
   body: skip link, header section group, <main id="MainContent">, footer section group.
+  Optional: custom cursor (Theme settings → Animations; assets/custom-cursor.css and .js).
   <html> classes: no-js → js (assets/theme.js), animations-reveal / animations-hover (Theme settings →
   Animations), shopify-design-mode in the theme editor.
 {%- endcomment -%}
@@ -46,6 +47,11 @@
     <link rel="modulepreload" href="{{ 'component.js' | asset_url }}">
     <link rel="modulepreload" href="{{ 'utilities.js' | asset_url }}">
     <script src="{{ 'theme.js' | asset_url }}" type="module"></script>
+    {%- if settings.custom_cursor -%}
+      {%- comment -%} Mouse only: phones and tablets never wait for this stylesheet {%- endcomment -%}
+      <link rel="stylesheet" href="{{ 'custom-cursor.css' | asset_url }}" media="(hover: hover) and (pointer: fine)">
+      <script src="{{ 'custom-cursor.js' | asset_url }}" type="module"></script>
+    {%- endif -%}
 
     <script>
       window.Whispo = {
@@ -72,7 +78,8 @@
           searchResultsOne: {{ 'search.results_count' | t: count: 1 | json }},
           searchResultsOther: {{ 'search.results_count' | t: count: 2 | json }},
           discountNotApplicable: {{ 'cart.discount_not_applicable' | t | json }},
-          close: {{ 'accessibility.close' | t | json }}
+          close: {{ 'accessibility.close' | t | json }},
+          quickView: {{ 'content.quick_view' | t | json }}
         }
       };
       // Translations arrive HTML-escaped (for example &#39;); scripts show them as plain text
@@ -101,6 +108,23 @@
 
     {%- if settings.cart_type == 'drawer' and template.name != 'cart' -%}
       {% render 'cart-drawer' %}
+    {%- endif -%}
+
+    {%- comment -%} Theme settings → Animations: back to top with scroll progress, bottom blur (assets/back-to-top.js) {%- endcomment -%}
+    {%- if settings.back_to_top -%}
+      <button type="button" id="BackToTop" class="progress-wrap" tabindex="-1">
+        <span class="visually-hidden">{{ 'accessibility.back_to_top' | t }}</span>
+        <svg class="progress-wrap__ring" viewBox="-1 -1 102 102" aria-hidden="true" focusable="false">
+          <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+        </svg>
+        {%- render 'icon', name: 'chevron-up', class: 'progress-wrap__icon' -%}
+      </button>
+    {%- endif -%}
+    {%- if settings.bottom_blur -%}
+      <div class="blur-div" aria-hidden="true"></div>
+    {%- endif -%}
+    {%- if settings.back_to_top or settings.bottom_blur -%}
+      <script src="{{ 'back-to-top.js' | asset_url }}" type="module"></script>
     {%- endif -%}
   </body>
 </html>

@@ -1,5 +1,6 @@
 /**
  * New Arrivals Showcase — product card shell + image gallery scrub (horizontal hover / touch).
+ * Gallery images after the first load on the first hover, touch or focus of the card.
  */
 (function () {
   class NewArrivalsProductCard extends HTMLElement {
@@ -30,6 +31,21 @@
       if (!link) return;
 
       var segs = this.querySelectorAll('.new-arrivals-card__gallery-bar-seg');
+
+      // The images after the first are written with data-src / data-srcset (snippets/new-arrivals-card.liquid):
+      // they load on the first hover, touch or keyboard focus, not with the page.
+      var gallery = this;
+      function loadRest() {
+        gallery.querySelectorAll('img[data-srcset], img[data-src]').forEach(function (img) {
+          if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+          if (img.dataset.src) img.src = img.dataset.src;
+          img.removeAttribute('data-srcset');
+          img.removeAttribute('data-src');
+        });
+      }
+      ['pointerenter', 'touchstart', 'focusin'].forEach(function (type) {
+        link.addEventListener(type, loadRest, { once: true, passive: true });
+      });
 
       function setActive(i) {
         var n = imgs.length;

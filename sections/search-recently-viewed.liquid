@@ -1,0 +1,20 @@
+{%- comment -%}
+  Recently viewed products for the search modal. Not added in the theme editor: assets/search-modal.js
+  requests it from /search?q=id:… OR id:…&type=product&section_id=search-recently-viewed and moves the
+  cards into the modal's "Recently viewed" list, in the order the shopper viewed them.
+  Card: snippets/search-product-card.liquid.
+{%- endcomment -%}
+<ul class="search-modal__grid" role="list" data-recently-viewed-results>
+  {%- for item in search.results -%}
+    {%- if item.object_type == 'product' -%}
+      <li>{% render 'search-product-card', product: item %}</li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+
+{% schema %}
+{
+  "name": "t:sections.search_recently_viewed.name",
+  "class": "search-recently-viewed-section"
+}
+{% endschema %}

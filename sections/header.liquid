@@ -266,6 +266,9 @@
           href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}"
           class="button button--small header__cta{% if section.settings.cta_style == 'secondary' %} button--secondary{% endif %}"
         >
+          {%- if section.settings.cta_icon -%}
+            {%- render 'icon', name: 'sparkle', class: 'header__cta-icon' -%}
+          {%- endif -%}
           {{- section.settings.cta_label | escape -}}
         </a>
       {%- endif -%}
@@ -389,8 +392,11 @@
         {%- if section.settings.show_cta and section.settings.cta_label != blank -%}
           <a
             href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}"
-            class="button button--full-width{% if section.settings.cta_style == 'secondary' %} button--secondary{% endif %}"
+            class="button button--full-width header__cta-drawer{% if section.settings.cta_style == 'secondary' %} button--secondary{% endif %}"
           >
+            {%- if section.settings.cta_icon -%}
+              {%- render 'icon', name: 'sparkle', class: 'header__cta-icon' -%}
+            {%- endif -%}
             {{- section.settings.cta_label | escape -}}
           </a>
         {%- endif -%}
@@ -534,6 +540,12 @@
         { "value": "secondary", "label": "t:sections.header.cta_secondary" }
       ],
       "default": "primary"
+    },
+    {
+      "type": "checkbox",
+      "id": "cta_icon",
+      "label": "t:sections.header.cta_icon",
+      "default": true
     },
     {
       "type": "header",

@@ -9,7 +9,7 @@
 {%- endcomment -%}
 {{ 'section-theme-features.css' | asset_url | stylesheet_tag }}
 {{ 'section-reveal.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'section-reveal.js' | asset_url }}" defer></script>
+<script src="{{ 'section-reveal.js' | asset_url }}" type="module"></script>
 <script src="{{ 'theme-features.js' | asset_url }}" defer></script>
 
 {%- liquid
@@ -184,9 +184,11 @@
           data-reveal-card
           {{ block.shopify_attributes }}
         >
-          <a class="tf__card-link" href="{{ block.settings.link | default: '#' }}"{% if block.settings.link == blank %} tabindex="-1" aria-hidden="true"{% endif %}>
-            <span class="visually-hidden">{{ block.settings.title | escape }}</span>
-          </a>
+          {%- if block.settings.link != blank -%}
+            <a class="tf__card-link" href="{{ block.settings.link }}">
+              <span class="visually-hidden">{{ block.settings.title | escape }}</span>
+            </a>
+          {%- endif -%}
           <div class="tf__media">
             {%- if block.settings.image != blank -%}
               {%- if block.settings.size == 'wide' -%}

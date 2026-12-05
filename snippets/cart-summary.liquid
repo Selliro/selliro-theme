@@ -5,12 +5,17 @@
   ("Summary").
 
   @param {string} id - Unique prefix (cart section id)
-  @param {boolean} [compact] - Drawer layout (note and discounts fold away)
+  @param {boolean} [compact] - Drawer layout: no order note (cart page only); the discount code folds away
+    unless a code is applied
 
   @example
   {% render 'cart-summary', id: 'cart-drawer', compact: true %}
 {%- enddoc -%}
 {%- liquid
+  comment
+    Unset means the cart page: make it a real false so the "compact == false" checks below work
+  endcomment
+  assign compact = compact | default: false
   assign code_list = ''
   for application in cart.cart_level_discount_applications
     if application.type == 'discount_code'
@@ -29,7 +34,8 @@
   assign codes = code_list | split: ','
 -%}
 <div class="cart-summary{% if compact %} cart-summary--compact{% endif %}">
-  {%- if settings.cart_show_note -%}
+  {%- comment -%} The order note is on the cart page only; the drawer keeps the discount code {%- endcomment -%}
+  {%- if settings.cart_show_note and compact == false -%}
     <details class="cart-summary__fold"{% if cart.note != blank and compact == false %} open{% endif %}>
       <summary class="cart-summary__fold-toggle">
         {{- 'cart.note' | t -}}
@@ -81,7 +87,7 @@
   </details>
 
   <dl class="cart-summary__totals">
-    {%- if cart.cart_level_discount_applications.size > 0 -%}
+    {%- if cart.cart_level_discount_applications.size > 0 or compact == false -%}
       <div class="cart-summary__row">
         <dt>{{ 'cart.subtotal' | t }}</dt>
         <dd>{{ cart.items_subtotal_price | money }}</dd>
@@ -93,6 +99,12 @@
         </div>
       {%- endfor -%}
     {%- endif -%}
+    {%- unless compact -%}
+      <div class="cart-summary__row cart-summary__row--muted">
+        <dt>{{ 'cart.shipping' | t }}</dt>
+        <dd>{{ 'cart.shipping_at_checkout' | t }}</dd>
+      </div>
+    {%- endunless -%}
     <div class="cart-summary__row cart-summary__row--total">
       <dt>{{ 'cart.estimated_total' | t }}</dt>
       <dd>
@@ -117,11 +129,26 @@
 
   <div class="cart-summary__checkout">
     <button type="submit" form="{{ id }}-form" name="checkout" class="button button--full-width cart-summary__checkout-button"{% if cart.item_count == 0 %} disabled{% endif %}>
-      {%- render 'icon', name: 'lock' -%}
+      {%- unless compact -%}
+        {%- render 'icon', name: 'lock' -%}
+      {%- endunless -%}
       {{ 'cart.checkout' | t }}
     </button>
     {%- if additional_checkout_buttons and compact == false -%}
       <div class="cart-summary__accelerated">{{ content_for_additional_checkout_buttons }}</div>
     {%- endif -%}
+    {%- unless compact -%}
+      <p class="cart-summary__secure">
+        {%- render 'icon', name: 'shield' -%}
+        {{- 'cart.secure_checkout' | t -}}
+      </p>
+      {%- if shop.enabled_payment_types.size > 0 -%}
+        <ul class="cart-summary__payments" role="list" aria-label="{{ 'products.payment_methods' | t | escape }}">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'cart-summary__payment-icon' | replace: '"pi-', '"cart-pi-' | replace: '#pi-', '#cart-pi-' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- endunless -%}
   </div>
 </div>

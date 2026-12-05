@@ -477,6 +477,24 @@ a.itc-badge:focus-visible {
   outline-offset: 4px;
 }
 
+/* The rings turn inside plain wrappers (.itc-badge__spin): turning the <svg> itself re-lays out its text path on
+   every frame, while a turning <span> is handled by the compositor alone */
+.itc-badge__spin {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.itc-badge__spin--ring {
+  animation: itc-spin-cw var(--itc-badge-speed, 14s) linear infinite;
+}
+
+.itc-badge__spin--inner {
+  animation: itc-spin-ccw calc(var(--itc-badge-speed, 14s) * 1.6) linear infinite;
+}
+
 .itc-badge__ring,
 .itc-badge__inner {
   position: absolute;
@@ -484,13 +502,10 @@ a.itc-badge:focus-visible {
   width: 100%;
   height: 100%;
   overflow: visible;
-  transform-origin: 50% 50%;
-  will-change: transform;
 }
 
 .itc-badge__ring {
   fill: var(--itc-badge-fg, #1a1a1a);
-  animation: itc-spin-cw var(--itc-badge-speed, 14s) linear infinite;
 }
 
 .itc-badge__ring text {
@@ -506,10 +521,6 @@ a.itc-badge:focus-visible {
   font-family: system-ui, sans-serif;
   font-size: 0.8em;
   dominant-baseline: central;
-}
-
-.itc-badge__inner {
-  animation: itc-spin-ccw calc(var(--itc-badge-speed, 14s) * 1.6) linear infinite;
 }
 
 .itc-badge__inner-circle {
@@ -582,8 +593,8 @@ a.itc-badge:hover .itc-badge__center {
   transform: scale(1.06);
 }
 
-.itc-badge--pause-hover:hover :is(.itc-badge__ring, .itc-badge__inner, .itc-badge__icon),
-.itc-badge--pause-hover:focus-visible :is(.itc-badge__ring, .itc-badge__inner, .itc-badge__icon) {
+.itc-badge--pause-hover:hover :is(.itc-badge__spin, .itc-badge__icon),
+.itc-badge--pause-hover:focus-visible :is(.itc-badge__spin, .itc-badge__icon) {
   animation-play-state: paused;
 }
 
@@ -714,8 +725,7 @@ a.itc-badge:hover .itc-badge__center {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .itc-badge__ring,
-  .itc-badge__inner,
+  .itc-badge__spin,
   .itc-badge__icon { animation: none; }
   .itc__photo,
   .itc__btn,
@@ -727,8 +737,7 @@ a.itc-badge:hover .itc-badge__center {
 
 /* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
-  .itc-badge__ring,
-  .itc-badge__inner,
+  .itc-badge__spin,
   .itc-badge__icon { animation: none; }
   .itc__photo,
   .itc__btn,

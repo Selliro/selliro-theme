@@ -13,7 +13,7 @@
       "type": "featured-collection",
       "settings": {
         "collection": "all",
-        "heading": "",
+        "heading": "You may also like",
         "limit": 4,
         "layout": "grid",
         "columns": 4,

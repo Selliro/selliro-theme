@@ -1,39 +1,87 @@
 /* ==============================================================================
    Whispo — icons with text (sections/icons-with-text.liquid)
-   Setting values (inline {% style %}): --icon-size, --section-padding-*; --columns from the block count.
+   Setting values (inline {% style %}): --icon-size, --section-padding-*; --columns from the block count,
+   --columns-mobile from the setting.
+
+   Contents
+     1. Section and intro
+     2. Grid
+     3. Item: icon, heading, text
+     4. Styles: dividers, cards
+     5. Icon backdrop: circle
+   ============================================================================== */
+
+/* ==============================================================================
+   1. Section and intro
    ============================================================================== */
 .icons-with-text {
   padding-block: var(--section-padding-top, 48px) var(--section-padding-bottom, 48px);
 }
 
+.icons-with-text__intro {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin: 0 auto clamp(2rem, 4vw, 3.25rem);
+  text-align: center;
+}
+
+.icons-with-text__intro--left {
+  justify-items: start;
+  margin-inline: 0;
+  text-align: start;
+}
+
 .icons-with-text__heading {
-  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  margin: 0;
   font-size: var(--section-title-size);
   font-weight: var(--section-title-weight);
   line-height: var(--section-title-leading);
   letter-spacing: var(--section-title-tracking);
-  text-align: center;
 }
 
-.icons-with-text__list {
+.icons-with-text__lead {
+  margin: 0;
+  color: rgb(var(--color-text-rgb) / 0.75);
+}
+
+/* ==============================================================================
+   2. Grid
+   ============================================================================== */
+.icons-with-text__list[role='list'] {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.75rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem);
+  grid-template-columns: repeat(var(--columns-mobile, 2), minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 2.75rem) clamp(1rem, 2.5vw, 2rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+@media screen and (min-width: 750px) {
+  .icons-with-text__list[role='list'] {
+    grid-template-columns: repeat(min(var(--columns, 4), 3), minmax(0, 1fr));
+  }
+}
+
 @media screen and (min-width: 990px) {
-  .icons-with-text__list {
+  .icons-with-text__list[role='list'] {
     grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
   }
 }
 
+.icons-with-text__item {
+  min-width: 0;
+}
+
+/* ==============================================================================
+   3. Item
+   Icon, heading and text centered (or left aligned); the icon floats up a little on hover.
+   ============================================================================== */
 .icons-with-text__link {
-  display: grid;
-  justify-items: center;
-  gap: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   height: 100%;
   color: inherit;
   text-align: center;
@@ -41,21 +89,21 @@
 }
 
 .icons-with-text__list--left .icons-with-text__link {
-  justify-items: start;
+  align-items: flex-start;
   text-align: start;
-}
-
-a.icons-with-text__link:hover .icons-with-text__title {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 .icons-with-text__icon {
   display: grid;
+  flex: none;
   place-items: center;
-  width: var(--icon-size, 72px);
-  height: var(--icon-size, 72px);
-  margin-bottom: 0.35rem;
+  width: calc(var(--icon-size, 72px) * var(--icon-scale, 1));
+  height: calc(var(--icon-size, 72px) * var(--icon-scale, 1));
+  margin-bottom: clamp(1rem, 1.6vw, 1.375rem);
+  color: var(--color-heading, var(--color-text));
+  /* Fill behind the small badge of the "allergy tested" icon, matched to what is behind the icon */
+  --icon-cutout: var(--color-background);
+  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .icons-with-text__icon img {
@@ -65,21 +113,132 @@ a.icons-with-text__link:hover .icons-with-text__title {
 }
 
 .icons-with-text__icon .icon {
-  width: 60%;
-  height: 60%;
+  width: 100%;
+  height: 100%;
+}
+
+/* The small 24px theme icons read better a little smaller than the box */
+.icons-with-text__icon .icon:is(
+  .icon--leaf, .icon--heart, .icon--shield, .icon--flask, .icon--rabbit, .icon--recycle, .icon--droplet,
+  .icon--sun, .icon--truck, .icon--return, .icon--lock, .icon--chat
+) {
+  width: 62%;
+  height: 62%;
+}
+
+@media (hover: hover) {
+  .icons-with-text__item:hover .icons-with-text__icon {
+    translate: 0 -4px;
+  }
 }
 
 .icons-with-text__title {
-  color: var(--color-heading);
+  margin: 0;
+  color: var(--color-heading, var(--color-text));
   font-family: var(--font-heading);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
   font-style: var(--font-heading-style);
   font-weight: var(--font-heading-weight);
-  font-size: var(--h5);
   line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 .icons-with-text__text {
-  max-width: 18rem;
-  color: rgb(var(--color-text-rgb) / 0.78);
+  max-width: 19rem;
+  margin: 0.55rem 0 0;
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-sm);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+a.icons-with-text__link:hover .icons-with-text__title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media screen and (max-width: 749px) {
+  /* Icons a little smaller in the two-column phone layout */
+  .icons-with-text__list {
+    --icon-scale: 0.8;
+  }
+
+  .icons-with-text__title {
+    font-size: 1.0625rem;
+  }
+
+  .icons-with-text__text {
+    font-size: 0.8125rem;
+  }
+}
+
+/* ==============================================================================
+   4. Styles
+   ============================================================================== */
+/* Dividers: a hairline between columns (desktop), between rows below */
+@media screen and (min-width: 990px) {
+  .icons-with-text__list--dividers[role='list'] {
+    column-gap: 0;
+  }
+
+  .icons-with-text__list--dividers .icons-with-text__item {
+    padding-inline: clamp(1rem, 2.5vw, 2.25rem);
+  }
+
+  .icons-with-text__list--dividers .icons-with-text__item + .icons-with-text__item {
+    border-inline-start: 1px solid rgb(var(--color-text-rgb) / 0.12);
+  }
+}
+
+/* Cards: soft rounded panels that lift on hover */
+.icons-with-text__list--cards[role='list'] {
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+
+.icons-with-text__list--cards .icons-with-text__link {
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.75rem);
+  border: 1px solid rgb(var(--color-text-rgb) / 0.08);
+  border-radius: var(--radius-card);
+  background: rgb(var(--color-text-rgb) / 0.03);
+  --icon-cutout: color-mix(in srgb, var(--color-text) 3%, var(--color-background));
+  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .icons-with-text__list--cards .icons-with-text__item:hover .icons-with-text__link {
+    translate: 0 -4px;
+    background: var(--color-background);
+    box-shadow: 0 22px 40px -28px rgb(40 30 20 / 0.45);
+    --icon-cutout: var(--color-background);
+  }
+
+  .icons-with-text__list--cards .icons-with-text__item:hover .icons-with-text__icon {
+    translate: none;
+  }
+}
+
+/* ==============================================================================
+   5. Icon backdrop: a disc tinted with the accent color
+   ============================================================================== */
+.icons-with-text__list--icon-circle .icons-with-text__icon {
+  width: calc(var(--icon-size, 72px) * 1.45 * var(--icon-scale, 1));
+  height: calc(var(--icon-size, 72px) * 1.45 * var(--icon-scale, 1));
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.6), transparent 60%),
+    color-mix(in srgb, var(--color-accent) 26%, var(--color-background));
+  --icon-cutout: color-mix(in srgb, var(--color-accent) 26%, var(--color-background));
+}
+
+.icons-with-text__list--icon-circle .icons-with-text__icon :is(.icon, img) {
+  width: 66%;
+  height: 66%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icons-with-text__icon,
+  .icons-with-text__list--cards .icons-with-text__link {
+    transition: none;
+  }
 }

@@ -95,7 +95,7 @@
                   section.settings.promo_video
                   | video_tag:
                     poster: nil,
-                    image_size: '1920x',
+                    image_size: '1200x',
                     autoplay: false,
                     loop: section.settings.promo_video_loop,
                     muted: na_vid_muted,
@@ -103,8 +103,9 @@
                     playsinline: true,
                     preload: 'none',
                     class: 'new-arrivals-showcase__promo-video'
-                  | replace: '<img ', '<img alt="" '
+                  | replace: '<img ', '<img alt="" loading="lazy" '
                   | replace: '<video ', na_vid_lazy
+                  | replace: ' poster=', ' data-poster='
                 }}
               {%- elsif promo_media_type == 'video_embed' and section.settings.promo_video_url != blank -%}
                 {%- assign na_pv = section.settings.promo_video_url -%}

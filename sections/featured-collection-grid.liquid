@@ -90,9 +90,9 @@
 
 {{ 'section-featured-collection-grid.css' | asset_url | stylesheet_tag }}
 {{ 'text-highlight.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'text-highlight.js' | asset_url }}" defer></script>
+<script src="{{ 'text-highlight.js' | asset_url }}" type="module"></script>
 {{ 'section-reveal.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'section-reveal.js' | asset_url }}" defer></script>
+<script src="{{ 'section-reveal.js' | asset_url }}" type="module"></script>
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <section
@@ -150,16 +150,16 @@
                   {%- endif -%}
                   <div class="featured-collection-grid__card-image-wrap">
                     {%- if block_product != blank and block_product.featured_image != blank -%}
-                      {{ block_product.featured_image | image_url: width: 800 | image_tag:
+                      {{ block_product.featured_image | image_url: width: 1400 | image_tag:
                         loading: 'lazy',
-                        widths: '400, 600, 800',
+                        widths: '400, 600, 800, 1000, 1200, 1400',
                         sizes: '(min-width: 990px) 25vw, 50vw',
                         class: 'featured-collection-grid__card-image'
                       }}
                     {%- elsif block.settings.image != blank -%}
-                      {{ block.settings.image | image_url: width: 800 | image_tag:
+                      {{ block.settings.image | image_url: width: 1400 | image_tag:
                         loading: 'lazy',
-                        widths: '400, 600, 800',
+                        widths: '400, 600, 800, 1000, 1200, 1400',
                         sizes: '(min-width: 990px) 25vw, 50vw',
                         class: 'featured-collection-grid__card-image'
                       }}
@@ -203,9 +203,9 @@
               {%- endif -%}
               <div class="featured-collection-grid__card-image-wrap">
                 {%- if product != blank and product.featured_image != blank -%}
-                  {{ product.featured_image | image_url: width: 800 | image_tag:
+                  {{ product.featured_image | image_url: width: 1400 | image_tag:
                     loading: 'lazy',
-                    widths: '400, 600, 800',
+                    widths: '400, 600, 800, 1000, 1200, 1400',
                         sizes: '(min-width: 990px) 25vw, 50vw',
                     class: 'featured-collection-grid__card-image'
                   }}
@@ -264,16 +264,16 @@
                   {%- endif -%}
                   <div class="featured-collection-grid__card-image-wrap">
                     {%- if block_product != blank and block_product.featured_image != blank -%}
-                      {{ block_product.featured_image | image_url: width: 800 | image_tag:
+                      {{ block_product.featured_image | image_url: width: 1400 | image_tag:
                         loading: 'lazy',
-                        widths: '400, 600, 800',
+                        widths: '400, 600, 800, 1000, 1200, 1400',
                         sizes: '(min-width: 990px) 25vw, 50vw',
                         class: 'featured-collection-grid__card-image'
                       }}
                     {%- elsif block.settings.image != blank -%}
-                      {{ block.settings.image | image_url: width: 800 | image_tag:
+                      {{ block.settings.image | image_url: width: 1400 | image_tag:
                         loading: 'lazy',
-                        widths: '400, 600, 800',
+                        widths: '400, 600, 800, 1000, 1200, 1400',
                         sizes: '(min-width: 990px) 25vw, 50vw',
                         class: 'featured-collection-grid__card-image'
                       }}
@@ -317,9 +317,9 @@
               {%- endif -%}
               <div class="featured-collection-grid__card-image-wrap">
                 {%- if product != blank and product.featured_image != blank -%}
-                  {{ product.featured_image | image_url: width: 800 | image_tag:
+                  {{ product.featured_image | image_url: width: 1400 | image_tag:
                     loading: 'lazy',
-                    widths: '400, 600, 800',
+                    widths: '400, 600, 800, 1000, 1200, 1400',
                         sizes: '(min-width: 990px) 25vw, 50vw',
                     class: 'featured-collection-grid__card-image'
                   }}
@@ -381,13 +381,13 @@
                 {%- if block_product != blank and block_product.featured_image != blank -%}
                   {{ block_product.featured_image | image_url: width: 1400 | image_tag:
                     loading: 'lazy',
-                    widths: '700, 1000, 1400',
+                    widths: '700, 1000, 1400', sizes: '(min-width: 750px) 50vw, 100vw',
                     class: 'featured-collection-grid__card-image'
                   }}
                 {%- elsif block.settings.image != blank -%}
                   {{ block.settings.image | image_url: width: 1400 | image_tag:
                     loading: 'lazy',
-                    widths: '700, 1000, 1400',
+                    widths: '700, 1000, 1400', sizes: '(min-width: 750px) 50vw, 100vw',
                     class: 'featured-collection-grid__card-image'
                   }}
                 {%- else -%}
@@ -430,7 +430,7 @@
             {%- if product != blank and product.featured_image != blank -%}
               {{ product.featured_image | image_url: width: 1400 | image_tag:
                 loading: 'lazy',
-                widths: '700, 1000, 1400',
+                widths: '700, 1000, 1400', sizes: '(min-width: 750px) 50vw, 100vw',
                 class: 'featured-collection-grid__card-image'
               }}
             {%- else -%}

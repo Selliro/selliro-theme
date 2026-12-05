@@ -50,7 +50,6 @@
       "settings": {
         "image": "shopify://shop_images/story-studio-hero.jpg",
         "image_mobile": "shopify://shop_images/whispo-banner-kind-mobile.jpg",
-        "video": "shopify://files/videos/1103779_1080p_4k_1280x720.mp4",
         "height": "full",
         "content_position": "bottom-center",
         "overlay_opacity": 40,
@@ -335,8 +334,7 @@
         "item_1": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/text_with_icon_img1.png",
-            "icon": "none",
+            "icon": "natural",
             "heading": "Natural ingredients",
             "text": "Botanicals grown on small organic farms, chosen for how well they work.",
             "link": ""
@@ -345,8 +343,7 @@
         "item_2": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/text_with_icon_img2.png",
-            "icon": "none",
+            "icon": "fragrance-free",
             "heading": "Fragrance free",
             "text": "No synthetic perfumes — just the gentle, natural scent of the plants.",
             "link": ""
@@ -355,8 +352,7 @@
         "item_3": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/text_with_icon_img3.png",
-            "icon": "none",
+            "icon": "allergy-tested",
             "heading": "Allergy tested",
             "text": "Every formula is patch tested on sensitive skin before it reaches you.",
             "link": ""
@@ -365,8 +361,7 @@
         "item_4": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/text_with_icon_img4.png",
-            "icon": "none",
+            "icon": "paraben-free",
             "heading": "Paraben free",
             "text": "Clean preservation systems that keep formulas fresh, safely.",
             "link": ""
@@ -382,6 +377,8 @@
       "settings": {
         "heading": "",
         "alignment": "center",
+        "style": "plain",
+        "icon_style": "circle",
         "icon_size": 72,
         "color_scheme": "scheme-3",
         "padding_top": 56,

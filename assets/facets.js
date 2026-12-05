@@ -7,15 +7,24 @@
  * (results, filters, chips, count, badge). Chip, "Clear all" and pagination links ([data-facet-link],
  * .pagination a) load the same way. The URL is pushed to history, and Back / Forward restore the results.
  * Open filter groups stay open and the focused field keeps focus. Without JavaScript the form submits normally.
+ *
+ * Columns (data-density): the toolbar's [data-columns] buttons set --columns (tablet and desktop) or
+ * --columns-mobile (phones, below 750px) on this element, which the product grid inherits. The choice is kept
+ * in localStorage for every collection, and aria-pressed marks the current count for the screen size.
  */
 import { Component } from '@whispo/component';
 import { debounce, parseHTML } from '@whispo/utilities';
+
+const COLUMNS_KEY = 'whispo:collection-columns';
+const phone = window.matchMedia('(max-width: 749px)');
 
 class FacetFilters extends Component {
   /** @type {AbortController | null} */
   #request = null;
 
   setup() {
+    if (this.hasAttribute('data-density')) this.#setupDensity();
+
     const formId = this.dataset.formId || '';
     const form = /** @type {HTMLFormElement | null} */ (document.getElementById(formId));
     if (!form) return;
@@ -44,6 +53,42 @@ class FacetFilters extends Component {
     });
 
     this.on('popstate', () => this.#load(window.location.href, false), { target: window });
+  }
+
+  #setupDensity() {
+    /** @type {{ desktop?: number, mobile?: number }} */
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(COLUMNS_KEY) || '{}') || {};
+    } catch {
+      saved = {};
+    }
+    if (saved.desktop) this.style.setProperty('--columns', String(saved.desktop));
+    if (saved.mobile) this.style.setProperty('--columns-mobile', String(saved.mobile));
+    this.#markColumns();
+
+    this.on('click', '[data-columns]', (_event, button) => {
+      const count = Number(button.dataset.columns);
+      if (!count) return;
+      const device = phone.matches ? 'mobile' : 'desktop';
+      this.style.setProperty(device === 'mobile' ? '--columns-mobile' : '--columns', String(count));
+      saved = { ...saved, [device]: count };
+      try {
+        localStorage.setItem(COLUMNS_KEY, JSON.stringify(saved));
+      } catch {
+        /* Storage unavailable: the choice lasts for this page only */
+      }
+      this.#markColumns();
+    });
+    this.on('change', () => this.#markColumns(), { target: phone });
+  }
+
+  #markColumns() {
+    const property = phone.matches ? '--columns-mobile' : '--columns';
+    const current = this.style.getPropertyValue(property).trim();
+    this.querySelectorAll('[data-columns]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(/** @type {HTMLElement} */ (button).dataset.columns === current));
+    });
   }
 
   /** @param {HTMLFormElement} form */

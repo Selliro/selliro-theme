@@ -5,7 +5,7 @@
 
   @param {object} product - Product
   @param {object} [variant] - Show this variant's price (product page); without it the card shows the lowest
-  @param {boolean} [show_badge] - Show the Sale / Sold out badge (default true)
+  @param {boolean} [show_badge] - Show the Sale / Sold out badge (default true); large prices say "Save 20%"
   @param {string} [size] - 'large' (product page) or 'small' (cards, default)
   @param {string} [class] - Extra classes
 
@@ -81,6 +81,9 @@
   {%- if show_badge -%}
     {%- if available == false -%}
       <span class="badge badge--sold-out">{{ 'products.sold_out' | t }}</span>
+    {%- elsif on_sale and size == 'large' -%}
+      {%- assign save_percent = compare_at | minus: price | times: 100.0 | divided_by: compare_at | round -%}
+      <span class="badge badge--sale">{{ 'products.save_percent' | t: percent: save_percent }}</span>
     {%- elsif on_sale -%}
       <span class="badge badge--sale">{{ 'products.sale' | t }}</span>
     {%- endif -%}

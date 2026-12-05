@@ -14,44 +14,60 @@
     "announcement_bar": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_sale": {
+          "type": "announcement",
+          "settings": {
+            "text": "Biggest Sale of the Year! Up to 60% OFF - BLACKFRIDAY",
+            "link": "",
+            "icon_name": "none",
+            "icon": ""
+          }
+        },
+        "announcement_truck": {
+          "type": "announcement",
+          "settings": {
+            "text": "",
+            "link": "",
+            "icon_name": "truck",
+            "icon": ""
+          }
+        },
         "announcement_shipping": {
           "type": "announcement",
           "settings": {
-            "text": "Free shipping on orders over $40",
-            "link": "shopify://collections/all",
-            "icon": "shopify://shop_images/whispo-icon-delivery.png"
+            "text": "Free shipping over $40",
+            "link": "",
+            "icon_name": "none",
+            "icon": ""
           }
         },
-        "announcement_edit": {
+        "announcement_tag": {
           "type": "announcement",
           "settings": {
-            "text": "New: <strong>the moisturizer edit</strong>",
+            "text": "",
             "link": "",
-            "icon": "shopify://shop_images/whispo-icon-sale-tag.png"
-          }
-        },
-        "announcement_quiz": {
-          "type": "announcement",
-          "settings": {
-            "text": "Not sure where to start? Take the skin quiz",
-            "link": "",
-            "icon": "shopify://shop_images/whispo-feature-soft-feather.png"
+            "icon_name": "tag",
+            "icon": ""
           }
         }
       },
       "block_order": [
+        "announcement_sale",
+        "announcement_truck",
         "announcement_shipping",
-        "announcement_edit",
-        "announcement_quiz"
+        "announcement_tag"
       ],
       "settings": {
         "style": "marquee",
+        "show_pause": false,
         "autoplay": true,
         "autoplay_speed": 5,
         "marquee_speed": 8,
-        "full_width": false,
+        "full_width": true,
         "padding_block": 8,
-        "color_scheme": "scheme-4"
+        "color_scheme": "scheme-4",
+        "uppercase": true,
+        "bold": false
       }
     },
     "header": {
@@ -94,17 +110,18 @@
         "menu": "main-menu",
         "submenu_style": "auto",
         "show_cta": true,
-        "cta_label": "Take the quiz",
+        "cta_label": "Take a quiz",
         "cta_link": "shopify://pages/skin-quiz",
         "cta_style": "primary",
         "show_search": true,
-        "search_menu": "footer-collection",
+        "search_menu": "",
         "show_country": true,
         "show_flags": true,
         "show_language": true,
         "customer_account_menu": "customer-account-main-menu",
         "color_scheme": "scheme-1",
-        "menu_color_scheme": "scheme-1"
+        "menu_color_scheme": "scheme-1",
+        "cta_icon": true
       }
     }
   },

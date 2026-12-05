@@ -9,7 +9,7 @@
      1. Frame and heights
      2. Slides, media, overlay, floating product
      3. Text
-     4. Controls (progress bars, arrows, pause)
+     4. Controls (one pill: previous, dots, next, pause)
    ============================================================================== */
 
 /* ==============================================================================
@@ -69,6 +69,12 @@
   opacity: 1;
   transition-delay: 0s;
   z-index: 1;
+}
+
+/* Until the shopper engages (assets/slideshow.js sets [data-engaged]), the other slides are not rendered, so their
+   images and posters don't compete with the first slide, the page's main image. */
+.slideshow:not([data-engaged]) .slideshow__slide:not([data-active]) {
+  display: none;
 }
 
 .slideshow__media-wrap {
@@ -256,19 +262,19 @@
   --button-border: rgb(255 255 255 / 0.8);
 }
 
-.slideshow__slide[data-active] .slideshow__text > * {
+.slideshow[data-moved] .slideshow__slide[data-active] .slideshow__text > * {
   animation: slideshow-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.slideshow__slide[data-active] .slideshow__text > :nth-child(2) {
+.slideshow[data-moved] .slideshow__slide[data-active] .slideshow__text > :nth-child(2) {
   animation-delay: 0.08s;
 }
 
-.slideshow__slide[data-active] .slideshow__text > :nth-child(3) {
+.slideshow[data-moved] .slideshow__slide[data-active] .slideshow__text > :nth-child(3) {
   animation-delay: 0.16s;
 }
 
-.slideshow__slide[data-active] .slideshow__text > :nth-child(4) {
+.slideshow[data-moved] .slideshow__slide[data-active] .slideshow__text > :nth-child(4) {
   animation-delay: 0.24s;
 }
 
@@ -281,96 +287,62 @@
 
 /* ==============================================================================
    4. Controls
+   One frosted pill, centred at the bottom: previous · dots · next | pause. Each dot is a 24px-wide button
+   with an 8px dot inside; the active one stretches into a bar whose white fill runs over the autoplay
+   interval (assets/slideshow.js restarts it with [data-filling]), and stays full while paused.
    ============================================================================== */
 .slideshow__controls {
   position: absolute;
   inset: auto 0 0;
   z-index: 3;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0 clamp(1rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 1.75rem);
+  justify-content: center;
+  padding: 0 1rem clamp(1rem, 2.2vw, 1.5rem);
   color: #fff;
+  pointer-events: none;
 }
 
-.slideshow__bars {
+.slideshow__pill {
   display: flex;
-  gap: 0.5rem;
-}
-
-.slideshow__bar {
-  position: relative;
-  width: clamp(2.5rem, 6vw, 4.5rem);
-  height: 24px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.slideshow__bar::before,
-.slideshow__bar-fill {
-  content: '';
-  position: absolute;
-  inset: 50% 0 auto;
-  height: 3px;
-  margin-top: -1.5px;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  border: 1px solid rgb(255 255 255 / 0.2);
   border-radius: 999px;
-}
-
-.slideshow__bar::before {
-  background: rgb(255 255 255 / 0.35);
-}
-
-.slideshow__bar-fill {
-  right: auto;
-  width: 0;
-  background: #fff;
-}
-
-.slideshow__bar[aria-current='true'] .slideshow__bar-fill {
-  width: 100%;
-}
-
-.slideshow[data-playing] .slideshow__bar[aria-current='true'][data-filling] .slideshow__bar-fill {
-  animation: slideshow-bar var(--slideshow-speed, 6s) linear both;
-}
-
-@keyframes slideshow-bar {
-  from {
-    width: 0;
-  }
-}
-
-.slideshow__buttons-nav {
-  display: flex;
-  gap: 0.4rem;
+  background: rgb(0 0 0 / 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: auto;
 }
 
 .slideshow__nav {
   display: inline-grid;
+  flex: none;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border: 1px solid rgb(255 255 255 / 0.45);
+  border: 0;
   border-radius: 50%;
-  background: rgb(0 0 0 / 0.18);
+  background: transparent;
   color: inherit;
-  backdrop-filter: blur(6px);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .slideshow__nav:hover {
-  border-color: #fff;
-  background: rgb(0 0 0 / 0.35);
+  background: rgb(255 255 255 / 0.16);
+}
+
+.slideshow__nav:focus-visible,
+.slideshow__bar:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 .slideshow__nav .icon {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
 .slideshow__pause .icon {
@@ -387,8 +359,126 @@
   display: block;
 }
 
+.slideshow__divider {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  margin-inline: 0.2rem;
+  background: rgb(255 255 255 / 0.3);
+}
+
+.slideshow__bars {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.125rem;
+}
+
+.slideshow__bar {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slideshow__bar[aria-current='true'] {
+  width: 44px;
+}
+
+.slideshow__bar::before,
+.slideshow__bar-fill {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 999px;
+}
+
+.slideshow__bar::before {
+  right: 8px;
+  background: rgb(255 255 255 / 0.45);
+  transition: background-color 0.2s ease;
+}
+
+.slideshow__bar:hover::before {
+  background: rgb(255 255 255 / 0.75);
+}
+
+.slideshow__bar-fill {
+  width: 0;
+  background: #fff;
+}
+
+.slideshow__bar[aria-current='true'] .slideshow__bar-fill {
+  width: calc(100% - 16px);
+}
+
+.slideshow[data-playing] .slideshow__bar[aria-current='true'][data-filling] .slideshow__bar-fill {
+  animation: slideshow-bar var(--slideshow-speed, 6s) linear both;
+}
+
+@keyframes slideshow-bar {
+  from {
+    width: 0;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .slideshow__controls {
+    padding-bottom: 0.875rem;
+  }
+
+  .slideshow__nav {
+    width: 36px;
+    height: 36px;
+  }
+
+  .slideshow__nav .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Tap targets stay at least 24px wide (WCAG 2.2 target size); the dot inside is 7px */
+  .slideshow__bar {
+    width: 24px;
+    height: 28px;
+  }
+
+  .slideshow__bar[aria-current='true'] {
+    width: 40px;
+  }
+
+  .slideshow__bar::before,
+  .slideshow__bar-fill {
+    left: 8.5px;
+    height: 7px;
+    margin-top: -3.5px;
+  }
+
+  .slideshow__bar::before {
+    right: 8.5px;
+  }
+
+  .slideshow__bar[aria-current='true'] .slideshow__bar-fill {
+    width: calc(100% - 17px);
+  }
+
+  /* Text sits above the controls with room to breathe */
+  .slideshow__content {
+    padding-bottom: 5.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .slideshow__slide {
+  .slideshow__slide,
+  .slideshow__bar {
     transition: none;
   }
 }

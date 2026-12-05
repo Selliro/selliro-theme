@@ -104,7 +104,7 @@
         -%}
         <div class="cdb__card cdb__card--{{ n }}" data-reveal-card>
           {%- if img != blank -%}
-            {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200, 1400', sizes: img_sizes, class: 'cdb__img' }}
+            {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '240, 360, 480, 720, 960, 1200, 1400', sizes: img_sizes, class: 'cdb__img' }}
           {%- else -%}
             {{ 'lifestyle-1' | placeholder_svg_tag: 'cdb__img cdb__img--placeholder' }}
           {%- endif -%}
@@ -202,7 +202,7 @@
         -%}
         <div class="cdb__card cdb__card--{{ n }}" data-reveal-card>
           {%- if img != blank -%}
-            {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200, 1400', sizes: img_sizes, class: 'cdb__img' }}
+            {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '240, 360, 480, 720, 960, 1200, 1400', sizes: img_sizes, class: 'cdb__img' }}
           {%- else -%}
             {{ 'lifestyle-2' | placeholder_svg_tag: 'cdb__img cdb__img--placeholder' }}
           {%- endif -%}
@@ -213,7 +213,7 @@
 </countdown-banner>
 
 <script src="{{ 'countdown-banner.js' | asset_url }}" defer></script>
-<script src="{{ 'section-reveal.js' | asset_url }}" defer></script>
+<script src="{{ 'section-reveal.js' | asset_url }}" type="module"></script>
 {%- endunless -%}
 
 {% schema %}

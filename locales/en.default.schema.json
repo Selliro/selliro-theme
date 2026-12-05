@@ -185,20 +185,47 @@
       "name": "Animations",
       "reveal": "Reveal sections on scroll",
       "reveal_info": "Sections fade in as they come into view. Turned off for visitors who prefer reduced motion.",
-      "hover": "Show hover effects"
+      "hover": "Show hover effects",
+      "custom_cursor": "Show custom cursor",
+      "custom_cursor_info": "A ring that follows the mouse. Not shown on touch screens or to visitors who prefer reduced motion.",
+      "back_to_top": "Show back to top button",
+      "back_to_top_info": "A round button in the corner that fills up as visitors scroll, and takes them back to the top.",
+      "bottom_blur": "Blur the bottom edge of the screen",
+      "bottom_blur_info": "A soft frosted fade over content at the bottom of the window. Hidden near the footer."
     },
     "cart": {
       "name": "Cart",
+      "free_shipping": "Show free shipping progress",
+      "free_shipping_threshold": "Free shipping from",
+      "free_shipping_threshold_info": "In the store's currency. Match your shipping rates in Settings → Shipping and delivery. The bar shows when shoppers browse in the store's currency.",
       "cart_type": "Cart type",
       "drawer": "Drawer",
       "page": "Page",
       "show_note": "Show cart note",
-      "show_currency_code": "Show currency codes"
+      "show_currency_code": "Show currency codes",
+      "recommendations_header": "Cart drawer suggestions",
+      "recommendations": "Show \"You may also like\"",
+      "recommendations_heading": "Heading",
+      "recommendations_products": "Products",
+      "recommendations_products_info": "Leave empty to show Shopify's automatic recommendations for the first product added to the cart. Products already in the cart are skipped."
+    },
+    "quick_view": {
+      "name": "Quick view",
+      "show_benefits": "Show key benefits",
+      "benefits": "Key benefits",
+      "benefits_info": "One benefit per line. A product's own list in the custom.benefits metafield (multi-line text) replaces this."
     },
     "search": {
       "name": "Search",
       "predictive": "Show suggestions while typing",
-      "show_price": "Show product prices"
+      "show_price": "Show product prices",
+      "start_panel": "Before a search",
+      "popular_terms": "Popular searches",
+      "popular_terms_info": "Shown as chips in the search window. Separate with commas.",
+      "recently_viewed": "Show recently viewed products",
+      "recently_viewed_info": "Each shopper sees the products they opened, saved in their own browser.",
+      "trending_collection": "Trending products",
+      "trending_collection_info": "The first 4 products are shown under \"Trending now\". Defaults to all products."
     },
     "social_media": {
       "name": "Social media",
@@ -248,6 +275,7 @@
       "cta_style": "Button style",
       "cta_primary": "Primary",
       "cta_secondary": "Secondary",
+      "cta_icon": "Show sparkle icon",
       "search": "Search",
       "show_search": "Show search",
       "search_menu": "Popular links",
@@ -282,13 +310,17 @@
       "name": "Announcement bar",
       "style": "Style",
       "style_info": "Used when there are two or more announcements.",
-      "style_slideshow": "Slideshow",
-      "style_marquee": "Scrolling text",
+      "style_slideshow": "Slide (one at a time)",
+      "style_marquee": "Carousel (continuous scroll)",
+      "show_pause": "Show pause button",
+      "show_pause_info": "Hovering over the bar or focusing a link in it always pauses it, and it stays still for visitors who prefer reduced motion.",
       "autoplay": "Change announcements automatically",
       "autoplay_speed": "Change every",
       "marquee_speed": "Scrolling speed",
       "marquee_speed_info": "Time each announcement takes to scroll past. Higher is slower.",
       "full_width": "Full width",
+      "uppercase": "Uppercase text",
+      "bold": "Bold text",
       "padding_block": "Vertical padding",
       "color_scheme": "Color scheme",
       "blocks": {
@@ -296,13 +328,32 @@
           "name": "Announcement",
           "text": "Text",
           "link": "Link",
-          "icon": "Icon",
-          "icon_info": "Small image shown before the text. 48 x 48px .png or .svg recommended."
+          "icon_name": "Icon",
+          "icon_name_info": "Shown before the text in the bar's text color. Leave the text empty to show the icon on its own, as a separator in the carousel (separators are skipped in the Slide style).",
+          "icon": "Custom icon image",
+          "icon_info": "Used when Icon is None. A 72 x 72px .png or an .svg."
         }
+      },
+      "icons": {
+        "none": "None",
+        "truck": "Delivery truck",
+        "tag": "Sale tag",
+        "gift": "Gift",
+        "sparkle": "Sparkle",
+        "return": "Returns",
+        "lock": "Secure",
+        "leaf": "Leaf",
+        "heart": "Heart",
+        "star": "Star",
+        "chat": "Chat",
+        "clock": "Clock"
       }
     },
     "predictive_search": {
       "name": "Predictive search"
+    },
+    "search_recently_viewed": {
+      "name": "Recently viewed in search"
     },
     "footer": {
       "name": "Footer",
@@ -377,7 +428,7 @@
       "enable_zoom": "Open images in a full-screen viewer",
       "loop_video": "Loop videos",
       "details": "Product details",
-      "sticky_details": "Keep details in view while scrolling on desktop",
+      "sticky_details": "Keep the shorter column in view while scrolling on desktop",
       "show_sticky_bar": "Show sticky add to cart bar",
       "show_sticky_bar_info": "Appears at the bottom of the screen once the main button scrolls out of view.",
       "color_scheme": "Color scheme",
@@ -502,6 +553,10 @@
         "pair_with": {
           "name": "Pair it with",
           "heading": "Heading",
+          "layout": "Layout",
+          "layout_info": "Both show one compact row per product. Carousel puts them side by side to swipe, with arrows; Stack lists them one under another.",
+          "layout_carousel": "Carousel",
+          "layout_stack": "Stack",
           "source": "Products",
           "source_info": "Complementary products are set in the Search & Discovery app.",
           "source_complementary": "Complementary products",
@@ -530,6 +585,23 @@
           "name": "Share",
           "label": "Label"
         },
+        "breadcrumbs": {
+          "name": "Breadcrumbs",
+          "info": "Home, then the collection the shopper came from (or the product's first collection), then the product."
+        },
+        "delivery": {
+          "name": "Delivery estimate",
+          "min_days": "Fastest delivery (days)",
+          "max_days": "Slowest delivery (days)",
+          "business_days": "Count business days only",
+          "business_days_info": "Skips Saturdays and Sundays. Dates are counted from today in the store's time zone.",
+          "returns": "Returns line"
+        },
+        "payment_icons": {
+          "name": "Payment icons",
+          "heading": "Heading",
+          "info": "Shows icons for the payment methods turned on in Settings → Payments. Without any, only the heading shows."
+        },
         "custom_liquid": {
           "name": "Custom Liquid",
           "custom_liquid": "Custom Liquid"
@@ -538,6 +610,9 @@
     },
     "cart_drawer": {
       "name": "Cart drawer"
+    },
+    "cart_recommendations": {
+      "name": "Cart drawer suggestions"
     },
     "main_cart": {
       "name": "Cart",
@@ -556,7 +631,15 @@
       "show_image": "Show collection image",
       "grid": "Product grid",
       "products_per_page": "Products per page",
+      "card_style": "Product card style",
+      "card_style_info": "Showcase: the Whispo card with image scrubbing, quick view and an Add to cart bar on hover. Standard: a simple card; image shape, vendor, rating and quick add below apply to it.",
+      "card_showcase": "Showcase",
+      "card_standard": "Standard",
+      "add_label": "Add to cart label",
+      "add_label_info": "Showcase cards",
       "columns": "Columns on desktop",
+      "show_density": "Let shoppers change the number of columns",
+      "show_density_info": "2, 3 or 4 columns on desktop and 1 or 2 on phones. The choice is remembered in the shopper's browser.",
       "columns_mobile": "Columns on mobile",
       "image_ratio": "Image shape",
       "ratio_square": "Square",
@@ -566,6 +649,23 @@
       "show_rating": "Show product rating",
       "show_rating_info": "Shows the rating from your product reviews app.",
       "show_quick_add": "Show quick add",
+      "promo_1": "Promo tile 1",
+      "promo_2": "Promo tile 2",
+      "promo_enabled": "Show promo tile",
+      "promo_position": "Position in the grid",
+      "promo_position_info": "The tile goes before this product, on the first page only.",
+      "promo_span": "Width on tablet and desktop",
+      "promo_span_1": "One column",
+      "promo_span_2": "Two columns",
+      "promo_image": "Image",
+      "promo_icon": "Icon",
+      "promo_heading": "Heading",
+      "promo_text": "Text",
+      "promo_button_label": "Button label",
+      "promo_link": "Link",
+      "promo_bg_color": "Tile color",
+      "promo_text_color": "Text color",
+      "promo_overlay": "Tint over the image",
       "filtering": "Filtering and sorting",
       "enable_filtering": "Show filters",
       "enable_filtering_info": "Customize filters in the Search & Discovery app.",
@@ -583,7 +683,25 @@
     },
     "main_article": {
       "name": "Blog post",
-      "show_image": "Show featured image"
+      "show_image": "Show featured image",
+      "header": "Header",
+      "hero_layout": "Layout",
+      "hero_split": "Split (text beside the image)",
+      "hero_stacked": "Stacked (title above a wide image)",
+      "image_height": "Image height",
+      "height_small": "Small",
+      "height_medium": "Medium",
+      "height_large": "Large",
+      "height_original": "Original shape",
+      "show_tags": "Show tags",
+      "reading": "Reading",
+      "content_width": "Text width",
+      "show_progress": "Show reading progress bar",
+      "show_share": "Show share buttons",
+      "show_navigation": "Show previous and next post",
+      "show_related": "Show more posts",
+      "related_heading": "More posts heading",
+      "related_count": "Number of posts"
     },
     "main_blog": {
       "name": "Blog posts",
@@ -591,7 +709,17 @@
       "feature_first": "Feature the newest post",
       "show_excerpt": "Show excerpt",
       "show_author": "Show author",
-      "show_tags": "Show tag filter"
+      "show_tags": "Show categories",
+      "show_search": "Show search box",
+      "posts": "Posts",
+      "show_view_toggle": "Show grid / list switch",
+      "show_view_toggle_info": "The shopper's choice is remembered in their browser.",
+      "default_view": "Default view",
+      "view_grid": "Grid",
+      "view_list": "List",
+      "show_card_tags": "Show category on cards",
+      "show_date": "Show date",
+      "show_reading_time": "Show reading time"
     },
     "main_contact": {
       "name": "Contact form",
@@ -602,7 +730,29 @@
     },
     "main_list_collections": {
       "name": "Collections list page",
-      "ratio_landscape": "Landscape"
+      "ratio_landscape": "Landscape",
+      "header": "Header",
+      "description": "Description",
+      "show_find": "Show “Find a collection” box",
+      "collections": "Collections",
+      "source": "Collections to show",
+      "source_all": "All collections",
+      "source_manual": "Pick collections",
+      "collection_list": "Collections",
+      "collection_list_info": "Used when Collections to show is Pick collections.",
+      "hide_empty": "Hide empty collections",
+      "per_page": "Collections per page",
+      "show_sort": "Show sorting",
+      "cards": "Cards",
+      "layout": "Layout",
+      "layout_editorial": "Editorial (one large card)",
+      "layout_grid": "Even grid",
+      "featured_collection": "Large card collection",
+      "featured_collection_info": "Editorial layout. Leave empty to use the first collection with a photo.",
+      "show_count": "Show product count",
+      "show_description": "Show collection description",
+      "card_bg": "Card background",
+      "card_text": "Card text"
     },
     "main_page": {
       "name": "Page",
@@ -640,13 +790,27 @@
     "icons_with_text": {
       "name": "Icons with text",
       "heading": "Heading",
+      "text": "Intro text",
       "alignment": "Alignment",
       "icon_size": "Icon size",
+      "style": "Style",
+      "style_plain": "Plain",
+      "style_dividers": "Lines between columns",
+      "style_cards": "Cards",
+      "icon_style": "Icon backdrop",
+      "icon_plain": "None",
+      "icon_circle": "Tinted circle",
+      "icons": {
+        "natural": "Natural ingredients (bowl and leaves)",
+        "fragrance_free": "Fragrance free",
+        "allergy_tested": "Allergy tested",
+        "paraben_free": "Paraben free"
+      },
       "blocks": {
         "item": {
           "name": "Item",
           "image": "Image",
-          "image_info": "Replaces the icon. 160 x 160px .png or .svg recommended.",
+          "image_info": "Replaces the icon. A 192 x 192px (or larger) .png or an .svg stays sharp. Theme icons follow the section's text color.",
           "icon": "Icon",
           "heading": "Heading",
           "text": "Text",

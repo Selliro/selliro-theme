@@ -64,10 +64,10 @@
         >
           {%- if block.settings.image != blank -%}
             {%- liquid
+              comment
+                The stepper sits below the product's first screen: every frame loads lazily
+              endcomment
               assign img_loading = 'lazy'
-              if forloop.index0 == start
-                assign img_loading = 'eager'
-              endif
               assign img_alt = block.settings.image.alt | default: block.settings.title
             -%}
             {{

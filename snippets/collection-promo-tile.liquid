@@ -1,0 +1,70 @@
+{%- doc -%}
+  Promotion tile between the products of the collection grid (sections/main-collection.liquid, "Promo tile 1 / 2"
+  settings; first page only). A photo tinted with the tile color, an optional icon, heading, text and a button;
+  the whole tile follows the button's link. Styles: assets/component-facets.css ("Promo tiles").
+
+  @param {object} section - The main collection section (the tile settings live there)
+  @param {number} index - Tile number (1 or 2)
+
+  @example
+  {% render 'collection-promo-tile', section: section, index: 1 %}
+{%- enddoc -%}
+{%- liquid
+  assign p = 'promo_' | append: index | append: '_'
+  assign k = p | append: 'image'
+  assign tile_image = section.settings[k]
+  assign k = p | append: 'icon'
+  assign tile_icon = section.settings[k] | default: 'none'
+  assign k = p | append: 'heading'
+  assign tile_heading = section.settings[k]
+  assign k = p | append: 'text'
+  assign tile_text = section.settings[k]
+  assign k = p | append: 'button_label'
+  assign tile_button = section.settings[k]
+  assign k = p | append: 'link'
+  assign tile_link = section.settings[k] | default: routes.all_products_collection_url
+  assign k = p | append: 'bg_color'
+  assign tile_bg = section.settings[k] | default: '#2f3a24'
+  assign k = p | append: 'text_color'
+  assign tile_fg = section.settings[k] | default: '#ffffff'
+  assign k = p | append: 'overlay'
+  assign tile_overlay = section.settings[k] | default: 0 | times: 0.01
+-%}
+<div
+  class="collection-promo{% if tile_image != blank %} collection-promo--image{% endif %}"
+  style="--cp-bg: {{ tile_bg }}; --cp-fg: {{ tile_fg }}; --cp-overlay: {{ tile_overlay }};"
+>
+  {%- if tile_image != blank -%}
+    <div class="collection-promo__media" aria-hidden="true">
+      {{
+        tile_image
+        | image_url: width: 1200
+        | image_tag:
+          loading: 'lazy',
+          widths: '300, 400, 600, 800, 1000, 1200',
+          sizes: 'auto, (min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw',
+          alt: '',
+          class: 'collection-promo__img'
+      }}
+      <span class="collection-promo__overlay"></span>
+    </div>
+  {%- endif -%}
+
+  <div class="collection-promo__content">
+    {%- if tile_icon != 'none' -%}
+      <span class="collection-promo__icon" aria-hidden="true">{%- render 'icon', name: tile_icon -%}</span>
+    {%- endif -%}
+    {%- if tile_heading != blank -%}
+      <h2 class="collection-promo__heading">{{ tile_heading | escape }}</h2>
+    {%- endif -%}
+    {%- if tile_text != blank -%}
+      <p class="collection-promo__text">{{ tile_text | escape }}</p>
+    {%- endif -%}
+    {%- if tile_button != blank -%}
+      <a class="collection-promo__button" href="{{ tile_link }}">
+        <span>{{ tile_button | escape }}</span>
+        {%- render 'icon', name: 'arrow-right' -%}
+      </a>
+    {%- endif -%}
+  </div>
+</div>

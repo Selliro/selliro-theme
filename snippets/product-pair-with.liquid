@@ -1,11 +1,17 @@
 {%- doc -%}
-  "Pair it with" list on the product page (block pair_with of sections/main-product.liquid).
+  "Pair it with" products on the product page (block pair_with of sections/main-product.liquid).
+
+  Both layouts use the same compact row per product (small image, name, price, Add). Layout "carousel": the rows
+  sit side by side and swipe sideways, the next one peeking in, with previous / next arrows beside the heading
+  (assets/pair-with.js). Layout "stack": the rows one under another (the <pair-with-carousel> wrapper is then
+  only a styled container; its script isn't loaded).
 
   Source "complementary": the products set in Search & Discovery → Complementary products, loaded after the
-  page through the Product Recommendations API (sections/pair-with.liquid, assets/product-recommendations.js);
-  the block stays hidden when there are none. Source "manual": the products picked in the block.
-  Each row has "Add" (products with one variant, added in place by <product-form>) or "Choose options".
-  Styles: assets/section-main-product.css ("Pair with").
+  page through the Product Recommendations API (sections/pair-with.liquid, assets/product-recommendations.js
+  puts the list in [data-recommendations-slot]); the block stays hidden when there are none. Source "manual":
+  the products picked in the block.
+  Each product has "Add" (products with one variant, added in place by <product-form>), "Choose options" or
+  "Sold out". Styles: assets/section-main-product.css ("Pair with").
 
   @param {object} block - The pair_with block
   @param {object} product - Current product
@@ -16,20 +22,58 @@
 {%- enddoc -%}
 {%- liquid
   assign limit = block.settings.limit | default: 4
+  assign layout = block.settings.layout | default: 'carousel'
+  assign carousel = false
+  if layout == 'carousel'
+    assign carousel = true
+  endif
 -%}
-{%- if block.settings.source == 'manual' -%}
-  {%- if block.settings.products.count > 0 -%}
-    <div class="product-block pair-with" {{ block.shopify_attributes }}>
+
+{%- capture header -%}
+  {%- if block.settings.heading != blank or carousel -%}
+    <div class="pair-with__header">
       {%- if block.settings.heading != blank -%}
         <h2 class="pair-with__heading">{{ block.settings.heading | escape }}</h2>
       {%- endif -%}
-      <ul class="pair-with__list" role="list">
-        {%- for item in block.settings.products limit: limit -%}
-          {%- if item.id != product.id -%}
-            {%- render 'pair-with-row', item: item, id_prefix: section_id -%}
-          {%- endif -%}
-        {%- endfor -%}
-      </ul>
+      {%- if carousel -%}
+        <div class="pair-with__nav">
+          <button
+            type="button"
+            class="pair-with__arrow"
+            data-pair-step="-1"
+            aria-label="{{ 'products.pair_with_previous' | t | escape }}"
+            disabled
+          >
+            {%- render 'icon', name: 'chevron-left' -%}
+          </button>
+          <button
+            type="button"
+            class="pair-with__arrow"
+            data-pair-step="1"
+            aria-label="{{ 'products.pair_with_next' | t | escape }}"
+            disabled
+          >
+            {%- render 'icon', name: 'chevron-right' -%}
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if block.settings.source == 'manual' -%}
+  {%- if block.settings.products.count > 0 -%}
+    <div class="product-block pair-with pair-with--{{ layout }}" {{ block.shopify_attributes }}>
+      <pair-with-carousel class="pair-with__inner">
+        {{- header -}}
+        <ul class="pair-with__list" role="list">
+          {%- for item in block.settings.products limit: limit -%}
+            {%- if item.id != product.id -%}
+              {%- render 'pair-with-row', item: item, id_prefix: section_id -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </pair-with-carousel>
     </div>
   {%- elsif request.design_mode -%}
     <p class="product-block pair-with pair-with--empty" {{ block.shopify_attributes }}>
@@ -38,11 +82,19 @@
   {%- endif -%}
 {%- else -%}
   <product-recommendations
-    class="product-block pair-with"
+    class="product-block pair-with pair-with--{{ layout }}"
     data-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit={{ limit }}&intent=complementary&section_id=pair-with"
-    data-heading="{{ block.settings.heading | escape }}"
     hidden
     {{ block.shopify_attributes }}
-  ></product-recommendations>
+  >
+    <pair-with-carousel class="pair-with__inner">
+      {{- header -}}
+      <div data-recommendations-slot></div>
+    </pair-with-carousel>
+  </product-recommendations>
   <script src="{{ 'product-recommendations.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
+{%- if carousel -%}
+  <script src="{{ 'pair-with.js' | asset_url }}" type="module"></script>
 {%- endif -%}

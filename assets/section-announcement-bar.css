@@ -60,6 +60,11 @@
   object-fit: contain;
 }
 
+/* Theme icons follow the bar's text color, so they stay visible on any color scheme */
+.announcement-bar__icon--svg {
+  color: currentColor;
+}
+
 .announcement-bar__arrow {
   width: 14px;
   height: 14px;
@@ -177,11 +182,12 @@
 }
 
 /* ==============================================================================
-   3. Scrolling line
-   Two identical runs side by side move left by one run's width, so the loop is seamless. The copy is
-   hidden from assistive technology. Hover, focus or the pause button stops it.
+   3. Scrolling line (Carousel)
+   Two identical runs side by side move left by one run's width, so the loop is seamless. The script repeats
+   the announcements inside each run until a run is at least as wide as the bar, so no gap opens at the end
+   on wide screens. Copies are hidden from assistive technology. Hover, focus or the pause button stops it.
    ============================================================================== */
-.announcement-bar--marquee .announcement-bar__inner {
+.announcement-bar--marquee .announcement-bar__inner:has(.announcement-bar__pause) {
   padding-inline-end: 0.25rem;
 }
 
@@ -229,4 +235,21 @@
 .announcement-bar__static {
   display: flex;
   justify-content: center;
+}
+
+/* ==============================================================================
+   Text options (section settings "Uppercase text" and "Bold text") and icon-only items
+   ============================================================================== */
+.announcement-bar--uppercase .announcement-bar__text {
+  text-transform: uppercase;
+}
+
+.announcement-bar--regular .announcement-bar__content {
+  font-weight: var(--font-body-weight);
+}
+
+/* An icon without text: a separator in the scrolling line, a little larger than an inline icon */
+.announcement-bar__item--icon .announcement-bar__icon {
+  width: 20px;
+  height: 20px;
 }

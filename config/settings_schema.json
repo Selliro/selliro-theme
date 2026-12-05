@@ -376,6 +376,27 @@
         "id": "animations_hover",
         "label": "t:settings_schema.animations.hover",
         "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "custom_cursor",
+        "label": "t:settings_schema.animations.custom_cursor",
+        "info": "t:settings_schema.animations.custom_cursor_info",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "back_to_top",
+        "label": "t:settings_schema.animations.back_to_top",
+        "info": "t:settings_schema.animations.back_to_top_info",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "bottom_blur",
+        "label": "t:settings_schema.animations.bottom_blur",
+        "info": "t:settings_schema.animations.bottom_blur_info",
+        "default": true
       }
     ]
   },
@@ -406,9 +427,66 @@
       },
       {
         "type": "checkbox",
+        "id": "cart_free_shipping",
+        "label": "t:settings_schema.cart.free_shipping",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "cart_free_shipping_threshold",
+        "label": "t:settings_schema.cart.free_shipping_threshold",
+        "info": "t:settings_schema.cart.free_shipping_threshold_info",
+        "min": 5,
+        "max": 300,
+        "step": 5,
+        "default": 40
+      },
+      {
+        "type": "checkbox",
         "id": "show_currency_code",
         "label": "t:settings_schema.cart.show_currency_code",
         "default": false
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.cart.recommendations_header"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_recommendations",
+        "label": "t:settings_schema.cart.recommendations",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_recommendations_heading",
+        "label": "t:settings_schema.cart.recommendations_heading",
+        "default": "You may also like"
+      },
+      {
+        "type": "product_list",
+        "id": "cart_recommendations_products",
+        "label": "t:settings_schema.cart.recommendations_products",
+        "info": "t:settings_schema.cart.recommendations_products_info",
+        "limit": 8
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.quick_view.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "quick_view_benefits",
+        "label": "t:settings_schema.quick_view.show_benefits",
+        "default": true
+      },
+      {
+        "type": "textarea",
+        "id": "quick_view_benefits_text",
+        "label": "t:settings_schema.quick_view.benefits",
+        "info": "t:settings_schema.quick_view.benefits_info",
+        "default": "Clean, skin-loving formula\nDermatologist tested, gentle on sensitive skin\nVegan and cruelty free\nFree from parabens and sulfates"
       }
     ]
   },
@@ -426,6 +504,30 @@
         "id": "search_show_price",
         "label": "t:settings_schema.search.show_price",
         "default": true
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.search.start_panel"
+      },
+      {
+        "type": "text",
+        "id": "search_popular_terms",
+        "label": "t:settings_schema.search.popular_terms",
+        "info": "t:settings_schema.search.popular_terms_info",
+        "default": "Serum, Moisturizer, Sunscreen, Lipstick, Toner"
+      },
+      {
+        "type": "checkbox",
+        "id": "search_recently_viewed",
+        "label": "t:settings_schema.search.recently_viewed",
+        "info": "t:settings_schema.search.recently_viewed_info",
+        "default": true
+      },
+      {
+        "type": "collection",
+        "id": "search_trending_collection",
+        "label": "t:settings_schema.search.trending_collection",
+        "info": "t:settings_schema.search.trending_collection_info"
       }
     ]
   },

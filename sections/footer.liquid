@@ -10,7 +10,8 @@
   itself has no background, so nothing shows through while the layers move during the reveal.
 
   Blocks: Brand (logo, text, social icons), Menu, Newsletter (customer form, tagged "newsletter"), Text.
-  On desktop the blocks share one row (brand and newsletter wider); menus pair up on mobile.
+  On desktop the blocks share one row (brand and newsletter wider). On phones each menu with a heading is a
+  collapsed row that opens on tap (assets/footer.js), so the footer stays short.
 
   Reveal (setting "Reveal footer on scroll"): the page lifts off a footer waiting underneath it, which
   rises into place a little slower than the scroll (assets/footer.js). Off in the theme editor and for
@@ -31,9 +32,7 @@
 {% endstyle %}
 
 {%- comment -%} 2. Liquid {%- endcomment -%}
-{%- if section.settings.reveal -%}
-  <script src="{{ 'footer.js' | asset_url }}" type="module"></script>
-{%- endif -%}
+<script src="{{ 'footer.js' | asset_url }}" type="module"></script>
 
 <footer-component
   class="footer"
@@ -78,8 +77,16 @@
                 {%- endif -%}
 
               {%- when 'menu' -%}
+                {%- comment -%}
+                  With a heading the menu is a <details>: open on desktop (the toggle does nothing there), a
+                  collapsed, tap-to-open row on phones (assets/footer.js)
+                {%- endcomment -%}
                 {%- if block.settings.heading != blank -%}
-                  <h2 class="footer-block__heading">{{ block.settings.heading | escape }}</h2>
+                  <details class="footer-block__details" open data-footer-collapsible>
+                    <summary class="footer-block__summary">
+                      <h2 class="footer-block__heading">{{ block.settings.heading | escape }}</h2>
+                      {%- render 'icon', name: 'plus', class: 'footer-block__toggle' -%}
+                    </summary>
                 {%- endif -%}
                 {%- if block.settings.menu.links.size > 0 -%}
                   <ul class="footer-block__links" role="list">
@@ -97,6 +104,9 @@
                       </li>
                     {%- endfor -%}
                   </ul>
+                {%- endif -%}
+                {%- if block.settings.heading != blank -%}
+                  </details>
                 {%- endif -%}
 
               {%- when 'newsletter' -%}

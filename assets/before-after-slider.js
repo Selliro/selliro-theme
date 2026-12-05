@@ -1,5 +1,8 @@
 /**
  * Before / after comparison: pointer drag + keyboard (slider role).
+ * The Before / After tags ([data-before-after-tag]) get [data-hidden] while the divider runs through or past
+ * them, so a tag never shows cut in half: the before tag needs the divider to its right, the after tag to
+ * its left.
  */
 (function () {
   const ROOT = '[data-before-after-root]';
@@ -28,6 +31,22 @@
     if (!viewport || !handle) return;
 
     let dragging = false;
+    const frame = root.querySelector('.before-after-slider__frame');
+    const tags = Array.from(root.querySelectorAll('[data-before-after-tag]'));
+
+    /** @param {number} p divider position, 0–100 */
+    function updateTags(p) {
+      if (!frame || !tags.length) return;
+      const box = frame.getBoundingClientRect();
+      if (box.width <= 0) return;
+      const divider = box.left + (box.width * p) / 100;
+      const gap = 8;
+      tags.forEach((tag) => {
+        const rect = tag.getBoundingClientRect();
+        const covered = tag.getAttribute('data-before-after-tag') === 'before' ? rect.right + gap > divider : rect.left - gap < divider;
+        tag.toggleAttribute('data-hidden', covered);
+      });
+    }
 
     /**
      * @param {number} percent
@@ -35,6 +54,7 @@
     function setSplit(percent) {
       const p = clamp(Math.round(percent), 0, 100);
       root.style.setProperty('--before-after-split', `${p}%`);
+      updateTags(p);
       handle.setAttribute('aria-valuenow', String(p));
       handle.setAttribute(
         'aria-valuetext',
@@ -53,6 +73,10 @@
 
     const initialRaw = parseInt(root.getAttribute('data-initial-position') || '50', 10);
     setSplit(Number.isFinite(initialRaw) ? initialRaw : 50);
+    // Tag sizes change with the frame width
+    if ('ResizeObserver' in window && frame) {
+      new ResizeObserver(() => updateTags(parseInt(handle.getAttribute('aria-valuenow') || '50', 10))).observe(frame);
+    }
 
     /**
      * @param {PointerEvent} e
@@ -86,6 +110,8 @@
     }
 
     viewport.addEventListener('pointerdown', onPointerDown);
+    // A native image drag would cancel the pointer stream (pointercancel) and stop the slider mid-drag
+    viewport.addEventListener('dragstart', (event) => event.preventDefault());
 
     handle.addEventListener('keydown', (e) => {
       const current = parseInt(handle.getAttribute('aria-valuenow') || '50', 10);

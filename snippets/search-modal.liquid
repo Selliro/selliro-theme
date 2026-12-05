@@ -1,29 +1,46 @@
 {%- doc -%}
   Search modal, opened by the header's search button (aria-controls="SearchModal", assets/dialog.js).
+  A centered card: the search field (with an Esc hint) and close button on top, then the start panel, and
+  keyboard hints at the bottom.
 
-  With "Show suggestions while typing" on (Theme settings → Search), the field is a combobox: assets/predictive-search.js
-  fetches sections/predictive-search.liquid through the Predictive Search API and lists products, collections,
-  pages, articles and query suggestions. Without it — or without JavaScript — the form goes to the search page.
-  Before anything is typed, the optional "Popular links" menu is shown. Styles: assets/component-search.css.
+  Start panel (before anything is typed, [data-ref="popular"]):
+    - left: "Popular searches" chips (Theme settings → Search → Popular searches) and the optional
+      "Popular links" menu (header setting);
+    - right: "Recently viewed" (products this shopper opened, kept in this browser; assets/search-modal.js)
+      and "Trending now" (Theme settings → Search → Trending products collection, all products by default).
+  Popular search chips fill in the field and search right away; Cmd/Ctrl-click opens the search page.
 
-  @param {object} [popular_menu] - Link list shown before a search (header setting "Popular links")
+  With "Show suggestions while typing" on, the field is a combobox: assets/predictive-search.js fetches
+  sections/predictive-search.liquid and the results replace the start panel. Without it, or without
+  JavaScript, the form goes to the search page. Styles: assets/component-search.css.
+
+  @param {object} [popular_menu] - Link list shown as "Popular links" (header setting)
   @param {string} [color_scheme] - Color scheme id for the panel
 
   @example
   {% render 'search-modal', popular_menu: section.settings.search_menu, color_scheme: 'scheme-1' %}
 {%- enddoc -%}
-{%- assign predictive = settings.predictive_search -%}
+{%- liquid
+  assign predictive = settings.predictive_search
+  assign popular_terms = settings.search_popular_terms | split: ','
+  assign trending = settings.search_trending_collection | default: collections.all
+  assign current_product_id = ''
+  if request.page_type == 'product'
+    assign current_product_id = product.id
+  endif
+-%}
 {{ 'component-search.css' | asset_url | stylesheet_tag }}
 {%- if predictive -%}
   <script src="{{ 'predictive-search.js' | asset_url }}" type="module"></script>
 {%- endif -%}
+<script src="{{ 'search-modal.js' | asset_url }}" type="module"></script>
 
 <dialog id="SearchModal" class="dialog modal search-modal" aria-labelledby="SearchModalHeading">
-  <div class="dialog__panel{% if color_scheme != blank %} color-{{ color_scheme }}{% endif %}">
-    <div class="search-modal__inner page-width">
-      <h2 id="SearchModalHeading" class="visually-hidden">{{ 'search.title' | t }}</h2>
+  <div class="dialog__panel search-modal__panel{% if color_scheme != blank %} color-{{ color_scheme }}{% endif %}">
+    <h2 id="SearchModalHeading" class="visually-hidden">{{ 'search.title' | t }}</h2>
 
-      <predictive-search class="search-modal__search" {% unless predictive %}data-static{% endunless %}>
+    <predictive-search class="search-modal__search" {% unless predictive %}data-static{% endunless %}>
+      <div class="search-modal__header">
         <form
           id="SearchModalForm"
           action="{{ routes.search_url }}"
@@ -57,33 +74,105 @@
             {% endif %}
           >
           <input type="hidden" name="options[prefix]" value="last">
-          <button type="reset" class="search-modal__reset link link--quiet" data-ref="reset" hidden>
+          <button type="reset" class="search-modal__reset" data-ref="reset" hidden>
             {{- 'search.clear' | t -}}
           </button>
-          <button type="button" class="icon-button search-modal__close" data-dialog-close>
-            {%- render 'icon', name: 'close' -%}
-            <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
-          </button>
+          <kbd class="search-modal__kbd search-modal__kbd--esc" aria-hidden="true">Esc</kbd>
         </form>
+        <button type="button" class="icon-button search-modal__close" data-dialog-close>
+          {%- render 'icon', name: 'close' -%}
+          <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
+        </button>
+      </div>
 
-        {%- if popular_menu.links.size > 0 -%}
-          <nav class="search-modal__popular" aria-labelledby="SearchModalPopular" data-ref="popular">
-            <p id="SearchModalPopular" class="eyebrow">{{ 'search.popular' | t }}</p>
-            <ul class="search-modal__chips" role="list">
-              {%- for link in popular_menu.links -%}
-                <li>
-                  <a href="{{ link.url }}" class="search-modal__chip">{{ link.title | escape }}</a>
-                </li>
-              {%- endfor -%}
-            </ul>
-          </nav>
-        {%- endif -%}
+      <div class="search-modal__body">
+        <div class="search-modal__start" data-ref="popular">
+          <div class="search-modal__side">
+            {%- if settings.search_popular_terms != blank -%}
+              <nav class="search-modal__group" aria-labelledby="SearchModalPopular">
+                <p id="SearchModalPopular" class="search-modal__group-title">{{ 'search.popular_searches' | t }}</p>
+                <ul class="search-modal__chips" role="list">
+                  {%- for raw_term in popular_terms limit: 8 -%}
+                    {%- assign term = raw_term | strip -%}
+                    {%- if term != blank -%}
+                      <li style="--i: {{ forloop.index0 }};">
+                        <a
+                          href="{{ routes.search_url }}?q={{ term | url_encode }}&options%5Bprefix%5D=last"
+                          class="search-modal__chip"
+                          data-search-term="{{ term | escape }}"
+                        >
+                          {%- render 'icon', name: 'trending', class: 'search-modal__chip-icon' -%}
+                          {{- term | escape -}}
+                        </a>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </nav>
+            {%- endif -%}
+
+            {%- if popular_menu.links.size > 0 -%}
+              <nav class="search-modal__group" aria-labelledby="SearchModalLinks">
+                <p id="SearchModalLinks" class="search-modal__group-title">{{ popular_menu.title | escape }}</p>
+                <ul class="search-modal__links" role="list">
+                  {%- for link in popular_menu.links limit: 6 -%}
+                    <li>
+                      <a href="{{ link.url }}" class="search-modal__link">
+                        {{- link.title | escape -}}
+                        {%- render 'icon', name: 'arrow-right' -%}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </nav>
+            {%- endif -%}
+          </div>
+
+          <div class="search-modal__main">
+            {%- if settings.search_recently_viewed -%}
+              <search-recently-viewed
+                class="search-modal__group"
+                data-product-id="{{ current_product_id }}"
+                data-url="{{ routes.search_url }}"
+                hidden
+              >
+                <div class="search-modal__group-head">
+                  <p id="SearchModalRecent" class="search-modal__group-title">{{ 'search.recently_viewed' | t }}</p>
+                  <button type="button" class="search-modal__clear" data-clear>
+                    {{- 'search.clear' | t -}}
+                    <span class="visually-hidden">{{ 'search.recently_viewed' | t }}</span>
+                  </button>
+                </div>
+                <div aria-labelledby="SearchModalRecent" role="region" data-list></div>
+              </search-recently-viewed>
+            {%- endif -%}
+
+            {%- if trending.products_count > 0 -%}
+              <section class="search-modal__group" aria-labelledby="SearchModalTrending">
+                <p id="SearchModalTrending" class="search-modal__group-title">{{ 'search.trending' | t }}</p>
+                <ul class="search-modal__grid" role="list">
+                  {%- for item in trending.products limit: 4 -%}
+                    <li>{% render 'search-product-card', product: item %}</li>
+                  {%- endfor -%}
+                </ul>
+              </section>
+            {%- endif -%}
+          </div>
+        </div>
 
         {%- if predictive -%}
           <div id="PredictiveSearchResults" class="predictive-search" data-ref="results" hidden></div>
           <p class="visually-hidden" role="status" data-ref="status"></p>
         {%- endif -%}
-      </predictive-search>
-    </div>
+      </div>
+
+      {%- if predictive -%}
+        <div class="search-modal__hints" aria-hidden="true">
+          <span><kbd class="search-modal__kbd">↑</kbd><kbd class="search-modal__kbd">↓</kbd> {{ 'search.hint_navigate' | t }}</span>
+          <span><kbd class="search-modal__kbd">↵</kbd> {{ 'search.hint_select' | t }}</span>
+          <span><kbd class="search-modal__kbd">Esc</kbd> {{ 'search.hint_close' | t }}</span>
+        </div>
+      {%- endif -%}
+    </predictive-search>
   </div>
 </dialog>

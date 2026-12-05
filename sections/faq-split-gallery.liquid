@@ -4,7 +4,7 @@
 
 {{ 'section-faq-split-gallery.css' | asset_url | stylesheet_tag }}
 {{ 'section-reveal.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'section-reveal.js' | asset_url }}" defer></script>
+<script src="{{ 'section-reveal.js' | asset_url }}" type="module"></script>
 <script src="{{ 'faq-split-gallery.js' | asset_url }}" defer></script>
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>

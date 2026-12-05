@@ -13,7 +13,7 @@
     {{ section.settings.badge_font | font_face: font_display: 'swap' }}
   {% endstyle %}
 {%- endif -%}
-<script src="{{ 'section-reveal.js' | asset_url }}" defer></script>
+<script src="{{ 'section-reveal.js' | asset_url }}" type="module"></script>
 
 {%- liquid
   assign img1 = section.settings.image_1
@@ -262,7 +262,6 @@
                   loading: 'lazy',
                   widths: '400, 600, 800, 1000, 1200',
                   sizes: '(min-width: 990px) 28vw, 62vw',
-                  alt: img1.alt,
                   class: 'itc__img'
               }}
             </div>
@@ -281,7 +280,6 @@
                   loading: 'lazy',
                   widths: '400, 600, 800, 1000, 1200',
                   sizes: '(min-width: 990px) 30vw, 66vw',
-                  alt: img2.alt,
                   class: 'itc__img'
               }}
             </div>
@@ -300,7 +298,6 @@
                   loading: 'lazy',
                   widths: '300, 500, 700, 900, 1000',
                   sizes: '(min-width: 990px) 24vw, 52vw',
-                  alt: img3.alt,
                   class: 'itc__img'
               }}
             </div>
@@ -381,7 +378,11 @@
             {%- else -%}
               <div class="{{ badge_classes }}" data-reveal-pop aria-hidden="true">
             {%- endif -%}
-              {%- comment -%} Outer text ring — letters spread evenly round the circle, turns clockwise {%- endcomment -%}
+              {%- comment -%}
+                Outer text ring — letters spread evenly round the circle, turns clockwise. The <span> turns, not
+                the <svg>: rotating SVG text on a path makes the browser lay the page out again on every frame
+              {%- endcomment -%}
+              <span class="itc-badge__spin itc-badge__spin--ring">
               <svg class="itc-badge__ring" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
                 <defs>
                   <path id="itc-ring-{{ section.id }}" d="M80,80 m-61,0 a61,61 0 1,1 122,0 a61,61 0 1,1 -122,0"/>
@@ -390,12 +391,15 @@
                   <textPath href="#itc-ring-{{ section.id }}" textLength="378" lengthAdjust="spacing">{{ ring_html }}</textPath>
                 </text>
               </svg>
+              </span>
 
               {%- comment -%} Thin inner ring — turns anti-clockwise {%- endcomment -%}
               {%- unless inner_style == 'none' -%}
-                <svg class="itc-badge__inner" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
-                  <circle class="itc-badge__inner-circle" cx="80" cy="80" r="45" fill="none"/>
-                </svg>
+                <span class="itc-badge__spin itc-badge__spin--inner">
+                  <svg class="itc-badge__inner" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+                    <circle class="itc-badge__inner-circle" cx="80" cy="80" r="45" fill="none"/>
+                  </svg>
+                </span>
               {%- endunless -%}
 
               {%- unless badge_center == 'none' -%}

@@ -11,6 +11,7 @@
  * body[data-footer-zone] is set while the footer is uncovered, so the sticky header slides away and the
  * footer gets the whole screen. Nothing moves on its own: every change follows the shopper's scroll.
  * Back to top scrolls smoothly (instantly for reduced motion) and moves focus to <main>.
+ * Menus: collapsed tap-to-open rows on phones, always open from 750px (#setupMenus).
  */
 import { Component } from '@whispo/component';
 import { prefersReducedMotion } from '@whispo/utilities';
@@ -19,6 +20,8 @@ import { prefersReducedMotion } from '@whispo/utilities';
 const RISE = 0.45;
 /** Slide distance in "rise" mode */
 const RISE_DISTANCE = 64;
+
+const phone = window.matchMedia('(max-width: 749px)');
 
 class FooterComponent extends Component {
   #frame = 0;
@@ -29,6 +32,7 @@ class FooterComponent extends Component {
   #main = null;
 
   setup() {
+    this.#setupMenus();
     this.#main = document.getElementById('MainContent');
     const { top } = this.refs;
     if (top) {
@@ -73,6 +77,21 @@ class FooterComponent extends Component {
   #chooseMode() {
     const fits = this.offsetHeight <= window.innerHeight - 24;
     document.body.dataset.footerReveal = fits ? 'pin' : 'rise';
+  }
+
+  /**
+   * Menus with a heading are <details> (open in the markup, so they work without script): collapsed on phones,
+   * always open on tablet and desktop, where the summary doesn't toggle.
+   */
+  #setupMenus() {
+    const menus = /** @type {HTMLDetailsElement[]} */ (Array.from(this.querySelectorAll('[data-footer-collapsible]')));
+    if (!menus.length) return;
+    const apply = () => menus.forEach((menu) => (menu.open = !phone.matches));
+    apply();
+    this.on('change', apply, { target: phone });
+    this.on('click', '.footer-block__summary', (event) => {
+      if (!phone.matches) event.preventDefault();
+    });
   }
 
   #reset() {

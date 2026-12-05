@@ -13,6 +13,20 @@
     "not_found": "Page not found.",
     "back_to_shopping": "Back to shopping"
   },
+  "article": {
+    "back_to_blog": "Back to {{ blog }}",
+    "reading_progress": "Reading progress",
+    "share": "Share",
+    "copy_link": "Copy link",
+    "share_on": "Share on {{ network }}",
+    "share_email": "Share by email",
+    "tagged": "Tagged",
+    "more_posts": "More posts",
+    "previous": "Previous post",
+    "next": "Next post",
+    "keep_reading": "Keep reading",
+    "all_posts": "All posts in {{ blog }}"
+  },
   "blog": {
     "article_comments": "Comments",
     "article_metadata_html": "{{ date }} by {{ author }}",
@@ -30,7 +44,30 @@
       "other": "{{ count }} comments"
     },
     "empty": "No articles yet",
-    "moderated_note": "Comments are approved before they appear."
+    "moderated_note": "Comments are approved before they appear.",
+    "featured": "Featured",
+    "read_article": "Read article",
+    "min_read": {
+      "one": "{{ count }} min read",
+      "other": "{{ count }} min read"
+    },
+    "posts_count": {
+      "one": "{{ count }} post",
+      "other": "{{ count }} posts"
+    },
+    "showing_html": {
+      "one": "Showing <b>{{ count }}</b> post",
+      "other": "Showing <b>{{ count }}</b> posts"
+    },
+    "in_category_html": "Posts in <b>{{ tag }}</b>",
+    "clear": "Clear",
+    "categories": "Categories",
+    "search_label": "Search the journal",
+    "search_placeholder": "Search articles…",
+    "layout": "Layout",
+    "view_grid": "Grid view",
+    "view_list": "List view",
+    "see_all": "See all posts"
   },
   "cart": {
     "checkout": "Check out",
@@ -56,7 +93,25 @@
     "empty": "Your cart is empty",
     "continue_shopping": "Continue shopping",
     "login_html": "Have an account? <a href=\"{{ link }}\">Log in</a> to check out faster.",
-    "summary": "Order summary"
+    "summary": "Order summary",
+    "item_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "product": "Product",
+    "quantity": "Quantity",
+    "total": "Total",
+    "each": "{{ price }} each",
+    "shipping": "Shipping",
+    "shipping_at_checkout": "Calculated at checkout",
+    "secure_checkout": "Secure checkout",
+    "empty_text": "Looks like you haven't added anything yet. Find something you'll love in our collections.",
+    "free_shipping_away_html": "You're <strong>{{ amount }}</strong> away from <strong>free shipping</strong>",
+    "free_shipping_unlocked": "You've unlocked free shipping!",
+    "recommendations_heading": "You may also like",
+    "recommendations_previous": "Previous suggestions",
+    "recommendations_next": "Next suggestions",
+    "view": "View"
   },
   "customers": {
     "login": {
@@ -72,7 +127,28 @@
     "product_count": {
       "one": "{{ count }} product",
       "other": "{{ count }} products"
-    }
+    },
+    "collections_count": {
+      "one": "{{ count }} collection",
+      "other": "{{ count }} collections"
+    },
+    "showing_html": {
+      "one": "Showing <b>{{ count }}</b> collection",
+      "other": "Showing <b>{{ count }}</b> collections"
+    },
+    "showing_one_js": "Showing [count] collection",
+    "showing_other_js": "Showing [count] collections",
+    "find_label": "Find a collection",
+    "find_placeholder": "Find a collection…",
+    "sort_featured": "Featured",
+    "sort_az": "Name, A–Z",
+    "sort_za": "Name, Z–A",
+    "sort_products": "Most products",
+    "no_match": "No collections match your search.",
+    "clear_search": "Clear search",
+    "shop_now": "Shop now",
+    "list_empty_title": "No collections yet",
+    "list_empty_text": "Collections you create in Shopify admin show up here."
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -107,12 +183,18 @@
   },
   "search": {
     "title": "Search",
-    "placeholder": "Search articles, pages, or products",
+    "placeholder": "Search products, pages, blog posts…",
     "submit": "Search",
     "no_results_html": "No results found for {{ terms }}",
     "results_for_html": "{{ count }} results found for {{ terms }}",
     "clear": "Clear",
     "popular": "Popular",
+    "popular_searches": "Popular searches",
+    "recently_viewed": "Recently viewed",
+    "trending": "Trending now",
+    "hint_navigate": "to navigate",
+    "hint_select": "to select",
+    "hint_close": "to close",
     "suggestions": "Suggestions",
     "collections": "Collections",
     "pages": "Pages",
@@ -244,10 +326,13 @@
     "one_time_purchase": "One-time purchase",
     "subscribe": "Subscribe",
     "pair_with_empty": "Pick products in this block to show them here.",
+    "pair_with_previous": "Previous products",
+    "pair_with_next": "Next products",
     "per": "per",
     "unit_price": "Unit price",
     "sale_price": "Sale price",
     "sale": "Sale",
+    "save_percent": "Save {{ percent }}%",
     "price_each": "Price each",
     "quantity_in_cart": "{{ quantity }} in cart",
     "quantity_increment": "Sold in multiples of {{ quantity }}",
@@ -272,6 +357,8 @@
       "view_store": "View store information"
     },
     "view_details": "View full details",
+    "delivery_estimate_html": "Estimated delivery: <strong>{{ from }} – {{ to }}</strong>",
+    "payment_methods": "Payment methods",
     "quick_view": "Choose options",
     "placeholder_title": "Product title",
     "product": {
@@ -326,7 +413,12 @@
       "other": "{{ count }} products"
     },
     "remove_filter": "Remove filter",
-    "sort_by": "Sort by"
+    "sort_by": "Sort by",
+    "columns": "Columns",
+    "columns_count": {
+      "one": "{{ count }} column",
+      "other": "{{ count }} columns"
+    }
   },
   "pagination": {
     "label": "Pagination",

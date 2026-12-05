@@ -20,6 +20,7 @@
   @param {string} action - Form action (collection or search URL)
   @param {string} [layout] - 'sidebar' or 'drawer'
   @param {boolean} [enable_sorting] - Show sorting (default true)
+  @param {boolean} [density] - Show the column buttons (2 / 3 / 4 on desktop, 1 / 2 on phones; assets/facets.js)
   @param {string} [terms] - Search terms (search page)
 
   @example
@@ -74,6 +75,39 @@
         </button>
       {%- endif -%}
       <p class="facets__count" data-facets-update="count">{{ 'facets.product_count' | t: count: count }}</p>
+      {%- if density -%}
+        <div class="facets__density" role="group" aria-label="{{ 'facets.columns' | t | escape }}">
+          {%- for n in (1..4) -%}
+            {%- liquid
+              comment
+                n bars in a 16px wide box with 2px gaps; 1 column is phones only, 3 and 4 tablet and desktop only
+              endcomment
+              assign bar = 18 | minus: n | minus: n | times: 1.0 | divided_by: n
+              assign bar_step = bar | plus: 2
+              assign device = 'all'
+              if n == 1
+                assign device = 'mobile'
+              elsif n > 2
+                assign device = 'desktop'
+              endif
+            -%}
+            <button
+              type="button"
+              class="facets__density-button facets__density-button--{{ device }}"
+              data-columns="{{ n }}"
+              aria-pressed="false"
+              aria-label="{{ 'facets.columns_count' | t: count: n | escape }}"
+            >
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+                {%- for i in (1..n) -%}
+                  {%- assign x = i | minus: 1 | times: bar_step | plus: 2 -%}
+                  <rect x="{{ x }}" y="3" width="{{ bar }}" height="14" rx="1.25" fill="currentColor"/>
+                {%- endfor -%}
+              </svg>
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
       {%- if enable_sorting and results.sort_options.size > 0 -%}
         <div class="facets__sort">
           <label for="{{ form_id }}-sort" class="facets__sort-label">{{ 'facets.sort_by' | t }}</label>
@@ -215,7 +249,18 @@
           </div>
 
           <div class="facets__panel-footer">
-            <a href="{{ clear_url }}" class="button button--secondary facets__clear" data-facet-link>{{ 'facets.clear_all' | t }}</a>
+            {%- comment -%} Only while filters are active; swapped with the results {%- endcomment -%}
+            <a
+              href="{{ clear_url }}"
+              class="button button--secondary facets__clear"
+              data-facet-link
+              data-facets-update="clear"
+              {% if active_count == 0 %}
+                hidden
+              {% endif %}
+            >
+              {{- 'facets.clear_all' | t -}}
+            </a>
             <button type="submit" form="{{ form_id }}" class="button facets__apply">{{ 'facets.apply' | t }}</button>
           </div>
         </div>

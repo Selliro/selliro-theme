@@ -1,0 +1,61 @@
+{%- comment -%}
+  Automatic "You may also like" products for the cart drawer. Not added in the theme editor: rendered through the
+  Product Recommendations API (intent=related) and placed by assets/cart-recommendations.js
+  (snippets/cart-recommendations.liquid). Topped up from the cart product's collection, then the catalog,
+  when Shopify knows fewer than six related products.
+{%- endcomment -%}
+{%- liquid
+  comment
+    Shopify may know few related products (new stores, new products). Top the row up to six from the first
+    cart product's collection, then the whole catalog, skipping products in the cart, repeats and sold-out ones.
+  endcomment
+  assign wanted = 6
+  assign seen = cart.items | map: 'product_id' | join: ','
+  assign seen = ',' | append: seen | append: ','
+  assign shown = 0
+-%}
+{%- capture cards -%}
+  {%- if recommendations.performed -%}
+    {%- for item in recommendations.products -%}
+      {%- assign needle = ',' | append: item.id | append: ',' -%}
+      {%- if shown < wanted and item.available -%}
+        {%- unless seen contains needle -%}
+          {%- render 'cart-recommendation-card', item: item -%}
+          {%- assign seen = seen | append: item.id | append: ',' -%}
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if shown < wanted and cart.item_count > 0 -%}
+    {%- assign first_product = cart.items.last.product -%}
+    {%- assign fallback = first_product.collections.first.products -%}
+    {%- for pool in (1..2) -%}
+      {%- if pool == 2 -%}
+        {%- assign fallback = collections.all.products -%}
+      {%- endif -%}
+      {%- for item in fallback limit: 24 -%}
+        {%- assign needle = ',' | append: item.id | append: ',' -%}
+        {%- if shown < wanted and item.available -%}
+          {%- unless seen contains needle -%}
+            {%- render 'cart-recommendation-card', item: item -%}
+            {%- assign seen = seen | append: item.id | append: ',' -%}
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+<div data-recommendations data-count="{{ shown }}">
+  {%- if shown > 0 -%}
+    <ul class="cart-recs__list" role="list">{{ cards }}</ul>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cart_recommendations.name",
+  "settings": []
+}
+{% endschema %}

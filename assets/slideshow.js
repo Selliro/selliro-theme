@@ -7,6 +7,8 @@
  *     Pauses while hovered or focused and with the pause button; reduced motion starts paused. While paused,
  *     slide changes are announced (aria-live="polite").
  *   - Videos play only on the visible slide.
+ *   - Until the shopper engages, the other slides are not rendered ([data-engaged]) and the first slide's text
+ *     shows without its rise animation ([data-moved] turns it on), so the first slide paints as early as it can.
  *   - Theme editor: selecting a slide block shows it and pauses; deselecting resumes.
  */
 import { Component } from '@whispo/component';
@@ -75,11 +77,11 @@ class SlideshowComponent extends Component {
     // Autoplay starts once the shopper engages with the page (scroll, pointer, key), so the first slide stays
     // the page's main image while it loads. In the theme editor it starts right away.
     if (window.Shopify?.designMode) {
-      this.#engaged = true;
+      this.#engage();
     } else {
       const engage = () => {
         if (this.#engaged) return;
-        this.#engaged = true;
+        this.#engage();
         this.#sync(true);
       };
       for (const type of ['scroll', 'pointermove', 'pointerdown', 'keydown', 'touchstart']) {
@@ -90,6 +92,12 @@ class SlideshowComponent extends Component {
   }
 
   #engaged = false;
+
+  /** The other slides render from now on (section-slideshow.css), so their media loads before autoplay needs it */
+  #engage() {
+    this.#engaged = true;
+    this.setAttribute('data-engaged', '');
+  }
 
   teardown() {
     window.clearTimeout(this.#timer);
@@ -108,6 +116,9 @@ class SlideshowComponent extends Component {
     const slides = this.#slides();
     if (slides.length < 2) return;
     const target = (index + slides.length) % slides.length;
+    if (!this.#engaged) this.#engage();
+    // Slide text rises in from the first change on; the first slide's text shows at once on load (LCP)
+    this.setAttribute('data-moved', '');
     slides.forEach((slide, i) => slide.toggleAttribute('data-active', i === target));
     (this.refs.bar || []).forEach((/** @type {HTMLElement} */ bar, /** @type {number} */ i) => {
       if (i === target) bar.setAttribute('aria-current', 'true');

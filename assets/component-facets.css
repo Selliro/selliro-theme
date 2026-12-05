@@ -7,11 +7,12 @@
    Contents
      1. Section and banner
      2. Results layout (sidebar | main)
-     3. Toolbar (filter button, count, sort)
+     3. Toolbar (filter button, count, columns, sort)
      4. Filter panel: drawer on mobile, sidebar on desktop
      5. Filter groups and values (checkbox, swatch, image, price)
      6. Active filter chips
      7. Empty results
+     8. Promo tiles in the product grid
    ============================================================================== */
 
 /* ==============================================================================
@@ -125,6 +126,50 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
   font-size: 11px;
 }
 
+/* Column buttons: 1 and 2 on phones, 2 / 3 / 4 from 750px (assets/facets.js) */
+.facets__density {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.facets__density-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: rgb(var(--color-text-rgb) / 0.45);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.facets__density-button:hover {
+  color: var(--color-text);
+}
+
+.facets__density-button[aria-pressed='true'] {
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+@media screen and (max-width: 749px) {
+  .facets__density-button--desktop {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .facets__density-button--mobile {
+    display: none;
+  }
+}
+
 .facets__sort {
   display: flex;
   align-items: center;
@@ -152,9 +197,24 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
     clip: rect(0 0 0 0);
   }
 
+  /* Phones: Filter and Sort on the first row, the count and column buttons on the second */
+  .facets__sort {
+    order: 1;
+    flex: 1;
+    justify-content: flex-end;
+  }
+
   .facets__count {
+    order: 2;
+    flex: 1 1 100%;
+  }
+
+  .facets__toolbar:has(.facets__density) .facets__count {
+    flex-basis: auto;
+  }
+
+  .facets__density {
     order: 3;
-    flex-basis: 100%;
   }
 }
 
@@ -175,6 +235,10 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
 .facets__groups {
   flex: 1 0 auto;
   padding: 0.25rem var(--page-margin) 1rem;
+}
+
+.facets__panel-footer:has(.facets__clear[hidden]) {
+  grid-template-columns: 1fr;
 }
 
 .facets__panel-footer {
@@ -227,6 +291,11 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
     padding-inline: 0;
     border-top: 0;
     background: none;
+  }
+
+  /* Nothing to clear (and Apply is only for no-JS): no footer */
+  .js .facets__panel--sidebar:not([open]) .facets__panel-footer:has(.facets__clear[hidden]) {
+    display: none;
   }
 
   .collection-results--sidebar .facets__open {
@@ -490,4 +559,160 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
 
 .collection-empty .h4 {
   margin: 0;
+}
+
+/* ==============================================================================
+   8. Promo tiles in the product grid (snippets/collection-promo-tile.liquid)
+   A photo tinted with the tile color (--cp-overlay strength), centered text and an outlined button; the
+   button's link covers the whole tile. "Two columns" tiles span two grid columns from 750px.
+   ============================================================================== */
+.collection-promo-item {
+  min-width: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .collection-promo-item--wide {
+    grid-column: span 2;
+  }
+}
+
+.collection-promo {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 22rem;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--cp-bg, #2f3a24);
+  color: var(--cp-fg, #fff);
+  text-align: center;
+}
+
+.collection-promo__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.collection-promo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .collection-promo:hover .collection-promo__img {
+    scale: 1.05;
+  }
+}
+
+/* Even tint of the tile color, a little deeper in the middle where the text sits */
+.collection-promo__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, color-mix(in srgb, var(--cp-bg, #000) 35%, transparent), transparent 70%),
+    color-mix(in srgb, var(--cp-bg, #000) calc(var(--cp-overlay, 0.55) * 100%), transparent);
+}
+
+.collection-promo--image .collection-promo__content {
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.25);
+}
+
+.collection-promo__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 22rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.collection-promo__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 0.25rem;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 50%;
+}
+
+.collection-promo__icon .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.collection-promo__heading {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.3vw, 2.125rem);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.collection-promo__text {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  opacity: 0.9;
+  text-wrap: pretty;
+}
+
+.collection-promo__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  margin-top: 0.5rem;
+  padding: 0 1.4rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-body-weight-bold);
+  text-decoration: none;
+  text-shadow: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.collection-promo__button:hover {
+  background: var(--cp-fg, #fff);
+  color: var(--cp-bg, #000);
+}
+
+.collection-promo__button .icon {
+  width: 16px;
+  height: 16px;
+  transition: translate 0.25s ease;
+}
+
+.collection-promo__button:hover .icon {
+  translate: 3px 0;
+}
+
+.collection-promo__button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* The whole tile follows the button (one tab stop, bigger target) */
+.collection-promo__button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-promo__img,
+  .collection-promo__button .icon {
+    transition: none;
+  }
 }

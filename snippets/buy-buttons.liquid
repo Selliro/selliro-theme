@@ -12,6 +12,7 @@
   @param {string} id - Unique id prefix (section id); the form id is "ProductForm-{id}"
   @param {object} [block] - The buy buttons block (settings: show_quantity, show_dynamic_checkout,
     show_pickup_availability, show_gift_card_recipient)
+  @param {boolean} [submit_icon] - Show a bag icon before the "Add to cart" label (quick view)
 
   @example
   {% render 'buy-buttons', product: product, variant: current_variant, id: section.id, block: block %}
@@ -127,6 +128,9 @@
           disabled
         {% endif %}
       >
+        {%- if submit_icon -%}
+          {%- render 'icon', name: 'cart' -%}
+        {%- endif -%}
         <span data-ref="submitLabel">
           {%- if variant == nil -%}
             {{ 'products.unavailable' | t }}

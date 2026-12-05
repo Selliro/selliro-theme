@@ -197,6 +197,84 @@
   text-underline-offset: 0.25em;
 }
 
+/* Menu toggles: plain headings from 750px; on phones each menu is a full-width row with a plus that turns into
+   an x when open (assets/footer.js closes them there) */
+.footer-block__details {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.footer-block__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+  cursor: default;
+}
+
+.footer-block__summary::-webkit-details-marker {
+  display: none;
+}
+
+.footer-block__toggle {
+  display: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: rgb(var(--color-text-rgb) / 0.7);
+  transition: rotate 0.3s ease;
+}
+
+@media screen and (max-width: 749px) {
+  /* Menus stack as full-width rows between hairlines */
+  .footer-block--menu {
+    grid-column: 1 / -1;
+    gap: 0;
+  }
+
+  .footer-block--menu:has(.footer-block__details) {
+    margin-block: -1.25rem;
+    border-bottom: 1px solid rgb(var(--color-text-rgb) / 0.14);
+  }
+
+  .footer-block--brand + .footer-block--menu:has(.footer-block__details),
+  .footer-block:not(.footer-block--menu) + .footer-block--menu:has(.footer-block__details) {
+    border-top: 1px solid rgb(var(--color-text-rgb) / 0.14);
+  }
+
+  .footer-block__details {
+    gap: 0;
+  }
+
+  .footer-block__summary {
+    min-height: 56px;
+    cursor: pointer;
+  }
+
+  .footer-block__summary .footer-block__heading {
+    color: var(--color-heading);
+  }
+
+  .footer-block__toggle {
+    display: block;
+  }
+
+  .footer-block__details[open] .footer-block__toggle {
+    rotate: 45deg;
+  }
+
+  .footer-block__details[open] .footer-block__links {
+    padding-bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-block__toggle {
+    transition: none;
+  }
+}
+
 /* Newsletter field: assets/base.css ("Newsletter form") */
 
 /* ==============================================================================

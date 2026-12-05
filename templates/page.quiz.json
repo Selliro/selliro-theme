@@ -36,7 +36,7 @@
             "answer_3_color": "#d9c9f2",
             "answer_3_products": [
               "luminous-balance-toner",
-              "brightening-serum"
+              "vitamin-c-brightening-serum"
             ],
             "answer_4_label": "sensitive",
             "answer_4_color": "#f5b8c0",
@@ -63,7 +63,7 @@
             "answer_1_label": "dullness",
             "answer_1_color": "#ffe08a",
             "answer_1_products": [
-              "brightening-serum"
+              "vitamin-c-brightening-serum"
             ],
             "answer_2_label": "dryness",
             "answer_2_color": "#bfe0f5",
@@ -74,7 +74,7 @@
             "answer_3_label": "dark spots",
             "answer_3_color": "#f2c6a8",
             "answer_3_products": [
-              "brightening-serum",
+              "vitamin-c-brightening-serum",
               "rewind-concealer"
             ],
             "answer_4_label": "fine lines",
@@ -104,13 +104,13 @@
             "answer_1_color": "#c9ead9",
             "answer_1_products": [
               "sun-cream-spf-protection",
-              "comfort-matte-bullet-lipstick"
+              "daily-moisturizing-cream"
             ],
             "answer_2_label": "ten minutes",
             "answer_2_color": "#f8e3b5",
             "answer_2_products": [
               "luminous-balance-toner",
-              "brightening-serum"
+              "vitamin-c-brightening-serum"
             ],
             "answer_3_label": "all the time in the world",
             "answer_3_color": "#e6d3f7",
@@ -168,7 +168,7 @@
         "scroll_to_results": true,
         "max_results": 8,
         "results_columns": 4,
-        "fallback_collection": "all",
+        "fallback_collection": "moisturizer",
         "show_add_all": true,
         "add_all_label": "Add routine to cart",
         "add_label": "ADD TO CART",

@@ -12,7 +12,7 @@
 <li class="pair-with__item">
   <a href="{{ item.url }}" class="pair-with__image media" tabindex="-1" aria-hidden="true">
     {%- if item.featured_media -%}
-      {{ item.featured_media | image_url: width: 200 | image_tag: widths: '100, 150, 200', sizes: '72px', loading: 'lazy', alt: '' }}
+      {{ item.featured_media | image_url: width: 200 | image_tag: widths: '70, 140, 200', sizes: '64px', loading: 'lazy', alt: '' }}
     {%- else -%}
       {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
     {%- endif -%}

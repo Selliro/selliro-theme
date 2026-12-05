@@ -1,0 +1,61 @@
+{%- doc -%}
+  Compact product card for the search modal: "Recently viewed" (sections/search-recently-viewed.liquid) and
+  "Trending now" (snippets/search-modal.liquid). Image with a Sale / Sold out badge, vendor, title and price.
+  The price follows Theme settings → Search → Show product prices. Styles: assets/component-search.css (§3).
+
+  @param {object} product - The product to show
+
+  @example
+  {% render 'search-product-card', product: product %}
+{%- enddoc -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign image = product.featured_media.preview_image | default: product.featured_image
+  assign on_sale = false
+  if variant.compare_at_price > variant.price
+    assign on_sale = true
+  endif
+-%}
+<a class="search-card" href="{{ product.url }}" data-product-id="{{ product.id }}">
+  <span class="search-card__media">
+    {%- if image -%}
+      {{
+        image
+        | image_url: width: 400
+        | image_tag:
+          loading: 'lazy',
+          widths: '160, 240, 320, 400',
+          sizes: '(min-width: 750px) 180px, 45vw',
+          alt: product.title
+      }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'search-card__placeholder' }}
+    {%- endif -%}
+    {%- if product.available == false -%}
+      <span class="search-card__badge">{{ 'content.product_badge_sold_out' | t }}</span>
+    {%- elsif on_sale -%}
+      <span class="search-card__badge search-card__badge--sale">{{ 'content.product_badge_sale' | t }}</span>
+    {%- endif -%}
+  </span>
+  <span class="search-card__info">
+    {%- if product.vendor != blank -%}
+      <span class="search-card__vendor">{{ product.vendor | escape }}</span>
+    {%- endif -%}
+    <span class="search-card__title">{{ product.title | escape }}</span>
+    {%- if settings.search_show_price -%}
+      <span class="search-card__price">
+        {%- if product.price_varies -%}
+          {{ 'products.price_from_html' | t: price: product.price_min | money }}
+        {%- else -%}
+          {{ variant.price | money }}
+        {%- endif -%}
+        {%- if on_sale -%}
+          <s>
+            <span class="visually-hidden">{{ 'products.regular_price' | t }}</span>
+            {{- variant.compare_at_price | money -}}
+          </s>
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+  </span>
+</a>

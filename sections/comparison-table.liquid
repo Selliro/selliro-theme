@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {{ 'section-comparison-table.css' | asset_url | stylesheet_tag }}
 {{ 'section-reveal.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'section-reveal.js' | asset_url }}" defer></script>
+<script src="{{ 'section-reveal.js' | asset_url }}" type="module"></script>
 
 {%- liquid
   assign ours = section.settings.product
@@ -40,7 +40,7 @@
             <span class="cmp__badge" aria-hidden="true">{%- render 'pdp-icon', icon: 'sparkle' -%}</span>
             <span class="cmp__product">
               {%- if ours_image != blank -%}
-                {{ ours_image | image_url: width: 320 | image_tag: loading: 'lazy', width: 120, height: 120, alt: '' }}
+                {{ ours_image | image_url: width: 360 | image_tag: loading: 'lazy', width: 120, height: 120, widths: '88, 120, 240, 360', sizes: '(min-width: 750px) 104px, 44px', alt: '' }}
               {%- endif -%}
               <span class="cmp__name">{{ ours_title | escape }}</span>
               {%- if ours != blank -%}
@@ -54,7 +54,7 @@
             <th scope="col" class="cmp__col">
               <span class="cmp__product">
                 {%- if section.settings[k_i] != blank -%}
-                  {{ section.settings[k_i] | image_url: width: 320 | image_tag: loading: 'lazy', width: 120, height: 120, alt: '' }}
+                  {{ section.settings[k_i] | image_url: width: 360 | image_tag: loading: 'lazy', width: 120, height: 120, widths: '88, 120, 240, 360', sizes: '(min-width: 750px) 104px, 44px', alt: '' }}
                 {%- endif -%}
                 <span class="cmp__name">{{ section.settings[k_t] | escape }}</span>
               </span>

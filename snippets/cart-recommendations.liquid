@@ -1,0 +1,69 @@
+{%- doc -%}
+  "You may also like" in the cart drawer: a heading with previous / next arrows over a row of product cards that
+  swipes sideways, the next card peeking in (Theme settings → Cart → Cart drawer suggestions).
+
+  Products picked in the settings are rendered here. Without picks, Shopify's automatic recommendations for the
+  first product added to the cart (the last line) load through the Product Recommendations API
+  (sections/cart-recommendations.liquid); the row stays hidden until they arrive and when there are none.
+  Products already in the cart and sold-out products are skipped. Behavior: assets/cart-recommendations.js.
+  Styles: assets/cart.css ("Suggestions").
+
+  @example
+  {% render 'cart-recommendations' %}
+{%- enddoc -%}
+{%- liquid
+  assign show = false
+  if settings.cart_recommendations and cart.item_count > 0
+    assign show = true
+  endif
+
+  assign in_cart = cart.items | map: 'product_id' | join: ','
+  assign in_cart_list = ',' | append: in_cart | append: ','
+  assign picks = settings.cart_recommendations_products
+  assign heading = settings.cart_recommendations_heading
+  if heading == blank
+    assign heading = 'cart.recommendations_heading' | t
+  endif
+-%}
+
+{%- if show and picks.count > 0 -%}
+  {%- capture cards -%}
+    {%- for item in picks -%}
+      {%- assign needle = ',' | append: item.id | append: ',' -%}
+      {%- unless item.available == false or in_cart_list contains needle -%}
+        {%- render 'cart-recommendation-card', item: item -%}
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if cards == blank -%}
+    {%- assign show = false -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if show -%}
+  <cart-recommendations
+    class="cart-recs"
+    data-exclude="{{ in_cart }}"
+    {% if picks.count == 0 %}
+      data-url="{{ routes.product_recommendations_url }}?product_id={{ cart.items.last.product_id }}&limit=10&intent=related&section_id=cart-recommendations"
+      hidden
+    {% endif %}
+  >
+    <div class="cart-recs__header">
+      <h3 class="cart-recs__heading">{{ heading | escape }}</h3>
+      <div class="cart-recs__nav" data-ref="nav">
+        <button type="button" class="cart-recs__arrow" data-step="-1" aria-label="{{ 'cart.recommendations_previous' | t | escape }}" disabled>
+          {%- render 'icon', name: 'chevron-left' -%}
+        </button>
+        <button type="button" class="cart-recs__arrow" data-step="1" aria-label="{{ 'cart.recommendations_next' | t | escape }}" disabled>
+          {%- render 'icon', name: 'chevron-right' -%}
+        </button>
+      </div>
+    </div>
+    {%- if picks.count > 0 -%}
+      <ul class="cart-recs__list" role="list" data-ref="list">{{ cards }}</ul>
+    {%- else -%}
+      <div data-ref="slot"></div>
+    {%- endif -%}
+  </cart-recommendations>
+{%- endif -%}

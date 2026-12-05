@@ -2,8 +2,9 @@
  * Whispo product recommendations (<product-recommendations data-url>).
  *
  * Loads a section through the Product Recommendations API once the element is near the screen and moves its
- * [data-recommendations] content in. Stays hidden when Shopify returns no products. With data-heading, an
- * <h2> is added above the list (the "Pair it with" block). Used by the "Pair it with" block (complementary
+ * [data-recommendations] content in. Stays hidden when Shopify returns no products. When the element has a
+ * [data-recommendations-slot] (the "Pair it with" block, which renders its own heading and carousel arrows),
+ * the list replaces the slot. With data-heading instead, an <h2> is added above the list. Used by the "Pair it with" block (complementary
  * products) and the product recommendations section ("You may also like").
  */
 import { Component } from '@whispo/component';
@@ -38,6 +39,13 @@ class ProductRecommendations extends Component {
       // The recommendations section keeps its own [data-recommendations] wrapper
       if (this.querySelector('[data-recommendations]')) {
         this.querySelector('[data-recommendations]')?.replaceWith(content);
+        this.dataset.loaded = 'true';
+        this.hidden = false;
+        return;
+      }
+      const slot = this.querySelector('[data-recommendations-slot]');
+      if (slot) {
+        slot.replaceWith(...nodes);
         this.dataset.loaded = 'true';
         this.hidden = false;
         return;

@@ -102,7 +102,7 @@
             "icon_2": "rabbit",
             "label_2": "Cruelty free",
             "icon_3": "shield",
-            "label_3": "Dermatologist tested",
+            "label_3": "Derm tested",
             "icon_4": "recycle",
             "label_4": "Recyclable",
             "icon_5": "flask",
@@ -113,13 +113,14 @@
           "type": "pair_with",
           "settings": {
             "heading": "Pair it with",
+            "layout": "carousel",
             "source": "manual",
             "products": [
               "luxury-face-creams",
               "glass-skin-overnight-mask",
-              "brightening-serum",
+              "vitamin-c-brightening-serum",
               "luminous-balance-toner",
-              "comfort-matte-bullet-lipstick"
+              "daily-moisturizing-cream"
             ],
             "limit": 4
           }
@@ -176,9 +177,29 @@
           "settings": {
             "label": "Share"
           }
+        },
+        "breadcrumbs": {
+          "type": "breadcrumbs",
+          "settings": {}
+        },
+        "delivery": {
+          "type": "delivery",
+          "settings": {
+            "min_days": 3,
+            "max_days": 6,
+            "business_days": true,
+            "returns": "<strong>Free returns</strong> within 30 days"
+          }
+        },
+        "payment": {
+          "type": "payment_icons",
+          "settings": {
+            "heading": "Guaranteed safe and secure checkout"
+          }
         }
       },
       "block_order": [
+        "breadcrumbs",
         "eyebrow",
         "title",
         "rating",
@@ -187,8 +208,10 @@
         "description",
         "benefits",
         "picker",
-        "buy",
         "inventory",
+        "buy",
+        "payment",
+        "delivery",
         "proof",
         "badges",
         "pair",
@@ -319,7 +342,7 @@
             "text": "Press in your serum or treatment while skin is still damp.",
             "duration": "30 sec",
             "tip": "Apply while skin is still slightly damp so it absorbs better.",
-            "product": "brightening-serum",
+            "product": "vitamin-c-brightening-serum",
             "highlight": false
           }
         },
@@ -390,40 +413,36 @@
         "item_1": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/text_with_icon_img1.png",
-            "icon": "none",
+            "icon": "natural",
             "heading": "Natural Ingredients",
-            "text": "Praesent in nunc vel urna consequat mattis eget vel libero. Phasellus entesque",
+            "text": "Botanicals from small organic farms, chosen for how well they work on skin.",
             "link": ""
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/text_with_icon_img2.png",
-            "icon": "none",
+            "icon": "fragrance-free",
             "heading": "Fragrance Free",
-            "text": "Ahasellus entesque praesent in nunc vel urna consequat mattis eget vel libero.",
+            "text": "No synthetic perfumes, just the gentle, natural scent of the plants.",
             "link": ""
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/text_with_icon_img3.png",
-            "icon": "none",
+            "icon": "allergy-tested",
             "heading": "Allergy Tested",
-            "text": "Nunc vel urna consequat praesent in mattis eget vel libero zhasellus entesque.",
+            "text": "Every formula is patch tested on sensitive skin before it reaches you.",
             "link": ""
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/text_with_icon_img4.png",
-            "icon": "none",
+            "icon": "paraben-free",
             "heading": "Paraben Free",
-            "text": "Mattis eget vel libero praesent in nunc vel urna consequat ehasellus entesque",
+            "text": "Clean preservation systems keep every formula fresh and safe.",
             "link": ""
           }
         }
@@ -437,6 +456,8 @@
       "settings": {
         "heading": "",
         "alignment": "center",
+        "style": "dividers",
+        "icon_style": "circle",
         "icon_size": 72,
         "color_scheme": "",
         "padding_top": 56,
@@ -523,8 +544,8 @@
     "results": {
       "type": "before-after-slider",
       "settings": {
-        "before_image": "shopify://shop_images/skincare-before-acne.jpg",
-        "after_image": "shopify://shop_images/skincare-after-clear.jpg",
+        "before_image": "shopify://shop_images/reform-before-breakouts.jpg",
+        "after_image": "shopify://shop_images/reform-after-clear-skin.jpg",
         "initial_position": 50,
         "image_radius": 16,
         "show_image_labels": true,
@@ -532,9 +553,9 @@
         "before_label_vertical": "top",
         "before_label_horizontal": "left",
         "after_label": "After",
-        "after_label_vertical": "bottom",
+        "after_label_vertical": "top",
         "after_label_horizontal": "right",
-        "label_inset": 12,
+        "label_inset": 16,
         "before_caption": "Breakouts & redness",
         "after_caption": "Clear, glowing skin",
         "show_content": true,
@@ -542,6 +563,14 @@
         "description": "<p>Drag the slider to see the difference a consistent routine makes.</p>",
         "button_label": "",
         "button_link": "",
+        "stat_1_value": "87%",
+        "stat_1_label": "saw fewer breakouts",
+        "stat_2_value": "92%",
+        "stat_2_label": "said skin looked more even",
+        "stat_3_value": "8 wks",
+        "stat_3_label": "to visible results",
+        "footnote": "Images and results are for illustration.",
+        "eyebrow": "Before & after",
         "layout": "media_left",
         "enable_particles": false,
         "particle_opacity": 16,

@@ -41,9 +41,9 @@
     <div class="image-banner__media media" aria-hidden="{% if s.video != blank %}true{% else %}false{% endif %}">
       {%- if s.video != blank -%}
         {%- if section.index == 1 -%}
-          {{ s.video | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, preload: 'metadata', image_size: '1600x', class: 'image-banner__video' | replace: '<img ', '<img alt="" ' }}
+          {{ s.video | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, preload: 'metadata', image_size: '1600x', class: 'image-banner__video' | replace: '<img ', '<img alt="" loading="lazy" ' }}
         {%- else -%}
-          {{ s.video | video_tag: autoplay: false, muted: true, loop: true, playsinline: true, preload: 'none', image_size: '1600x', class: 'image-banner__video' | replace: '<img ', '<img alt="" ' | replace: '<video ', '<video data-autoplay-visible ' }}
+          {{ s.video | video_tag: autoplay: false, muted: true, loop: true, playsinline: true, preload: 'none', image_size: '1600x', class: 'image-banner__video' | replace: '<img ', '<img alt="" loading="lazy" ' | replace: '<video ', '<video data-autoplay-visible ' }}
         {%- endif -%}
       {%- elsif s.image != blank -%}
         <picture>

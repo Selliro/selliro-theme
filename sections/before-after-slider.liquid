@@ -1,10 +1,17 @@
 {% comment %}
-  Before / after image comparison with draggable divider and text column.
+  Before / after image comparison with a draggable divider and an optional text column.
+
+  Media: the after image fills the frame; the before image sits in a clip as wide as the divider position.
+  Each side has one frosted tag (label, e.g. "Before", over a short caption) placed by its position settings;
+  a tag fades out while the divider covers it, so it is never cut in half (assets/before-after-slider.js).
+  The handle shows left / right arrows; drag, click anywhere on the image, or use the arrow keys.
+  Text column: eyebrow, heading, description, up to three result figures, button and a small footnote.
+  Files: assets/section-before-after-slider.css, assets/before-after-slider.js.
 {% endcomment %}
 
 {{ 'section-before-after-slider.css' | asset_url | stylesheet_tag }}
 {{ 'section-reveal.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'section-reveal.js' | asset_url }}" defer></script>
+<script src="{{ 'section-reveal.js' | asset_url }}" type="module"></script>
 <script src="{{ 'before-after-slider.js' | asset_url }}" defer></script>
 
 {%- liquid
@@ -31,13 +38,13 @@
   endif
   assign has_copy = false
   if show_content_enabled
-    if heading != blank or section.settings.description != blank or section.settings.button_label != blank
+    if heading != blank or section.settings.description != blank or section.settings.button_label != blank or section.settings.eyebrow != blank
       assign has_copy = true
     endif
   endif
   assign compare_sizes = '(min-width: 990px) 46vw, 100vw'
   unless has_copy
-    assign compare_sizes = '(min-width: 990px) min(1200px, 100vw), 100vw'
+    assign compare_sizes = '100vw'
   endunless
   assign aspect_for_frame = aspect_ratio
   if has_copy
@@ -100,10 +107,10 @@
             {%- if after_img != blank -%}
               {{
                 after_img
-                | image_url: width: 1600
+                | image_url: width: 3000
                 | image_tag:
                   loading: 'lazy',
-                  widths: '400, 600, 800, 1000, 1200, 1600',
+                  widths: '400, 600, 800, 1000, 1200, 1600, 2000, 2400, 3000',
                   sizes: compare_sizes,
                   alt: alt_after,
                   class: 'before-after-slider__img before-after-slider__img--after'
@@ -111,25 +118,14 @@
             {%- else -%}
               {% render 'before-after-placeholder-svg', modifier: 'after' %}
             {%- endif -%}
-            {%- if show_labels and label_after != blank -%}
-              <span
-                class="before-after-slider__badge before-after-slider__badge--after before-after-slider__badge--v-{{ section.settings.after_label_vertical }} before-after-slider__badge--h-{{ section.settings.after_label_horizontal }}" data-reveal-pop
-                aria-hidden="true"
-              >
-                {{- label_after | escape -}}
-              </span>
-            {%- endif -%}
-            {%- if caption_after != blank -%}
-              <p class="before-after-slider__caption before-after-slider__caption--after" data-reveal-pop>{{ caption_after | escape }}</p>
-            {%- endif -%}
             <div class="before-after-slider__clip">
               {%- if before_img != blank -%}
                 {{
                   before_img
-                  | image_url: width: 1600
+                  | image_url: width: 3000
                   | image_tag:
                     loading: 'lazy',
-                    widths: '400, 600, 800, 1000, 1200, 1600',
+                    widths: '400, 600, 800, 1000, 1200, 1600, 2000, 2400, 3000',
                     sizes: compare_sizes,
                     alt: alt_before,
                     class: 'before-after-slider__img before-after-slider__img--before'
@@ -137,19 +133,42 @@
               {%- else -%}
                 {% render 'before-after-placeholder-svg', modifier: 'before' %}
               {%- endif -%}
-              {%- if show_labels and label_before != blank -%}
-                <span
-                  class="before-after-slider__badge before-after-slider__badge--before before-after-slider__badge--v-{{ section.settings.before_label_vertical }} before-after-slider__badge--h-{{ section.settings.before_label_horizontal }}" data-reveal-pop
-                  aria-hidden="true"
-                >
-                  {{- label_before | escape -}}
-                </span>
-              {%- endif -%}
-              {%- if caption_before != blank -%}
-                <p class="before-after-slider__caption before-after-slider__caption--before" data-reveal-pop>{{ caption_before | escape }}</p>
-              {%- endif -%}
             </div>
             <div class="before-after-slider__divider" aria-hidden="true"></div>
+            {%- for side in (1..2) -%}
+              {%- liquid
+                if side == 1
+                  assign tag_side = 'before'
+                  assign tag_label = label_before
+                  assign tag_caption = caption_before
+                  assign tag_v = section.settings.before_label_vertical
+                  assign tag_h = section.settings.before_label_horizontal
+                else
+                  assign tag_side = 'after'
+                  assign tag_label = label_after
+                  assign tag_caption = caption_after
+                  assign tag_v = section.settings.after_label_vertical
+                  assign tag_h = section.settings.after_label_horizontal
+                endif
+                unless show_labels
+                  assign tag_label = ''
+                endunless
+              -%}
+              {%- if tag_label != blank or tag_caption != blank -%}
+                <p
+                  class="before-after-slider__badge before-after-slider__badge--{{ tag_side }} before-after-slider__badge--v-{{ tag_v }} before-after-slider__badge--h-{{ tag_h }}"
+                  data-before-after-tag="{{ tag_side }}"
+                  aria-hidden="true"
+                >
+                  {%- if tag_label != blank -%}
+                    <span class="before-after-slider__badge-label">{{ tag_label | escape }}</span>
+                  {%- endif -%}
+                  {%- if tag_caption != blank -%}
+                    <span class="before-after-slider__badge-caption">{{ tag_caption | escape }}</span>
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+            {%- endfor -%}
             {%- if show_particles -%}
               <div class="before-after-slider__particles" aria-hidden="true"></div>
             {%- endif -%}
@@ -166,9 +185,8 @@
             aria-describedby="BeforeAfterSlider-hint-{{ section.id }}"
           >
             <span class="before-after-slider__handle-icon" aria-hidden="true">
-              <span class="before-after-slider__handle-bar"></span>
-              <span class="before-after-slider__handle-bar"></span>
-              <span class="before-after-slider__handle-bar"></span>
+              {%- render 'icon', name: 'chevron-left' -%}
+              {%- render 'icon', name: 'chevron-right' -%}
             </span>
           </button>
         </div>
@@ -176,6 +194,9 @@
 
       {%- if has_copy -%}
         <div class="before-after-slider__copy">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="before-after-slider__eyebrow" data-reveal-fade>{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
           {%- if heading != blank -%}
             <h2 class="before-after-slider__heading" data-reveal-title id="BeforeAfterSlider-heading-{{ section.id }}">
               {{ heading | escape }}
@@ -184,6 +205,32 @@
 
           {%- if section.settings.description != blank -%}
             <div class="before-after-slider__description rte" data-reveal-fade>{{ section.settings.description }}</div>
+          {%- endif -%}
+
+          {%- liquid
+            assign stat_count = 0
+            for i in (1..3)
+              assign value_key = 'stat_' | append: i | append: '_value'
+              if section.settings[value_key] != blank
+                assign stat_count = stat_count | plus: 1
+              endif
+            endfor
+          -%}
+          {%- if stat_count > 0 -%}
+            <dl class="before-after-slider__stats" style="--stat-count: {{ stat_count }};" data-reveal-fade>
+              {%- for i in (1..3) -%}
+                {%- liquid
+                  assign value_key = 'stat_' | append: i | append: '_value'
+                  assign label_key = 'stat_' | append: i | append: '_label'
+                -%}
+                {%- if section.settings[value_key] != blank -%}
+                  <div class="before-after-slider__stat">
+                    <dt class="before-after-slider__stat-value">{{ section.settings[value_key] | escape }}</dt>
+                    <dd class="before-after-slider__stat-label">{{ section.settings[label_key] | escape }}</dd>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </dl>
           {%- endif -%}
 
           {%- if section.settings.button_label != blank -%}
@@ -200,6 +247,10 @@
                 {{ section.settings.button_label | escape }}
               </span>
             {%- endif -%}
+          {%- endif -%}
+
+          {%- if section.settings.footnote != blank -%}
+            <p class="before-after-slider__footnote" data-reveal-fade>{{ section.settings.footnote | escape }}</p>
           {%- endif -%}
         </div>
       {%- endif -%}
@@ -278,7 +329,7 @@
         { "value": "center", "label": "Center" },
         { "value": "bottom", "label": "Bottom" }
       ],
-      "default": "bottom"
+      "default": "top"
     },
     {
       "type": "select",
@@ -306,7 +357,7 @@
         { "value": "center", "label": "Center" },
         { "value": "bottom", "label": "Bottom" }
       ],
-      "default": "bottom"
+      "default": "top"
     },
     {
       "type": "select",
@@ -327,7 +378,7 @@
       "step": 2,
       "unit": "px",
       "label": "Label inset from edges",
-      "default": 12
+      "default": 16
     },
     {
       "type": "header",
@@ -337,14 +388,14 @@
       "type": "text",
       "id": "before_caption",
       "label": "Before text",
-      "info": "Shown in the bottom-left corner of the before image. Leave empty to hide.",
+      "info": "Shown under the Before label. Leave empty to hide.",
       "default": "Breakouts & redness"
     },
     {
       "type": "text",
       "id": "after_caption",
       "label": "After text",
-      "info": "Shown in the top-right corner of the after image. Leave empty to hide.",
+      "info": "Shown under the After label. Leave empty to hide.",
       "default": "Clear, glowing skin"
     },
     {
@@ -360,9 +411,15 @@
     },
     {
       "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Real results"
+    },
+    {
+      "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Enough With Acne Ruling Your Life"
+      "default": "Clearer skin you can see"
     },
     {
       "type": "richtext",
@@ -380,6 +437,27 @@
       "type": "url",
       "id": "button_link",
       "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Results"
+    },
+    {
+      "type": "paragraph",
+      "content": "Up to three figures under the description, for example \"87%\" and \"saw fewer breakouts\". Leave a value empty to hide it."
+    },
+    { "type": "text", "id": "stat_1_value", "label": "Result 1 value", "default": "87%" },
+    { "type": "text", "id": "stat_1_label", "label": "Result 1 text", "default": "saw fewer breakouts" },
+    { "type": "text", "id": "stat_2_value", "label": "Result 2 value", "default": "92%" },
+    { "type": "text", "id": "stat_2_label", "label": "Result 2 text", "default": "said skin looked more even" },
+    { "type": "text", "id": "stat_3_value", "label": "Result 3 value", "default": "8 wks" },
+    { "type": "text", "id": "stat_3_label", "label": "Result 3 text", "default": "to visible results" },
+    {
+      "type": "text",
+      "id": "footnote",
+      "label": "Footnote",
+      "info": "Small print under the button, for example where the results come from.",
+      "default": "Images and results are for illustration."
     },
     {
       "type": "header",

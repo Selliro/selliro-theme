@@ -16,9 +16,7 @@
           "type": "slide",
           "settings": {
             "layout": "full",
-            "image_1": "",
-            "video_1": "shopify://files/videos/home_slider_2.mp4",
-            "image_2": "",
+            "image_1": "shopify://shop_images/Generated_Image.jpg",
             "overlay_opacity": 35,
             "eyebrow": "Just landed",
             "heading": "New arrivals",
@@ -29,7 +27,6 @@
             "button_link_1": "shopify://collections/all",
             "button_label_2": "",
             "button_link_2": "",
-            "product_image": "shopify://shop_images/whispo-slide-lipstick.png",
             "product_position": "right",
             "product_size": 85
           }
@@ -38,9 +35,9 @@
           "type": "slide",
           "settings": {
             "layout": "split",
-            "image_1": "shopify://shop_images/whispo-slide-serum-glow.jpg",
-            "image_2": "",
-            "video_2": "shopify://files/videos/home_slider_1.mp4",
+            "image_1": "shopify://shop_images/slipt.jpg",
+            "video_1": "shopify://files/videos/promo_video.mp4",
+            "image_2": "shopify://shop_images/face-treatment-with-a-smile.jpg",
             "overlay_opacity": 35,
             "eyebrow": "Skin serums",
             "heading": "The Best Skin Serums for a Healthy Glow",
@@ -51,7 +48,6 @@
             "button_link_1": "shopify://collections/all",
             "button_label_2": "",
             "button_link_2": "",
-            "product_image": "",
             "product_position": "right",
             "product_size": 85
           }
@@ -60,8 +56,8 @@
           "type": "slide",
           "settings": {
             "layout": "full",
-            "image_1": "shopify://shop_images/whispo-slide-bestsellers.jpg",
-            "image_2": "",
+            "image_1": "shopify://shop_images/slipt.jpg",
+            "image_mobile": "shopify://shop_images/slipt.jpg",
             "overlay_opacity": 35,
             "eyebrow": "Customer favorites",
             "heading": "Bestsellers",
@@ -72,7 +68,6 @@
             "button_link_1": "shopify://collections/all",
             "button_label_2": "",
             "button_link_2": "",
-            "product_image": "",
             "product_position": "right",
             "product_size": 85
           }
@@ -93,8 +88,8 @@
         "autoplay_speed": 6,
         "media_effect": "zoom",
         "color_scheme": "scheme-3",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "padding_top": 16,
+        "padding_bottom": 16
       }
     },
     "hero_jVaWmY": {
@@ -111,7 +106,9 @@
           "type": "buttons",
           "settings": {
             "label_1": "Shop all",
-            "link_1": "shopify://collections/all"
+            "link_1": "shopify://collections/all",
+            "label_2": "",
+            "link_2": ""
           }
         }
       },
@@ -121,8 +118,6 @@
       ],
       "disabled": true,
       "settings": {
-        "image": "shopify://shop_images/whispo-banner-kind-desktop.jpg",
-        "image_mobile": "shopify://shop_images/whispo-banner-kind-mobile.jpg",
         "height": "medium",
         "content_position": "bottom-center",
         "overlay_opacity": 40,
@@ -159,14 +154,14 @@
           "type": "collection_tab",
           "settings": {
             "label": "New Arrivals",
-            "collection": "moisturizer"
+            "collection": "new-arrivals"
           }
         },
         "collection_tab_rMcRQt": {
           "type": "collection_tab",
           "settings": {
             "label": "Best Sellers",
-            "collection": "sunscreen"
+            "collection": "best-sellers"
           }
         }
       },
@@ -193,7 +188,7 @@
         "show_promotion": true,
         "promo_width_pct": 25,
         "promo_media_type": "video_upload",
-        "promo_video": "shopify://files/videos/kling_20260811_VIDEO_The_woman__4244_0.mp4",
+        "promo_video": "shopify://files/videos/promo_video.mp4",
         "promo_video_url": "",
         "promo_video_autoplay": true,
         "promo_video_loop": true,
@@ -202,7 +197,7 @@
         "promo_heading": "Glow-up sale",
         "promo_text": "Up to 30% off cleansers & serums",
         "promo_btn_text": "Shop sale",
-        "promo_url": "#",
+        "promo_url": "shopify://collections/all",
         "product_count": 12,
         "new_window_days": 45,
         "new_label": "New",
@@ -226,40 +221,36 @@
         "item_1": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/text_with_icon_img1.png",
-            "icon": "none",
+            "icon": "natural",
             "heading": "Natural Ingredients",
-            "text": "Praesent in nunc vel urna consequat mattis eget vel libero. Phasellus entesque",
+            "text": "Botanicals from small organic farms, chosen for how well they work on skin.",
             "link": ""
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/text_with_icon_img2.png",
-            "icon": "none",
+            "icon": "fragrance-free",
             "heading": "Fragrance Free",
-            "text": "Ahasellus entesque praesent in nunc vel urna consequat mattis eget vel libero.",
+            "text": "No synthetic perfumes, just the gentle, natural scent of the plants.",
             "link": ""
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/text_with_icon_img3.png",
-            "icon": "none",
+            "icon": "allergy-tested",
             "heading": "Allergy Tested",
-            "text": "Nunc vel urna consequat praesent in mattis eget vel libero zhasellus entesque.",
+            "text": "Every formula is patch tested on sensitive skin before it reaches you.",
             "link": ""
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/text_with_icon_img4.png",
-            "icon": "none",
+            "icon": "paraben-free",
             "heading": "Paraben Free",
-            "text": "Mattis eget vel libero praesent in nunc vel urna consequat ehasellus entesque",
+            "text": "Clean preservation systems keep every formula fresh and safe.",
             "link": ""
           }
         }
@@ -273,6 +264,8 @@
       "settings": {
         "heading": "",
         "alignment": "center",
+        "style": "dividers",
+        "icon_style": "circle",
         "icon_size": 72,
         "color_scheme": "",
         "padding_top": 56,
@@ -286,7 +279,6 @@
           "type": "feature",
           "settings": {
             "icon_preset": "lips",
-            "icon": "shopify://shop_images/whispo-feature-soft-feather.png",
             "title": "Healthy & Soft"
           }
         },
@@ -320,15 +312,12 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "background_color": "#eaf5df",
-        "background_image": "shopify://shop_images/abstract-floral-background-for-design-8ae644.png",
-        "background_image_mobile": "shopify://shop_images/abstract-floral-background-for-design-8ae644.png",
+        "background_color": "",
         "background_image_show_mobile": true,
         "background_image_fit": "cover",
         "background_image_position": "focal",
         "background_overlay_color": "#000000",
         "background_overlay_opacity": 0,
-        "pattern_image": "shopify://shop_images/abstract-floral-background-for-design-8ae644.png",
         "pattern_color": "#4c9a47",
         "pattern_opacity": 60,
         "pattern_fit": "cover",
@@ -345,7 +334,7 @@
         "image_radius": 16,
         "image_shadow": true,
         "image_hover": "lift",
-        "image_1": "shopify://shop_images/whispo-collage-hair-serum-woman.jpg",
+        "image_1": "shopify://shop_images/whispo-collage-hair-serum-woman.webp",
         "image_1_rotation": 2,
         "image_1_width": 76,
         "image_1_height": 40,
@@ -354,7 +343,7 @@
         "image_1_right": 0,
         "image_1_bottom": -1,
         "image_1_left": -1,
-        "image_2": "shopify://shop_images/whispo-collage-hair-oil-bottle.jpg",
+        "image_2": "shopify://shop_images/whispo-collage-hair-oil-bottle.webp",
         "image_2_rotation": -3,
         "image_2_width": 68,
         "image_2_height": 72,
@@ -363,7 +352,7 @@
         "image_2_right": -1,
         "image_2_bottom": -1,
         "image_2_left": 0,
-        "image_3": "shopify://shop_images/whispo-collage-hair-comb.jpg",
+        "image_3": "shopify://shop_images/whispo-collage-hair-comb.webp",
         "image_3_rotation": 3,
         "image_3_width": 48,
         "image_3_height": 50,
@@ -424,7 +413,7 @@
           "type": "ticker_row",
           "settings": {
             "content_type": "text",
-            "text": "40% Off On Booking",
+            "text": "Up to 30% off cleansers and serums",
             "textarea": "",
             "text_style": "solid",
             "outline_width": 1,
@@ -439,7 +428,6 @@
             "image_shape": "natural",
             "image_grayscale": false,
             "separator": "icon",
-            "icon": "shopify://shop_images/whispo-ticker-sparkle.png",
             "icon_size": 20,
             "item_gap": 16,
             "link": "",
@@ -511,9 +499,9 @@
             "position": "1",
             "image": "shopify://shop_images/whispo-product-toner.jpg",
             "tag": "Bodycare",
-            "title": "Body Lotion",
+            "title": "Luminous Balance Toner",
             "color_scheme": "scheme-4",
-            "description": "Faucibus a pellentesque sit amet\nporttitor eget dolor morbi non.",
+            "description": "Rebalances your skin and refines pores in one sweep.",
             "link": ""
           }
         },
@@ -525,23 +513,23 @@
             "position": "2",
             "image": "shopify://shop_images/whispo-product-face-cream.jpg",
             "tag": "Smooth",
-            "title": "Moisturizer",
+            "title": "Luxury Face Creams",
             "color_scheme": "scheme-4",
-            "description": "Urna porttitor rhoncus dolor purus non \nenim praesent elementum.",
+            "description": "Rich, weightless hydration that keeps skin soft all day.",
             "link": ""
           }
         },
         "product_card_QkKgCr": {
           "type": "product_card",
           "settings": {
-            "product": "brightening-serum",
+            "product": "vitamin-c-brightening-serum",
             "column": "middle",
             "position": "1",
             "image": "shopify://shop_images/whispo-product-vitc-serum.jpg",
             "tag": "Organic",
-            "title": "Face Scrub",
+            "title": "Brightening Serum",
             "color_scheme": "scheme-4",
-            "description": "Bibendum neque egestas congue quisque \negestas diam in arcu cursus.",
+            "description": "Vitamin C wakes up dull skin for an even, healthy glow.",
             "link": ""
           }
         },
@@ -553,9 +541,9 @@
             "position": "2",
             "image": "shopify://shop_images/whispo-product-gel-mask.jpg",
             "tag": "Chemical Free",
-            "title": "Tooth Paste",
+            "title": "Glass Skin Overnight Mask",
             "color_scheme": "scheme-4",
-            "description": "A iaculis at erat pellentesque \nadipiscing commodo etiamat.",
+            "description": "Repairs and plumps while you sleep for smooth, glassy skin.",
             "link": ""
           }
         },
@@ -567,9 +555,9 @@
             "position": "2",
             "image": "shopify://shop_images/whispo-product-lipstick.jpg",
             "tag": "Natural",
-            "title": "Bathing Salts",
+            "title": "Comfort Matte Bullet Lipstick",
             "color_scheme": "scheme-4",
-            "description": "Urna porttitor rhoncus dolor purus non \nenim praesent elementum.",
+            "description": "Creamy matte color that stays comfortable for hours.",
             "link": ""
           }
         }
@@ -583,7 +571,7 @@
       ],
       "settings": {
         "data_source": "manual",
-        "collection": "automated-collection",
+        "collection": "moisturizer",
         "title": "Shop by category",
         "subtitle": "Only the best seller products added recently in our catalog",
         "highlight_word": "category",
@@ -612,7 +600,7 @@
       "type": "countdown-banner",
       "settings": {
         "layout": "collage",
-        "end_date": "2026-11-27",
+        "end_date": "2026-12-27",
         "end_time": "23:59",
         "timer_style": "tiles",
         "show_labels": true,
@@ -624,11 +612,11 @@
         "text": "<p>Save up to 25% on everyday skincare essentials. Build a routine that works for your skin before the offer ends.</p>",
         "button_label": "Shop the sale",
         "button_link": "shopify://collections/all",
-        "image_left_1": "shopify://shop_images/skincare-cleanse-foam.jpg",
+        "image_left_1": "shopify://shop_images/skincare-cleanse-foam.webp",
         "badge_text": "Up to 25% off",
-        "image_left_2": "shopify://shop_images/skincare-shelf.jpg",
-        "image_right_1": "shopify://shop_images/skincare-serum-drop.jpg",
-        "image_right_2": "shopify://shop_images/whispo-countdown-gift-set.jpg",
+        "image_left_2": "shopify://shop_images/skincare-shelf_1c8946c7-81b0-4e21-9344-010af3c3384b.webp",
+        "image_right_1": "shopify://shop_images/skincare-serum-drop.webp",
+        "image_right_2": "shopify://shop_images/whispo-countdown-gift-set.webp",
         "image_radius": 24,
         "image_padding": 32,
         "image_parallax": 36,
@@ -659,7 +647,7 @@
           "luminous-balance-toner",
           "sun-cream-spf-protection",
           "rewind-concealer",
-          "comfort-matte-bullet-lipstick"
+          "daily-moisturizing-cream"
         ],
         "collection": "",
         "products_limit": 8,
@@ -705,8 +693,8 @@
     "before_after_slider_CUEk9V": {
       "type": "before-after-slider",
       "settings": {
-        "before_image": "shopify://shop_images/skincare-before-acne.jpg",
-        "after_image": "shopify://shop_images/skincare-after-clear.jpg",
+        "before_image": "shopify://shop_images/reform-before-breakouts.jpg",
+        "after_image": "shopify://shop_images/reform-after-clear-skin.jpg",
         "initial_position": 50,
         "image_radius": 16,
         "show_image_labels": true,
@@ -714,16 +702,24 @@
         "before_label_vertical": "top",
         "before_label_horizontal": "left",
         "after_label": "After",
-        "after_label_vertical": "bottom",
+        "after_label_vertical": "top",
         "after_label_horizontal": "right",
-        "label_inset": 12,
+        "label_inset": 16,
         "before_caption": "Breakouts & redness",
         "after_caption": "Clear, glowing skin",
-        "show_content": false,
-        "heading": "Enough With Acne Ruling Your Life",
-        "description": "<p>In addition to diminishing the visibility of blemishes and blackheads, this cleanser also eliminates surplus oil and enhances the look of pores.</p>",
-        "button_label": "Explore sale",
-        "button_link": "",
+        "show_content": true,
+        "heading": "Clearer skin in eight weeks",
+        "description": "<p>Our Niacinamide 10% Serum calms redness, visibly reduces blemishes and refines the look of pores, for skin that looks smooth, even and healthy. Drag the slider to see the difference.</p>",
+        "button_label": "Shop Niacinamide Serum",
+        "button_link": "shopify://products/niacinamide-10-serum",
+        "stat_1_value": "87%",
+        "stat_1_label": "saw fewer breakouts",
+        "stat_2_value": "92%",
+        "stat_2_label": "said skin looked more even",
+        "stat_3_value": "8 wks",
+        "stat_3_label": "to visible results",
+        "footnote": "Images and results are for illustration.",
+        "eyebrow": "Real results",
         "layout": "media_left",
         "enable_particles": false,
         "particle_opacity": 16,
@@ -740,30 +736,30 @@
         "f_cap": {
           "type": "feature",
           "settings": {
-            "title": "Whipped, cloud-light texture",
-            "text": "Melts in on contact and leaves skin soft, never greasy.",
+            "title": "Precision glass dropper",
+            "text": "Draws the right dose every time, so nothing is wasted.",
             "turn_model": true,
-            "view_angle": 0,
-            "view_height": 45,
+            "view_angle": 30,
+            "view_height": 50,
             "hotspot": ""
           }
         },
         "f_alu": {
           "type": "feature",
           "settings": {
-            "title": "Polished silver lid",
-            "text": "A weighty screw-top that seals in freshness.",
+            "title": "Brushed gold collar",
+            "text": "A weighty screw collar that keeps the formula sealed between uses.",
             "turn_model": true,
             "view_angle": 135,
-            "view_height": 20,
+            "view_height": 25,
             "hotspot": ""
           }
         },
         "f_lining": {
           "type": "feature",
           "settings": {
-            "title": "Porcelain-finish jar",
-            "text": "Glossy, heavy glass that keeps light and air out.",
+            "title": "Frosted amber glass",
+            "text": "Tinted glass shields vitamin C from light, so it stays potent.",
             "turn_model": true,
             "view_angle": 90,
             "view_height": 10,
@@ -773,11 +769,11 @@
         "f_refill": {
           "type": "feature",
           "settings": {
-            "title": "Refill, don't rebuy",
-            "text": "Pop in a refill pod and keep the jar for years.",
+            "title": "Vitamin C, E and ferulic acid",
+            "text": "A 30 ml brightening blend that evens tone and boosts glow.",
             "turn_model": true,
-            "view_angle": -120,
-            "view_height": 15,
+            "view_angle": 0,
+            "view_height": 5,
             "hotspot": ""
           }
         }
@@ -791,8 +787,8 @@
       "settings": {
         "eyebrow": "360° view",
         "heading": "See it from every angle",
-        "text": "<p>Turn it, tilt it, peek inside. Meet our Luxury Face Cream before it reaches your shelf.</p>",
-        "product": "luxury-face-creams",
+        "text": "<p>Turn it, tilt it, peek inside. Meet the REFORM Brightening Vitamin C Serum before it reaches your shelf.</p>",
+        "product": "vitamin-c-brightening-serum",
         "model_url": "",
         "model_usdz_url": "",
         "load_mode": "scroll",
@@ -835,7 +831,7 @@
         "step_tone": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/routine-tone.jpg",
+            "image": "shopify://shop_images/routine-tone.webp",
             "label": "Tone",
             "heading": "Rebalance in seconds",
             "text": "<p>Sweep on toner to reset your skin's pH, refine pores and prep it to drink in everything that follows.</p>",
@@ -847,7 +843,7 @@
         "step_moisturise": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/routine-moisturize.jpg",
+            "image": "shopify://shop_images/routine-moisturize.webp",
             "label": "Moisturize",
             "heading": "Seal in all-day softness",
             "text": "<p>A rich yet weightless cream that locks in hydration and keeps your barrier calm and comfortable.</p>",
@@ -859,7 +855,7 @@
         "step_renew": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/skincare-shelf.jpg",
+            "image": "shopify://shop_images/skincare-shelf_1c8946c7-81b0-4e21-9344-010af3c3384b.webp",
             "label": "Renew",
             "heading": "Wake up to glass skin",
             "text": "<p>Twice a week, finish with an overnight mask so skin repairs, plumps and glows while you sleep.</p>",
@@ -871,7 +867,7 @@
         "step_protect": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/whispo-story-step-protect.jpg",
+            "image": "shopify://shop_images/whispo-story-step-protect.webp",
             "label": "Protect",
             "heading": "Never skip the last step",
             "text": "<p>Broad-spectrum SPF shields today's glow from tomorrow's dark spots — light, invisible and kind to skin.</p>",
@@ -935,7 +931,7 @@
             "answer_3_color": "#d9c9f2",
             "answer_3_products": [
               "luminous-balance-toner",
-              "brightening-serum"
+              "vitamin-c-brightening-serum"
             ],
             "answer_4_label": "sensitive",
             "answer_4_color": "#f5b8c0",
@@ -962,7 +958,7 @@
             "answer_1_label": "dullness",
             "answer_1_color": "#ffe08a",
             "answer_1_products": [
-              "brightening-serum"
+              "vitamin-c-brightening-serum"
             ],
             "answer_2_label": "dryness",
             "answer_2_color": "#bfe0f5",
@@ -973,7 +969,7 @@
             "answer_3_label": "dark spots",
             "answer_3_color": "#f2c6a8",
             "answer_3_products": [
-              "brightening-serum",
+              "vitamin-c-brightening-serum",
               "rewind-concealer"
             ],
             "answer_4_label": "fine lines",
@@ -1003,13 +999,13 @@
             "answer_1_color": "#c9ead9",
             "answer_1_products": [
               "sun-cream-spf-protection",
-              "comfort-matte-bullet-lipstick"
+              "daily-moisturizing-cream"
             ],
             "answer_2_label": "ten minutes",
             "answer_2_color": "#f8e3b5",
             "answer_2_products": [
               "luminous-balance-toner",
-              "brightening-serum"
+              "vitamin-c-brightening-serum"
             ],
             "answer_3_label": "all the time in the world",
             "answer_3_color": "#e6d3f7",
@@ -1055,8 +1051,8 @@
         "show_mood": true,
         "mood_strength": 55,
         "card_radius": 18,
-        "float_image_1": "shopify://shop_images/whispo-routine-float-towel.jpg",
-        "float_image_2": "shopify://shop_images/whispo-routine-float-clay.jpg",
+        "float_image_1": "shopify://shop_images/whispo-routine-float-towel.webp",
+        "float_image_2": "shopify://shop_images/whispo-routine-float-clay.webp",
         "float_first": "left",
         "float_shape": "rounded",
         "float_size": 17,
@@ -1082,14 +1078,13 @@
       "type": "reveal-image",
       "settings": {
         "media_type": "video",
-        "image": "shopify://shop_images/whispo-reveal-collection.jpg",
-        "video": "shopify://files/videos/1103779_1080p_4k_1280x720.mp4",
+        "video": "shopify://files/videos/reveal_video_sec.mp4",
         "video_url": "",
         "heading": "Discover the Collection",
         "subheading": "Crafted with intention. Worn with purpose.",
         "button_label": "Shop Now",
-        "button_url": "",
-        "button_style": "outline_light",
+        "button_url": "shopify://collections/all",
+        "button_style": "solid_dark",
         "text_position": "center",
         "text_vertical": "middle",
         "scroll_distance": 1000,
@@ -1293,12 +1288,12 @@
         "call_label": "Book a call with our team",
         "call_link": "/pages/contact",
         "products": [
-          "brightening-serum",
+          "vitamin-c-brightening-serum",
           "luxury-face-creams",
           "luminous-balance-toner",
           "glass-skin-overnight-mask",
           "sun-cream-spf-protection",
-          "comfort-matte-bullet-lipstick",
+          "daily-moisturizing-cream",
           "rewind-concealer"
         ],
         "collection": "",
@@ -1374,8 +1369,8 @@
         "swap_gallery_images": false,
         "padding_top": 64,
         "padding_bottom": 64,
-        "gallery_image_tall": "shopify://shop_images/whispo-faq-eye-cream.jpg",
-        "gallery_image_front": "shopify://shop_images/whispo-faq-cream-hands.jpg",
+        "gallery_image_tall": "shopify://shop_images/woman-getting-makeup-applied.jpg",
+        "gallery_image_front": "shopify://shop_images/beauty-flatlay.jpg",
         "image_radius": 16,
         "image_scroll_parallax": 32,
         "expand_first_item": true,
@@ -1392,7 +1387,7 @@
             "verified_label": "Verified Buyer",
             "rating": 5,
             "quote": "<p>Absolutely love this product! My hair feels so much softer and healthier after just one week of use.</p>",
-            "product": "the-3p-fulfilled-snowboard",
+            "product": "",
             "product_title": "Detangling Hair Spray",
             "product_link": ""
           }
@@ -1599,7 +1594,6 @@
         "logo_1": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-logo-aurelle.png",
             "name": "Aurelle",
             "link": ""
           }
@@ -1607,7 +1601,6 @@
         "logo_2": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-logo-fernwood.png",
             "name": "Fernwood",
             "link": ""
           }
@@ -1615,7 +1608,6 @@
         "logo_3": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-logo-solene.png",
             "name": "Solene",
             "link": ""
           }
@@ -1623,7 +1615,6 @@
         "logo_4": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-logo-dew-daily.png",
             "name": "Dew Daily",
             "link": ""
           }
@@ -1631,7 +1622,6 @@
         "logo_5": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-logo-norva.png",
             "name": "Norva",
             "link": ""
           }
@@ -1657,7 +1647,7 @@
     "featured_blog_posts_8riExY": {
       "type": "featured-blog-posts",
       "settings": {
-        "blog": "news",
+        "blog": "skincare-journal",
         "heading": "Latest Stories",
         "layout_mode": "carousel",
         "grid_columns": 3,

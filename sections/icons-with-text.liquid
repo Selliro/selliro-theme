@@ -1,7 +1,12 @@
 {%- comment -%}
-  Whispo — icons with text. Up to six columns, each with an icon (uploaded image or a theme icon), a heading,
+  Whispo — icons with text. Up to six columns, each with an icon (an uploaded image or a theme icon), a heading,
   a short text and an optional link. Used for brand promises ("Natural ingredients", "Fragrance free" …).
-  Optional section heading. Columns stack in pairs on mobile. Styles: assets/section-icons-with-text.css.
+  Optional heading and intro text above. Styles:
+    plain      icon, heading and text on the section background
+    dividers   thin lines between the columns on desktop
+    cards      each item on a soft rounded card that lifts on hover
+  Icon backdrop "circle" puts the icon on a tinted disc. Two columns (or one, setting) on phones.
+  Styles: assets/section-icons-with-text.css.
 {%- endcomment -%}
 
 {%- comment -%} 1. CSS {%- endcomment -%}
@@ -15,27 +20,51 @@
 {% endstyle %}
 
 {%- comment -%} 2. Liquid {%- endcomment -%}
+{%- liquid
+  assign style = section.settings.style | default: 'plain'
+  assign icon_style = section.settings.icon_style | default: 'plain'
+  assign columns = section.blocks.size | at_most: 6 | at_least: 1
+-%}
 <div class="icons-with-text color-{{ section.settings.color_scheme }}">
   <div class="page-width">
-    {%- if section.settings.heading != blank -%}
-      <h2 class="icons-with-text__heading">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="icons-with-text__intro icons-with-text__intro--{{ section.settings.alignment }}">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="icons-with-text__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="icons-with-text__lead">{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
     {%- endif -%}
-    <ul class="icons-with-text__list icons-with-text__list--{{ section.settings.alignment }}" role="list" style="--columns: {{ section.blocks.size | at_most: 6 | at_least: 1 }};">
+    <ul
+      class="icons-with-text__list icons-with-text__list--{{ section.settings.alignment }} icons-with-text__list--{{ style }} icons-with-text__list--icon-{{ icon_style }}"
+      role="list"
+      style="--columns: {{ columns }}; --columns-mobile: {{ section.settings.columns_mobile | default: 2 }};"
+    >
       {%- for block in section.blocks -%}
+        {%- liquid
+          assign has_icon = false
+          if block.settings.image != blank or block.settings.icon != 'none'
+            assign has_icon = true
+          endif
+        -%}
         <li class="icons-with-text__item" data-animate data-animate-order="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
           {%- capture inner -%}
-            <span class="icons-with-text__icon">
-              {%- if block.settings.image != blank -%}
-                {{ block.settings.image | image_url: width: 240 | image_tag: widths: '80, 120, 160, 240', sizes: '80px', loading: 'lazy', alt: '' }}
-              {%- elsif block.settings.icon != 'none' -%}
-                {%- render 'icon', name: block.settings.icon -%}
-              {%- endif -%}
-            </span>
+            {%- if has_icon -%}
+              <span class="icons-with-text__icon{% if block.settings.image != blank %} icons-with-text__icon--image{% endif %}" aria-hidden="true">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 240 | image_tag: widths: '80, 120, 160, 240', sizes: '96px', loading: 'lazy', alt: '' }}
+                {%- else -%}
+                  {%- render 'icon', name: block.settings.icon -%}
+                {%- endif -%}
+              </span>
+            {%- endif -%}
             {%- if block.settings.heading != blank -%}
-              <span class="icons-with-text__title">{{ block.settings.heading | escape }}</span>
+              <h3 class="icons-with-text__title">{{ block.settings.heading | escape }}</h3>
             {%- endif -%}
             {%- if block.settings.text != blank -%}
-              <span class="icons-with-text__text">{{ block.settings.text }}</span>
+              <p class="icons-with-text__text">{{ block.settings.text }}</p>
             {%- endif -%}
           {%- endcapture -%}
           {%- if block.settings.link != blank -%}
@@ -56,6 +85,28 @@
   "max_blocks": 6,
   "settings": [
     { "type": "text", "id": "heading", "label": "t:sections.icons_with_text.heading" },
+    { "type": "inline_richtext", "id": "text", "label": "t:sections.icons_with_text.text" },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.icons_with_text.style",
+      "options": [
+        { "value": "plain", "label": "t:sections.icons_with_text.style_plain" },
+        { "value": "dividers", "label": "t:sections.icons_with_text.style_dividers" },
+        { "value": "cards", "label": "t:sections.icons_with_text.style_cards" }
+      ],
+      "default": "plain"
+    },
+    {
+      "type": "select",
+      "id": "icon_style",
+      "label": "t:sections.icons_with_text.icon_style",
+      "options": [
+        { "value": "plain", "label": "t:sections.icons_with_text.icon_plain" },
+        { "value": "circle", "label": "t:sections.icons_with_text.icon_circle" }
+      ],
+      "default": "plain"
+    },
     {
       "type": "select",
       "id": "alignment",
@@ -67,6 +118,16 @@
       "default": "center"
     },
     { "type": "range", "id": "icon_size", "label": "t:sections.icons_with_text.icon_size", "min": 32, "max": 120, "step": 4, "unit": "px", "default": 72 },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:sections.main_collection.columns_mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.main_collection.color_scheme", "default": "scheme-1" },
     { "type": "range", "id": "padding_top", "label": "t:sections.main_collection.padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 },
     { "type": "range", "id": "padding_bottom", "label": "t:sections.main_collection.padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 }
@@ -83,6 +144,10 @@
           "label": "t:sections.icons_with_text.blocks.item.icon",
           "options": [
             { "value": "none", "label": "t:sections.main_product.icons.none" },
+            { "value": "natural", "label": "t:sections.icons_with_text.icons.natural" },
+            { "value": "fragrance-free", "label": "t:sections.icons_with_text.icons.fragrance_free" },
+            { "value": "allergy-tested", "label": "t:sections.icons_with_text.icons.allergy_tested" },
+            { "value": "paraben-free", "label": "t:sections.icons_with_text.icons.paraben_free" },
             { "value": "leaf", "label": "t:sections.main_product.icons.leaf" },
             { "value": "heart", "label": "t:sections.main_product.icons.heart" },
             { "value": "shield", "label": "t:sections.main_product.icons.shield" },
@@ -96,7 +161,7 @@
             { "value": "lock", "label": "t:sections.main_product.icons.lock" },
             { "value": "chat", "label": "t:sections.main_product.icons.chat" }
           ],
-          "default": "leaf"
+          "default": "natural"
         },
         { "type": "text", "id": "heading", "label": "t:sections.icons_with_text.blocks.item.heading", "default": "Natural ingredients" },
         { "type": "inline_richtext", "id": "text", "label": "t:sections.icons_with_text.blocks.item.text", "default": "Share a short detail about this promise." },
@@ -108,10 +173,10 @@
     {
       "name": "t:sections.icons_with_text.name",
       "blocks": [
-        { "type": "item", "settings": { "icon": "leaf", "heading": "Natural ingredients" } },
-        { "type": "item", "settings": { "icon": "heart", "heading": "Fragrance free" } },
-        { "type": "item", "settings": { "icon": "shield", "heading": "Allergy tested" } },
-        { "type": "item", "settings": { "icon": "flask", "heading": "Paraben free" } }
+        { "type": "item", "settings": { "icon": "natural", "heading": "Natural ingredients", "text": "Botanicals from small organic farms, chosen for how well they work on skin." } },
+        { "type": "item", "settings": { "icon": "fragrance-free", "heading": "Fragrance free", "text": "No synthetic perfumes, just the gentle, natural scent of the plants." } },
+        { "type": "item", "settings": { "icon": "allergy-tested", "heading": "Allergy tested", "text": "Every formula is patch tested on sensitive skin before it reaches you." } },
+        { "type": "item", "settings": { "icon": "paraben-free", "heading": "Paraben free", "text": "Clean preservation systems keep every formula fresh and safe." } }
       ]
     }
   ]

@@ -54,8 +54,9 @@
               playsinline: true,
               preload: 'none',
               controls: false
-            | replace: '<img ', '<img alt="" '
+            | replace: '<img ', '<img alt="" loading="lazy" '
             | replace: '<video ', '<video data-autoplay-visible '
+            | replace: ' poster=', ' data-poster='
           }}
 
         {%- elsif section.settings.video_url != blank -%}
@@ -91,13 +92,22 @@
       {%- else -%}
 
         {%- if section.settings.image != blank -%}
-          {%- assign image_alt = section.settings.image.alt | default: section.settings.heading | default: '' -%}
+          {%- liquid
+            assign image_alt = section.settings.image.alt | default: section.settings.heading | default: ''
+            assign image_loading = 'lazy'
+            assign image_priority = 'auto'
+            if section.index == 1
+              assign image_loading = 'eager'
+              assign image_priority = 'high'
+            endif
+          -%}
           {{
             section.settings.image
             | image_url: width: 3200
             | image_tag:
               class: 'reveal-image__media',
-              loading: 'eager',
+              loading: image_loading,
+              fetchpriority: image_priority,
               widths: '640, 960, 1280, 1600, 1920, 2560, 3200',
               sizes: '100vw',
               alt: image_alt }}
@@ -119,10 +129,10 @@
           {%- if section.settings.subheading != blank -%}
             <p class="reveal-image__subheading">{{ section.settings.subheading | escape }}</p>
           {%- endif -%}
-          {%- if section.settings.button_label != blank -%}
+          {%- if section.settings.button_label != blank and section.settings.button_url != blank -%}
             <a
               class="reveal-image__btn reveal-image__btn--{{ btn_style }}"
-              href="{{ section.settings.button_url | default: '#' }}"
+              href="{{ section.settings.button_url }}"
             >
               {{- section.settings.button_label | escape -}}
             </a>

@@ -1,6 +1,8 @@
 {%- comment -%}
-  Whispo — cart page. Lines on the left, the summary (note, discounts, total, check out, accelerated
-  checkout buttons) in a sticky panel on the right. Works without JavaScript (the form posts quantities to
+  Whispo — cart page. Heading with the item count, free shipping progress (Theme settings → Cart), then the lines
+  on the left (with Product / Quantity / Total column headings on desktop) and the summary (note, discounts,
+  subtotal, shipping, total, check out, accelerated checkout buttons, secure checkout) in a sticky panel on the
+  right. Works without JavaScript (the form posts quantities to
   /cart and "Check out" goes to checkout); with it, changes apply in place (assets/cart-items.js).
   Files: assets/cart.css, snippets/cart-line.liquid, snippets/cart-summary.liquid.
 {%- endcomment -%}
@@ -23,15 +25,29 @@
   <div class="page-width">
     <cart-items class="cart-items cart-items--page" data-section-id="{{ section.id }}">
       <div class="main-cart__heading">
-        <h1 class="h2">{{ 'cart.title' | t }}</h1>
+        <h1 class="main-cart__title h2">
+          {{- 'cart.title' | t -}}
+          {%- if cart.item_count > 0 -%}
+            <span class="main-cart__count">{{ 'cart.item_count' | t: count: cart.item_count }}</span>
+          {%- endif -%}
+        </h1>
         {%- if cart.item_count > 0 -%}
-          <a href="{{ routes.all_products_collection_url }}" class="link main-cart__continue">{{ 'cart.continue_shopping' | t }}</a>
+          <a href="{{ routes.all_products_collection_url }}" class="main-cart__continue">
+            {%- render 'icon', name: 'arrow-right' -%}
+            {{- 'cart.continue_shopping' | t -}}
+          </a>
         {%- endif -%}
       </div>
 
       {%- if cart.item_count > 0 -%}
+        {%- render 'cart-free-shipping' -%}
         <div class="cart-items__layout">
           <form action="{{ routes.cart_url }}" method="post" id="{{ form_id }}" class="cart-items__form" novalidate>
+            <div class="cart-items__head" aria-hidden="true">
+              <span>{{ 'cart.product' | t }}</span>
+              <span>{{ 'cart.quantity' | t }}</span>
+              <span>{{ 'cart.total' | t }}</span>
+            </div>
             <ul class="cart-items__list" role="list" aria-label="{{ 'cart.items' | t }}">
               {%- for item in cart.items -%}
                 {%- render 'cart-line', item: item, id: section.id -%}
@@ -48,8 +64,12 @@
       {%- else -%}
         <div class="cart-empty">
           <span class="cart-empty__icon">{% render 'icon', name: 'cart' %}</span>
-          <p class="cart-empty__title h4">{{ 'cart.empty' | t }}</p>
-          <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'cart.continue_shopping' | t }}</a>
+          <p class="cart-empty__title h3">{{ 'cart.empty' | t }}</p>
+          <p class="cart-empty__text">{{ 'cart.empty_text' | t }}</p>
+          <div class="cart-empty__actions">
+            <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'cart.continue_shopping' | t }}</a>
+            <a href="{{ routes.collections_url }}" class="button button--secondary">{{ 'content.search_results_resource_collections' | t }}</a>
+          </div>
           {%- if shop.customer_accounts_enabled and customer == nil -%}
             <p class="cart-empty__login">{{ 'cart.login_html' | t: link: routes.account_login_url }}</p>
           {%- endif -%}

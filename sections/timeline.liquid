@@ -7,7 +7,7 @@
 {%- endcomment -%}
 {{ 'section-timeline.css' | asset_url | stylesheet_tag }}
 {{ 'section-reveal.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'section-reveal.js' | asset_url }}" defer></script>
+<script src="{{ 'section-reveal.js' | asset_url }}" type="module"></script>
 <script src="{{ 'timeline.js' | asset_url }}" defer></script>
 
 {%- liquid
@@ -122,8 +122,7 @@
                   | image_tag:
                     loading: 'lazy',
                     widths: '400, 700, 1000, 1400',
-                    sizes: '(min-width: 990px) 45vw, 90vw',
-                    alt: block.settings.image.alt
+                    sizes: '(min-width: 990px) 45vw, 90vw'
                 }}
               {%- else -%}
                 {%- assign ph = forloop.index0 | modulo: 2 | plus: 1 -%}

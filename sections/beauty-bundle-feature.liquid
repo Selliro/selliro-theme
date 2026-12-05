@@ -5,7 +5,7 @@
 
 {{ 'section-beauty-bundle-feature.css' | asset_url | stylesheet_tag }}
 {{ 'section-reveal.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'section-reveal.js' | asset_url }}" defer></script>
+<script src="{{ 'section-reveal.js' | asset_url }}" type="module"></script>
 
 <shop-the-look
   data-reveal
@@ -18,7 +18,7 @@
       {%- if section.settings.image != blank -%}
         {{ section.settings.image | image_url: width: 1600 | image_tag:
           loading: 'lazy',
-          widths: '600, 900, 1200, 1600',
+          widths: '600, 900, 1200, 1600', sizes: '(min-width: 1200px) 64vw, 100vw',
           class: 'shop-the-look__image'
         }}
       {%- else -%}
@@ -89,13 +89,13 @@
                 {%- if block_product != blank and block_product.featured_image != blank -%}
                   {{ block_product.featured_image | image_url: width: 240 | image_tag:
                     loading: 'lazy',
-                    widths: '120, 180, 240',
+                    widths: '120, 180, 240', sizes: '80px',
                     class: 'shop-the-look__item-image'
                   }}
                 {%- elsif block.settings.image != blank -%}
                   {{ block.settings.image | image_url: width: 240 | image_tag:
                     loading: 'lazy',
-                    widths: '120, 180, 240',
+                    widths: '120, 180, 240', sizes: '80px',
                     class: 'shop-the-look__item-image'
                   }}
                 {%- else -%}

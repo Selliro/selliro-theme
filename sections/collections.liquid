@@ -1,54 +1,330 @@
 {%- comment -%}
-  Whispo — list of collections (/collections). Every collection as a card with image, title and product count,
-  in the order the shop sorts them. Styles: assets/template-content.css ("Collection cards").
+  Whispo — collections page (/collections, list-collections template): "Shop all collections".
+
+  Header panel: eyebrow, heading with an optional highlighted word, description, collection count and a
+  "Find a collection" box that filters the cards as you type. Toolbar: what is showing and a Sort menu (Featured,
+  Name A–Z / Z–A, Most products). Cards (snippets/collection-list-card.liquid): warm rounded cards with a photo,
+  product count, title, short description and "Shop now". Editorial layout makes one collection a large card:
+  the one picked in the settings, else the first with a photo. All collections (paginated) or a hand-picked list;
+  empty collections can be hidden.
+
+  Files: assets/section-collection-list.css, assets/collection-list.js (<collection-list-page>: find + sort),
+  snippets/collection-list-card.liquid, snippets/pagination.liquid; shared: section-reveal.*, text-highlight.*.
 {%- endcomment -%}
 
 {%- comment -%} 1. CSS {%- endcomment -%}
-{{ 'template-content.css' | asset_url | stylesheet_tag }}
+{{ 'section-collection-list.css' | asset_url | stylesheet_tag }}
+{{ 'section-reveal.css' | asset_url | stylesheet_tag }}
+{{ 'text-highlight.css' | asset_url | stylesheet_tag }}
 {% style %}
-  #shopify-section-{{ section.id }} {
+  #shopify-section-{{ section.id }} .coll-list {
     --section-padding-top: {{ section.settings.padding_top }}px;
     --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --coll-columns: {{ section.settings.columns }};
+    --coll-columns-mobile: {{ section.settings.columns_mobile }};
+    --coll-ratio: {{ section.settings.image_ratio }};
+    --coll-card-bg: {{ section.settings.card_bg }};
+    --coll-card-text: {{ section.settings.card_text }};
+    --text-hl-color: {{ section.settings.highlight_color }};
   }
 {% endstyle %}
 
 {%- comment -%} 2. Liquid {%- endcomment -%}
-<div class="collections-page color-{{ section.settings.color_scheme }}">
-  <div class="page-width">
-    <h1 class="collections-page__title h1">{{ 'collections.title' | t }}</h1>
-    {%- paginate collections by 24 -%}
-      <ul class="collection-cards" role="list" style="--columns: {{ section.settings.columns }};">
-        {%- for collection in collections -%}
-          <li>
-            {%- render 'collection-card', collection: collection, ratio: section.settings.image_ratio -%}
-          </li>
-        {%- endfor -%}
-      </ul>
-      {%- render 'pagination', paginate: paginate -%}
-    {%- endpaginate -%}
-  </div>
-</div>
+<script src="{{ 'collection-list.js' | asset_url }}" type="module"></script>
+<script src="{{ 'section-reveal.js' | asset_url }}" type="module"></script>
+<script src="{{ 'text-highlight.js' | asset_url }}" type="module"></script>
+
+{%- liquid
+  assign use_manual = false
+  if section.settings.source == 'manual' and section.settings.collection_list.count > 0
+    assign use_manual = true
+  endif
+
+  assign heading = section.settings.title | escape
+  assign hl_word = section.settings.highlight_word | strip | escape
+  assign hl_style = section.settings.highlight_style | default: 'none'
+  if hl_word != blank and hl_style != 'none' and heading contains hl_word
+    capture hl_markup
+      render 'text-highlight', word: hl_word, style: hl_style
+    endcapture
+    assign heading = heading | replace_first: hl_word, hl_markup
+  endif
+-%}
+
+<collection-list-page
+  class="coll-list color-{{ section.settings.color_scheme }}"
+  data-reveal
+  data-showing-one="{{ 'collections.showing_one_js' | t | escape }}"
+  data-showing-other="{{ 'collections.showing_other_js' | t | escape }}"
+>
+  {%- paginate collections by section.settings.per_page -%}
+    {%- liquid
+      if use_manual
+        assign list = section.settings.collection_list
+      else
+        assign list = collections
+      endif
+
+      comment
+        Shown collections (empty ones can be hidden), and the one featured in the Editorial layout
+      endcomment
+      assign shown = 0
+      assign featured_handle = ''
+      for c in list
+        if section.settings.hide_empty and c.products_count == 0
+          continue
+        endif
+        assign shown = shown | plus: 1
+      endfor
+
+      assign editorial = false
+      if section.settings.layout == 'editorial' and shown >= 3 and paginate.current_page == 1
+        assign editorial = true
+        if section.settings.featured_collection != blank
+          assign featured_handle = section.settings.featured_collection.handle
+        else
+          for c in list
+            if section.settings.hide_empty and c.products_count == 0
+              continue
+            endif
+            assign has_photo = false
+            if c.image
+              assign has_photo = true
+            else
+              for item in c.products limit: 12
+                if item.featured_media
+                  assign has_photo = true
+                  break
+                endif
+              endfor
+            endif
+            if has_photo
+              assign featured_handle = c.handle
+              break
+            endif
+          endfor
+        endif
+      endif
+
+      assign total = shown
+      if use_manual == false and paginate.pages > 1
+        assign total = paginate.items
+      endif
+    -%}
+
+    <div class="page-width">
+      <header class="coll-list__hero">
+        <div class="coll-list__hero-text">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="coll-list__eyebrow" data-reveal-fade>{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h1 class="coll-list__title" data-reveal-title>{{ heading }}</h1>
+          {%- if section.settings.description != blank -%}
+            <div class="coll-list__description rte" data-reveal-fade>{{ section.settings.description }}</div>
+          {%- endif -%}
+          <p class="coll-list__count" data-reveal-fade>{{ 'collections.collections_count' | t: count: total }}</p>
+        </div>
+
+        {%- if section.settings.show_find and shown > 1 -%}
+          <div class="coll-list__find" role="search" data-reveal-fade>
+            <label class="visually-hidden" for="CollectionFind-{{ section.id }}">{{ 'collections.find_label' | t }}</label>
+            {%- render 'icon', name: 'search', class: 'coll-list__find-icon' -%}
+            <input
+              id="CollectionFind-{{ section.id }}"
+              class="coll-list__find-input"
+              type="search"
+              placeholder="{{ 'collections.find_placeholder' | t }}"
+              autocomplete="off"
+              data-coll-find
+            >
+          </div>
+        {%- endif -%}
+      </header>
+
+      {%- if shown == 0 -%}
+        <div class="coll-list__body">
+          <div class="coll-list__empty">
+            <h2 class="coll-list__empty-title h4">{{ 'collections.list_empty_title' | t }}</h2>
+            <p>{{ 'collections.list_empty_text' | t }}</p>
+          </div>
+        </div>
+      {%- else -%}
+        <div class="coll-list__body">
+          <div class="coll-list__toolbar">
+            <p class="coll-list__status" role="status" data-coll-status>{{ 'collections.showing_html' | t: count: shown }}</p>
+            {%- if section.settings.show_sort and shown > 1 -%}
+              <div class="coll-list__sort">
+                <label for="CollectionSort-{{ section.id }}">{{ 'facets.sort_by' | t }}</label>
+                <select id="CollectionSort-{{ section.id }}" class="select__select coll-list__sort-select" data-coll-sort>
+                  <option value="featured">{{ 'collections.sort_featured' | t }}</option>
+                  <option value="az">{{ 'collections.sort_az' | t }}</option>
+                  <option value="za">{{ 'collections.sort_za' | t }}</option>
+                  <option value="products">{{ 'collections.sort_products' | t }}</option>
+                </select>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <ul class="coll-list__grid{% if editorial %} coll-list__grid--editorial{% endif %}" role="list" data-coll-grid>
+            {%- assign n = 0 -%}
+            {%- comment -%} The featured collection goes first {%- endcomment -%}
+            {%- if featured_handle != blank -%}
+              {%- for c in list -%}
+                {%- if c.handle == featured_handle -%}
+                  {%- render 'collection-list-card', collection: c, settings: section.settings, featured: true, index: n -%}
+                  {%- assign n = n | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if n == 0 and section.settings.featured_collection != blank -%}
+                {%- render 'collection-list-card', collection: section.settings.featured_collection, settings: section.settings, featured: true, index: n -%}
+                {%- assign n = n | plus: 1 -%}
+              {%- endif -%}
+            {%- endif -%}
+            {%- for c in list -%}
+              {%- if section.settings.hide_empty and c.products_count == 0 -%}{%- continue -%}{%- endif -%}
+              {%- if c.handle == featured_handle -%}{%- continue -%}{%- endif -%}
+              {%- render 'collection-list-card', collection: c, settings: section.settings, featured: false, index: n -%}
+              {%- assign n = n | plus: 1 -%}
+            {%- endfor -%}
+          </ul>
+
+          <div class="coll-list__nomatch" data-coll-nomatch hidden>
+            <p>{{ 'collections.no_match' | t }}</p>
+            <button type="button" class="button button--secondary button--small" data-coll-clear>
+              {{- 'collections.clear_search' | t -}}
+            </button>
+          </div>
+
+          {%- if use_manual == false -%}
+            {%- render 'pagination', paginate: paginate -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endpaginate -%}
+</collection-list-page>
 
 {%- comment -%} 3. Schema {%- endcomment -%}
 {% schema %}
 {
   "name": "t:sections.main_list_collections.name",
   "settings": [
-    { "type": "range", "id": "columns", "label": "t:sections.main_collection.columns", "min": 2, "max": 5, "step": 1, "default": 3 },
+    {
+      "type": "header",
+      "content": "t:sections.main_list_collections.header"
+    },
+    { "type": "text", "id": "eyebrow", "label": "t:bundle_builder.eyebrow", "default": "Shop by category" },
+    { "type": "text", "id": "title", "label": "t:bundle_builder.heading", "default": "Shop all collections" },
+    {
+      "type": "text",
+      "id": "highlight_word",
+      "label": "t:bundle_builder.highlight_word",
+      "info": "t:bundle_builder.highlight_word_info",
+      "default": "collections"
+    },
+    {
+      "type": "select",
+      "id": "highlight_style",
+      "label": "t:bundle_builder.highlight_style",
+      "options": [
+        { "value": "squiggle", "label": "t:bundle_builder.hl_squiggle" },
+        { "value": "wave", "label": "t:bundle_builder.hl_wave" },
+        { "value": "marker", "label": "t:bundle_builder.hl_marker" },
+        { "value": "circle", "label": "t:bundle_builder.hl_circle" },
+        { "value": "none", "label": "t:bundle_builder.hl_none" }
+      ],
+      "default": "marker"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "t:bundle_builder.highlight_color",
+      "default": "#f8d12f",
+      "visible_if": "{{ section.settings.highlight_style != 'none' }}"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.main_list_collections.description",
+      "default": "<p>Skincare, sun care and make-up, grouped so you can find your next favorite fast.</p>"
+    },
+    { "type": "checkbox", "id": "show_find", "label": "t:sections.main_list_collections.show_find", "default": true },
+    {
+      "type": "header",
+      "content": "t:sections.main_list_collections.collections"
+    },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "t:sections.main_list_collections.source",
+      "options": [
+        { "value": "all", "label": "t:sections.main_list_collections.source_all" },
+        { "value": "manual", "label": "t:sections.main_list_collections.source_manual" }
+      ],
+      "default": "all"
+    },
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "t:sections.main_list_collections.collection_list",
+      "info": "t:sections.main_list_collections.collection_list_info"
+    },
+    { "type": "checkbox", "id": "hide_empty", "label": "t:sections.main_list_collections.hide_empty", "default": true },
+    { "type": "range", "id": "per_page", "label": "t:sections.main_list_collections.per_page", "min": 6, "max": 48, "step": 3, "default": 24 },
+    { "type": "checkbox", "id": "show_sort", "label": "t:sections.main_list_collections.show_sort", "default": true },
+    {
+      "type": "header",
+      "content": "t:sections.main_list_collections.cards"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.main_list_collections.layout",
+      "options": [
+        { "value": "editorial", "label": "t:sections.main_list_collections.layout_editorial" },
+        { "value": "grid", "label": "t:sections.main_list_collections.layout_grid" }
+      ],
+      "default": "editorial"
+    },
+    {
+      "type": "collection",
+      "id": "featured_collection",
+      "label": "t:sections.main_list_collections.featured_collection",
+      "info": "t:sections.main_list_collections.featured_collection_info"
+    },
+    { "type": "range", "id": "columns", "label": "t:sections.main_collection.columns", "min": 2, "max": 4, "step": 1, "default": 3 },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:sections.main_collection.columns_mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
     {
       "type": "select",
       "id": "image_ratio",
       "label": "t:sections.main_collection.image_ratio",
       "options": [
+        { "value": "4 / 3", "label": "t:sections.main_list_collections.ratio_landscape" },
         { "value": "1", "label": "t:sections.main_collection.ratio_square" },
-        { "value": "0.8", "label": "t:sections.main_collection.ratio_portrait" },
-        { "value": "1.333", "label": "t:sections.main_list_collections.ratio_landscape" }
+        { "value": "4 / 5", "label": "t:sections.main_collection.ratio_portrait" }
       ],
-      "default": "0.8"
+      "default": "4 / 3"
+    },
+    { "type": "checkbox", "id": "show_count", "label": "t:sections.main_list_collections.show_count", "default": true },
+    { "type": "checkbox", "id": "show_description", "label": "t:sections.main_list_collections.show_description", "default": true },
+    { "type": "color", "id": "card_bg", "label": "t:sections.main_list_collections.card_bg", "default": "#f0ece6" },
+    { "type": "color", "id": "card_text", "label": "t:sections.main_list_collections.card_text", "default": "#111111" },
+    {
+      "type": "header",
+      "content": "t:sections.main_collection.section"
     },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.main_collection.color_scheme", "default": "scheme-1" },
-    { "type": "range", "id": "padding_top", "label": "t:sections.main_collection.padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 },
-    { "type": "range", "id": "padding_bottom", "label": "t:sections.main_collection.padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88 }
+    { "type": "range", "id": "padding_top", "label": "t:sections.main_collection.padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.main_collection.padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 72 }
   ]
 }
 {% endschema %}

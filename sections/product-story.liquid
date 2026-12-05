@@ -6,9 +6,9 @@
 {%- endcomment -%}
 {{ 'section-product-story.css' | asset_url | stylesheet_tag }}
 {{ 'section-reveal.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'section-reveal.js' | asset_url }}" defer></script>
+<script src="{{ 'section-reveal.js' | asset_url }}" type="module"></script>
 <script src="{{ 'product-story.js' | asset_url }}" defer></script>
-<script src="{{ 'pdp-extras.js' | asset_url }}" defer></script>
+<script src="{{ 'pdp-extras.js' | asset_url }}" type="module"></script>
 
 {%- liquid
   assign step_count = section.blocks.size
@@ -50,7 +50,7 @@
           {%- for block in section.blocks -%}
             <div class="pstory__slide{% if forloop.first %} is-active is-past{% endif %}" data-pstory-slide="{{ forloop.index0 }}">
               {%- if block.settings.image != blank -%}
-                {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 45vw, 100vw', alt: block.settings.image.alt, class: 'pstory__img' }}
+                {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 45vw, 100vw', class: 'pstory__img' }}
               {%- else -%}
                 {{ 'lifestyle-2' | placeholder_svg_tag: 'pstory__img' }}
               {%- endif -%}
@@ -102,7 +102,7 @@
                 <div class="pstory__product">
                   <a class="pstory__product-media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
                     {%- if item.featured_image -%}
-                      {{ item.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', width: 72, height: 72, alt: '' }}
+                      {{ item.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', width: 72, height: 72, widths: '80, 160, 240', sizes: '72px', alt: '' }}
                     {%- endif -%}
                   </a>
                   <div class="pstory__product-info">

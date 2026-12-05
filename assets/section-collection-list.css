@@ -1,0 +1,548 @@
+/* ==============================================================================
+   Whispo — collections page (list-collections template)
+   ------------------------------------------------------------------------------
+   Markup: sections/collections.liquid, snippets/collection-list-card.liquid.
+   Behaviour: assets/collection-list.js (<collection-list-page>: find + sort).
+   Shared: section-reveal.css/js (scroll-in), text-highlight.css/js (highlighted heading word).
+   Setting values (section {% style %}): --section-padding-top / -bottom, --coll-columns, --coll-columns-mobile,
+   --coll-ratio (card photo shape), --coll-card-bg / --coll-card-text, --text-hl-color.
+
+   Contents
+     1. Wrapper
+     2. Header panel (eyebrow, title, description, count)
+     3. Find a collection
+     4. Toolbar (status, sort)
+     5. Grid
+     6. Card (photo or monogram, text)
+     7. Editorial: large card
+     8. No match / empty
+   ============================================================================== */
+
+/* ==============================================================================
+   1. Wrapper
+   ============================================================================== */
+.coll-list {
+  --coll-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --coll-muted: rgb(var(--color-text-rgb) / 0.65);
+  --coll-line: rgb(var(--color-text-rgb) / 0.1);
+  --coll-radius: var(--radius-card);
+  --sr-radius: var(--coll-radius);
+
+  display: block;
+  padding-block: var(--section-padding-top, 24px) var(--section-padding-bottom, 72px);
+}
+
+/* ==============================================================================
+   2. Header panel
+   A soft panel with a warm glow in the corner; the find box sits beside the text on desktop.
+   ============================================================================== */
+.coll-list__hero {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border: 1px solid var(--coll-line);
+  border-radius: calc(var(--coll-radius) + 8px);
+  background:
+    radial-gradient(70% 120% at 0% 0%, color-mix(in srgb, var(--color-accent) 20%, transparent), transparent 65%),
+    radial-gradient(50% 90% at 100% 100%, color-mix(in srgb, var(--color-accent) 9%, transparent), transparent 70%),
+    rgb(var(--color-text-rgb) / 0.035);
+}
+
+@media screen and (min-width: 990px) {
+  .coll-list__hero {
+    grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 1fr);
+    align-items: end;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+}
+
+.coll-list__hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.coll-list__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--coll-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.coll-list__eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+
+.coll-list__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.coll-list__description {
+  max-width: 52ch;
+  color: var(--coll-muted);
+  line-height: 1.6;
+}
+
+.coll-list__description > :first-child {
+  margin-top: 0;
+}
+
+.coll-list__description > :last-child {
+  margin-bottom: 0;
+}
+
+.coll-list__count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin: 0.25rem 0 0;
+  padding: 0 0.75rem;
+  border: 1px solid var(--coll-line);
+  border-radius: 999px;
+  background: rgb(var(--color-background-rgb) / 0.75);
+  font-size: var(--text-xs);
+  font-weight: var(--font-body-weight-bold);
+}
+
+/* ==============================================================================
+   3. Find a collection
+   ============================================================================== */
+.coll-list__find {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.375rem 1.125rem 0.375rem 3rem;
+  border: 1px solid var(--coll-line);
+  border-radius: 999px;
+  background: var(--color-background);
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.25);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.coll-list__find:focus-within {
+  border-color: rgb(var(--color-text-rgb) / 0.35);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--color-accent) 30%, transparent),
+    0 10px 30px -18px rgb(0 0 0 / 0.25);
+}
+
+.coll-list__find-icon {
+  position: absolute;
+  left: 1.125rem;
+  width: 20px;
+  height: 20px;
+  color: var(--coll-muted);
+  pointer-events: none;
+}
+
+.coll-list__find-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-md);
+  outline: none;
+  box-shadow: none;
+}
+
+/* ==============================================================================
+   4. Toolbar
+   ============================================================================== */
+.coll-list__body {
+  margin-top: 1.75rem;
+}
+
+.coll-list__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--coll-line);
+}
+
+.coll-list__status {
+  margin: 0;
+  color: var(--coll-muted);
+  font-size: var(--text-sm);
+}
+
+.coll-list__status b {
+  color: var(--color-text);
+  font-weight: var(--font-body-weight-bold);
+}
+
+.coll-list__sort {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--text-sm);
+}
+
+.coll-list__sort label {
+  white-space: nowrap;
+}
+
+.coll-list__sort-select {
+  width: auto;
+  min-height: 40px;
+  padding-block: 0.4rem;
+  font-size: var(--text-sm);
+}
+
+@media screen and (max-width: 749px) {
+  .coll-list__sort label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* ==============================================================================
+   5. Grid
+   ============================================================================== */
+.coll-list__grid[role='list'] {
+  display: grid;
+  grid-template-columns: repeat(var(--coll-columns-mobile, 2), minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media screen and (min-width: 750px) {
+  .coll-list__grid[role='list'] {
+    grid-template-columns: repeat(min(var(--coll-columns, 3), 2), minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .coll-list__grid[role='list'] {
+    grid-template-columns: repeat(var(--coll-columns, 3), minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 1.5rem;
+  }
+}
+
+.coll-list__grid[hidden] {
+  display: none;
+}
+
+.coll-list__item {
+  display: flex;
+  min-width: 0;
+}
+
+.coll-list__item[hidden] {
+  display: none;
+}
+
+/* ==============================================================================
+   6. Card
+   Warm rounded card (the home page "Shop by category" look): photo on top, text below. The card lifts, the
+   photo zooms and the arrow fills in on hover.
+   ============================================================================== */
+.coll-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--coll-radius);
+  background: var(--coll-card-bg, #f0ece6);
+  color: var(--coll-card-text, #111);
+  text-decoration: none;
+  transition: translate 0.5s var(--coll-ease), box-shadow 0.5s var(--coll-ease);
+}
+
+.coll-card:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.coll-card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--coll-ratio, 4 / 3);
+}
+
+.coll-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.9s var(--coll-ease);
+}
+
+/* No photo anywhere: the title's first letter on a soft gradient */
+.coll-card__media--monogram {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(65% 75% at 25% 20%, color-mix(in srgb, var(--color-accent) 45%, transparent), transparent 70%),
+    radial-gradient(60% 65% at 85% 90%, rgb(255 255 255 / 0.7), transparent 70%),
+    color-mix(in srgb, var(--coll-card-bg, #f0ece6) 94%, var(--coll-card-text, #111));
+}
+
+.coll-card__monogram {
+  display: grid;
+  place-items: center;
+  width: clamp(4.5rem, 9vw, 6.5rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--coll-card-text, #111) 18%, transparent);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.65);
+  box-shadow: 0 14px 30px -18px rgb(40 30 20 / 0.35);
+  color: var(--coll-card-text, #111);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: var(--font-heading-weight);
+  line-height: 1;
+  backdrop-filter: blur(6px);
+  transition: scale 0.9s var(--coll-ease);
+}
+
+.coll-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  padding: 1rem 1.125rem 1.125rem;
+}
+
+.coll-card__eyebrow {
+  font-size: 0.6875rem;
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.coll-card__title {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.coll-card__desc {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  opacity: 0.78;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.coll-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: var(--text-sm);
+  font-weight: var(--font-body-weight-bold);
+}
+
+.coll-card__arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: background-color 0.3s ease, color 0.3s ease, translate 0.4s var(--coll-ease);
+}
+
+.coll-card__arrow .icon {
+  width: 16px;
+  height: 16px;
+}
+
+@media (hover: hover) {
+  .coll-card:hover {
+    translate: 0 -4px;
+    box-shadow: 0 22px 40px -26px rgb(40 30 20 / 0.45);
+  }
+
+  .coll-card:hover :is(.coll-card__image, .coll-card__monogram) {
+    scale: 1.06;
+  }
+
+  .coll-card:hover .coll-card__arrow {
+    background: var(--coll-card-text, #111);
+    color: var(--coll-card-bg, #f0ece6);
+    translate: 3px 0;
+  }
+}
+
+/* Phones with two columns: tighter text, no description */
+@media screen and (max-width: 749px) {
+  .coll-card__body {
+    padding: 0.75rem 0.75rem 0.875rem;
+  }
+
+  .coll-card__title {
+    font-size: 1.02rem;
+  }
+
+  .coll-card__desc {
+    display: none;
+  }
+
+  .coll-card__cta {
+    font-size: 0.78rem;
+  }
+
+  .coll-card__arrow {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* ==============================================================================
+   7. Editorial: large card
+   Desktop: two columns by two rows, the photo fills the card and the text sits on a frosted panel.
+   Tablet: a full row, photo beside the text. Phone: a full row, photo on top.
+   Off while a search or sort is active ([data-plain], set by the script).
+   ============================================================================== */
+.coll-list__grid--editorial:not([data-plain]) .coll-list__item--featured {
+  grid-column: 1 / -1;
+}
+
+.coll-list__grid--editorial:not([data-plain]) .coll-list__item--featured .coll-card__title {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.coll-list__grid--editorial:not([data-plain]) .coll-list__item--featured .coll-card__desc {
+  display: -webkit-box;
+  max-width: 44ch;
+  font-size: var(--text-md);
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .coll-list__grid--editorial:not([data-plain]) .coll-list__item--featured .coll-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .coll-list__grid--editorial:not([data-plain]) .coll-list__item--featured .coll-card__media {
+    aspect-ratio: 5 / 4;
+  }
+
+  .coll-list__grid--editorial:not([data-plain]) .coll-list__item--featured .coll-card__body {
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 2rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .coll-list__grid--editorial:not([data-plain]) .coll-list__item--featured {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .coll-list__grid--editorial:not([data-plain]) .coll-list__item--featured .coll-card {
+    justify-content: flex-end;
+    min-height: 35rem;
+  }
+
+  .coll-list__grid--editorial:not([data-plain]) .coll-list__item--featured .coll-card__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    aspect-ratio: auto;
+  }
+
+  .coll-list__grid--editorial:not([data-plain]) .coll-list__item--featured .coll-card__body {
+    flex: none;
+    gap: 0.625rem;
+    max-width: 29rem;
+    margin: 1.5rem;
+    padding: 1.625rem 1.75rem;
+    border-radius: calc(var(--coll-radius) - 2px);
+    background: rgb(255 255 255 / 0.86);
+    box-shadow: 0 18px 40px -28px rgb(40 30 20 / 0.5);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* ==============================================================================
+   8. No match / empty
+   ============================================================================== */
+.coll-list__nomatch,
+.coll-list__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: clamp(2.25rem, 7vw, 4.5rem) 1.5rem;
+  border: 1px dashed var(--coll-line);
+  border-radius: calc(var(--coll-radius) + 8px);
+  color: var(--coll-muted);
+  text-align: center;
+}
+
+.coll-list__nomatch[hidden] {
+  display: none;
+}
+
+.coll-list__nomatch p,
+.coll-list__empty p {
+  margin: 0;
+}
+
+.coll-list__empty-title {
+  margin: 0;
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coll-card,
+  .coll-card__image,
+  .coll-card__monogram,
+  .coll-card__arrow {
+    transition: none;
+  }
+}

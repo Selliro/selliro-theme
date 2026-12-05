@@ -1,0 +1,38 @@
+{%- doc -%}
+  One "You may also like" card in the cart drawer: image, title, price and a black "Add" pill. Products with one
+  variant are added in place (assets/cart-recommendations.js); products with options link to the product page
+  ("View"). Used by snippets/cart-recommendations.liquid (picked products) and
+  sections/cart-recommendations.liquid (automatic recommendations). Styles: assets/cart.css ("Suggestions").
+
+  @param {object} item - Product
+
+  @example
+  {% render 'cart-recommendation-card', item: product %}
+{%- enddoc -%}
+{%- assign title = item.title | escape -%}
+<li class="cart-recs__item" data-product-id="{{ item.id }}">
+  <a href="{{ item.url }}" class="cart-recs__image media" tabindex="-1" aria-hidden="true">
+    {%- if item.featured_media -%}
+      {{ item.featured_media | image_url: width: 240 | image_tag: widths: '120, 160, 240', sizes: '80px', loading: 'lazy', alt: '' }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </a>
+  <div class="cart-recs__info">
+    <a href="{{ item.url }}" class="cart-recs__title">{{ title }}</a>
+    {%- render 'price', product: item, show_badge: false -%}
+    {%- if item.has_only_default_variant -%}
+      <button type="button" class="button cart-recs__add" data-add-variant="{{ item.selected_or_first_available_variant.id }}">
+        {%- render 'icon', name: 'plus' -%}
+        <span>{{ 'products.add' | t }}</span>
+        <span class="visually-hidden">{{ title }}</span>
+      </button>
+    {%- else -%}
+      <a href="{{ item.url }}" class="button cart-recs__add">
+        {{- 'cart.view' | t -}}
+        <span class="visually-hidden">{{ title }}</span>
+      </a>
+    {%- endif -%}
+    <p class="cart-recs__error form-message--error" role="alert" hidden></p>
+  </div>
+</li>

@@ -1,13 +1,21 @@
 {%- comment -%}
   Whispo — collection page (main section).
 
-  Banner (title, description, optional image) · toolbar (filters, count, sort) · active filter chips · product
-  grid (snippets/product-card.liquid) · pagination. Filters sit in a sidebar on desktop or in a drawer
-  (setting), always in a drawer on mobile; changes update in place (assets/facets.js). Empty collections and
-  filter combinations without products get their own messages.
+  Banner (title, description, optional image) · toolbar (filters, count, columns, sort) · active filter chips ·
+  product grid · pagination. Filters sit in a sidebar on desktop or in a drawer (setting), always in a drawer on
+  mobile; changes update in place (assets/facets.js). Empty collections and filter combinations without
+  products get their own messages.
+
+  Cards: "standard" (snippets/product-card.liquid) or "showcase" (snippets/new-arrivals-card.liquid, the Whispo
+  card with image scrub, quick view and an Add to cart bar; its scripts need the data-new-arrivals-root wrapper).
+  Up to two promo tiles sit between the products on the first page (snippets/collection-promo-tile.liquid).
+  The column buttons (setting) let shoppers pick 2 / 3 / 4 columns on desktop and 1 / 2 on phones; facets.js
+  remembers the choice. --columns / --columns-mobile are set on <facet-filters> so they survive updates.
 
   Files: assets/component-facets.css, assets/component-product-card.css, assets/facets.js,
-  assets/quick-view.js, snippets/facets.liquid, snippets/pagination.liquid.
+  assets/quick-view.js, snippets/facets.liquid, snippets/pagination.liquid, snippets/collection-promo-tile.liquid;
+  showcase cards: assets/section-new-arrivals-showcase.css, image-loader.js, new-arrivals-components.js,
+  new-arrivals-showcase.js.
 {%- endcomment -%}
 
 {%- comment -%} 1. CSS {%- endcomment -%}
@@ -23,6 +31,14 @@
 {%- comment -%} 2. Liquid {%- endcomment -%}
 <script src="{{ 'facets.js' | asset_url }}" type="module"></script>
 <script src="{{ 'quick-view.js' | asset_url }}" type="module"></script>
+{%- assign showcase = false -%}
+{%- if section.settings.card_style == 'showcase' -%}
+  {%- assign showcase = true -%}
+  {{ 'section-new-arrivals-showcase.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'image-loader.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'new-arrivals-components.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'new-arrivals-showcase.js' | asset_url }}" type="module"></script>
+{%- endif -%}
 
 {%- liquid
   assign layout = section.settings.filter_layout
@@ -52,9 +68,17 @@
 
   {%- paginate collection.products by section.settings.products_per_page -%}
     <facet-filters
-      class="collection-results page-width collection-results--{{ layout }}{% if filtering %} has-filters{% endif %}"
+      class="collection-results page-width collection-results--{{ layout }}{% if filtering %} has-filters{% endif %}{% if showcase %} collection-results--showcase{% endif %}"
+      style="--columns: {{ section.settings.columns }}; --columns-mobile: {{ section.settings.columns_mobile }};"
       data-section-id="{{ section.id }}"
       data-form-id="FacetsForm-{{ section.id }}"
+      {% if section.settings.show_density %}
+        data-density
+      {% endif %}
+      {% if showcase %}
+        data-new-arrivals-root
+        data-new-arrivals-layout="grid"
+      {% endif %}
     >
       {%- render 'facets', part: 'form', results: collection, id: section.id, action: collection.url -%}
 
@@ -65,28 +89,71 @@
       <div class="collection-results__main">
         {%- liquid
           if filtering
-            render 'facets', part: 'toolbar', results: collection, id: section.id, action: collection.url, enable_sorting: section.settings.enable_sorting
-          elsif section.settings.enable_sorting
-            render 'facets', part: 'toolbar', results: collection, id: section.id, action: collection.url, enable_sorting: true
+            render 'facets', part: 'toolbar', results: collection, id: section.id, action: collection.url, enable_sorting: section.settings.enable_sorting, density: section.settings.show_density
+          elsif section.settings.enable_sorting or section.settings.show_density
+            render 'facets', part: 'toolbar', results: collection, id: section.id, action: collection.url, enable_sorting: section.settings.enable_sorting, density: section.settings.show_density
           endif
         -%}
         {%- render 'facets', part: 'active', results: collection, id: section.id, action: collection.url -%}
 
         <div class="collection-results__grid" data-facets-update="results">
           {%- if collection.products.size > 0 -%}
-            <ul
-              class="product-grid"
-              role="list"
-              style="--columns: {{ section.settings.columns }}; --columns-mobile: {{ section.settings.columns_mobile }};"
-            >
+            {%- liquid
+              comment
+                Promo tiles: first page only, placed before the product at their position (or after the last
+                product when the page has fewer)
+              endcomment
+              assign promo_1_at = 0
+              assign promo_2_at = 0
+              if paginate.current_page == 1
+                if section.settings.promo_1_enabled
+                  assign promo_1_at = section.settings.promo_1_position | at_most: collection.products.size | at_least: 1
+                endif
+                if section.settings.promo_2_enabled
+                  assign promo_2_at = section.settings.promo_2_position | at_most: collection.products.size | at_least: 1
+                endif
+              endif
+              comment
+                Card width: page minus margins (and the filter sidebar on desktop), split into the column count
+              endcomment
+              assign tablet_columns = section.settings.columns | at_most: 3
+              assign desktop_gutter = '6rem'
+              if layout == 'sidebar'
+                assign desktop_gutter = '24rem'
+              endif
+              capture card_sizes
+                echo '(min-width: 990px) calc((min(100vw, ' | append: settings.page_width | append: ') - ' | append: desktop_gutter | append: ') / ' | append: section.settings.columns | append: '), '
+                echo '(min-width: 750px) calc((100vw - 5rem) / ' | append: tablet_columns | append: '), '
+                echo 'calc((100vw - 2.5rem) / ' | append: section.settings.columns_mobile | append: ')'
+              endcapture
+            -%}
+            <ul class="product-grid{% if showcase %} product-grid--showcase{% endif %}" role="list">
               {%- for product in collection.products -%}
+                {%- for t in (1..2) -%}
+                  {%- liquid
+                    assign promo_at = promo_1_at
+                    if t == 2
+                      assign promo_at = promo_2_at
+                    endif
+                    assign span_key = 'promo_' | append: t | append: '_span'
+                  -%}
+                  {%- if promo_at == forloop.parentloop.index -%}
+                    <li class="collection-promo-item{% if section.settings[span_key] == '2' %} collection-promo-item--wide{% endif %}">
+                      {%- render 'collection-promo-tile', section: section, index: t -%}
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
                 <li>
                   {%- liquid
                     assign loading = 'lazy'
                     if forloop.index <= section.settings.columns
                       assign loading = 'eager'
                     endif
-                    render 'product-card', product: product, ratio: section.settings.image_ratio, show_vendor: section.settings.show_vendor, show_rating: section.settings.show_rating, show_quick_add: section.settings.show_quick_add, id_prefix: section.id, loading: loading, heading_level: 'h2'
+                    if showcase
+                      render 'new-arrivals-card', product: product, add_label: section.settings.add_label, image_sizes: card_sizes, loading: loading, heading_level: 'h2'
+                    else
+                      render 'product-card', product: product, ratio: section.settings.image_ratio, show_vendor: section.settings.show_vendor, show_rating: section.settings.show_rating, show_quick_add: section.settings.show_quick_add, id_prefix: section.id, loading: loading, heading_level: 'h2'
+                    endif
                   -%}
                 </li>
               {%- endfor -%}
@@ -126,7 +193,20 @@
       "content": "t:sections.main_collection.grid"
     },
     { "type": "range", "id": "products_per_page", "label": "t:sections.main_collection.products_per_page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "t:sections.main_collection.card_style",
+      "info": "t:sections.main_collection.card_style_info",
+      "options": [
+        { "value": "showcase", "label": "t:sections.main_collection.card_showcase" },
+        { "value": "standard", "label": "t:sections.main_collection.card_standard" }
+      ],
+      "default": "showcase"
+    },
+    { "type": "text", "id": "add_label", "label": "t:sections.main_collection.add_label", "info": "t:sections.main_collection.add_label_info", "default": "Add to cart" },
     { "type": "range", "id": "columns", "label": "t:sections.main_collection.columns", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "show_density", "label": "t:sections.main_collection.show_density", "info": "t:sections.main_collection.show_density_info", "default": true },
     {
       "type": "select",
       "id": "columns_mobile",
@@ -151,6 +231,84 @@
     { "type": "checkbox", "id": "show_vendor", "label": "t:sections.main_collection.show_vendor", "default": false },
     { "type": "checkbox", "id": "show_rating", "label": "t:sections.main_collection.show_rating", "info": "t:sections.main_collection.show_rating_info", "default": true },
     { "type": "checkbox", "id": "show_quick_add", "label": "t:sections.main_collection.show_quick_add", "default": true },
+    {
+      "type": "header",
+      "content": "t:sections.main_collection.promo_1"
+    },
+    { "type": "checkbox", "id": "promo_1_enabled", "label": "t:sections.main_collection.promo_enabled", "default": true },
+    { "type": "range", "id": "promo_1_position", "label": "t:sections.main_collection.promo_position", "info": "t:sections.main_collection.promo_position_info", "min": 1, "max": 24, "step": 1, "default": 7 },
+    {
+      "type": "select",
+      "id": "promo_1_span",
+      "label": "t:sections.main_collection.promo_span",
+      "options": [
+        { "value": "1", "label": "t:sections.main_collection.promo_span_1" },
+        { "value": "2", "label": "t:sections.main_collection.promo_span_2" }
+      ],
+      "default": "1"
+    },
+    { "type": "image_picker", "id": "promo_1_image", "label": "t:sections.main_collection.promo_image" },
+    {
+      "type": "select",
+      "id": "promo_1_icon",
+      "label": "t:sections.main_collection.promo_icon",
+      "options": [
+        { "value": "none", "label": "t:sections.main_product.icons.none" },
+        { "value": "leaf", "label": "t:sections.main_product.icons.leaf" },
+        { "value": "sparkle", "label": "t:sections.main_product.icons.sparkle" },
+        { "value": "droplet", "label": "t:sections.main_product.icons.droplet" },
+        { "value": "sun", "label": "t:sections.main_product.icons.sun" },
+        { "value": "heart", "label": "t:sections.main_product.icons.heart" },
+        { "value": "gift", "label": "t:sections.main_product.icons.gift" }
+      ],
+      "default": "leaf"
+    },
+    { "type": "text", "id": "promo_1_heading", "label": "t:sections.main_collection.promo_heading", "default": "Skincare essentials" },
+    { "type": "textarea", "id": "promo_1_text", "label": "t:sections.main_collection.promo_text", "default": "Build a routine that keeps your skin calm, glowing and protected." },
+    { "type": "text", "id": "promo_1_button_label", "label": "t:sections.main_collection.promo_button_label", "default": "Shop skincare" },
+    { "type": "url", "id": "promo_1_link", "label": "t:sections.main_collection.promo_link" },
+    { "type": "color", "id": "promo_1_bg_color", "label": "t:sections.main_collection.promo_bg_color", "default": "#2f3a24" },
+    { "type": "color", "id": "promo_1_text_color", "label": "t:sections.main_collection.promo_text_color", "default": "#ffffff" },
+    { "type": "range", "id": "promo_1_overlay", "label": "t:sections.main_collection.promo_overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 55 },
+    {
+      "type": "header",
+      "content": "t:sections.main_collection.promo_2"
+    },
+    { "type": "checkbox", "id": "promo_2_enabled", "label": "t:sections.main_collection.promo_enabled", "default": false },
+    { "type": "range", "id": "promo_2_position", "label": "t:sections.main_collection.promo_position", "info": "t:sections.main_collection.promo_position_info", "min": 1, "max": 24, "step": 1, "default": 14 },
+    {
+      "type": "select",
+      "id": "promo_2_span",
+      "label": "t:sections.main_collection.promo_span",
+      "options": [
+        { "value": "1", "label": "t:sections.main_collection.promo_span_1" },
+        { "value": "2", "label": "t:sections.main_collection.promo_span_2" }
+      ],
+      "default": "1"
+    },
+    { "type": "image_picker", "id": "promo_2_image", "label": "t:sections.main_collection.promo_image" },
+    {
+      "type": "select",
+      "id": "promo_2_icon",
+      "label": "t:sections.main_collection.promo_icon",
+      "options": [
+        { "value": "none", "label": "t:sections.main_product.icons.none" },
+        { "value": "leaf", "label": "t:sections.main_product.icons.leaf" },
+        { "value": "sparkle", "label": "t:sections.main_product.icons.sparkle" },
+        { "value": "droplet", "label": "t:sections.main_product.icons.droplet" },
+        { "value": "sun", "label": "t:sections.main_product.icons.sun" },
+        { "value": "heart", "label": "t:sections.main_product.icons.heart" },
+        { "value": "gift", "label": "t:sections.main_product.icons.gift" }
+      ],
+      "default": "leaf"
+    },
+    { "type": "text", "id": "promo_2_heading", "label": "t:sections.main_collection.promo_heading" },
+    { "type": "textarea", "id": "promo_2_text", "label": "t:sections.main_collection.promo_text" },
+    { "type": "text", "id": "promo_2_button_label", "label": "t:sections.main_collection.promo_button_label" },
+    { "type": "url", "id": "promo_2_link", "label": "t:sections.main_collection.promo_link" },
+    { "type": "color", "id": "promo_2_bg_color", "label": "t:sections.main_collection.promo_bg_color", "default": "#2f3a24" },
+    { "type": "color", "id": "promo_2_text_color", "label": "t:sections.main_collection.promo_text_color", "default": "#ffffff" },
+    { "type": "range", "id": "promo_2_overlay", "label": "t:sections.main_collection.promo_overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 55 },
     {
       "type": "header",
       "content": "t:sections.main_collection.filtering"

@@ -4,8 +4,8 @@
   Each slide: image or video (Shopify-hosted), an optional second media for a split layout, an optional
   floating product image, a gradient overlay, and text (eyebrow, heading, text, two buttons) on the left,
   center or right. Slides cross-fade; the active media zooms slowly and its text rises in.
-  Controls: progress bars (one per slide; the active one fills while autoplay runs), previous / next and a
-  pause button. Autoplay pauses on hover, keyboard focus and for reduced motion; videos play only on their own
+  Controls: one frosted pill centred at the bottom on every screen size, holding previous, a dot per slide
+  (the active dot stretches into a bar that fills while autoplay runs), next and, after a divider, pause. Autoplay pauses on hover, keyboard focus and for reduced motion; videos play only on their own
   slide. Theme editor: selecting a slide shows it and stops autoplay.
 
   Files: assets/section-slideshow.css, assets/slideshow.js.
@@ -82,11 +82,14 @@
                   {%- if media_video != blank -%}
                     {%- liquid
                       assign video_preload = 'none'
-                      if forloop.parentloop.first
+                      assign poster_attr = ' data-poster='
+                      if loading == 'eager'
                         assign video_preload = 'metadata'
+                        assign poster_attr = ' poster='
                       endif
                     -%}
-                    {{ media_video | video_tag: autoplay: false, muted: true, loop: true, playsinline: true, preload: video_preload, image_size: '1600x', class: 'slideshow__video', aria-hidden: 'true' | replace: '<img ', '<img alt="" ' }}
+                    {%- comment -%} Later slides: the poster waits until the slide can show (assets/theme.js) {%- endcomment -%}
+                    {{ media_video | video_tag: autoplay: false, muted: true, loop: true, playsinline: true, preload: video_preload, image_size: '1600x', class: 'slideshow__video', aria-hidden: 'true' | replace: '<img ', '<img alt="" loading="lazy" ' | replace: ' poster=', poster_attr }}
                   {%- elsif media_image != blank -%}
                     {%- if i == 1 and s.image_mobile != blank -%}
                       <picture>
@@ -95,8 +98,22 @@
                         {{ media_image | image_url: width: 2800 | image_tag: widths: '750, 1100, 1500, 1900, 2400, 2800', sizes: sizes, loading: loading, fetchpriority: image_priority, alt: image_alt }}
                       </picture>
                     {%- else -%}
-                      {%- assign image_alt = media_image.alt | default: '' -%}
-                      {{ media_image | image_url: width: 2800 | image_tag: widths: '750, 1100, 1500, 1900, 2400, 2800', sizes: sizes, loading: loading, alt: image_alt }}
+                      {%- liquid
+                        assign image_alt = media_image.alt | default: ''
+                        assign media_priority = image_priority
+                        if i == 2
+                          assign media_priority = 'auto'
+                        endif
+                        comment
+                          The first slide's image is the page's main (LCP) image: Shopify announces it in the response's
+                          Link header (preload), so it starts downloading before the browser reaches it in the HTML
+                        endcomment
+                        assign media_preload = false
+                        if media_priority == 'high'
+                          assign media_preload = true
+                        endif
+                      -%}
+                      {{ media_image | image_url: width: 2800 | image_tag: widths: '750, 1100, 1500, 1900, 2400, 2800', sizes: sizes, loading: loading, fetchpriority: media_priority, preload: media_preload, alt: image_alt }}
                     {%- endif -%}
                   {%- else -%}
                     {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
@@ -141,28 +158,33 @@
 
       {%- if count > 1 -%}
         <div class="slideshow__controls">
-          <div class="slideshow__bars" role="group" aria-label="{{ 'accessibility.choose_slide' | t }}">
-            {%- for block in section.blocks -%}
-              <button
-                type="button"
-                class="slideshow__bar"
-                data-ref="bar[]"
-                data-index="{{ forloop.index0 }}"
-                {% if forloop.first %}
-                  aria-current="true"
-                {% endif %}
-              >
-                <span class="slideshow__bar-fill"></span>
-                <span class="visually-hidden">{{ 'accessibility.go_to_slide' | t: index: forloop.index }}</span>
-              </button>
-            {%- endfor -%}
-          </div>
-          <div class="slideshow__buttons-nav">
+          <div class="slideshow__pill">
             <button type="button" class="slideshow__nav" data-ref="previous">
               {%- render 'icon', name: 'chevron-left' -%}
               <span class="visually-hidden">{{ 'accessibility.previous_slide' | t }}</span>
             </button>
+            <div class="slideshow__bars" role="group" aria-label="{{ 'accessibility.choose_slide' | t }}">
+              {%- for block in section.blocks -%}
+                <button
+                  type="button"
+                  class="slideshow__bar"
+                  data-ref="bar[]"
+                  data-index="{{ forloop.index0 }}"
+                  {% if forloop.first %}
+                    aria-current="true"
+                  {% endif %}
+                >
+                  <span class="slideshow__bar-fill"></span>
+                  <span class="visually-hidden">{{ 'accessibility.go_to_slide' | t: index: forloop.index }}</span>
+                </button>
+              {%- endfor -%}
+            </div>
+            <button type="button" class="slideshow__nav" data-ref="next">
+              {%- render 'icon', name: 'chevron-right' -%}
+              <span class="visually-hidden">{{ 'accessibility.next_slide' | t }}</span>
+            </button>
             {%- if section.settings.autoplay -%}
+              <span class="slideshow__divider" aria-hidden="true"></span>
               <button
                 type="button"
                 class="slideshow__nav slideshow__pause"
@@ -176,10 +198,6 @@
                 <span class="visually-hidden" data-ref="pauseLabel">{{ 'accessibility.pause_slideshow' | t }}</span>
               </button>
             {%- endif -%}
-            <button type="button" class="slideshow__nav" data-ref="next">
-              {%- render 'icon', name: 'chevron-right' -%}
-              <span class="visually-hidden">{{ 'accessibility.next_slide' | t }}</span>
-            </button>
           </div>
         </div>
       {%- endif -%}

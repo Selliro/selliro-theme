@@ -1,0 +1,44 @@
+{%- doc -%}
+  Free shipping progress for the cart page and drawer: "You're $12.00 away from free shipping" over a bar that
+  fills toward the threshold (Theme settings → Cart), with a round truck marker riding the end of the fill; then
+  "You've unlocked free shipping!" with a check mark. The threshold is in
+  the store's currency, so the bar only shows when the shopper browses in that currency (no conversion guesses).
+  Re-rendered with the cart after every change. Styles: assets/cart.css ("Free shipping").
+
+  @example
+  {% render 'cart-free-shipping' %}
+{%- enddoc -%}
+{%- liquid
+  assign show = false
+  if settings.cart_free_shipping and cart.item_count > 0 and cart.currency.iso_code == shop.currency
+    assign show = true
+  endif
+-%}
+{%- if show -%}
+  {%- liquid
+    assign threshold = settings.cart_free_shipping_threshold | times: 100
+    assign total = cart.total_price
+    assign remaining = threshold | minus: total | at_least: 0
+    assign percent = total | times: 100 | divided_by: threshold | at_most: 100 | at_least: 4
+  -%}
+  <div class="cart-shipping{% if remaining == 0 %} cart-shipping--unlocked{% endif %}" style="--shipping-progress: {{ percent }}%;">
+    <p class="cart-shipping__message">
+      {%- if remaining == 0 -%}
+        {{ 'cart.free_shipping_unlocked' | t }}
+      {%- else -%}
+        {%- assign remaining_money = remaining | money -%}
+        {{ 'cart.free_shipping_away_html' | t: amount: remaining_money }}
+      {%- endif -%}
+    </p>
+    <span class="cart-shipping__track" aria-hidden="true">
+      <span class="cart-shipping__bar"><span class="cart-shipping__fill"></span></span>
+      <span class="cart-shipping__marker">
+        {%- if remaining == 0 -%}
+          {%- render 'icon', name: 'check' -%}
+        {%- else -%}
+          {%- render 'icon', name: 'truck' -%}
+        {%- endif -%}
+      </span>
+    </span>
+  </div>
+{%- endif -%}

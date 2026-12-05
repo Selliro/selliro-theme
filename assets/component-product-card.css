@@ -238,108 +238,151 @@
 
 /* ==============================================================================
    5. Quick view
-   Centered on desktop; a full-height sheet on phones. Images scroll on the left while the details stay put.
+   A drawer from the right (.dialog.drawer.drawer--right, assets/base.css section 13), the same slide-in as
+   the cart drawer: a header bar ("Quick view" and close), then the product. Variant picker, benefits and buy
+   buttons: assets/section-main-product.css.
+     Phones          square media that swipe sideways, a line, then the details
+     From 750px      the gallery column (square media, scrolls on its own), a line, then the details
+   The panel's outer corners are rounded (Theme settings → Card radius). The header lines up with the content
+   below it: "Quick view" on the left edge, close in the right corner.
+   With a mouse, a round close badge (.quick-view__cursor) follows the pointer outside the drawer.
    ============================================================================== */
 .quick-view {
-  inset: 0;
-  width: min(60rem, calc(100vw - 2.5rem));
-  height: fit-content;
-  max-height: min(48rem, calc(100dvh - 3rem));
-  margin: auto;
+  --drawer-width: 34rem;
+}
+
+@media screen and (min-width: 750px) {
+  .quick-view {
+    --drawer-width: 46rem;
+  }
 }
 
 .quick-view__panel {
   position: relative;
-  max-height: inherit;
-  border-radius: var(--radius-card);
-  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.5);
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
+  box-shadow: -24px 0 60px -30px rgb(0 0 0 / 0.45);
 }
 
-.quick-view[open] .quick-view__panel {
-  animation: quick-view-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.quick-view[data-closing] .quick-view__panel {
-  animation: quick-view-out 0.25s ease-in both;
-}
-
-@keyframes quick-view-in {
-  from {
-    opacity: 0;
-    translate: 0 1.5rem;
-    scale: 0.98;
-  }
-}
-
-@keyframes quick-view-out {
-  to {
-    opacity: 0;
-    translate: 0 1rem;
-  }
-}
-
-.quick-view__close {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
+.quick-view__header {
+  position: sticky;
+  top: 0;
   z-index: 3;
-  background: rgb(var(--color-background-rgb) / 0.92);
+  padding: 0.75rem 1.25rem;
+  background: var(--color-background);
+}
+
+.quick-view__label {
+  margin: 0;
+  color: rgb(var(--color-text-rgb) / 0.75);
+  font-size: var(--text-md);
+}
+
+/* The 44px button's X sits on the content's right edge */
+.quick-view__close {
+  flex: none;
+  margin-inline: auto -0.6875rem;
 }
 
 .quick-view__product {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
   padding: 1.25rem;
 }
 
-@media screen and (min-width: 750px) {
-  .quick-view__product {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 2rem;
-    padding: 1.5rem;
-  }
-
-  .quick-view__details {
-    position: sticky;
-    top: 0;
-  }
-
-  .quick-view__media--scroll {
-    max-height: calc(min(48rem, 100dvh - 3rem) - 3rem);
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
-}
-
+/* Rows take each item's own height: in the height-capped gallery, stretched rows would let the square
+   media run into one another */
 .quick-view__media {
   display: grid;
+  grid-auto-rows: max-content;
+  align-content: start;
   gap: 0.75rem;
-  border-radius: var(--radius-media);
 }
 
 .quick-view__image {
   aspect-ratio: 1;
+  overflow: hidden;
   border-radius: var(--radius-media);
+  background: rgb(var(--color-text-rgb) / 0.04);
 }
 
 .quick-view__details {
   display: grid;
-  gap: 0.9rem;
-  padding-top: 0.25rem;
+  align-content: start;
+  gap: 1rem;
+}
+
+@media screen and (max-width: 749px) {
+  /* Several media: one row that swipes; each item is about 60% wide so the next one peeks in */
+  .quick-view__media {
+    width: min(100%, 18rem);
+  }
+
+  .quick-view__media--scroll {
+    grid-auto-flow: column;
+    grid-auto-columns: 60%;
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .quick-view__media--scroll > * {
+    scroll-snap-align: start;
+  }
+
+  /* Line between the media and the details */
+  .quick-view__details {
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(var(--color-border-rgb) / 1);
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .quick-view__header {
+    padding-inline: 1.5rem;
+  }
+
+  .quick-view__product {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    gap: 0;
+    padding: 1.5rem;
+  }
+
+  /* The gallery stays in place and scrolls on its own when there are more media than fit */
+  .quick-view__media {
+    position: sticky;
+    top: 4.75rem;
+    align-self: start;
+    max-height: calc(100dvh - 7.75rem);
+    padding-inline-end: 1.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .quick-view__media::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Line between the gallery and the details, as tall as the row */
+  .quick-view__details {
+    align-self: stretch;
+    padding-inline-start: 1.5rem;
+    border-inline-start: 1px solid rgb(var(--color-border-rgb) / 1);
+  }
 }
 
 .quick-view__vendor {
-  color: rgb(var(--color-text-rgb) / 0.65);
-  font-size: var(--text-xs);
-  font-weight: var(--font-body-weight-bold);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  margin: 0;
+  color: rgb(var(--color-text-rgb) / 0.8);
+  font-size: var(--text-md);
 }
 
 .quick-view__title {
   margin: 0;
-  padding-inline-end: 2.5rem;
+  font-size: var(--h3);
+  line-height: 1.12;
 }
 
 .quick-view__title a {
@@ -347,11 +390,63 @@
   text-decoration: none;
 }
 
+.quick-view__price .price {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: var(--font-heading-weight);
+}
+
+.quick-view__benefits {
+  gap: 0.4rem;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.quick-view__benefits .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Close badge following the mouse outside the drawer; the normal cursor is hidden there */
+.quick-view__cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: -1.75rem 0 0 -1.75rem;
+  border-radius: 50%;
+  background: var(--color-background);
+  color: var(--color-text);
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  scale: 0.6;
+  pointer-events: none;
+  transition: opacity 0.2s ease, scale 0.2s ease;
+}
+
+.quick-view__cursor .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.quick-view.is-pointer-outside .quick-view__cursor {
+  opacity: 1;
+  scale: 1;
+}
+
+.quick-view.is-pointer-outside::backdrop {
+  cursor: none;
+}
+
 .quick-view__description {
   display: -webkit-box;
   overflow: hidden;
   color: rgb(var(--color-text-rgb) / 0.8);
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
@@ -402,28 +497,4 @@
 .quick-view__more {
   justify-self: start;
   font-size: var(--text-sm);
-}
-
-@media screen and (max-width: 749px) {
-  .quick-view {
-    inset: auto 0 0;
-    width: 100%;
-    max-height: 92dvh;
-    margin: 0;
-  }
-
-  .quick-view__panel {
-    border-radius: var(--radius-card) var(--radius-card) 0 0;
-  }
-
-  .quick-view__media {
-    grid-auto-flow: column;
-    grid-auto-columns: 78%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-  }
-
-  .quick-view__image {
-    scroll-snap-align: start;
-  }
 }

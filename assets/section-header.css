@@ -572,7 +572,31 @@
 
 .header__cta {
   display: none;
+  gap: 0.45rem;
   margin-inline-end: 0.6rem;
+  padding-inline: 1.15rem;
+  border-radius: 999px;
+}
+
+.header__cta-drawer {
+  gap: 0.5rem;
+  border-radius: 999px;
+}
+
+.header__cta-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header__cta-icon {
+    transition: rotate 0.4s ease;
+  }
+
+  :is(.header__cta, .header__cta-drawer):hover .header__cta-icon {
+    rotate: 18deg;
+  }
 }
 
 @media screen and (min-width: 990px) {

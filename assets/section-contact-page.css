@@ -1,0 +1,533 @@
+/* Whispo — Contact page section (sections/contact-page.liquid): banner, quick-contact cards, form and map. */
+.ctc {
+  --ctc-line: color-mix(in srgb, var(--color-text) 12%, transparent);
+  --ctc-soft: color-mix(in srgb, var(--color-text) 4%, transparent);
+  --ctc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  padding-block: var(--ctc-pad-top) var(--ctc-pad-bottom);
+}
+
+/* ---------------------------------------------------------------- banner */
+.ctc__banner-wrap.page-width {
+  margin-inline: auto;
+}
+
+.ctc__banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--ctc-banner-h);
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+}
+
+.ctc__banner-wrap.page-width .ctc__banner {
+  border-radius: calc(var(--ctc-radius) + 8px);
+}
+
+.ctc__banner--with-cards {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.ctc__banner-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.ctc__banner-media img,
+.ctc__banner-media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ctc__banner-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(20 16 12 / var(--ctc-overlay)) 0%, rgb(20 16 12 / calc(var(--ctc-overlay) * 0.55)) 55%, rgb(20 16 12 / calc(var(--ctc-overlay) * 0.2)) 100%);
+}
+
+.ctc__banner--center .ctc__banner-media::after {
+  background: rgb(20 16 12 / var(--ctc-overlay));
+}
+
+.ctc__placeholder {
+  background: #3a332c;
+  fill: rgb(255 255 255 / 0.25);
+}
+
+.ctc__banner-copy {
+  width: 100%;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.ctc__banner-wrap.page-width .ctc__banner-copy {
+  padding-inline: clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.ctc__banner--center .ctc__banner-copy {
+  text-align: center;
+}
+
+.ctc__banner--center .ctc__banner-copy > * {
+  margin-inline: auto;
+}
+
+.ctc__crumbs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.ctc__banner--center .ctc__crumbs {
+  justify-content: center;
+}
+
+.ctc__crumbs a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.ctc__crumbs a:hover,
+.ctc__crumbs a:focus-visible {
+  text-decoration: underline;
+}
+
+.ctc__eyebrow {
+  display: inline-flex;
+  margin: 0 0 0.9rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: var(--ctc-accent);
+  color: #111;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ctc__heading {
+  max-width: 40rem;
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: var(--section-title-weight, 600);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.ctc__banner-text {
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  opacity: 0.9;
+}
+
+/* ---------------------------------------------------------------- quick-contact cards */
+/* Scoped under .ctc so these margins win over base.css's ul[role='list'] reset */
+.ctc .ctc__cards {
+  display: grid;
+  grid-template-columns: repeat(min(var(--ctc-cards, 4), 4), minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ctc .ctc__cards--overlap {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(clamp(3rem, 6vw, 4.5rem) * -0.75);
+}
+
+.ctc__card {
+  display: flex;
+  gap: 0.9rem;
+  padding: clamp(1rem, 1.8vw, 1.35rem);
+  border: 1px solid var(--ctc-line);
+  border-radius: var(--ctc-radius);
+  background: var(--color-background);
+  box-shadow: 0 22px 44px -32px rgb(0 0 0 / 0.45);
+  transition: translate 0.4s var(--ctc-ease), box-shadow 0.4s var(--ctc-ease);
+}
+
+@media (hover: hover) {
+  .ctc__card:hover {
+    translate: 0 -3px;
+    box-shadow: 0 28px 50px -30px rgb(0 0 0 / 0.5);
+  }
+}
+
+.ctc__card-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ctc-accent) 35%, var(--color-background));
+}
+
+.ctc__card-copy {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.ctc__card-title {
+  font-size: 0.95rem;
+}
+
+.ctc__card-text {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.72;
+  overflow-wrap: anywhere;
+}
+
+.ctc__card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  color: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ctc__card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- form + map */
+.ctc__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: stretch;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.ctc__split--map-left .ctc__map-panel {
+  order: -1;
+}
+
+.ctc__form-panel {
+  min-width: 0;
+}
+
+.ctc__form-eyebrow {
+  margin: 0 0 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.ctc__form-heading {
+  margin: 0;
+  font-size: var(--section-title-size, clamp(1.8rem, 3.2vw, 2.6rem));
+  font-weight: var(--section-title-weight);
+  line-height: var(--section-title-leading, 1.1);
+  letter-spacing: var(--section-title-tracking);
+}
+
+.ctc__form-text {
+  margin-top: 0.75rem;
+  max-width: 34rem;
+  opacity: 0.75;
+}
+
+.ctc__form {
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.ctc__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.ctc__field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.ctc__field--full {
+  grid-column: 1 / -1;
+}
+
+.ctc__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.ctc__optional {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.8;
+}
+
+.ctc__input {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid var(--ctc-line);
+  border-radius: 12px;
+  background: var(--color-background);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ctc__input:focus-visible {
+  outline: none;
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+.ctc__input[aria-invalid='true'] {
+  border-color: #c0362c;
+}
+
+.ctc__textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.ctc__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 3.4rem;
+  margin-top: 1.1rem;
+}
+
+.ctc__note {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+  text-align: center;
+  opacity: 0.6;
+}
+
+.ctc__error {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: #fdecea;
+  color: #a32019;
+  font-size: 0.9rem;
+}
+
+.ctc__success {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: clamp(2rem, 5vw, 3.5rem) 1rem;
+  border: 1px solid var(--ctc-line);
+  border-radius: var(--ctc-radius);
+  text-align: center;
+  outline: none;
+}
+
+.ctc__success p {
+  max-width: 24rem;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.ctc__success-icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: #2e9e5b;
+  color: #fff;
+}
+
+/* Map */
+.ctc__map-panel {
+  min-width: 0;
+}
+
+.ctc__map {
+  position: relative;
+  height: 100%;
+  min-height: var(--ctc-map-h);
+  overflow: hidden;
+  border: 1px solid var(--ctc-line);
+  border-radius: calc(var(--ctc-radius) + 6px);
+  background: #e9e5dc;
+}
+
+.ctc__map-frame,
+.ctc__map-img,
+.ctc__map .ctc__placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.ctc__map--gray .ctc__map-frame {
+  filter: grayscale(1) contrast(1.05);
+}
+
+.ctc__map-card {
+  position: absolute;
+  left: clamp(0.75rem, 2vw, 1.25rem);
+  bottom: clamp(0.75rem, 2vw, 1.25rem);
+  z-index: 2;
+  display: grid;
+  gap: 0.35rem;
+  max-width: min(20rem, calc(100% - 1.5rem));
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--ctc-radius);
+  background: var(--color-background);
+  box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.5);
+}
+
+.ctc__map-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.ctc__map-dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: #2e9e5b;
+  box-shadow: 0 0 0 4px rgb(46 158 91 / 0.18);
+}
+
+.ctc__map-text,
+.ctc__map-hours {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.78;
+}
+
+.ctc__map-hours {
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--ctc-line);
+}
+
+.ctc__map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.6rem;
+  margin-top: 0.4rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-background);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ctc__map-link:hover {
+  opacity: 0.88;
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media screen and (max-width: 989px) {
+  .ctc .ctc__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ctc__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ctc__split--map-left .ctc__map-panel {
+    order: 0;
+  }
+
+  .ctc__map {
+    min-height: calc(var(--ctc-map-h) * 0.8);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .ctc__banner {
+    min-height: calc(var(--ctc-banner-h) * 0.8);
+  }
+
+  .ctc__banner-media::after {
+    background: rgb(20 16 12 / var(--ctc-overlay));
+  }
+
+  .ctc .ctc__cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ctc__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Phones: the full map, with the address card underneath instead of on top */
+  .ctc__map {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: auto;
+  }
+
+  .ctc__map-frame,
+  .ctc__map-img,
+  .ctc__map .ctc__placeholder {
+    position: relative;
+    inset: auto;
+    height: 20rem;
+    flex: none;
+  }
+
+  .ctc__map-card {
+    position: static;
+    max-width: none;
+    border-top: 1px solid var(--ctc-line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctc__card {
+    transition: none;
+  }
+}

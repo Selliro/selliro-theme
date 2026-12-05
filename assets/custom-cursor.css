@@ -1,0 +1,81 @@
+/* ==============================================================================
+   Whispo — custom cursor
+   ------------------------------------------------------------------------------
+   Loaded by layout/theme.liquid when Theme settings → Animations → Show custom cursor is on.
+   Behaviour: assets/custom-cursor.js creates the two elements and moves them with the mouse.
+   The normal cursor stays visible; this ring and dot only follow it.
+
+   Contents
+     1. Ring and dot
+     2. States: over a link or button (.is-hover), mouse button down (.is-press), hidden (.is-hidden)
+     3. Never on touch screens or for reduced motion
+   ============================================================================== */
+
+/* ==============================================================================
+   1. Ring and dot
+   Position comes from the `translate` property (set by the script); `scale` animates the states.
+   ============================================================================== */
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483000;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: scale 0.25s ease, opacity 0.25s ease, background-color 0.25s ease;
+  will-change: translate;
+}
+
+.cursor-follower--ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1px solid var(--color-text);
+  opacity: 0.34;
+}
+
+.cursor-follower--dot {
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: var(--color-text);
+}
+
+/* ==============================================================================
+   2. States
+   Over a link or button the ring grows into a soft filled circle and the dot shrinks; while the mouse
+   button is down the ring tightens and the dot grows.
+   ============================================================================== */
+.cursor-follower--ring.is-hover {
+  scale: 1.6;
+  opacity: 0.15;
+  background: var(--color-text);
+}
+
+.cursor-follower--dot.is-hover {
+  scale: 0.6;
+  opacity: 0.8;
+}
+
+.cursor-follower--ring.is-press {
+  scale: 0.67;
+  opacity: 0.6;
+}
+
+.cursor-follower--dot.is-press {
+  scale: 1.6;
+}
+
+.cursor-follower.is-hidden {
+  opacity: 0;
+}
+
+/* ==============================================================================
+   3. Touch screens and reduced motion
+   The script doesn't start in these cases either; this covers a change while the page is open.
+   ============================================================================== */
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-follower {
+    display: none;
+  }
+}

@@ -252,7 +252,8 @@
 
 .pstory__product-price s {
   margin-inline-start: 0.35rem;
-  opacity: 0.72;
+  /* With a dimmed step (0.8) this keeps the struck price at 4.5:1 or better */
+  opacity: 0.88;
 }
 
 .pstory__add {
@@ -442,7 +443,8 @@
     align-items: center;
     min-height: min(78vh, 46rem);
     padding-block: 2rem;
-    opacity: 0.28;
+    /* Steps away from the spotlight stay readable: 0.8 keeps their text at 4.5:1 or better (WCAG AA) */
+    opacity: 0.8;
     transition: opacity 0.6s ease;
   }
 

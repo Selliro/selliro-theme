@@ -77,7 +77,7 @@
       {%- capture separator_markup -%}
         {%- if separator == 'icon' and bs.icon != blank -%}
           <span class="ticker-duo__icon" aria-hidden="true">
-            {{ bs.icon | image_url: width: 128 | image_tag: loading: 'eager', alt: '', widths: '64, 128', sizes: '64px' }}
+            {{ bs.icon | image_url: width: 128 | image_tag: loading: 'lazy', alt: '', widths: '64, 128', sizes: '64px' }}
           </span>
         {%- elsif sep_char != '' -%}
           <span class="ticker-duo__sep" aria-hidden="true" style="{{ typo }}">{{ sep_char }}</span>
@@ -111,7 +111,7 @@
                       {%- assign img = bs[key] -%}
                       {%- if img != blank -%}
                         <span class="ticker-duo__media ticker-duo__media--{{ image_shape }}">
-                          {{ img | image_url: width: img_w2 | image_tag: loading: 'eager', alt: img.alt, sizes: '200px', widths: '120, 240, 480' }}
+                          {{ img | image_url: width: img_w2 | image_tag: loading: 'lazy', sizes: '200px', widths: '120, 240, 480' }}
                         </span>
                         {{- separator_markup -}}
                       {%- endif -%}
@@ -153,7 +153,7 @@
                       {%- endif -%}
                       {%- if img != blank -%}
                         <span class="ticker-duo__media ticker-duo__media--{{ image_shape }}">
-                          {{ img | image_url: width: img_w2 | image_tag: loading: 'eager', alt: img.alt, sizes: '200px', widths: '120, 240, 480' }}
+                          {{ img | image_url: width: img_w2 | image_tag: loading: 'lazy', sizes: '200px', widths: '120, 240, 480' }}
                         </span>
                       {%- endif -%}
                     {%- endfor -%}

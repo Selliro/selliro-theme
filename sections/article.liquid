@@ -1,106 +1,338 @@
 {%- comment -%}
-  Whispo — blog article. Back link, date and tags, title, author, wide image, the article in a readable column,
-  share button, and comments (when the blog allows them) with the comment form.
-  Styles: assets/template-content.css ("Article"). Share: assets/product-info.js (<share-button>).
+  Whispo — blog article (article template), editorial layout.
+
+  Header: "Split" (a soft panel with the text beside the image) or "Stacked" (centered title above a wide image).
+  Text: back to the blog, tags, title, the post's excerpt as a summary, author (initial avatar), date and reading
+  time. Body: a readable column with styled headings, quotes, lists and images; share buttons in a sticky rail
+  beside the text on desktop and in a row at the end; tags; comments when the blog allows them; previous / next
+  post; "Keep reading" with more posts. A reading progress bar fills along the top of the window.
+
+  Files: assets/section-article.css, assets/article.js (<article-progress>, copy link), template-content.css
+  (comment form fields).
 {%- endcomment -%}
 
 {%- comment -%} 1. CSS {%- endcomment -%}
 {{ 'template-content.css' | asset_url | stylesheet_tag }}
+{{ 'section-article.css' | asset_url | stylesheet_tag }}
 {% style %}
-  #shopify-section-{{ section.id }} {
+  #shopify-section-{{ section.id }} .article {
     --section-padding-top: {{ section.settings.padding_top }}px;
     --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --article-measure: {{ section.settings.content_width }}px;
   }
 {% endstyle %}
 
 {%- comment -%} 2. Liquid {%- endcomment -%}
-<script src="{{ 'product-info.js' | asset_url }}" type="module"></script>
+<script src="{{ 'article.js' | asset_url }}" type="module"></script>
 
-<article class="article-page color-{{ section.settings.color_scheme }}">
-  <header class="page-width article-page__header">
-    <a href="{{ blog.url }}" class="link link--quiet article-page__back">
-      {%- render 'icon', name: 'chevron-left' -%}
-      {{ blog.title | escape }}
-    </a>
-    <p class="article-page__meta">
-      {{- article.published_at | time_tag: format: 'date' -}}
-      {%- for tag in article.tags limit: 2 %} · <a href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag | escape }}</a>{% endfor -%}
-    </p>
-    <h1 class="article-page__title h1">{{ article.title | escape }}</h1>
-    {%- if section.settings.show_author and article.author != blank -%}
-      <p class="article-page__author">{{ 'blog.by_author' | t: author: article.author }}</p>
-    {%- endif -%}
-  </header>
+{%- liquid
+  assign words = article.content | strip_html | strip_newlines | split: ' ' | size
+  assign minutes = words | divided_by: 200.0 | ceil | at_least: 1
+  assign share_url = shop.url | append: article.url
+  assign share_url_encoded = share_url | url_encode
+  assign share_title_encoded = article.title | url_encode
+  assign author_initial = article.author | strip | slice: 0 | upcase
+  assign hero_layout = section.settings.hero_layout | default: 'split'
+  assign has_image = false
+  if section.settings.show_image and article.image
+    assign has_image = true
+  endif
 
-  {%- if article.image and section.settings.show_image -%}
-    <div class="page-width">
-      <div class="article-page__image media">
-        {%- assign image_alt = article.image.alt | default: article.title -%}
-        {{ article.image | image_url: width: 2400 | image_tag: widths: '800, 1200, 1600, 2000, 2400', sizes: '(min-width: 1440px) 1360px, 100vw', loading: 'eager', fetchpriority: 'high', alt: image_alt }}
-      </div>
-    </div>
+  comment
+    Previous = the older post, Next = the newer one. At either end the missing side wraps round to the other end
+    of the blog, so both links show whenever the blog has more than one post.
+  endcomment
+  assign prev_post = blog.previous_article
+  assign next_post = blog.next_article
+  if blog.articles_count > 1
+    if prev_post == blank
+      assign prev_post = blog.articles.first
+    endif
+    if next_post == blank
+      assign next_post = blog.articles.last
+    endif
+    if prev_post.id == article.id
+      assign prev_post = nil
+    endif
+    if next_post.id == article.id
+      assign next_post = nil
+    endif
+    if prev_post and next_post and prev_post.id == next_post.id
+      assign next_post = nil
+    endif
+  endif
+  assign show_pager = false
+  if section.settings.show_navigation
+    if prev_post or next_post
+      assign show_pager = true
+    endif
+  endif
+-%}
+
+<article class="article color-{{ section.settings.color_scheme }}">
+  {%- if section.settings.show_progress -%}
+    <article-progress
+      class="article__progress"
+      role="progressbar"
+      aria-label="{{ 'article.reading_progress' | t | escape }}"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <span class="article__progress-bar"></span>
+    </article-progress>
   {%- endif -%}
 
   <div class="page-width">
-    <div class="article-page__content rte">{{ article.content }}</div>
+    <header class="article__head article__head--{{ hero_layout }}{% unless has_image %} article__head--no-image{% endunless %}">
+      <div class="article__intro">
+        <a class="article__back" href="{{ blog.url }}">
+          {%- render 'icon', name: 'chevron-left' -%}
+          {{- 'article.back_to_blog' | t: blog: blog.title -}}
+        </a>
+        {%- if section.settings.show_tags and article.tags.size > 0 -%}
+          <ul class="article__tags" role="list">
+            {%- for tag in article.tags limit: 3 -%}
+              <li><a class="article__tag" href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <h1 class="article__title">{{ article.title | escape }}</h1>
+        {%- if article.excerpt != blank -%}
+          <p class="article__lede">{{ article.excerpt | strip_html | truncatewords: 40 }}</p>
+        {%- endif -%}
+        <div class="article__meta">
+          {%- if section.settings.show_author and article.author != blank -%}
+            <span class="article__author">
+              <span class="article__avatar" aria-hidden="true">
+                {%- if article.user.image -%}
+                  {{ article.user.image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}
+                {%- else -%}
+                  {{ author_initial }}
+                {%- endif -%}
+              </span>
+              {{- 'blog.by_author' | t: author: article.author -}}
+            </span>
+          {%- endif -%}
+          {%- if section.settings.show_date -%}
+            <span class="article__meta-item">{{ article.published_at | time_tag: format: 'date' }}</span>
+          {%- endif -%}
+          {%- if section.settings.show_reading_time -%}
+            <span class="article__meta-item">{{ 'blog.min_read' | t: count: minutes }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+      {%- if has_image -%}
+        {%- assign image_alt = article.image.alt | default: '' -%}
+        <figure class="article__hero article__hero--{{ section.settings.image_height }}">
+          {{
+            article.image
+            | image_url: width: 2400
+            | image_tag:
+              loading: 'eager',
+              fetchpriority: 'high',
+              widths: '600, 900, 1200, 1600, 2000, 2400',
+              sizes: '(min-width: 990px) 50vw, 94vw',
+              class: 'article__hero-image',
+              alt: image_alt
+          }}
+        </figure>
+      {%- endif -%}
+    </header>
 
-    <div class="article-page__footer">
-      <share-button class="product-share" data-url="{{ shop.url }}{{ article.url }}" data-copied-label="{{ 'products.link_copied' | t }}">
-        <button type="button" class="button button--secondary button--small" data-ref="button">
-          {%- render 'icon', name: 'share' -%}
-          {{ 'products.share' | t }}
-        </button>
-        <span class="product-share__status" role="status" data-ref="status"></span>
-      </share-button>
+    <div class="article__layout">
+      {%- if section.settings.show_share -%}
+        {%- capture share_links -%}
+          <button
+            type="button"
+            class="article__share-button"
+            data-article-copy="{{ share_url }}"
+            data-copied-label="{{ 'products.link_copied' | t | escape }}"
+            aria-label="{{ 'article.copy_link' | t | escape }}"
+          >
+            {%- render 'icon', name: 'link' -%}
+          </button>
+          <a class="article__share-button" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url_encoded }}" target="_blank" rel="noopener" aria-label="{{ 'article.share_on' | t: network: 'Facebook' | escape }}">
+            {%- render 'icon', name: 'facebook' -%}
+          </a>
+          <a class="article__share-button" href="https://twitter.com/intent/tweet?url={{ share_url_encoded }}&text={{ share_title_encoded }}" target="_blank" rel="noopener" aria-label="{{ 'article.share_on' | t: network: 'X' | escape }}">
+            {%- render 'icon', name: 'x' -%}
+          </a>
+          <a class="article__share-button" href="https://pinterest.com/pin/create/button/?url={{ share_url_encoded }}{% if article.image %}&media={{ article.image | image_url: width: 1200 | prepend: 'https:' | url_encode }}{% endif %}&description={{ share_title_encoded }}" target="_blank" rel="noopener" aria-label="{{ 'article.share_on' | t: network: 'Pinterest' | escape }}">
+            {%- render 'icon', name: 'pinterest' -%}
+          </a>
+          <a class="article__share-button" href="mailto:?subject={{ share_title_encoded }}&body={{ share_url_encoded }}" aria-label="{{ 'article.share_email' | t | escape }}">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        {%- endcapture -%}
+        <aside class="article__share article__share--rail" aria-label="{{ 'article.share' | t | escape }}">
+          <span class="article__share-label" aria-hidden="true">{{ 'article.share' | t }}</span>
+          {{ share_links }}
+        </aside>
+      {%- endif -%}
+
+      <div class="article__main">
+        <div class="article__content rte" data-article-content>{{ article.content }}</div>
+
+        {%- liquid
+          assign show_footer_tags = false
+          if section.settings.show_tags and article.tags.size > 0
+            assign show_footer_tags = true
+          endif
+        -%}
+        {%- if show_footer_tags or section.settings.show_share -%}
+          <div class="article__footer">
+            {%- if show_footer_tags -%}
+              <div class="article__tagged">
+                <span class="article__footer-label">{{ 'article.tagged' | t }}</span>
+                <ul class="article__tags" role="list">
+                  {%- for tag in article.tags -%}
+                    <li><a class="article__tag" href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+            {%- if section.settings.show_share -%}
+              <div class="article__share article__share--row" role="group" aria-label="{{ 'article.share' | t | escape }}">
+                <span class="article__footer-label">{{ 'article.share' | t }}</span>
+                {{ share_links }}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if show_pager -%}
+          <nav class="article__pager" aria-label="{{ 'article.more_posts' | t | escape }}">
+            {%- for side in (1..2) -%}
+              {%- liquid
+                if side == 1
+                  assign pager_post = prev_post
+                  assign pager_kind = 'prev'
+                  assign pager_label = 'article.previous' | t
+                else
+                  assign pager_post = next_post
+                  assign pager_kind = 'next'
+                  assign pager_label = 'article.next' | t
+                endif
+              -%}
+              {%- if pager_post -%}
+                <a class="article__pager-link article__pager-link--{{ pager_kind }}" href="{{ pager_post.url }}" rel="{{ pager_kind }}">
+                  <span class="article__pager-media">
+                    {%- if pager_post.image -%}
+                      {{ pager_post.image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 180, 240', sizes: '84px', alt: '' }}
+                    {%- else -%}
+                      {{ 'lifestyle-1' | placeholder_svg_tag: 'article__pager-placeholder' }}
+                    {%- endif -%}
+                  </span>
+                  <span class="article__pager-body">
+                    <span class="article__pager-label">
+                      {%- if pager_kind == 'prev' -%}{%- render 'icon', name: 'chevron-left' -%}{%- endif -%}
+                      {{- pager_label -}}
+                      {%- if pager_kind == 'next' -%}{%- render 'icon', name: 'chevron-right' -%}{%- endif -%}
+                    </span>
+                    <span class="article__pager-title">{{ pager_post.title | escape }}</span>
+                  </span>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </nav>
+        {%- endif -%}
+
+        {%- if blog.comments_enabled? -%}
+          <section class="article-comments" id="comments" aria-labelledby="CommentsHeading">
+            <h2 id="CommentsHeading" class="h4">{{ 'blog.comments_count' | t: count: article.comments_count }}</h2>
+            {%- paginate article.comments by 10 -%}
+              {%- if article.comments.size > 0 -%}
+                <ul class="article-comments__list" role="list">
+                  {%- for comment in article.comments -%}
+                    <li class="article-comments__item">
+                      <p class="article-comments__author">{{ comment.author | escape }} · {{ comment.created_at | time_tag: format: 'date' }}</p>
+                      <div class="rte">{{ comment.content }}</div>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+                {%- render 'pagination', paginate: paginate, anchor: '#comments' -%}
+              {%- endif -%}
+            {%- endpaginate -%}
+
+            {%- form 'new_comment', article, class: 'article-comments__form' -%}
+              <h3 class="h5">{{ 'blog.comment_form_title' | t }}</h3>
+              {%- if form.posted_successfully? -%}
+                <p class="form-message--success" role="status">
+                  {%- if blog.moderated? -%}{{ 'blog.comment_moderated' | t }}{%- else -%}{{ 'blog.comment_posted' | t }}{%- endif -%}
+                </p>
+              {%- endif -%}
+              {%- if form.errors -%}
+                <div class="form-message--error" role="alert">{{ form.errors | default_errors }}</div>
+              {%- endif -%}
+              <div class="contact-form__row">
+                <div class="field">
+                  <label class="field__label" for="CommentAuthor">{{ 'blog.comment_form_name' | t }}</label>
+                  <input class="field__input" type="text" name="comment[author]" id="CommentAuthor" value="{{ form.author }}" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="CommentEmail">{{ 'blog.comment_form_email' | t }}</label>
+                  <input class="field__input" type="email" name="comment[email]" id="CommentEmail" value="{{ form.email }}" autocomplete="email" required>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="CommentBody">{{ 'blog.comment_form_body' | t }}</label>
+                <textarea name="comment[body]" id="CommentBody" rows="5" required>{{ form.body }}</textarea>
+              </div>
+              {%- if blog.moderated? -%}
+                <p class="article-comments__note">{{ 'blog.moderated_note' | t }}</p>
+              {%- endif -%}
+              <button type="submit" class="button">{{ 'blog.comment_form_submit' | t }}</button>
+            {%- endform -%}
+          </section>
+        {%- endif -%}
+      </div>
     </div>
 
-    {%- if blog.comments_enabled? -%}
-      <section class="article-comments" id="comments" aria-labelledby="CommentsHeading">
-        <h2 id="CommentsHeading" class="h4">{{ 'blog.comments_count' | t: count: article.comments_count }}</h2>
-        {%- paginate article.comments by 10 -%}
-          {%- if article.comments.size > 0 -%}
-            <ul class="article-comments__list" role="list">
-              {%- for comment in article.comments -%}
-                <li class="article-comments__item">
-                  <p class="article-comments__author">{{ comment.author | escape }} · {{ comment.created_at | time_tag: format: 'date' }}</p>
-                  <div class="rte">{{ comment.content }}</div>
-                </li>
-              {%- endfor -%}
-            </ul>
-            {%- render 'pagination', paginate: paginate, anchor: '#comments' -%}
-          {%- endif -%}
-        {%- endpaginate -%}
-
-        {%- form 'new_comment', article, class: 'article-comments__form' -%}
-          <h3 class="h5">{{ 'blog.comment_form_title' | t }}</h3>
-          {%- if form.posted_successfully? -%}
-            <p class="form-message--success" role="status">
-              {%- if blog.moderated? -%}{{ 'blog.comment_moderated' | t }}{%- else -%}{{ 'blog.comment_posted' | t }}{%- endif -%}
-            </p>
-          {%- endif -%}
-          {%- if form.errors -%}
-            <div class="form-message--error" role="alert">{{ form.errors | default_errors }}</div>
-          {%- endif -%}
-          <div class="contact-form__row">
-            <div class="field">
-              <label class="field__label" for="CommentAuthor">{{ 'blog.comment_form_name' | t }}</label>
-              <input class="field__input" type="text" name="comment[author]" id="CommentAuthor" value="{{ form.author }}" autocomplete="name" required>
-            </div>
-            <div class="field">
-              <label class="field__label" for="CommentEmail">{{ 'blog.comment_form_email' | t }}</label>
-              <input class="field__input" type="email" name="comment[email]" id="CommentEmail" value="{{ form.email }}" autocomplete="email" required>
-            </div>
+    {%- if section.settings.show_related -%}
+      {%- capture related_cards -%}
+        {%- assign shown = 0 -%}
+        {%- for post in blog.articles -%}
+          {%- if post.id == article.id -%}{%- continue -%}{%- endif -%}
+          {%- if shown >= section.settings.related_count -%}{%- break -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <li class="article__related-item">
+            <a class="article__related-card" href="{{ post.url }}">
+              <span class="article__related-media">
+                {%- if post.image -%}
+                  {{ post.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 990px) 30vw, (min-width: 750px) 45vw, 90vw', alt: '' }}
+                {%- else -%}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'article__related-placeholder' }}
+                {%- endif -%}
+              </span>
+              <span class="article__related-body">
+                <span class="article__related-meta">{{ post.published_at | time_tag: format: 'date' }}</span>
+                <span class="article__related-title">{{ post.title | escape }}</span>
+                <span class="article__related-cta">
+                  {{- 'blog.read_article' | t -}}
+                  {%- render 'icon', name: 'arrow-right' -%}
+                </span>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if shown > 0 -%}
+        <section class="article__related" aria-labelledby="ArticleRelated-{{ section.id }}">
+          <div class="article__related-head">
+            <h2 class="article__related-heading" id="ArticleRelated-{{ section.id }}">
+              {%- assign related_heading = section.settings.related_heading -%}
+              {%- if related_heading == blank -%}{%- assign related_heading = 'article.keep_reading' | t -%}{%- endif -%}
+              {{- related_heading | escape -}}
+            </h2>
+            <a class="article__related-all" href="{{ blog.url }}">
+              {{- 'article.all_posts' | t: blog: blog.title -}}
+              {%- render 'icon', name: 'arrow-right' -%}
+            </a>
           </div>
-          <div class="field">
-            <label class="field__label" for="CommentBody">{{ 'blog.comment_form_body' | t }}</label>
-            <textarea name="comment[body]" id="CommentBody" rows="5" required>{{ form.body }}</textarea>
-          </div>
-          {%- if blog.moderated? -%}
-            <p class="article-comments__note">{{ 'blog.moderated_note' | t }}</p>
-          {%- endif -%}
-          <button type="submit" class="button">{{ 'blog.comment_form_submit' | t }}</button>
-        {%- endform -%}
-      </section>
+          <ul class="article__related-grid" role="list">{{ related_cards }}</ul>
+        </section>
+      {%- endif -%}
     {%- endif -%}
   </div>
 </article>
@@ -110,11 +342,55 @@
 {
   "name": "t:sections.main_article.name",
   "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.main_article.header"
+    },
+    {
+      "type": "select",
+      "id": "hero_layout",
+      "label": "t:sections.main_article.hero_layout",
+      "options": [
+        { "value": "split", "label": "t:sections.main_article.hero_split" },
+        { "value": "stacked", "label": "t:sections.main_article.hero_stacked" }
+      ],
+      "default": "split"
+    },
     { "type": "checkbox", "id": "show_image", "label": "t:sections.main_article.show_image", "default": true },
+    {
+      "type": "select",
+      "id": "image_height",
+      "label": "t:sections.main_article.image_height",
+      "options": [
+        { "value": "small", "label": "t:sections.main_article.height_small" },
+        { "value": "medium", "label": "t:sections.main_article.height_medium" },
+        { "value": "large", "label": "t:sections.main_article.height_large" },
+        { "value": "original", "label": "t:sections.main_article.height_original" }
+      ],
+      "default": "medium"
+    },
     { "type": "checkbox", "id": "show_author", "label": "t:sections.main_blog.show_author", "default": true },
+    { "type": "checkbox", "id": "show_date", "label": "t:sections.main_blog.show_date", "default": true },
+    { "type": "checkbox", "id": "show_reading_time", "label": "t:sections.main_blog.show_reading_time", "default": true },
+    { "type": "checkbox", "id": "show_tags", "label": "t:sections.main_article.show_tags", "default": true },
+    {
+      "type": "header",
+      "content": "t:sections.main_article.reading"
+    },
+    { "type": "range", "id": "content_width", "label": "t:sections.main_article.content_width", "min": 560, "max": 880, "step": 20, "unit": "px", "default": 720 },
+    { "type": "checkbox", "id": "show_progress", "label": "t:sections.main_article.show_progress", "default": true },
+    { "type": "checkbox", "id": "show_share", "label": "t:sections.main_article.show_share", "default": true },
+    { "type": "checkbox", "id": "show_navigation", "label": "t:sections.main_article.show_navigation", "default": true },
+    { "type": "checkbox", "id": "show_related", "label": "t:sections.main_article.show_related", "default": true },
+    { "type": "text", "id": "related_heading", "label": "t:sections.main_article.related_heading", "default": "Keep reading" },
+    { "type": "range", "id": "related_count", "label": "t:sections.main_article.related_count", "min": 2, "max": 6, "step": 1, "default": 3 },
+    {
+      "type": "header",
+      "content": "t:sections.main_collection.section"
+    },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.main_collection.color_scheme", "default": "scheme-1" },
-    { "type": "range", "id": "padding_top", "label": "t:sections.main_collection.padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 40 },
-    { "type": "range", "id": "padding_bottom", "label": "t:sections.main_collection.padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88 }
+    { "type": "range", "id": "padding_top", "label": "t:sections.main_collection.padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.main_collection.padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 72 }
   ]
 }
 {% endschema %}

@@ -4,7 +4,8 @@
   Left: media gallery (snippets/media-gallery.liquid). Right: product details built from blocks, sticky on
   desktop while the gallery scrolls. Block types: text, vendor, title, rating, tags, price, description,
   benefits, variant picker, buy buttons, inventory, social proof, icon badges, pair with (manual or
-  complementary products), collapsible row, promo cards, share, custom Liquid and app blocks.
+  complementary products), collapsible row, promo cards, share, breadcrumbs, delivery estimate, payment icons,
+  custom Liquid and app blocks.
 
   Variant changes re-render this section for the chosen option values (assets/product-info.js); every part
   that depends on the variant carries data-variant-update. The sticky add-to-cart bar (setting) is moved to
@@ -159,14 +160,17 @@
                   {%- endform -%}
                 {%- endif -%}
                 {%- if block.settings.show_tax_note -%}
-                  <p class="product-price__note">
+                  {%- capture price_note -%}
                     {%- if shop.taxes_included -%}
                       {{ 'products.tax_included' | t }}
                     {%- endif -%}
                     {%- if shop.shipping_policy.body != blank -%}
-                      {{ 'products.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+                      {% if shop.taxes_included %} {% endif %}{{ 'products.shipping_policy_html' | t: link: shop.shipping_policy.url }}
                     {%- endif -%}
-                  </p>
+                  {%- endcapture -%}
+                  {%- if price_note != blank -%}
+                    <p class="product-price__note">{{ price_note }}</p>
+                  {%- endif -%}
                 {%- endif -%}
               </div>
 
@@ -209,6 +213,7 @@
               </ul>
 
             {%- when 'variant_picker' -%}
+              {%- if product.has_only_default_variant -%}{%- continue -%}{%- endif -%}
               <div class="product-block product-block--picker" {{ block.shopify_attributes }}>
                 {%- render 'variant-picker',
                   product: product,
@@ -220,7 +225,7 @@
 
             {%- when 'buy_buttons' -%}
               <div class="product-block product-block--buy" {{ block.shopify_attributes }}>
-                {%- render 'buy-buttons', product: product, variant: form_variant, id: section.id, block: block -%}
+                {%- render 'buy-buttons', product: product, variant: form_variant, id: section.id, block: block, submit_icon: true -%}
               </div>
 
             {%- when 'inventory' -%}
@@ -285,7 +290,7 @@
                   {%- for i in (1..3) -%}
                     {%- capture key %}avatar_{{ i }}{% endcapture -%}
                     {%- if block.settings[key] != blank -%}
-                      {{ block.settings[key] | image_url: width: 96 | image_tag: width: 32, height: 32, loading: 'lazy', alt: '' }}
+                      {{ block.settings[key] | image_url: width: 96 | image_tag: width: 32, height: 32, widths: '32, 64, 96', sizes: '32px', loading: 'lazy', alt: '' }}
                     {%- endif -%}
                   {%- endfor -%}
                 </span>
@@ -316,7 +321,10 @@
                     <span class="product-accordion__icon">{% render 'icon', name: block.settings.icon %}</span>
                   {%- endif -%}
                   <span class="product-accordion__heading">{{ block.settings.heading | escape }}</span>
-                  <span class="product-accordion__toggle" aria-hidden="true">{% render 'icon', name: 'plus' %}</span>
+                  <span class="product-accordion__toggle" aria-hidden="true">
+                    {%- render 'icon', name: 'plus', class: 'product-accordion__plus' -%}
+                    {%- render 'icon', name: 'minus', class: 'product-accordion__minus' -%}
+                  </span>
                 </summary>
                 <div class="product-accordion__content rte">
                   {{- block.settings.content -}}
@@ -362,6 +370,97 @@
                 <span class="product-share__status" role="status" data-ref="status"></span>
               </share-button>
 
+            {%- when 'breadcrumbs' -%}
+              {%- assign crumb_collection = collection | default: product.collections.first -%}
+              <nav
+                class="product-block product-breadcrumbs"
+                aria-label="{{ 'collection_hero.breadcrumb_label' | t | escape }}"
+                {{ block.shopify_attributes }}
+              >
+                <ol role="list">
+                  <li><a href="{{ routes.root_url }}">{{ 'collection_hero.home' | t }}</a></li>
+                  {%- if crumb_collection -%}
+                    <li><a href="{{ crumb_collection.url }}">{{ crumb_collection.title | escape }}</a></li>
+                  {%- endif -%}
+                  <li><span aria-current="page">{{ product.title | escape }}</span></li>
+                </ol>
+              </nav>
+
+            {%- when 'delivery' -%}
+              {%- liquid
+                comment
+                  Delivery window counted from today (store time zone); with business days, Saturdays and Sundays
+                  are skipped
+                endcomment
+                assign day = 86400
+                assign min_days = block.settings.min_days
+                assign max_days = block.settings.max_days | at_least: min_days
+                assign cursor = 'now' | date: '%s' | plus: 0
+                assign counted = 0
+                assign delivery_from = ''
+                assign delivery_to = ''
+                for i in (1..60)
+                  assign cursor = cursor | plus: day
+                  assign weekday = cursor | date: '%u' | plus: 0
+                  if block.settings.business_days and weekday > 5
+                    continue
+                  endif
+                  assign counted = counted | plus: 1
+                  if counted == min_days
+                    assign delivery_from = cursor | date: '%a, %b %-d'
+                  endif
+                  if counted == max_days
+                    assign delivery_to = cursor | date: '%a, %b %-d'
+                    break
+                  endif
+                endfor
+              -%}
+              {%- comment -%} No delivery promise for a variant that can't be bought; re-rendered on variant change {%- endcomment -%}
+              {%- assign can_deliver = false -%}
+              {%- if form_variant and form_variant.available -%}{%- assign can_deliver = true -%}{%- endif -%}
+              <ul
+                class="product-block product-delivery"
+                role="list"
+                data-variant-update="delivery-{{ block.id }}"
+                {% unless can_deliver or block.settings.returns != blank %}
+                  hidden
+                {% endunless %}
+                {{ block.shopify_attributes }}
+              >
+                {%- if can_deliver -%}
+                  <li class="product-delivery__item">
+                    {%- render 'icon', name: 'truck' -%}
+                    <span>{{ 'products.delivery_estimate_html' | t: from: delivery_from, to: delivery_to }}</span>
+                  </li>
+                {%- endif -%}
+                {%- if block.settings.returns != blank -%}
+                  <li class="product-delivery__item">
+                    {%- render 'icon', name: 'return' -%}
+                    <span>{{ block.settings.returns }}</span>
+                  </li>
+                {%- endif -%}
+              </ul>
+
+            {%- when 'payment_icons' -%}
+              {%- comment -%} Icons for the methods turned on in Settings → Payments; the heading shows either way {%- endcomment -%}
+              {%- if block.settings.heading != blank or shop.enabled_payment_types.size > 0 -%}
+                <div class="product-block product-payment" {{ block.shopify_attributes }}>
+                  {%- if block.settings.heading != blank -%}
+                    <p class="product-payment__heading">
+                      {%- render 'icon', name: 'lock' -%}
+                      <span>{{ block.settings.heading | escape }}</span>
+                    </p>
+                  {%- endif -%}
+                  {%- if shop.enabled_payment_types.size > 0 -%}
+                    <ul class="product-payment__list" role="list" aria-label="{{ 'products.payment_methods' | t | escape }}">
+                      {%- for type in shop.enabled_payment_types -%}
+                        <li>{{ type | payment_type_svg_tag: class: 'product-payment__icon' | replace: '"pi-', '"product-pi-' | replace: '#pi-', '#product-pi-' }}</li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
             {%- when 'custom_liquid' -%}
               <div class="product-block" {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
           {%- endcase -%}
@@ -382,7 +481,7 @@
       <div class="sticky-buy-bar__product">
         {%- if featured_media -%}
           <span class="sticky-buy-bar__image media" data-sticky-update="image">
-            {{ featured_media | image_url: width: 120 | image_tag: width: 48, height: 48, alt: '', loading: 'lazy' }}
+            {{ featured_media | image_url: width: 144 | image_tag: width: 48, height: 48, widths: '48, 96, 144', sizes: '48px', alt: '', loading: 'lazy' }}
           </span>
         {%- endif -%}
         <span class="sticky-buy-bar__text">
@@ -695,6 +794,17 @@
         { "type": "text", "id": "heading", "label": "t:sections.main_product.blocks.pair_with.heading", "default": "Pair it with" },
         {
           "type": "select",
+          "id": "layout",
+          "label": "t:sections.main_product.blocks.pair_with.layout",
+          "info": "t:sections.main_product.blocks.pair_with.layout_info",
+          "options": [
+            { "value": "carousel", "label": "t:sections.main_product.blocks.pair_with.layout_carousel" },
+            { "value": "stack", "label": "t:sections.main_product.blocks.pair_with.layout_stack" }
+          ],
+          "default": "carousel"
+        },
+        {
+          "type": "select",
           "id": "source",
           "label": "t:sections.main_product.blocks.pair_with.source",
           "info": "t:sections.main_product.blocks.pair_with.source_info",
@@ -738,6 +848,34 @@
       "limit": 1,
       "settings": [
         { "type": "text", "id": "label", "label": "t:sections.main_product.blocks.share.label", "default": "Share" }
+      ]
+    },
+    {
+      "type": "breadcrumbs",
+      "name": "t:sections.main_product.blocks.breadcrumbs.name",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "t:sections.main_product.blocks.breadcrumbs.info" }
+      ]
+    },
+    {
+      "type": "delivery",
+      "name": "t:sections.main_product.blocks.delivery.name",
+      "limit": 1,
+      "settings": [
+        { "type": "range", "id": "min_days", "label": "t:sections.main_product.blocks.delivery.min_days", "min": 1, "max": 30, "step": 1, "default": 3 },
+        { "type": "range", "id": "max_days", "label": "t:sections.main_product.blocks.delivery.max_days", "min": 1, "max": 30, "step": 1, "default": 6 },
+        { "type": "checkbox", "id": "business_days", "label": "t:sections.main_product.blocks.delivery.business_days", "info": "t:sections.main_product.blocks.delivery.business_days_info", "default": true },
+        { "type": "inline_richtext", "id": "returns", "label": "t:sections.main_product.blocks.delivery.returns", "default": "<strong>Free returns</strong> within 30 days" }
+      ]
+    },
+    {
+      "type": "payment_icons",
+      "name": "t:sections.main_product.blocks.payment_icons.name",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "t:sections.main_product.blocks.payment_icons.heading", "default": "Guaranteed safe and secure checkout" },
+        { "type": "paragraph", "content": "t:sections.main_product.blocks.payment_icons.info" }
       ]
     },
     {

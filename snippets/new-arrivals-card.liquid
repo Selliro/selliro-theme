@@ -11,20 +11,29 @@
   @param {string} [new_label] - "New" badge text
   @param {string} [add_label] - Quick add button label
   @param {number} [fallback_stars] - Stars shown when the product has no rating (default: 5)
-  @param {string} [image_sizes] - `sizes` attribute for card images
+  @param {string} [image_sizes] - `sizes` attribute for card images (lazy images put "auto" first, so browsers that
+    support it pick the file from the rendered width)
+  @param {string} [loading] - 'lazy' (default) or 'eager' for cards in the first screen (collection grid's first row)
   @param {boolean} [bundle] - Bundle builder mode: the bar becomes an "add to bundle" toggle (no cart request)
   @param {string} [bundle_aria] - Accessible label for the bundle toggle
   @param {string} [extra] - Extra markup rendered under the price (e.g. variant swatches)
+  @param {string} [heading_level] - Title element: 'h3' (default, under a section heading) or 'h2' (collection grid)
   @param {boolean} [cta_bottom] - Show the Add to cart bar at the bottom of the card, always visible (instead of on image hover)
 {%- enddoc -%}
 {%- liquid
+  assign heading_level = heading_level | default: 'h3'
   assign accent = accent | default: '#f5c518'
   assign star_color = star_color | default: '#e6b800'
   assign new_days = new_days | default: 45
   assign new_label = new_label | default: 'New'
   assign add_label = add_label | default: 'Add to cart'
   assign fallback_stars = fallback_stars | default: 5
-  assign image_sizes = image_sizes | default: '(min-width: 990px) 280px, 85vw'
+  assign image_sizes = image_sizes | default: '(min-width: 990px) 330px, 85vw'
+  assign loading = loading | default: 'lazy'
+  assign na_sizes = image_sizes
+  if loading == 'lazy'
+    assign na_sizes = 'auto, ' | append: image_sizes
+  endif
   assign now_ts = 'now' | date: '%s' | plus: 0
 -%}
 {%- liquid
@@ -68,21 +77,41 @@
                   {%- for image in product.images limit: na_gallery_limit -%}
                     {%- assign img_alt = image.alt | default: product.title -%}
                     {%- liquid
+                      comment
+                        Only the first image shows until the pointer or a finger moves over the card: the others are
+                        written with data-src / data-srcset and load on the first hover or touch
+                        (assets/new-arrivals-components.js)
+                      endcomment
                       assign na_gal_img_class = 'new-arrivals-card__gallery-img'
+                      assign na_src_attr = ' src="'
+                      assign na_srcset_attr = ' srcset="'
+                      assign na_img_loading = 'lazy'
+                      assign na_img_sizes = na_sizes
                       if forloop.first
                         assign na_gal_img_class = na_gal_img_class | append: ' is-active'
+                        assign na_img_loading = loading
+                        assign na_img_sizes = image_sizes
+                        if loading == 'lazy'
+                          assign na_img_sizes = na_sizes
+                        endif
+                      else
+                        assign na_src_attr = ' data-src="'
+                        assign na_srcset_attr = ' data-srcset="'
+                        assign na_img_sizes = na_sizes
                       endif
                     -%}
                     <image-loader class="new-arrivals-card__gallery-slide">
                       {{
                         image
-                        | image_url: width: 800
+                        | image_url: width: 1000
                         | image_tag:
-                          loading: 'lazy',
+                          loading: na_img_loading,
                           class: na_gal_img_class,
-                          sizes: image_sizes,
-                          widths: '200, 400, 600, 800',
+                          sizes: na_img_sizes,
+                          widths: '200, 300, 400, 600, 800, 1000',
                           alt: img_alt
+                        | replace: ' srcset="', na_srcset_attr
+                        | replace: ' src="', na_src_attr
                       }}
                     </image-loader>
                   {%- endfor -%}
@@ -100,12 +129,12 @@
               <image-loader class="new-arrivals-card__primary-loader">
                 {{
                   product.featured_image
-                  | image_url: width: 800
+                  | image_url: width: 1000
                   | image_tag:
-                    loading: 'lazy',
+                    loading: loading,
                     class: 'new-arrivals-card__img--primary',
-                    sizes: image_sizes,
-                    widths: '200, 400, 600, 800',
+                    sizes: na_sizes,
+                    widths: '200, 300, 400, 600, 800, 1000',
                     alt: img_alt
                 }}
               </image-loader>
@@ -123,8 +152,8 @@
       <button
         type="button"
         class="new-arrivals-card__quick-view"
-        data-new-arrivals-quick-view
-        data-na-quick-view-url="{{ na_qv_url | escape }}"
+        data-quick-view="{{ na_qv_url | escape }}"
+        aria-haspopup="dialog"
         data-product-title="{{ product.title | escape }}"
         {% if na_variant %}data-na-variant-id="{{ na_variant.id }}"{% endif %}
         aria-label="{{ 'content.quick_view' | t }}: {{ product.title | escape }}"
@@ -209,9 +238,9 @@
       {%- if product.type != blank -%}
         <p class="new-arrivals-card__type">{{ product.type | upcase }}</p>
       {%- endif -%}
-      <h3 class="new-arrivals-card__title">
+      <{{ heading_level }} class="new-arrivals-card__title">
         <a href="{{ product.url }}">{{ product.title | escape }}</a>
-      </h3>
+      </{{ heading_level }}>
       <div class="new-arrivals-card__prices"{% if bundle %} data-bb-card-price{% endif %}>
         {%- if product.compare_at_price > product.price -%}
           <span class="new-arrivals-card__price new-arrivals-card__price--compare">{{ product.compare_at_price | money }}</span>
