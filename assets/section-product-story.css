@@ -565,6 +565,7 @@
   }
 
   .pstory--layout-stacked .pstory__step-media {
+    align-self: stretch;
     aspect-ratio: auto;
     max-height: none;
     height: auto;
