@@ -601,7 +601,7 @@
     "countdown_banner_bf": {
       "type": "countdown-banner",
       "settings": {
-        "layout": "split",
+        "layout": "collage",
         "end_date": "2026-12-27",
         "end_time": "23:59",
         "timer_style": "tiles",
@@ -624,7 +624,7 @@
         "image_parallax": 36,
         "mobile_images": "show",
         "color_scheme": "scheme-3",
-        "section_width": "full-width",
+        "section_width": "page-width",
         "height": "medium",
         "heading_size": 56,
         "heading_case": "uppercase",
