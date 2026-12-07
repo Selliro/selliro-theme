@@ -12,7 +12,10 @@
  *
  *   - settings pointing at the demo store's files are removed (shopify://files/..., shopify://shop_images/...),
  *     so sections fall back to their built-in placeholders and merchants pick their own media;
- *   - app blocks and app embeds (shopify://apps/...) are removed, since the apps may not be installed.
+ *   - app blocks and app embeds (shopify://apps/...) are removed, since the apps may not be installed;
+ *   - settings connected to the demo store's own product metafields ({{ product.metafields.custom.* }}, dynamic
+ *     sources) get the static content in METAFIELD_DEFAULTS back (the "What's inside?" ingredients), or are removed
+ *     so the setting's default applies: other stores don't have those metafields.
  *
  * Products, collections, menus and pages referenced by handle are kept: Shopify accepts them and they simply render
  * empty states until the merchant picks their own. The repo files are never changed; only the copy in dist/.
@@ -28,6 +31,23 @@ const keepDir = process.argv.includes('--keep-dir');
 const THEME_DIRS = ['assets', 'blocks', 'config', 'layout', 'locales', 'sections', 'snippets', 'templates'];
 const FILE_REF = /^shopify:\/\/(files|shop_images)\//;
 const APP_REF = /^shopify:\/\/apps\//;
+const METAFIELD_REF = /^\{\{\s*product\.metafields\.custom\.([a-z0-9_]+)(?:\.value)?\s*\}\}$/;
+
+/** Static content for settings the demo store connects to its product metafields (by metafield key) */
+const METAFIELD_DEFAULTS = {
+  ingredient_1_name: 'Vitamin C',
+  ingredient_1_benefit: 'Brightens dull skin and evens out tone.',
+  ingredient_2_name: 'Niacinamide',
+  ingredient_2_benefit: 'Refines pores and fades dark spots.',
+  ingredient_3_name: 'Licorice root',
+  ingredient_3_benefit: 'Calms redness and soothes irritation.',
+  ingredient_4_name: 'Hyaluronic acid',
+  ingredient_4_benefit: 'Pulls in moisture for plump, bouncy skin.',
+  ingredient_5_name: 'Green tea',
+  ingredient_5_benefit: 'Antioxidants that defend against daily stress.',
+  ingredient_6_name: 'Rosehip oil',
+  ingredient_6_benefit: 'Nourishes and restores a healthy glow.',
+};
 
 const schema = readFileSync(join(root, 'config/settings_schema.json'), 'utf8');
 const info = JSON.parse(schema).find((group) => group.name === 'theme_info') || {};
@@ -65,7 +85,7 @@ for (const dir of THEME_DIRS) {
 }
 
 /* -------------------------------------------------------------- sanitise */
-const report = { files: 0, settings: 0, appBlocks: 0, embeds: 0 };
+const report = { files: 0, settings: 0, metafields: 0, appBlocks: 0, embeds: 0 };
 
 /** Split an optional leading block comment (Shopify's "auto-generated" notice) from the JSON body. */
 const splitHeader = (text) => {
@@ -81,6 +101,11 @@ const cleanSettings = (settings, where) => {
     if (typeof value === 'string' && FILE_REF.test(value)) {
       delete settings[key];
       report.settings++;
+    } else if (typeof value === 'string' && METAFIELD_REF.test(value)) {
+      const fallback = METAFIELD_DEFAULTS[value.match(METAFIELD_REF)[1]];
+      if (fallback === undefined) delete settings[key];
+      else settings[key] = fallback;
+      report.metafields++;
     } else if (Array.isArray(value) && value.some((v) => typeof v === 'string' && FILE_REF.test(v))) {
       settings[key] = value.filter((v) => !(typeof v === 'string' && FILE_REF.test(v)));
       report.settings++;
@@ -179,6 +204,7 @@ const count = (dir) =>
 console.log(`✓ ${relative(root, zipPath)}  (${count(buildDir)} files, ${(statSync(zipPath).size / 1024 / 1024).toFixed(2)} MB)`);
 console.log(
   `  cleaned ${report.files} JSON files: removed ${report.settings} demo media settings, ` +
+    `replaced ${report.metafields} demo metafield connections, ` +
     `${report.appBlocks} app blocks, ${report.embeds} app embeds`
 );
 if (!keepDir) rmSync(buildRoot, { recursive: true, force: true });

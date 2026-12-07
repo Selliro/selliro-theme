@@ -1163,6 +1163,13 @@ a.pagination__item:hover {
   padding-inline: var(--page-margin);
 }
 
+/* Inside a section that is already .page-width (Section width → Page width) the container adds no second side
+   margin, so the content lines up with the header, footer and every other section */
+.page-width .section-container {
+  max-width: none;
+  padding-inline: 0;
+}
+
 /* Secondary button for markup that uses the single class */
 .button-secondary:not(.button) {
   display: inline-flex;

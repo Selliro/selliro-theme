@@ -1165,6 +1165,8 @@
 }
 
 .cart-recs__list[role='list'] {
+  /* Positioning parent for the cards' absolutely positioned bits, so they scroll and clip with the row */
+  position: relative;
   display: grid;
   grid-auto-columns: 84%;
   grid-auto-flow: column;

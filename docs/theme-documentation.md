@@ -212,6 +212,20 @@ image. Assign images to variants in the product admin.
 Whispo includes a second product template, **skincare**, set up with these sections. Assign it to products in the
 product admin (**Theme template**).
 
+#### Different ingredients for each product
+
+The **Ingredients spotlight** ("What's inside?") can show each product's own ingredients and image:
+
+1. In **Settings → Custom data → Products**, add product metafields: an image (file) for the centre picture and,
+   for each ingredient, a name and a benefit (single line text) and, optionally, an image (file).
+2. In the theme editor, open the product template and select the section. Click the database icon next to
+   **Image** and choose your image metafield. Do the same for each ingredient block's **Name**, **Benefit** and
+   **Image**.
+3. Fill in the metafields on each product in the product admin.
+
+Ingredients left empty are skipped, so products can list fewer than six. Without a centre image the product's
+featured image is shown. A product with no ingredients doesn't show the section.
+
 ### Quick view
 
 Product cards in the new arrivals showcase and featured collection open a quick view: a drawer that slides in

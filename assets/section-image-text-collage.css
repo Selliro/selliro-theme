@@ -105,16 +105,10 @@
    COLLAGE COLUMN
    ══════════════════════════════════════════ */
 .itc__collage-wrap {
+  /* Fills its column (the page width when stacked), so its outer edge lines up with the page margin like every
+     other section; Media column width sets how wide it is on desktop */
   position: relative;
   width: 100%;
-  max-width: 36rem;
-  margin-inline: auto;
-}
-
-@media (min-width: 990px) {
-  /* Sit the collage against the text column, like an editorial spread */
-  .itc__inner:not(.itc__inner--reversed) .itc__collage-wrap { margin-inline: auto 0; }
-  .itc__inner--reversed .itc__collage-wrap                   { margin-inline: 0 auto; }
 }
 
 .itc__collage-wrap--solo {
@@ -124,6 +118,13 @@
 .itc__stack {
   position: relative;
   width: 100%;
+}
+
+/* Rotated photos reach a little past their box; the inset keeps their corners inside the page margin */
+.itc--design-collage .itc__stack--2,
+.itc--design-collage .itc__stack--3 {
+  width: auto;
+  margin-inline: 2.5%;
 }
 
 /* ── 1 image: fills the column, no rotation ── */
@@ -269,10 +270,9 @@
 }
 
 @media (max-width: 989px) {
-  /* Line the text up with the centred collage on tablet / mobile */
+  /* Stacked on tablet / mobile: text and collage both span the page width, lined up with the other sections */
   .itc__content {
-    max-width: 36rem;
-    margin-inline: auto;
+    max-width: none;
   }
 }
 

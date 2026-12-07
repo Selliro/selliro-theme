@@ -1142,7 +1142,7 @@
     "expired_message": "Message",
     "hide_images": "Hide",
     "image_padding": "Image spacing",
-    "image_padding_info": "Space between the images and the edges of the section. Phones use the page margin.",
+    "image_padding_info": "Space between the images and the edges of the section. With Page width, and on phones, the images line up with the page margin instead.",
     "image_parallax": "Image scroll movement",
     "image_parallax_info": "The images slide gently inside their frames as the page scrolls. Set to 0 to turn it off.",
     "images": "Images",

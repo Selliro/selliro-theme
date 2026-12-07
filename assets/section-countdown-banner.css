@@ -554,3 +554,10 @@
     animation: none;
   }
 }
+
+/* Section width → Page width: the section is already inset by the page margin, so the grid adds no side padding
+   of its own and the images line up with the header, footer and the other sections. (Full width keeps the
+   "Image spacing" inset from the screen edges.) */
+.cdb.page-width .cdb__grid {
+  padding-inline: 0;
+}
