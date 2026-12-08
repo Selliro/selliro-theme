@@ -264,7 +264,9 @@
       this.classList.remove('has-active');
     }
 
-    activateById(id) {
+    // reveal: scroll the list to the item. Only for hotspots: an item under the pointer is already visible, and
+    // scrolling the list from item hover fought the shopper's own scrolling (items pass under the pointer).
+    activateById(id, reveal) {
       this.clearActive();
       const hotspot = this.querySelector('.shop-the-look__hotspot[data-hotspot-id=\"' + id + '\"]');
       const item = this.querySelector('.shop-the-look__item[data-item-id=\"' + id + '\"]');
@@ -272,14 +274,15 @@
       if (item) item.classList.add('is-active');
       this.classList.add('has-active');
 
-      if (item) {
+      if (item && reveal) {
         const list = this.querySelector('.shop-the-look__list.is-scroll');
         if (list) {
-          const itemTop = item.offsetTop;
-          const itemBottom = itemTop + item.offsetHeight;
-          const listTop = list.scrollTop;
-          const listBottom = listTop + list.clientHeight;
-          if (itemTop < listTop || itemBottom > listBottom) {
+          // Positions relative to the list's own scroll area
+          const listRect = list.getBoundingClientRect();
+          const itemRect = item.getBoundingClientRect();
+          const itemTop = itemRect.top - listRect.top + list.scrollTop;
+          const itemBottom = itemTop + itemRect.height;
+          if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
             list.scrollTo({ top: Math.max(itemTop - 8, 0), behavior: 'smooth' });
           }
         }
@@ -287,7 +290,7 @@
     }
 
     onHotspotEnter(event) {
-      this.activateById(event.currentTarget.getAttribute('data-hotspot-id'));
+      this.activateById(event.currentTarget.getAttribute('data-hotspot-id'), true);
     }
 
     onHotspotLeave() {
