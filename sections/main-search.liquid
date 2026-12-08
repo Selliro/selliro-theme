@@ -91,7 +91,8 @@
         {%- endif -%}
 
         <div class="collection-results__main">
-          {%- if filtering or section.settings.enable_sorting -%}
+          {%- comment -%} With no results there is nothing to count or sort {%- endcomment -%}
+          {%- if search.results_count > 0 and filtering or search.results_count > 0 and section.settings.enable_sorting -%}
             {%- render 'facets', part: 'toolbar', results: search, id: section.id, action: routes.search_url, terms: search.terms, enable_sorting: section.settings.enable_sorting -%}
           {%- endif -%}
           {%- render 'facets', part: 'active', results: search, id: section.id, action: routes.search_url, terms: search.terms -%}
