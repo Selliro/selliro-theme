@@ -89,7 +89,7 @@
         "media_effect": "zoom",
         "color_scheme": "scheme-3",
         "padding_top": 16,
-        "padding_bottom": 16
+        "padding_bottom": 64
       }
     },
     "hero_jVaWmY": {
@@ -124,8 +124,8 @@
         "text_light": true,
         "full_width": false,
         "color_scheme": "scheme-5",
-        "padding_top": 24,
-        "padding_bottom": 24
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "product_list_fa6P9H": {
@@ -143,8 +143,8 @@
         "show_quick_add": true,
         "show_view_all": true,
         "color_scheme": "scheme-1",
-        "padding_top": 48,
-        "padding_bottom": 48
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "new_arrivals_showcase_6GTQmq": {
@@ -211,8 +211,8 @@
         "spv_desktop": 3.2,
         "gap_mobile": 14,
         "gap_desktop": 8,
-        "pad_top": 56,
-        "pad_bottom": 56
+        "pad_top": 64,
+        "pad_bottom": 64
       }
     },
     "section_cp3z68": {
@@ -270,8 +270,8 @@
         "icon_size": 72,
         "columns_mobile": "2",
         "color_scheme": "",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "image_text_collage_bBArGe": {
@@ -404,8 +404,8 @@
         "badge_top": 40,
         "badge_left": 78,
         "hide_badge_mobile": false,
-        "padding_top": 72,
-        "padding_bottom": 72,
+        "padding_top": 64,
+        "padding_bottom": 64,
         "background_image": "shopify://shop_images/whispo-collage-rosemary-background.jpg"
       }
     },
@@ -479,8 +479,8 @@
       ],
       "settings": {
         "layout": "tilted",
-        "padding_top": 44,
-        "padding_bottom": 44,
+        "padding_top": 64,
+        "padding_bottom": 64,
         "row_gap": 6,
         "section_width": "full-width",
         "color_scheme": "scheme-3",
@@ -582,8 +582,8 @@
         "highlight_color": "#f8d12f",
         "title_font_size": 38,
         "subtitle_font_size": 15,
-        "padding_top": 40,
-        "padding_bottom": 40,
+        "padding_top": 64,
+        "padding_bottom": 64,
         "header_alignment": "center",
         "section_width": "page-width",
         "tall_card_side": "right",
@@ -903,8 +903,8 @@
         "section_width": "page-width",
         "color_scheme": "scheme-1",
         "anchor_id": "",
-        "padding_top": 80,
-        "padding_bottom": 80
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "routine_builder_main": {
@@ -1073,8 +1073,8 @@
         "add_label": "ADD TO CART",
         "reset_label": "Start over",
         "remember": true,
-        "padding_top": 120,
-        "padding_bottom": 120
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "reveal_image_yFL9GW": {
@@ -1097,8 +1097,8 @@
         "border_radius_start": 16,
         "border_radius_end": 0,
         "color_scheme": "scheme-1",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "beauty_bundle_feature_RdWw6Q": {
@@ -1179,8 +1179,8 @@
         "card_radius": 14,
         "button_label": "",
         "button_link": "",
-        "padding_top": 40,
-        "padding_bottom": 40,
+        "padding_top": 64,
+        "padding_bottom": 64,
         "section_width": "page-width",
         "color_scheme": ""
       }
@@ -1314,8 +1314,8 @@
         "section_width": "page-width",
         "color_scheme": "scheme-1",
         "anchor_id": "wholesale",
-        "padding_top": 72,
-        "padding_bottom": 72
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "faq_split_gallery_LpzKU4": {
@@ -1478,8 +1478,8 @@
         "star_color": "#e6b800",
         "card_background": "#ffffff",
         "anchor_id": "",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "store_locator": {
@@ -1587,8 +1587,8 @@
         "accent_color": "#f8d12f",
         "radius": 20,
         "color_scheme": "scheme-1",
-        "padding_top": 48,
-        "padding_bottom": 72
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "marquee_xXM4Hr": {
@@ -1643,8 +1643,8 @@
         "speed": 30,
         "page_width": true,
         "color_scheme": "scheme-1",
-        "padding_top": 40,
-        "padding_bottom": 40
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "featured_blog_posts_8riExY": {
@@ -1669,8 +1669,8 @@
         "view_all_text": "View All Posts",
         "section_width": "page-width",
         "color_scheme": "",
-        "padding_top": 48,
-        "padding_bottom": 48
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     }
   },
