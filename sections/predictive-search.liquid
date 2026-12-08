@@ -123,16 +123,18 @@
                   {%- if product.featured_media -%}
                     {{
                       product.featured_media
-                      | image_url: width: 160
-                      | image_tag: widths: '80, 120, 160', sizes: '64px', alt: '', loading: 'lazy'
+                      | image_url: width: 400
+                      | image_tag: widths: '160, 240, 320, 400', sizes: '(min-width: 990px) 150px, 45vw', alt: '', loading: 'lazy'
                     }}
                   {%- else -%}
                     {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
                   {%- endif -%}
                 </span>
                 <span class="predictive-search__product-info">
-                  {%- if product.vendor != blank -%}
-                    <span class="predictive-search__vendor">{{ product.vendor | escape }}</span>
+                  {%- comment -%} Product type, as on the theme's product cards (the brand when there's no type) {%- endcomment -%}
+                  {%- assign eyebrow = product.type | default: product.vendor -%}
+                  {%- if eyebrow != blank -%}
+                    <span class="predictive-search__vendor">{{ eyebrow | escape }}</span>
                   {%- endif -%}
                   <span class="predictive-search__product-title">{{ product.title | escape }}</span>
                   {%- if settings.search_show_price -%}
@@ -144,11 +146,6 @@
                           assign price = product.price | money
                         endif
                       -%}
-                      {%- if product.price_varies -%}
-                        {{ 'products.price_from_html' | t: price: price }}
-                      {%- else -%}
-                        {{ price }}
-                      {%- endif -%}
                       {%- if product.compare_at_price > product.price -%}
                         <s class="predictive-search__compare">
                           <span class="visually-hidden">{{ 'products.regular_price' | t }}</span>
@@ -158,6 +155,11 @@
                             {{ product.compare_at_price | money }}
                           {%- endif -%}
                         </s>
+                      {%- endif -%}
+                      {%- if product.price_varies -%}
+                        {{ 'products.price_from_html' | t: price: price }}
+                      {%- else -%}
+                        {{ price }}
                       {%- endif -%}
                     </span>
                   {%- endif -%}

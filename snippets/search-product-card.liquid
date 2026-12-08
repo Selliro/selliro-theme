@@ -38,22 +38,23 @@
     {%- endif -%}
   </span>
   <span class="search-card__info">
-    {%- if product.vendor != blank -%}
-      <span class="search-card__vendor">{{ product.vendor | escape }}</span>
+    {%- assign eyebrow = product.type | default: product.vendor -%}
+    {%- if eyebrow != blank -%}
+      <span class="search-card__vendor">{{ eyebrow | escape }}</span>
     {%- endif -%}
     <span class="search-card__title">{{ product.title | escape }}</span>
     {%- if settings.search_show_price -%}
       <span class="search-card__price">
-        {%- if product.price_varies -%}
-          {{ 'products.price_from_html' | t: price: product.price_min | money }}
-        {%- else -%}
-          {{ variant.price | money }}
-        {%- endif -%}
         {%- if on_sale -%}
           <s>
             <span class="visually-hidden">{{ 'products.regular_price' | t }}</span>
             {{- variant.compare_at_price | money -}}
           </s>
+        {%- endif -%}
+        {%- if product.price_varies -%}
+          {{ 'products.price_from_html' | t: price: product.price_min | money }}
+        {%- else -%}
+          {{ variant.price | money }}
         {%- endif -%}
       </span>
     {%- endif -%}
