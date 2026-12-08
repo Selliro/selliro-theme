@@ -705,32 +705,32 @@
         "f_cap": {
           "type": "feature",
           "settings": {
-            "title": "Precision glass dropper",
-            "text": "Draws the right dose every time, so nothing is wasted.",
+            "title": "Slanted bullet tip",
+            "text": "An angled tip traces the lip line, then fills in with one even swipe.",
             "turn_model": true,
-            "view_angle": 30,
-            "view_height": 50,
+            "view_angle": 90,
+            "view_height": 30,
             "hotspot": ""
           }
         },
         "f_alu": {
           "type": "feature",
           "settings": {
-            "title": "Brushed gold collar",
-            "text": "A weighty screw collar that keeps the formula sealed between uses.",
+            "title": "Brushed gold sleeve",
+            "text": "A weighty metal sleeve that twists up smoothly and protects the bullet.",
             "turn_model": true,
-            "view_angle": 135,
-            "view_height": 25,
+            "view_angle": 30,
+            "view_height": 20,
             "hotspot": ""
           }
         },
         "f_lining": {
           "type": "feature",
           "settings": {
-            "title": "Frosted amber glass",
-            "text": "Tinted glass shields vitamin C from light, so it stays potent.",
+            "title": "Snug-fit cap",
+            "text": "The cap slides on firmly, so the lipstick is safe in any bag.",
             "turn_model": true,
-            "view_angle": 90,
+            "view_angle": -45,
             "view_height": 10,
             "hotspot": ""
           }
@@ -738,8 +738,8 @@
         "f_refill": {
           "type": "feature",
           "settings": {
-            "title": "Vitamin C, E and ferulic acid",
-            "text": "A 30 ml brightening blend that evens tone and boosts glow.",
+            "title": "Shea butter and vitamin E",
+            "text": "A velvet matte finish that keeps lips cushioned and comfortable for hours.",
             "turn_model": true,
             "view_angle": 0,
             "view_height": 5,
@@ -756,8 +756,8 @@
       "settings": {
         "eyebrow": "360° view",
         "heading": "See it from every angle",
-        "text": "<p>Turn it, tilt it, peek inside. Meet the REFORM Brightening Vitamin C Serum before it reaches your shelf.</p>",
-        "product": "vitamin-c-brightening-serum",
+        "text": "<p>Turn it, tilt it, take the cap off. Meet the REFORM Comfort Matte Bullet Lipstick before it reaches your bag.</p>",
+        "product": "comfort-matte-bullet-lipstick",
         "model_url": "",
         "model_usdz_url": "",
         "load_mode": "scroll",
