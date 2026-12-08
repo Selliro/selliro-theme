@@ -1,7 +1,15 @@
+/* A custom element is inline by default: block display makes padding top/bottom and Section width take effect */
 .ticker-duo {
+  display: block;
   background-color: var(--color-background);
   color: var(--color-text);
-  overflow: hidden;
+  overflow-x: clip;
+}
+
+/* Page width: the band keeps the page column, with the side margin on the outside */
+.ticker-duo.page-width {
+  width: calc(100% - var(--page-margin) * 2);
+  padding-inline: 0;
 }
 
 /* Tilted rows reach a hair past the screen edge: clip sideways only (they may still overlap up / down) */
@@ -167,11 +175,7 @@
   }
 }
 
-/* Layout: straight bands — rows sit flat, edge to edge, with a hairline between them */
-.ticker-duo--straight .ticker-duo__stack {
-  gap: 0 !important;
-}
-
-.ticker-duo--straight .ticker-duo__row + .ticker-duo__row {
+/* Layout: straight bands — rows sit flat; when they touch (Row gap 0) a hairline separates them */
+.ticker-duo--straight .ticker-duo__stack[style*='gap: 0px'] .ticker-duo__row + .ticker-duo__row {
   border-top: 1px solid rgb(var(--color-text-rgb) / 0.12);
 }
