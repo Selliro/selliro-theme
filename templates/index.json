@@ -1107,8 +1107,8 @@
           "type": "item",
           "settings": {
             "product": "comfort-matte-bullet-lipstick",
-            "hotspot_x": 31,
-            "hotspot_y": 52,
+            "hotspot_x": 26,
+            "hotspot_y": 64,
             "image": "shopify://shop_images/whispo-product-lipstick.jpg",
             "title": "Face Cream",
             "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
@@ -1121,8 +1121,8 @@
           "type": "item",
           "settings": {
             "product": "rewind-concealer",
-            "hotspot_x": 50,
-            "hotspot_y": 71,
+            "hotspot_x": 37,
+            "hotspot_y": 60,
             "title": "Body Lotion",
             "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
             "price": "$58",
@@ -1134,8 +1134,8 @@
           "type": "item",
           "settings": {
             "product": "glass-skin-overnight-mask",
-            "hotspot_x": 65,
-            "hotspot_y": 62,
+            "hotspot_x": 56,
+            "hotspot_y": 58,
             "image": "shopify://shop_images/whispo-product-concealer.jpg",
             "title": "Face Cream",
             "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
@@ -1148,8 +1148,8 @@
           "type": "item",
           "settings": {
             "product": "sun-cream-spf-protection",
-            "hotspot_x": 77,
-            "hotspot_y": 74,
+            "hotspot_x": 78,
+            "hotspot_y": 47,
             "image": "shopify://shop_images/whispo-product-gel-mask.jpg",
             "title": "Face Cream",
             "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
@@ -1166,7 +1166,7 @@
         "item_AfnLjM"
       ],
       "settings": {
-        "image": "shopify://shop_images/whispo-bundle-lookbook.jpg",
+        "image": "shopify://shop_images/reform-beauty-bundle-shelf.jpg",
         "image_position": "left",
         "eyebrow": "Be yourself",
         "heading": "Beauty Cream Bundles",
