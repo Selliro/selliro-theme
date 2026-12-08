@@ -210,8 +210,8 @@
         "spv_desktop": 3.2,
         "gap_mobile": 14,
         "gap_desktop": 8,
-        "pad_top": 64,
-        "pad_bottom": 64
+        "pad_top": 32,
+        "pad_bottom": 32
       }
     },
     "section_cp3z68": {
