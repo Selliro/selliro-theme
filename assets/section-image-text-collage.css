@@ -18,6 +18,11 @@
   isolation: isolate;
 }
 
+/* With a background image, the color scheme's fill would paint over it */
+.image-text-collage-section:has(> .itc__bg-media) .itc {
+  background: transparent;
+}
+
 .itc__bg-media,
 .itc__bg-overlay {
   pointer-events: none;
