@@ -487,7 +487,7 @@
         "scroll_boost_strength": 5,
         "scroll_up_behavior": "faster",
         "pause_on_hover": false,
-        "edge_fade": false
+        "edge_fade": true
       }
     },
     "featured_collection_grid_LHPfHM": {
