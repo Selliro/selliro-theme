@@ -36,9 +36,10 @@
 
 /* Phones: the search fills the screen, so results and the "Search for" button are never cut off */
 @media screen and (max-width: 749px) {
-  .search-modal__panel {
+  .search-modal .search-modal__panel {
     height: 100dvh;
     max-height: 100dvh;
+    border-radius: 0;
   }
 }
 
