@@ -507,7 +507,12 @@
 
 .pstory--layout-stacked .pstory__steps {
   display: block;
-  padding-block-end: 2rem;
+}
+
+/* The gap under each card only separates it from the next; after the last card the section's own bottom
+   padding (Spacing setting) takes over, so the space below matches every other section */
+.pstory--layout-stacked .pstory__step:last-child {
+  margin-block-end: 0;
 }
 
 .pstory--layout-stacked .pstory__step {

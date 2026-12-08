@@ -123,11 +123,12 @@
 }
 
 /* ---- 2.3 Benefit cards ------------------------------------------------------ */
-.b2b__benefits {
+/* [role='list'] outranks the list reset in base.css, which otherwise removed the space under the log-in row */
+.b2b__benefits[role='list'] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
-  margin: 1.75rem 0 0;
+  margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -905,13 +906,13 @@
 }
 
 @media screen and (min-width: 750px) and (max-width: 989px) {
-  .b2b__benefits {
+  .b2b__benefits[role='list'] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media screen and (max-width: 749px) {
-  .b2b__benefits {
+  .b2b__benefits[role='list'] {
     grid-template-columns: minmax(0, 1fr);
   }
 

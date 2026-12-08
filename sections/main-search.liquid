@@ -1,7 +1,8 @@
 {%- comment -%}
   Whispo — search results page. Search field (with predictive suggestions), result count, filters and sorting
   (snippets/facets.liquid, product results only), results grid: product cards for products, text cards for
-  articles and pages, pagination. Without a search, the popular links menu is shown.
+  articles and pages, pagination. Without a search, the popular links menu is shown. Product cards match the
+  collection page: "showcase" (snippets/new-arrivals-card.liquid, the Whispo card) or "standard".
   Files: assets/component-facets.css, assets/component-product-card.css, assets/facets.js,
   assets/quick-view.js, assets/predictive-search.js.
 {%- endcomment -%}
@@ -20,9 +21,18 @@
 {%- comment -%} 2. Liquid {%- endcomment -%}
 <script src="{{ 'facets.js' | asset_url }}" type="module"></script>
 <script src="{{ 'quick-view.js' | asset_url }}" type="module"></script>
+{%- assign showcase = false -%}
+{%- if section.settings.card_style == 'showcase' -%}
+  {%- assign showcase = true -%}
+  {{ 'section-new-arrivals-showcase.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'image-loader.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'new-arrivals-components.js' | asset_url }}" type="module"></script>
+  <script src="{{ 'new-arrivals-showcase.js' | asset_url }}" type="module"></script>
+{%- endif -%}
 
 {%- liquid
   assign terms = search.terms | escape
+  assign layout = section.settings.filter_layout
   assign filtering = section.settings.enable_filtering
   if search.filters.size == 0
     assign filtering = false
@@ -31,13 +41,17 @@
 
 <div class="main-search color-{{ section.settings.color_scheme }}">
   <header class="search-page__header page-width">
-    <h1 class="search-page__title h2">
+    <p class="search-page__eyebrow">{{ 'search.title' | t }}</p>
+    <h1 class="search-page__title h1">
       {%- if search.performed -%}
-        {{ 'search.results_for_html' | t: count: search.results_count, terms: terms }}
+        &ldquo;{{ terms }}&rdquo;
       {%- else -%}
         {{ 'search.title' | t }}
       {%- endif -%}
     </h1>
+    {%- if search.performed -%}
+      <p class="search-page__count">{{ 'search.results_count' | t: count: search.results_count }}</p>
+    {%- endif -%}
     <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
       <label for="SearchPageInput" class="visually-hidden">{{ 'search.placeholder' | t }}</label>
       {%- render 'icon', name: 'search', class: 'search-page__icon' -%}
@@ -55,36 +69,67 @@
         enterkeyhint="search"
       >
       <input type="hidden" name="options[prefix]" value="last">
-      <button type="submit" class="button">{{ 'search.submit' | t }}</button>
+      <button type="submit" class="button search-page__submit">{{ 'search.submit' | t }}</button>
     </form>
   </header>
 
   {%- if search.performed -%}
     {%- paginate search.results by section.settings.results_per_page -%}
       <facet-filters
-        class="collection-results page-width collection-results--{{ section.settings.filter_layout }}{% if filtering %} has-filters{% endif %}"
+        class="collection-results page-width collection-results--{{ layout }}{% if filtering %} has-filters{% endif %}{% if showcase %} collection-results--showcase{% endif %}"
+        style="--columns: {{ section.settings.columns }}; --columns-mobile: 2;"
         data-section-id="{{ section.id }}"
         data-form-id="FacetsForm-{{ section.id }}"
+        {% if showcase %}
+          data-new-arrivals-root
+          data-new-arrivals-layout="grid"
+        {% endif %}
       >
         {%- render 'facets', part: 'form', results: search, id: section.id, action: routes.search_url, terms: search.terms -%}
         {%- if filtering -%}
-          {%- render 'facets', part: 'filters', results: search, id: section.id, action: routes.search_url, terms: search.terms, layout: section.settings.filter_layout -%}
+          {%- render 'facets', part: 'filters', results: search, id: section.id, action: routes.search_url, terms: search.terms, layout: layout -%}
         {%- endif -%}
 
         <div class="collection-results__main">
-          {%- if filtering or section.settings.enable_sorting -%}
+          {%- comment -%} With no results there is nothing to count or sort {%- endcomment -%}
+          {%- if search.results_count > 0 and filtering or search.results_count > 0 and section.settings.enable_sorting -%}
             {%- render 'facets', part: 'toolbar', results: search, id: section.id, action: routes.search_url, terms: search.terms, enable_sorting: section.settings.enable_sorting -%}
           {%- endif -%}
           {%- render 'facets', part: 'active', results: search, id: section.id, action: routes.search_url, terms: search.terms -%}
 
           <div class="collection-results__grid" data-facets-update="results">
             {%- if search.results.size > 0 -%}
-              <ul class="product-grid" role="list" style="--columns: {{ section.settings.columns }}; --columns-mobile: 2;">
+              {%- liquid
+                comment
+                  Card width: page minus margins (and the filter sidebar on desktop), split into the column count
+                endcomment
+                assign tablet_columns = section.settings.columns | at_most: 3
+                assign desktop_gutter = '6rem'
+                if layout == 'sidebar' and filtering
+                  assign desktop_gutter = '24rem'
+                endif
+                capture card_sizes
+                  echo '(min-width: 990px) calc((min(100vw, ' | append: settings.page_width | append: ') - ' | append: desktop_gutter | append: ') / ' | append: section.settings.columns | append: '), '
+                  echo '(min-width: 750px) calc((100vw - 5rem) / ' | append: tablet_columns | append: '), '
+                  echo 'calc((100vw - 2.5rem) / 2)'
+                endcapture
+              -%}
+              <ul class="product-grid{% if showcase %} product-grid--showcase{% endif %}" role="list">
                 {%- for item in search.results -%}
                   <li>
                     {%- case item.object_type -%}
                       {%- when 'product' -%}
-                        {%- render 'product-card', product: item, ratio: section.settings.image_ratio, show_quick_add: section.settings.show_quick_add, id_prefix: section.id, heading_level: 'h2' -%}
+                        {%- liquid
+                          assign loading = 'lazy'
+                          if forloop.index <= section.settings.columns
+                            assign loading = 'eager'
+                          endif
+                          if showcase
+                            render 'new-arrivals-card', product: item, add_label: section.settings.add_label, image_sizes: card_sizes, loading: loading, heading_level: 'h2'
+                          else
+                            render 'product-card', product: item, ratio: section.settings.image_ratio, show_quick_add: section.settings.show_quick_add, id_prefix: section.id, loading: loading, heading_level: 'h2'
+                          endif
+                        -%}
                       {%- else -%}
                         <a href="{{ item.url }}" class="search-result-card">
                           <span class="search-result-card__media media">
@@ -136,6 +181,18 @@
   "name": "t:sections.main_search.name",
   "settings": [
     { "type": "range", "id": "results_per_page", "label": "t:sections.main_search.results_per_page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "t:sections.main_collection.card_style",
+      "info": "t:sections.main_collection.card_style_info",
+      "options": [
+        { "value": "showcase", "label": "t:sections.main_collection.card_showcase" },
+        { "value": "standard", "label": "t:sections.main_collection.card_standard" }
+      ],
+      "default": "showcase"
+    },
+    { "type": "text", "id": "add_label", "label": "t:sections.main_collection.add_label", "info": "t:sections.main_collection.add_label_info", "default": "Add to cart" },
     { "type": "range", "id": "columns", "label": "t:sections.main_collection.columns", "min": 2, "max": 5, "step": 1, "default": 4 },
     {
       "type": "select",
@@ -158,7 +215,7 @@
         { "value": "sidebar", "label": "t:sections.main_collection.layout_sidebar" },
         { "value": "drawer", "label": "t:sections.main_collection.layout_drawer" }
       ],
-      "default": "drawer"
+      "default": "sidebar"
     },
     { "type": "checkbox", "id": "enable_sorting", "label": "t:sections.main_collection.enable_sorting", "default": true },
     { "type": "link_list", "id": "popular_menu", "label": "t:sections.header.search_menu", "info": "t:sections.main_search.popular_menu_info" },

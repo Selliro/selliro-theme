@@ -92,42 +92,6 @@
         "padding_bottom": 16
       }
     },
-    "hero_jVaWmY": {
-      "type": "image-banner",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Browse our latest products",
-            "size": "h1"
-          }
-        },
-        "buttons": {
-          "type": "buttons",
-          "settings": {
-            "label_1": "Shop all",
-            "link_1": "shopify://collections/all",
-            "label_2": "",
-            "link_2": ""
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "buttons"
-      ],
-      "disabled": true,
-      "settings": {
-        "height": "medium",
-        "content_position": "bottom-center",
-        "overlay_opacity": 40,
-        "text_light": true,
-        "full_width": false,
-        "color_scheme": "scheme-5",
-        "padding_top": 24,
-        "padding_bottom": 24
-      }
-    },
     "product_list_fa6P9H": {
       "type": "featured-collection",
       "disabled": true,
@@ -143,8 +107,8 @@
         "show_quick_add": true,
         "show_view_all": true,
         "color_scheme": "scheme-1",
-        "padding_top": 48,
-        "padding_bottom": 48
+        "padding_top": 32,
+        "padding_bottom": 32
       }
     },
     "new_arrivals_showcase_6GTQmq": {
@@ -211,8 +175,8 @@
         "spv_desktop": 3.2,
         "gap_mobile": 14,
         "gap_desktop": 8,
-        "pad_top": 56,
-        "pad_bottom": 56
+        "pad_top": 32,
+        "pad_bottom": 32
       }
     },
     "section_cp3z68": {
@@ -270,8 +234,8 @@
         "icon_size": 72,
         "columns_mobile": "2",
         "color_scheme": "",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "image_text_collage_bBArGe": {
@@ -315,6 +279,7 @@
       "settings": {
         "color_scheme": "scheme-1",
         "background_color": "",
+        "background_image": "shopify://shop_images/whispo-collage-rosemary-background.jpg",
         "background_image_show_mobile": true,
         "background_image_fit": "cover",
         "background_image_position": "focal",
@@ -404,8 +369,8 @@
         "badge_top": 40,
         "badge_left": 78,
         "hide_badge_mobile": false,
-        "padding_top": 72,
-        "padding_bottom": 72
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "ticker_duo_UeLfnF": {
@@ -478,16 +443,16 @@
       ],
       "settings": {
         "layout": "tilted",
-        "padding_top": 44,
-        "padding_bottom": 44,
+        "padding_top": 12,
+        "padding_bottom": 12,
         "row_gap": 6,
         "section_width": "full-width",
-        "color_scheme": "scheme-3",
+        "color_scheme": "scheme-1",
         "scroll_boost": true,
         "scroll_boost_strength": 5,
         "scroll_up_behavior": "faster",
         "pause_on_hover": false,
-        "edge_fade": false
+        "edge_fade": true
       }
     },
     "featured_collection_grid_LHPfHM": {
@@ -581,8 +546,8 @@
         "highlight_color": "#f8d12f",
         "title_font_size": 38,
         "subtitle_font_size": 15,
-        "padding_top": 40,
-        "padding_bottom": 40,
+        "padding_top": 64,
+        "padding_bottom": 64,
         "header_alignment": "center",
         "section_width": "page-width",
         "tall_card_side": "right",
@@ -602,7 +567,7 @@
       "type": "countdown-banner",
       "settings": {
         "layout": "collage",
-        "end_date": "2026-12-27",
+        "end_date": "2027-2-21",
         "end_time": "23:59",
         "timer_style": "tiles",
         "show_labels": true,
@@ -631,7 +596,9 @@
         "number_size": 72,
         "number_color": "",
         "button_background": "",
-        "button_text": ""
+        "button_text": "",
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     },
     "bundle_builder_box": {
@@ -738,32 +705,32 @@
         "f_cap": {
           "type": "feature",
           "settings": {
-            "title": "Precision glass dropper",
-            "text": "Draws the right dose every time, so nothing is wasted.",
+            "title": "Slanted bullet tip",
+            "text": "Apply from the center outward. The angled tip follows your lip line.",
             "turn_model": true,
-            "view_angle": 30,
-            "view_height": 50,
+            "view_angle": 90,
+            "view_height": 30,
             "hotspot": ""
           }
         },
         "f_alu": {
           "type": "feature",
           "settings": {
-            "title": "Brushed gold collar",
-            "text": "A weighty screw collar that keeps the formula sealed between uses.",
+            "title": "Velvet matte finish",
+            "text": "A soft, blurred edge with rich color in a single swipe.",
             "turn_model": true,
-            "view_angle": 135,
-            "view_height": 25,
+            "view_angle": 30,
+            "view_height": 20,
             "hotspot": ""
           }
         },
         "f_lining": {
           "type": "feature",
           "settings": {
-            "title": "Frosted amber glass",
-            "text": "Tinted glass shields vitamin C from light, so it stays potent.",
+            "title": "Color that doesn't feather",
+            "text": "Long-wearing color stays put. Blot and reapply for a deeper shade.",
             "turn_model": true,
-            "view_angle": 90,
+            "view_angle": -45,
             "view_height": 10,
             "hotspot": ""
           }
@@ -771,8 +738,8 @@
         "f_refill": {
           "type": "feature",
           "settings": {
-            "title": "Vitamin C, E and ferulic acid",
-            "text": "A 30 ml brightening blend that evens tone and boosts glow.",
+            "title": "Shea butter and vitamin E",
+            "text": "Keep lips cushioned and comfortable for hours, never dry or cakey.",
             "turn_model": true,
             "view_angle": 0,
             "view_height": 5,
@@ -787,10 +754,10 @@
         "f_refill"
       ],
       "settings": {
-        "eyebrow": "360° view",
-        "heading": "See it from every angle",
-        "text": "<p>Turn it, tilt it, peek inside. Meet the REFORM Brightening Vitamin C Serum before it reaches your shelf.</p>",
-        "product": "vitamin-c-brightening-serum",
+        "eyebrow": "Comfort Matte · 360° view",
+        "heading": "Velvet matte color, from every angle",
+        "text": "<p>Rich, even color in one swipe that stays comfortable for hours, never dry or cakey. Turn the REFORM Comfort Matte Bullet Lipstick to see the shade, the slanted bullet and the gold sleeve up close.</p>",
+        "product": "comfort-matte-bullet-lipstick",
         "model_url": "",
         "model_usdz_url": "",
         "load_mode": "scroll",
@@ -818,7 +785,7 @@
         "show_hint": true,
         "show_product_info": true,
         "show_price": true,
-        "button_label": "Shop now",
+        "button_label": "Shop Comfort Matte",
         "button_link": "",
         "section_width": "page-width",
         "color_scheme": "",
@@ -902,8 +869,8 @@
         "section_width": "page-width",
         "color_scheme": "scheme-1",
         "anchor_id": "",
-        "padding_top": 80,
-        "padding_bottom": 80
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "routine_builder_main": {
@@ -1072,8 +1039,8 @@
         "add_label": "ADD TO CART",
         "reset_label": "Start over",
         "remember": true,
-        "padding_top": 120,
-        "padding_bottom": 120
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "reveal_image_yFL9GW": {
@@ -1096,8 +1063,8 @@
         "border_radius_start": 16,
         "border_radius_end": 0,
         "color_scheme": "scheme-1",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "beauty_bundle_feature_RdWw6Q": {
@@ -1107,8 +1074,8 @@
           "type": "item",
           "settings": {
             "product": "comfort-matte-bullet-lipstick",
-            "hotspot_x": 31,
-            "hotspot_y": 52,
+            "hotspot_x": 26,
+            "hotspot_y": 64,
             "image": "shopify://shop_images/whispo-product-lipstick.jpg",
             "title": "Face Cream",
             "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
@@ -1121,8 +1088,8 @@
           "type": "item",
           "settings": {
             "product": "rewind-concealer",
-            "hotspot_x": 50,
-            "hotspot_y": 71,
+            "hotspot_x": 37,
+            "hotspot_y": 60,
             "title": "Body Lotion",
             "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
             "price": "$58",
@@ -1134,8 +1101,8 @@
           "type": "item",
           "settings": {
             "product": "glass-skin-overnight-mask",
-            "hotspot_x": 65,
-            "hotspot_y": 62,
+            "hotspot_x": 56,
+            "hotspot_y": 58,
             "image": "shopify://shop_images/whispo-product-concealer.jpg",
             "title": "Face Cream",
             "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
@@ -1148,8 +1115,8 @@
           "type": "item",
           "settings": {
             "product": "sun-cream-spf-protection",
-            "hotspot_x": 77,
-            "hotspot_y": 74,
+            "hotspot_x": 78,
+            "hotspot_y": 47,
             "image": "shopify://shop_images/whispo-product-gel-mask.jpg",
             "title": "Face Cream",
             "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
@@ -1166,7 +1133,7 @@
         "item_AfnLjM"
       ],
       "settings": {
-        "image": "shopify://shop_images/whispo-bundle-lookbook.jpg",
+        "image": "shopify://shop_images/reform-beauty-bundle-shelf.jpg",
         "image_position": "left",
         "eyebrow": "Be yourself",
         "heading": "Beauty Cream Bundles",
@@ -1178,8 +1145,8 @@
         "card_radius": 14,
         "button_label": "",
         "button_link": "",
-        "padding_top": 40,
-        "padding_bottom": 40,
+        "padding_top": 64,
+        "padding_bottom": 64,
         "section_width": "page-width",
         "color_scheme": ""
       }
@@ -1313,8 +1280,8 @@
         "section_width": "page-width",
         "color_scheme": "scheme-1",
         "anchor_id": "wholesale",
-        "padding_top": 72,
-        "padding_bottom": 72
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "faq_split_gallery_LpzKU4": {
@@ -1477,8 +1444,8 @@
         "star_color": "#e6b800",
         "card_background": "#ffffff",
         "anchor_id": "",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "store_locator": {
@@ -1586,8 +1553,8 @@
         "accent_color": "#f8d12f",
         "radius": 20,
         "color_scheme": "scheme-1",
-        "padding_top": 48,
-        "padding_bottom": 72
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "marquee_xXM4Hr": {
@@ -1642,8 +1609,8 @@
         "speed": 30,
         "page_width": true,
         "color_scheme": "scheme-1",
-        "padding_top": 40,
-        "padding_bottom": 40
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "featured_blog_posts_8riExY": {
@@ -1668,14 +1635,13 @@
         "view_all_text": "View All Posts",
         "section_width": "page-width",
         "color_scheme": "",
-        "padding_top": 48,
-        "padding_bottom": 48
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     }
   },
   "order": [
     "slideshow_AnCCTe",
-    "hero_jVaWmY",
     "product_list_fa6P9H",
     "new_arrivals_showcase_6GTQmq",
     "section_cp3z68",

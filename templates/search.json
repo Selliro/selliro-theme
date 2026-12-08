@@ -17,12 +17,14 @@
         "image_ratio": "0.8",
         "show_quick_add": true,
         "enable_filtering": true,
-        "filter_layout": "drawer",
+        "filter_layout": "sidebar",
         "enable_sorting": true,
         "popular_menu": "footer-collection",
         "color_scheme": "scheme-1",
         "padding_top": 40,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "card_style": "showcase",
+        "add_label": "Add to cart"
       }
     }
   },
