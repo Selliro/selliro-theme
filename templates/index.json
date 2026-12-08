@@ -92,44 +92,9 @@
         "padding_bottom": 16
       }
     },
-    "hero_jVaWmY": {
-      "type": "image-banner",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Browse our latest products",
-            "size": "h1"
-          }
-        },
-        "buttons": {
-          "type": "buttons",
-          "settings": {
-            "label_1": "Shop all",
-            "link_1": "shopify://collections/all",
-            "label_2": "",
-            "link_2": ""
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "buttons"
-      ],
-      "disabled": true,
-      "settings": {
-        "height": "medium",
-        "content_position": "bottom-center",
-        "overlay_opacity": 40,
-        "text_light": true,
-        "full_width": false,
-        "color_scheme": "scheme-5",
-        "padding_top": 64,
-        "padding_bottom": 64
-      }
-    },
     "product_list_fa6P9H": {
       "type": "featured-collection",
+      "disabled": true,
       "settings": {
         "collection": "all",
         "heading": "",
@@ -1677,7 +1642,6 @@
   },
   "order": [
     "slideshow_AnCCTe",
-    "hero_jVaWmY",
     "product_list_fa6P9H",
     "new_arrivals_showcase_6GTQmq",
     "section_cp3z68",
