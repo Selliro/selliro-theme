@@ -17,7 +17,7 @@
         "image_ratio": "0.8",
         "show_quick_add": true,
         "enable_filtering": true,
-        "filter_layout": "drawer",
+        "filter_layout": "sidebar",
         "enable_sorting": true,
         "popular_menu": "footer-collection",
         "color_scheme": "scheme-1",
