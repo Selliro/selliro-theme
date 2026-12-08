@@ -405,7 +405,8 @@
         "badge_left": 78,
         "hide_badge_mobile": false,
         "padding_top": 72,
-        "padding_bottom": 72
+        "padding_bottom": 72,
+        "background_image": "shopify://shop_images/whispo-collage-rosemary-background.jpg"
       }
     },
     "ticker_duo_UeLfnF": {
