@@ -130,7 +130,6 @@
     },
     "product_list_fa6P9H": {
       "type": "featured-collection",
-      "disabled": true,
       "settings": {
         "collection": "all",
         "heading": "",
@@ -315,6 +314,7 @@
       "settings": {
         "color_scheme": "scheme-1",
         "background_color": "",
+        "background_image": "shopify://shop_images/whispo-collage-rosemary-background.jpg",
         "background_image_show_mobile": true,
         "background_image_fit": "cover",
         "background_image_position": "focal",
@@ -405,8 +405,7 @@
         "badge_left": 78,
         "hide_badge_mobile": false,
         "padding_top": 64,
-        "padding_bottom": 64,
-        "background_image": "shopify://shop_images/whispo-collage-rosemary-background.jpg"
+        "padding_bottom": 64
       }
     },
     "ticker_duo_UeLfnF": {
@@ -632,7 +631,9 @@
         "number_size": 72,
         "number_color": "",
         "button_background": "",
-        "button_text": ""
+        "button_text": "",
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     },
     "bundle_builder_box": {
