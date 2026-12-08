@@ -16,12 +16,51 @@
   margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
 }
 
+.featured-collection__intro {
+  min-width: 0;
+}
+
+/* Same heading and subtitle as the New Arrivals section */
 .featured-collection__heading {
   margin: 0;
   font-size: var(--section-title-size);
   font-weight: var(--section-title-weight);
   line-height: var(--section-title-leading);
   letter-spacing: var(--section-title-tracking);
+  text-transform: none;
+  color: var(--color-heading, var(--color-text));
+}
+
+.featured-collection__lede {
+  margin: 0.4rem 0 0;
+  max-width: 34rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: rgb(var(--color-text-rgb) / 0.62);
+}
+
+/* Showcase cards sit closer together, like the New Arrivals row */
+.featured-collection--showcase .product-grid--showcase {
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+/* "View all" as a pill, like the New Arrivals tabs */
+.featured-collection--showcase .featured-collection__view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  background: rgb(var(--color-text-rgb) / 0.06);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.featured-collection--showcase .featured-collection__view-all:hover {
+  background: rgb(var(--color-text-rgb) / 0.12);
 }
 
 .featured-collection__actions {
