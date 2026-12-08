@@ -12,6 +12,12 @@
 }
 
 /* ── Background photo + overlay (full section width, behind pattern & content) ── */
+/* The background image and overlay sit below the content (negative z-index); the section starts its own stacking
+   context so they stay inside it instead of dropping behind the page's background */
+.image-text-collage-section {
+  isolation: isolate;
+}
+
 .itc__bg-media,
 .itc__bg-overlay {
   pointer-events: none;
