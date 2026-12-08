@@ -602,7 +602,7 @@
       "type": "countdown-banner",
       "settings": {
         "layout": "collage",
-        "end_date": "2026-12-27",
+        "end_date": "2027-2-21",
         "end_time": "23:59",
         "timer_style": "tiles",
         "show_labels": true,
