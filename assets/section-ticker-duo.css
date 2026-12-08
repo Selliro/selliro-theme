@@ -9,6 +9,7 @@
 /* Page width: the band keeps the page column, with the side margin on the outside */
 .ticker-duo.page-width {
   width: calc(100% - var(--page-margin) * 2);
+  max-width: calc(var(--page-width) - var(--page-margin) * 2);
   padding-inline: 0;
 }
 
