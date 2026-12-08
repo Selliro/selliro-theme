@@ -706,7 +706,7 @@
           "type": "feature",
           "settings": {
             "title": "Slanted bullet tip",
-            "text": "Start at the center of your lips and work outward. The angled tip follows your lip line.",
+            "text": "Apply from the center outward. The angled tip follows your lip line.",
             "turn_model": true,
             "view_angle": 90,
             "view_height": 30,
