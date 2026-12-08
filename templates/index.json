@@ -706,7 +706,7 @@
           "type": "feature",
           "settings": {
             "title": "Slanted bullet tip",
-            "text": "An angled tip traces the lip line, then fills in with one even swipe.",
+            "text": "Start at the center of your lips and work outward. The angled tip follows your lip line.",
             "turn_model": true,
             "view_angle": 90,
             "view_height": 30,
@@ -716,8 +716,8 @@
         "f_alu": {
           "type": "feature",
           "settings": {
-            "title": "Brushed gold sleeve",
-            "text": "A weighty metal sleeve that twists up smoothly and protects the bullet.",
+            "title": "Velvet matte finish",
+            "text": "A soft, blurred edge with rich color in a single swipe.",
             "turn_model": true,
             "view_angle": 30,
             "view_height": 20,
@@ -727,8 +727,8 @@
         "f_lining": {
           "type": "feature",
           "settings": {
-            "title": "Snug-fit cap",
-            "text": "The cap slides on firmly, so the lipstick is safe in any bag.",
+            "title": "Color that doesn't feather",
+            "text": "Long-wearing color stays put. Blot and reapply for a deeper shade.",
             "turn_model": true,
             "view_angle": -45,
             "view_height": 10,
@@ -739,7 +739,7 @@
           "type": "feature",
           "settings": {
             "title": "Shea butter and vitamin E",
-            "text": "A velvet matte finish that keeps lips cushioned and comfortable for hours.",
+            "text": "Keep lips cushioned and comfortable for hours, never dry or cakey.",
             "turn_model": true,
             "view_angle": 0,
             "view_height": 5,
@@ -754,9 +754,9 @@
         "f_refill"
       ],
       "settings": {
-        "eyebrow": "360° view",
-        "heading": "See it from every angle",
-        "text": "<p>Turn it, tilt it, take the cap off. Meet the REFORM Comfort Matte Bullet Lipstick before it reaches your bag.</p>",
+        "eyebrow": "Comfort Matte · 360° view",
+        "heading": "Velvet matte color, from every angle",
+        "text": "<p>Rich, even color in one swipe that stays comfortable for hours, never dry or cakey. Turn the REFORM Comfort Matte Bullet Lipstick to see the shade, the slanted bullet and the gold sleeve up close.</p>",
         "product": "comfort-matte-bullet-lipstick",
         "model_url": "",
         "model_usdz_url": "",
@@ -785,7 +785,7 @@
         "show_hint": true,
         "show_product_info": true,
         "show_price": true,
-        "button_label": "Shop now",
+        "button_label": "Shop Comfort Matte",
         "button_link": "",
         "section_width": "page-width",
         "color_scheme": "",
