@@ -98,8 +98,14 @@
       "settings": {
         "collection": "all",
         "heading": "",
+        "subheading": "",
+        "highlight_word": "",
+        "highlight_style": "marker",
+        "highlight_color": "#f8d12f",
         "limit": 8,
         "layout": "grid",
+        "card_style": "showcase",
+        "add_label": "Add to cart",
         "columns": 4,
         "columns_mobile": "2",
         "image_ratio": "0.8",
@@ -443,7 +449,7 @@
       ],
       "settings": {
         "layout": "tilted",
-        "padding_top": 12,
+        "padding_top": 64,
         "padding_bottom": 12,
         "row_gap": 6,
         "section_width": "full-width",
@@ -1341,7 +1347,7 @@
         "gallery_image_tall": "shopify://shop_images/woman-getting-makeup-applied.jpg",
         "gallery_image_front": "shopify://shop_images/beauty-flatlay.jpg",
         "image_radius": 16,
-        "image_scroll_parallax": 32,
+        "image_scroll_parallax": 44,
         "expand_first_item": true,
         "allow_collapse_active": false
       }
