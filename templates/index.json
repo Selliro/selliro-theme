@@ -18,15 +18,15 @@
             "layout": "full",
             "image_1": "shopify://shop_images/Generated_Image.jpg",
             "overlay_opacity": 35,
-            "eyebrow": "Just landed",
-            "heading": "New arrivals",
-            "text": "<p>Introducing our latest products, made especially for the season. Shop your favorites before they're gone!</p>",
+            "eyebrow": "Clean skincare by REFORM",
+            "heading": "Skin that feels like yours again",
+            "text": "<p>Gentle, plant-powered formulas with dermatologist-tested actives that hydrate, calm and brighten. No parabens, sulfates or synthetic fragrance, just a calmer, brighter complexion you can feel every day.</p>",
             "text_position": "left",
             "text_tone": "light",
-            "button_label_1": "Shop now",
+            "button_label_1": "Shop the collection",
             "button_link_1": "shopify://collections/all",
-            "button_label_2": "",
-            "button_link_2": "",
+            "button_label_2": "Take the skin quiz",
+            "button_link_2": "shopify://pages/skin-quiz",
             "product_position": "right",
             "product_size": 85
           }
@@ -39,13 +39,13 @@
             "video_1": "shopify://files/videos/beauty_care_products.mp4",
             "image_2": "shopify://shop_images/face-treatment-with-a-smile.jpg",
             "overlay_opacity": 35,
-            "eyebrow": "Skin serums",
-            "heading": "The Best Skin Serums for a Healthy Glow",
-            "text": "<p>Introducing our latest products, made especially for the season. Shop your favorites before they're gone!</p>",
+            "eyebrow": "The serum edit",
+            "heading": "Targeted serums for a lit-from-within glow",
+            "text": "<p>Concentrated niacinamide and vitamin C that work beneath the surface to refine pores, fade dark spots and even out tone. A few drops morning and night, and your glow starts to show.</p>",
             "text_position": "left",
             "text_tone": "light",
-            "button_label_1": "Shop now",
-            "button_link_1": "shopify://collections/all",
+            "button_label_1": "Shop serums",
+            "button_link_1": "shopify://collections/serums",
             "button_label_2": "",
             "button_link_2": "",
             "product_position": "right",
@@ -60,12 +60,12 @@
             "image_mobile": "shopify://shop_images/slipt.jpg",
             "overlay_opacity": 35,
             "eyebrow": "Customer favorites",
-            "heading": "Bestsellers",
-            "text": "<p>Discover the bestsellers that have captured the hearts of our customers with their perfect blend of functionality and style.</p>",
+            "heading": "The bestsellers our community swears by",
+            "text": "<p>From our Daily Moisturizing Cream to everyday SPF, these are the formulas customers reorder again and again. One simple routine for skin that looks rested and feels comfortable all day.</p>",
             "text_position": "right",
             "text_tone": "light",
-            "button_label_1": "Shop now",
-            "button_link_1": "shopify://collections/all",
+            "button_label_1": "Shop bestsellers",
+            "button_link_1": "shopify://collections/best-sellers",
             "button_label_2": "",
             "button_link_2": "",
             "product_position": "right",
@@ -82,13 +82,13 @@
         "label": "",
         "height": "full",
         "full_width": false,
-        "corner_radius": 20,
+        "corner_radius": 16,
         "heading_size": 64,
         "autoplay": true,
         "autoplay_speed": 6,
         "media_effect": "zoom",
         "color_scheme": "scheme-3",
-        "padding_top": 16,
+        "padding_top": 12,
         "padding_bottom": 16
       }
     },
@@ -171,7 +171,7 @@
         "product_count": 12,
         "new_window_days": 45,
         "new_label": "New",
-        "image_hover_cta": "ADD TO CART",
+        "image_hover_cta": "Add to cart",
         "fallback_stars": 5,
         "star_color": "#e6b800",
         "cta_yellow": "#f5c518",
@@ -1042,7 +1042,7 @@
         "fallback_collection": "all",
         "show_add_all": true,
         "add_all_label": "Add routine to cart",
-        "add_label": "ADD TO CART",
+        "add_label": "Add to cart",
         "reset_label": "Start over",
         "remember": true,
         "padding_top": 64,
@@ -1344,8 +1344,8 @@
         "swap_gallery_images": false,
         "padding_top": 64,
         "padding_bottom": 64,
-        "gallery_image_tall": "shopify://shop_images/woman-getting-makeup-applied.jpg",
-        "gallery_image_front": "shopify://shop_images/beauty-flatlay.jpg",
+        "gallery_image_tall": "shopify://shop_images/whispo-faq-skincare-portrait.jpg",
+        "gallery_image_front": "shopify://shop_images/whispo-faq-reform-products.jpg",
         "image_radius": 16,
         "image_scroll_parallax": 44,
         "expand_first_item": true,
@@ -1610,10 +1610,11 @@
         "logo_5"
       ],
       "settings": {
-        "heading": "",
+        "heading": "As featured in",
         "logo_height": 36,
         "speed": 30,
         "page_width": true,
+        "show_dividers": true,
         "color_scheme": "scheme-1",
         "padding_top": 64,
         "padding_bottom": 64
@@ -1644,6 +1645,119 @@
         "padding_top": 64,
         "padding_bottom": 64
       }
+    },
+    "featured_product_ezLLcp": {
+      "type": "featured-product",
+      "blocks": {
+        "title_YVbkp6": {
+          "type": "title",
+          "settings": {
+            "size": "h2"
+          }
+        },
+        "price_Tfa9QJ": {
+          "type": "price",
+          "settings": {
+            "show_installments": true
+          }
+        },
+        "variant_picker_YJUUKr": {
+          "type": "variant_picker",
+          "settings": {
+            "style": "buttons"
+          }
+        },
+        "buy_buttons_riNjP6": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true,
+            "show_pickup_availability": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "view_details_pTbRnD": {
+          "type": "view_details",
+          "settings": {}
+        },
+        "text_spotlight": {
+          "type": "text",
+          "settings": {
+            "text": "Product spotlight",
+            "style": "eyebrow"
+          }
+        },
+        "tags_ingredients": {
+          "type": "tags",
+          "settings": {
+            "source": "manual",
+            "tags": "Kaolin clay, Charcoal, Tea tree",
+            "limit": 4,
+            "highlight_first": true
+          }
+        },
+        "description_short": {
+          "type": "description",
+          "settings": {
+            "words": 30
+          }
+        },
+        "benefits_mask": {
+          "type": "benefits",
+          "settings": {
+            "items": "Kaolin and bentonite clay draw out excess oil and impurities\nCharcoal lifts away everyday dirt, sweat and pollution\nTea tree and aloe vera leave skin clear, calm and never tight",
+            "columns": "1"
+          }
+        },
+        "inventory_status": {
+          "type": "inventory",
+          "settings": {
+            "threshold": 10,
+            "show_quantity": false,
+            "show_bar": false,
+            "full_at": 30
+          }
+        },
+        "icon_badges_trust": {
+          "type": "icon_badges",
+          "settings": {
+            "icon_1": "leaf",
+            "label_1": "Vegan",
+            "icon_2": "rabbit",
+            "label_2": "Cruelty free",
+            "icon_3": "shield",
+            "label_3": "Dermatologist tested",
+            "icon_4": "recycle",
+            "label_4": "",
+            "icon_5": "flask",
+            "label_5": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_spotlight",
+        "title_YVbkp6",
+        "tags_ingredients",
+        "price_Tfa9QJ",
+        "description_short",
+        "benefits_mask",
+        "variant_picker_YJUUKr",
+        "inventory_status",
+        "buy_buttons_riNjP6",
+        "icon_badges_trust",
+        "view_details_pTbRnD"
+      ],
+      "name": "t:sections.featured_product.name",
+      "settings": {
+        "product": "clay-detox-face-mask",
+        "media_width": 52,
+        "media_aspect": "1",
+        "color_scheme": "scheme-2",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "media_position": "left",
+        "vertical_alignment": "center"
+      }
     }
   },
   "order": [
@@ -1667,6 +1781,7 @@
     "client_trust_testimonials_D4AhAL",
     "store_locator",
     "marquee_xXM4Hr",
-    "featured_blog_posts_8riExY"
+    "featured_blog_posts_8riExY",
+    "featured_product_ezLLcp"
   ]
 }

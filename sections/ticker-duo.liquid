@@ -13,7 +13,7 @@
   data-boost-strength="{{ section.settings.scroll_boost_strength }}"
   data-scroll-up="{{ section.settings.scroll_up_behavior }}"
   data-pause-hover="{{ section.settings.pause_on_hover }}"
-  style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+  style="padding-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)); padding-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));"
 >
   <div class="ticker-duo__stack" style="gap: {{ section.settings.row_gap }}px;">
     {%- for block in section.blocks -%}

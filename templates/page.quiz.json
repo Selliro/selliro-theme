@@ -138,7 +138,7 @@
       ],
       "settings": {
         "eyebrow": "Build your routine",
-        "sentence_font_source": "custom",
+        "sentence_font_source": "heading",
         "sentence_font": "playfair_display_n4",
         "sentence_size": 64,
         "alignment": "center",
@@ -171,7 +171,7 @@
         "fallback_collection": "moisturizer",
         "show_add_all": true,
         "add_all_label": "Add routine to cart",
-        "add_label": "ADD TO CART",
+        "add_label": "Add to cart",
         "reset_label": "Start over",
         "remember": true,
         "padding_top": 120,

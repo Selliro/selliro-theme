@@ -46,6 +46,12 @@
   --slideshow-height: calc(100svh - var(--header-bottom, 80px) - 1.5rem);
 }
 
+/* First on the page under a transparent header: the header sits on top of the slide, so the slide also fills
+   the space behind it */
+:root:has(header-component[data-transparent]) #MainContent > .shopify-section:first-child .slideshow--full {
+  --slideshow-height: calc(100svh - var(--header-bottom, 80px) + var(--header-height, 0px));
+}
+
 @media screen and (max-width: 749px) {
   .slideshow__slides {
     min-height: 34rem;
@@ -481,4 +487,13 @@
   .slideshow__bar {
     transition: none;
   }
+}
+
+/* Arrow cursor (mouse only, set by assets/slideshow.js): left half goes back, right half goes forward */
+.slideshow[data-cursor='prev'] .slideshow__slides {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='26' fill='white' fill-opacity='0.94' stroke='black' stroke-opacity='0.1'/%3E%3Cpath d='M31 19l-9 9 9 9' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 28 28, w-resize;
+}
+
+.slideshow[data-cursor='next'] .slideshow__slides {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='26' fill='white' fill-opacity='0.94' stroke='black' stroke-opacity='0.1'/%3E%3Cpath d='M25 19l9 9-9 9' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 28 28, e-resize;
 }

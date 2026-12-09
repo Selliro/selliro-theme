@@ -17,7 +17,7 @@
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <section
   class="pdp-recs {{ section.settings.section_width }} color-{{ section.settings.color_scheme }} pdp-recs--{{ section.settings.layout | default: 'grid' }}"
-  style="--pdp-recs-pad-top: {{ section.settings.padding_top }}px; --pdp-recs-pad-bottom: {{ section.settings.padding_bottom }}px; --pdp-recs-cols: {{ per_row }};"
+  style="--pdp-recs-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)); --pdp-recs-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1)); --pdp-recs-cols: {{ per_row }};"
   data-new-arrivals-root
   data-new-arrivals-qv-id="new-arrivals-qv-drawer-{{ section.id }}"
 >
@@ -223,7 +223,7 @@
       "type": "text",
       "id": "add_label",
       "label": "Button label",
-      "default": "ADD TO CART"
+      "default": "Add to cart"
     },
     {
       "type": "color",

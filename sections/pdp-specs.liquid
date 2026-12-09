@@ -10,7 +10,7 @@
 <section
   class="pdp-specs {{ section.settings.section_width }} color-{{ section.settings.color_scheme }} pdp-specs--image-{{ section.settings.image_position }}"
   data-reveal
-  style="--pdp-sp-pad-top: {{ section.settings.padding_top }}px; --pdp-sp-pad-bottom: {{ section.settings.padding_bottom }}px; --pdp-sp-card: {{ section.settings.card_background | default: '#dff0e3' }}; --pdp-sp-text: {{ section.settings.card_text | default: '#1d2b20' }}; --sr-radius: {{ section.settings.radius }}px; --pdp-sp-radius: {{ section.settings.radius }}px;"
+  style="--pdp-sp-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)); --pdp-sp-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1)); --pdp-sp-card: {{ section.settings.card_background | default: '#dff0e3' }}; --pdp-sp-text: {{ section.settings.card_text | default: '#1d2b20' }}; --sr-radius: {{ section.settings.radius }}px; --pdp-sp-radius: {{ section.settings.radius }}px;"
 >
   <div class="pdp-specs__grid">
     <div class="pdp-specs__media" data-reveal-card>

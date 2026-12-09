@@ -1,0 +1,294 @@
+/* ==============================================================================
+   Whispo — store policy pages (Privacy, Refund, Terms, Shipping …)
+   ------------------------------------------------------------------------------
+   Shopify renders the policy itself (.shopify-policy__container); layout/theme.liquid places it in a full-width
+   page with a sidebar (snippets/policy-sidebar.liquid). Behaviour: assets/policy-page.js.
+     1. Layout
+     2. Sidebar: policy links and "On this page"
+     3. Policy title and text
+   ============================================================================== */
+
+/* ==============================================================================
+   1. Layout: sidebar and text side by side from 990px, stacked on smaller screens
+   ============================================================================== */
+.policy-page {
+  display: grid;
+  gap: 2rem;
+  padding-block: clamp(2rem, 5vw, 4.5rem) clamp(3rem, 7vw, 6rem);
+}
+
+@media screen and (min-width: 990px) {
+  .policy-page {
+    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(3rem, 6vw, 7rem);
+  }
+
+  .policy-page__aside {
+    position: sticky;
+    top: calc(var(--header-height, 0px) + 2rem);
+    max-height: calc(100vh - var(--header-height, 0px) - 4rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.policy-page__main {
+  min-width: 0;
+}
+
+/* Shopify's own policy styles center a narrow column: the page layout takes over */
+#MainContent .shopify-policy__container {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==============================================================================
+   2. Sidebar
+   ============================================================================== */
+.policy-page__aside-inner {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.policy-page__eyebrow {
+  margin: 0;
+}
+
+.policy-page__policies {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.policy-page__policy-link {
+  display: block;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgb(var(--color-text-rgb) / 0.12);
+  border-radius: 999px;
+  color: rgb(var(--color-text-rgb) / 0.75);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.policy-page__policy-link:hover {
+  color: var(--color-text);
+  border-color: rgb(var(--color-text-rgb) / 0.3);
+}
+
+.policy-page__policy-link[aria-current='page'] {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-background);
+  font-weight: var(--font-body-weight-bold);
+}
+
+@media screen and (min-width: 990px) {
+  .policy-page__policies {
+    flex-direction: column;
+    gap: 0.15rem;
+    overflow: visible;
+  }
+
+  .policy-page__policy-link {
+    padding: 0.6rem 0.9rem;
+    border: 0;
+    border-radius: var(--radius-input, 12px);
+    font-size: var(--text-md);
+    white-space: normal;
+  }
+
+  .policy-page__policy-link:hover {
+    background: rgb(var(--color-text-rgb) / 0.05);
+  }
+
+  .policy-page__policy-link[aria-current='page'] {
+    background: rgb(var(--color-text-rgb) / 0.07);
+    color: var(--color-text);
+  }
+}
+
+/* "On this page": a collapsible card on phones, an open list in the sidebar on wide screens */
+.policy-page__toc {
+  border: 1px solid rgb(var(--color-text-rgb) / 0.12);
+  border-radius: var(--radius-card, 16px);
+}
+
+.policy-page__toc-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  font-size: var(--text-xs);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.policy-page__toc-summary::-webkit-details-marker {
+  display: none;
+}
+
+.policy-page__toc-icon {
+  width: 1rem;
+  height: 1rem;
+  transition: rotate 0.25s ease;
+}
+
+.policy-page__toc[open] .policy-page__toc-icon {
+  rotate: 180deg;
+}
+
+.policy-page__toc-list {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0 0.6rem 0.8rem;
+  list-style: none;
+}
+
+.policy-page__toc-link {
+  display: block;
+  padding: 0.4rem 0.5rem 0.4rem 0.85rem;
+  border-left: 2px solid transparent;
+  color: rgb(var(--color-text-rgb) / 0.65);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.policy-page__toc-link:hover {
+  color: var(--color-text);
+}
+
+.policy-page__toc-link[aria-current] {
+  border-left-color: var(--color-text);
+  color: var(--color-text);
+  font-weight: var(--font-body-weight-bold);
+}
+
+@media screen and (min-width: 990px) {
+  .policy-page__toc {
+    padding-top: 1.25rem;
+    border: 0;
+    border-top: 1px solid rgb(var(--color-text-rgb) / 0.1);
+    border-radius: 0;
+  }
+
+  .policy-page__toc-summary {
+    padding: 0 0 0.75rem;
+    color: rgb(var(--color-text-rgb) / 0.7);
+    pointer-events: none;
+  }
+
+  .policy-page__toc-icon {
+    display: none;
+  }
+
+  .policy-page__toc-list {
+    padding: 0;
+    border-left: 1px solid rgb(var(--color-text-rgb) / 0.1);
+  }
+
+  .policy-page__toc-link {
+    margin-left: -1px;
+  }
+}
+
+/* ==============================================================================
+   3. Policy title and text: a comfortable reading width, clear rhythm between paragraphs, lists and headings
+   ============================================================================== */
+.shopify-policy__title {
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  border-bottom: 1px solid rgb(var(--color-text-rgb) / 0.1);
+}
+
+.shopify-policy__title h1 {
+  margin: 0;
+  font-size: var(--h1);
+  line-height: 1.05;
+  text-align: start;
+}
+
+.shopify-policy__body {
+  max-width: 54rem;
+  color: rgb(var(--color-text-rgb) / 0.82);
+  font-size: var(--text-md);
+  line-height: 1.75;
+}
+
+.shopify-policy__body p {
+  margin: 0 0 1.1em;
+}
+
+.shopify-policy__body .policy-page__updated {
+  display: inline-block;
+  margin-bottom: 1.75rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgb(var(--color-text-rgb) / 0.06);
+  color: rgb(var(--color-text-rgb) / 0.7);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.shopify-policy__body h2,
+.shopify-policy__body h3 {
+  color: var(--color-heading, var(--color-text));
+  line-height: 1.2;
+  scroll-margin-top: calc(var(--header-height, 0px) + 1.5rem);
+}
+
+.shopify-policy__body h2 {
+  margin: clamp(2.25rem, 4vw, 3rem) 0 1rem;
+  font-size: var(--h3);
+}
+
+.shopify-policy__body h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: var(--h5);
+}
+
+.shopify-policy__body ul,
+.shopify-policy__body ol {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0 0 1.4em;
+  padding-left: 1.25rem;
+}
+
+.shopify-policy__body li::marker {
+  color: rgb(var(--color-text-rgb) / 0.4);
+}
+
+.shopify-policy__body strong {
+  color: var(--color-text);
+  font-weight: var(--font-body-weight-bold);
+}
+
+.shopify-policy__body a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .policy-page__toc-icon,
+  .policy-page__toc-link,
+  .policy-page__policy-link {
+    transition: none;
+  }
+}

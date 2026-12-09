@@ -1,0 +1,382 @@
+{%- comment -%}
+  Whispo — social gallery ("Follow us on Instagram"). Photos added as blocks show either as a strip that scrolls on
+  its own (hover, focus or the pause button stops it; reduced motion shows a still row you can swipe) or as a grid.
+  Each photo can link to its post; otherwise it links to the profile (Instagram username, then the section's profile
+  link, then the Instagram link in Theme settings > Social media).
+  Live feed: an Instagram feed app's block (@app) added to the section replaces the photos with the app's feed, under
+  the same header. Styles: assets/section-social-gallery.css. Pause button: assets/social-gallery.js.
+{%- endcomment -%}
+
+{%- comment -%} 1. CSS and JS {%- endcomment -%}
+{{ 'section-social-gallery.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign photo_blocks = section.blocks | where: 'type', 'photo'
+  assign app_blocks = section.blocks | where: 'type', '@app'
+  assign has_app = false
+  if app_blocks.size > 0
+    assign has_app = true
+  endif
+-%}
+{%- if section.settings.layout == 'marquee' and has_app == false -%}
+  <script src="{{ 'social-gallery.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
+{%- liquid
+  assign marquee = false
+  if section.settings.layout == 'marquee'
+    assign marquee = true
+  endif
+
+  case section.settings.image_shape
+    when 'portrait'
+      assign ratio = 0.8
+    when 'tall'
+      assign ratio = 0.667
+    when 'landscape'
+      assign ratio = 1.333
+    else
+      assign ratio = 1.0
+  endcase
+
+  assign count = photo_blocks.size | at_least: 1
+  assign gap = section.settings.gap
+
+  comment
+    A run of photos has to be wider than the screen, or a gap scrolls into view, so a short list repeats. Checked
+    for a 2600px wide desktop and an 800px wide phone at the photo heights set below.
+  endcomment
+  assign tile_desktop = section.settings.image_height | times: ratio | plus: gap
+  assign run_desktop = tile_desktop | times: count
+  assign repeats_desktop = 2600.0 | divided_by: run_desktop | ceil
+  assign tile_mobile = section.settings.image_height_mobile | times: ratio | plus: gap
+  assign run_mobile = tile_mobile | times: count
+  assign repeats_mobile = 800.0 | divided_by: run_mobile | ceil
+  assign repeats = repeats_desktop | at_least: repeats_mobile | at_least: 1 | at_most: 10
+  assign duration = section.settings.speed | times: count | times: repeats
+
+  assign handle = section.settings.instagram_handle | strip | remove: '@' | remove: ' '
+  assign profile_link = section.settings.profile_link | default: settings.social_instagram
+  if handle != blank
+    assign profile_link = 'https://www.instagram.com/' | append: handle | append: '/'
+  endif
+
+  if marquee
+    assign image_sizes = section.settings.image_height | times: ratio | round | append: 'px'
+  else
+    assign tablet_columns = section.settings.columns | at_most: 4
+    capture image_sizes
+      echo '(min-width: 990px) calc(100vw / ' | append: section.settings.columns | append: '), '
+      echo '(min-width: 750px) calc(100vw / ' | append: tablet_columns | append: '), '
+      echo 'calc(100vw / ' | append: section.settings.columns_mobile | append: ')'
+    endcapture
+  endif
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --section-padding-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
+    --social-gap: {{ gap }}px;
+    --social-radius: {{ section.settings.corner_radius }}px;
+    --social-ratio: {{ ratio }};
+    --social-height: {{ section.settings.image_height }}px;
+    --social-height-mobile: {{ section.settings.image_height_mobile }}px;
+    --social-columns: {{ section.settings.columns }};
+    --social-columns-mobile: {{ section.settings.columns_mobile }};
+    --social-duration: {{ duration }}s;
+  }
+{% endstyle %}
+
+{%- comment -%} 2. Liquid {%- endcomment -%}
+{%- capture tiles -%}
+  {%- for block in photo_blocks -%}
+    {%- liquid
+      assign link = block.settings.link | default: profile_link
+      assign image_alt = block.settings.image.alt | default: section.settings.heading
+    -%}
+    <li class="social-gallery__item" {{ block.shopify_attributes }}>
+      {%- capture media -%}
+        <span class="social-gallery__media">
+          {%- if block.settings.image != blank -%}
+            {{
+              block.settings.image
+              | image_url: width: 1200
+              | image_tag:
+                widths: '240, 320, 480, 640, 800, 960, 1200',
+                sizes: image_sizes,
+                loading: 'lazy',
+                class: 'social-gallery__image',
+                alt: image_alt
+            }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'social-gallery__image social-gallery__placeholder' }}
+          {%- endif -%}
+        </span>
+        {%- if section.settings.show_icon -%}
+          <span class="social-gallery__overlay" aria-hidden="true">
+            <span class="social-gallery__badge">{%- render 'icon', name: 'instagram' -%}</span>
+          </span>
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- if link != blank -%}
+        <a href="{{ link }}" class="social-gallery__link">{{ media }}</a>
+      {%- else -%}
+        <span class="social-gallery__link">{{ media }}</span>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<social-gallery
+  class="social-gallery social-gallery--{{ section.settings.layout }} color-{{ section.settings.color_scheme }}"
+  {% if section.settings.direction == 'right' %}
+    data-direction="right"
+  {% endif %}
+>
+  {%- if section.settings.eyebrow != blank
+    or section.settings.heading != blank
+    or section.settings.text != blank
+    or section.settings.button_label != blank
+  -%}
+    <div class="page-width">
+      <div class="social-gallery__header social-gallery__header--{{ section.settings.header_alignment }}">
+        <div class="social-gallery__intro">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="eyebrow social-gallery__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="social-gallery__heading">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <p class="social-gallery__text">{{ section.settings.text | escape }}</p>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.button_label != blank and profile_link != blank -%}
+          <a href="{{ profile_link }}" class="button button--secondary social-gallery__button">
+            {%- render 'icon', name: 'instagram' -%}
+            {{ section.settings.button_label | escape }}
+            {%- if handle != blank -%}
+              <span class="social-gallery__handle">@{{ handle | escape }}</span>
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="social-gallery__body{% unless section.settings.full_width %} page-width{% endunless %}">
+    {%- if has_app -%}
+      <div class="social-gallery__app">
+        {%- for block in app_blocks -%}
+          <div {{ block.shopify_attributes }}>{% render block %}</div>
+        {%- endfor -%}
+      </div>
+    {%- elsif marquee -%}
+      {%- capture repeated -%}
+        {%- for i in (2..repeats) -%}
+          {{-
+            tiles
+            | replace: '<li class="social-gallery__item"', '<li aria-hidden="true" class="social-gallery__item social-gallery__item--copy"'
+            | replace: '<a href=', '<a tabindex="-1" href='
+          -}}
+        {%- endfor -%}
+      {%- endcapture -%}
+      <div class="social-gallery__strip">
+        <div class="social-gallery__viewport">
+          <ul class="social-gallery__run" role="list">{{ tiles }}{{ repeated }}</ul>
+          <ul class="social-gallery__run" role="list" aria-hidden="true" inert>{{ tiles }}{{ repeated }}</ul>
+        </div>
+        {%- if section.settings.show_pause -%}
+          <button
+            type="button"
+            class="social-gallery__pause"
+            data-ref="pause"
+            aria-pressed="false"
+            data-label-pause="{{ 'accessibility.pause_gallery' | t }}"
+            data-label-play="{{ 'accessibility.play_gallery' | t }}"
+          >
+            {%- render 'icon', name: 'pause', class: 'social-gallery__pause-icon' -%}
+            {%- render 'icon', name: 'play', class: 'social-gallery__play-icon' -%}
+            <span class="visually-hidden" data-ref="pauseLabel">{{ 'accessibility.pause_gallery' | t }}</span>
+          </button>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <ul class="social-gallery__grid" role="list">{{ tiles }}</ul>
+    {%- endif -%}
+  </div>
+</social-gallery>
+
+{%- comment -%} 3. Schema {%- endcomment -%}
+{% schema %}
+{
+  "name": "t:sections.social_gallery.name",
+  "class": "section-social-gallery",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "header", "content": "t:sections.social_gallery.header_content" },
+    { "type": "text", "id": "eyebrow", "label": "t:sections.social_gallery.eyebrow", "default": "Follow along" },
+    { "type": "text", "id": "heading", "label": "t:sections.social_gallery.heading", "default": "Join the glow on Instagram" },
+    { "type": "textarea", "id": "text", "label": "t:sections.social_gallery.text" },
+    { "type": "text", "id": "button_label", "label": "t:sections.social_gallery.button_label", "default": "Follow us" },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "t:sections.social_gallery.header_alignment",
+      "options": [
+        { "value": "center", "label": "t:sections.social_gallery.align_center" },
+        { "value": "split", "label": "t:sections.social_gallery.align_split" }
+      ],
+      "default": "center"
+    },
+    { "type": "header", "content": "t:sections.social_gallery.connect" },
+    {
+      "type": "text",
+      "id": "instagram_handle",
+      "label": "t:sections.social_gallery.instagram_handle",
+      "info": "t:sections.social_gallery.instagram_handle_info",
+      "placeholder": "yourbrand"
+    },
+    {
+      "type": "url",
+      "id": "profile_link",
+      "label": "t:sections.social_gallery.profile_link",
+      "info": "t:sections.social_gallery.profile_link_info"
+    },
+    { "type": "paragraph", "content": "t:sections.social_gallery.feed_app_info" },
+    { "type": "header", "content": "t:sections.social_gallery.photos" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.social_gallery.layout",
+      "options": [
+        { "value": "marquee", "label": "t:sections.social_gallery.layout_marquee" },
+        { "value": "grid", "label": "t:sections.social_gallery.layout_grid" }
+      ],
+      "default": "marquee"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.social_gallery.image_shape",
+      "options": [
+        { "value": "square", "label": "t:sections.social_gallery.shape_square" },
+        { "value": "portrait", "label": "t:sections.social_gallery.shape_portrait" },
+        { "value": "tall", "label": "t:sections.social_gallery.shape_tall" },
+        { "value": "landscape", "label": "t:sections.social_gallery.shape_landscape" }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "t:sections.social_gallery.image_height",
+      "min": 200,
+      "max": 640,
+      "step": 20,
+      "unit": "px",
+      "default": 420,
+      "visible_if": "{{ section.settings.layout == 'marquee' }}"
+    },
+    {
+      "type": "range",
+      "id": "image_height_mobile",
+      "label": "t:sections.social_gallery.image_height_mobile",
+      "min": 140,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 240,
+      "visible_if": "{{ section.settings.layout == 'marquee' }}"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:sections.social_gallery.speed",
+      "info": "t:sections.social_gallery.speed_info",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "default": 5,
+      "visible_if": "{{ section.settings.layout == 'marquee' }}"
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "t:sections.social_gallery.direction",
+      "options": [
+        { "value": "left", "label": "t:sections.social_gallery.direction_left" },
+        { "value": "right", "label": "t:sections.social_gallery.direction_right" }
+      ],
+      "default": "left",
+      "visible_if": "{{ section.settings.layout == 'marquee' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pause",
+      "label": "t:sections.social_gallery.show_pause",
+      "default": true,
+      "visible_if": "{{ section.settings.layout == 'marquee' }}"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.social_gallery.columns",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 5,
+      "visible_if": "{{ section.settings.layout == 'grid' }}"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:sections.social_gallery.columns_mobile",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" }
+      ],
+      "default": "2",
+      "visible_if": "{{ section.settings.layout == 'grid' }}"
+    },
+    { "type": "range", "id": "gap", "label": "t:sections.social_gallery.gap", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 6 },
+    { "type": "range", "id": "corner_radius", "label": "t:sections.social_gallery.corner_radius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 0 },
+    { "type": "checkbox", "id": "show_icon", "label": "t:sections.social_gallery.show_icon", "default": true },
+    { "type": "checkbox", "id": "full_width", "label": "t:sections.social_gallery.full_width", "default": true },
+    { "type": "header", "content": "t:sections.social_gallery.section_style" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.main_collection.color_scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.main_collection.padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.main_collection.padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "photo",
+      "name": "t:sections.social_gallery.blocks.photo.name",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "t:sections.social_gallery.blocks.photo.image" },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.social_gallery.blocks.photo.link",
+          "info": "t:sections.social_gallery.blocks.photo.link_info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.social_gallery.name",
+      "blocks": [
+        { "type": "photo" },
+        { "type": "photo" },
+        { "type": "photo" },
+        { "type": "photo" },
+        { "type": "photo" },
+        { "type": "photo" }
+      ]
+    }
+  ]
+}
+{% endschema %}

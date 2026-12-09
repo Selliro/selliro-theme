@@ -115,13 +115,32 @@ class MediaGallery extends Component {
     (this.refs.thumb || []).forEach((/** @type {HTMLElement} */ thumb, /** @type {number} */ i) => {
       if (i === index) {
         thumb.setAttribute('aria-current', 'true');
-        thumb.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        this.#revealThumb(thumb);
       } else {
         thumb.removeAttribute('aria-current');
       }
     });
     this.querySelectorAll('.media-gallery__dot').forEach((dot, i) => dot.toggleAttribute('data-active', i === index));
     if (this.refs.current) this.refs.current.textContent = String(index + 1);
+  }
+
+  /**
+   * Keep the active thumbnail in view by scrolling the thumbnail strip only. scrollIntoView would also
+   * scroll the page, which pulled the window down to a gallery further down the page on load.
+   * @param {HTMLElement} thumb
+   */
+  #revealThumb(thumb) {
+    const list = this.refs.thumbs;
+    if (!(list instanceof HTMLElement)) return;
+    const box = list.getBoundingClientRect();
+    const item = thumb.getBoundingClientRect();
+    let left = 0;
+    let top = 0;
+    if (item.left < box.left) left = item.left - box.left;
+    else if (item.right > box.right) left = item.right - box.right;
+    if (item.top < box.top) top = item.top - box.top;
+    else if (item.bottom > box.bottom) top = item.bottom - box.bottom;
+    if (left || top) list.scrollBy({ left, top, behavior: 'auto' });
   }
 
   /** @param {HTMLElement} slide */

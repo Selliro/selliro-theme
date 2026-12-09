@@ -45,6 +45,16 @@
     assign show_account = true
   endif
   assign account_menu = section.settings.customer_account_menu.handle | default: 'customer-account-main-menu'
+
+  # Transparent: home page only, over the first section; the white logo shows while it is see-through
+  assign transparent = false
+  if section.settings.transparent_home and request.page_type == 'index'
+    assign transparent = true
+  endif
+  assign inverse_logo = blank
+  if transparent and settings.logo_inverse != blank and logo_image != settings.logo_inverse
+    assign inverse_logo = settings.logo_inverse
+  endif
 -%}
 
 <script src="{{ 'header.js' | asset_url }}" type="module"></script>
@@ -54,6 +64,12 @@
   data-sticky="{{ section.settings.sticky }}"
   {% if section.settings.show_divider %}
     data-divider
+  {% endif %}
+  {% if transparent %}
+    data-transparent
+  {% endif %}
+  {% if section.settings.glass_effect %}
+    data-glass
   {% endif %}
 >
   <div class="header__inner page-width">
@@ -87,6 +103,18 @@
               loading: 'eager',
               fetchpriority: 'high'
           }}
+          {%- if inverse_logo != blank -%}
+            {{
+              inverse_logo
+              | image_url: width: 600
+              | image_tag:
+                widths: '120, 160, 240, 320, 480, 600',
+                sizes: logo_sizes,
+                alt: '',
+                class: 'header__logo-image header__logo-image--inverse',
+                loading: 'eager'
+            }}
+          {%- endif -%}
         {%- else -%}
           <span class="header__logo-text">{{ shop.name | escape }}</span>
         {%- endif -%}
@@ -471,6 +499,21 @@
         { "value": "scroll-up", "label": "t:sections.header.sticky_scroll_up" }
       ],
       "default": "always"
+    },
+    {
+      "type": "checkbox",
+      "id": "glass_effect",
+      "label": "t:sections.header.glass_effect",
+      "info": "t:sections.header.glass_effect_info",
+      "default": true,
+      "visible_if": "{{ section.settings.sticky != 'none' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_home",
+      "label": "t:sections.header.transparent_home",
+      "info": "t:sections.header.transparent_home_info",
+      "default": false
     },
     {
       "type": "range",

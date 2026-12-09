@@ -31,8 +31,8 @@
   data-radius-start="{{ radius_start }}"
   data-radius-end="{{ radius_end }}"
   style="
-    --ri-pad-top: {{ section.settings.padding_top }}px;
-    --ri-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --ri-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --ri-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
     --ri-overlay: {{ overlay_dec }};
   "
   {{ section.shopify_attributes }}

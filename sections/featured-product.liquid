@@ -3,16 +3,18 @@
   3D models) beside its details, built from blocks (text, title, price, description, variant picker, buy
   buttons, inventory, custom Liquid and app blocks). Variant changes and add to cart work as on the product page
   (assets/product-info.js); the address bar is left alone. With no product chosen, a placeholder product shows.
+  The image can sit left or right and the details can be centred beside it (assets/section-featured-product.css).
   Files: assets/section-main-product.css, assets/product-info.js, assets/media-gallery.js, assets/quantity-input.js.
 {%- endcomment -%}
 
 {%- comment -%} 1. CSS {%- endcomment -%}
 {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+{{ 'section-featured-product.css' | asset_url | stylesheet_tag }}
 {% style %}
   #shopify-section-{{ section.id }} {
     --product-media-width: {{ section.settings.media_width }}%;
-    --section-padding-top: {{ section.settings.padding_top }}px;
-    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --section-padding-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --section-padding-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
   }
 {% endstyle %}
 
@@ -39,7 +41,7 @@
     assign featured_media = current_variant.featured_media | default: product.featured_media
   -%}
   <product-info
-    class="main-product featured-product section color-{{ section.settings.color_scheme }}"
+    class="main-product featured-product featured-product--media-{{ section.settings.media_position }} featured-product--align-{{ section.settings.vertical_alignment }} section color-{{ section.settings.color_scheme }}"
     data-section-id="{{ section.id }}"
     data-product-url="{{ product.url }}"
     data-variant-id="{{ form_variant.id }}"
@@ -68,6 +70,147 @@
                 <h2 class="product-block product-title {{ block.settings.size }}" {{ block.shopify_attributes }}>
                   <a href="{{ product.url }}" class="featured-product__title-link">{{ product.title | escape }}</a>
                 </h2>
+              {%- when 'vendor' -%}
+                {%- if product.vendor != blank -%}
+                  <p class="product-block product-vendor" {{ block.shopify_attributes }}>
+                    {{- product.vendor | link_to_vendor -}}
+                  </p>
+                {%- endif -%}
+
+              {%- when 'rating' -%}
+                {%- liquid
+                  assign rating = product.metafields.reviews.rating.value
+                  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+                -%}
+                {%- if rating != blank -%}
+                  {%- liquid
+                    assign scale = rating.scale_max | default: 5
+                    assign percent = rating.rating | divided_by: scale | times: 100
+                  -%}
+                  <a
+                    href="{{ block.settings.link | default: '#reviews' }}"
+                    class="product-block product-rating"
+                    {{ block.shopify_attributes }}
+                  >
+                    <span class="product-rating__stars" style="--rating: {{ percent }}%;" aria-hidden="true">
+                      <span class="product-rating__stars-row">
+                        {%- for i in (1..5) -%}{%- render 'icon', name: 'star' -%}{%- endfor -%}
+                      </span>
+                      <span class="product-rating__stars-row product-rating__stars-row--fill">
+                        {%- for i in (1..5) -%}{%- render 'icon', name: 'star' -%}{%- endfor -%}
+                      </span>
+                    </span>
+                    <span class="visually-hidden">{{ 'products.rating_html' | t: rating: rating.rating, max: scale }}</span>
+                    <span class="product-rating__value" aria-hidden="true">{{ rating.rating | round: 1 }}</span>
+                    {%- if rating_count > 0 -%}
+                      <span class="product-rating__count">{{ 'products.reviews_count' | t: count: rating_count }}</span>
+                    {%- endif -%}
+                  </a>
+                {%- endif -%}
+
+              {%- when 'tags' -%}
+                {%- liquid
+                  if block.settings.source == 'product'
+                    assign tag_list = product.tags | slice: 0, block.settings.limit
+                  else
+                    assign tag_list = block.settings.tags | split: ','
+                  endif
+                -%}
+                {%- if tag_list.size > 0 -%}
+                  <ul class="product-block product-tags{% if block.settings.highlight_first %} product-tags--highlight{% endif %}" role="list" {{ block.shopify_attributes }}>
+                    {%- for tag in tag_list -%}
+                      {%- assign tag_text = tag | strip -%}
+                      {%- if tag_text != blank -%}
+                        <li class="product-tags__tag">{{ tag_text | escape }}</li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+              {%- when 'benefits' -%}
+                {%- assign lines = block.settings.items | newline_to_br | split: '<br />' -%}
+                <ul class="product-block product-benefits product-benefits--cols-{{ block.settings.columns }}" role="list" {{ block.shopify_attributes }}>
+                  {%- for line in lines -%}
+                    {%- assign item = line | strip -%}
+                    {%- if item != blank -%}
+                      <li class="product-benefits__item">
+                        {%- render 'icon', name: 'check' -%}
+                        <span>{{ item | escape }}</span>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+
+              {%- when 'inventory' -%}
+                {%- liquid
+                  assign qty = current_variant.inventory_quantity
+                  assign tracked = false
+                  if current_variant.inventory_management == 'shopify'
+                    assign tracked = true
+                  endif
+                  assign state = 'in-stock'
+                  if form_variant == nil or current_variant.available == false
+                    assign state = 'out'
+                  elsif tracked and qty <= 0 and current_variant.inventory_policy == 'continue'
+                    assign state = 'backorder'
+                  elsif tracked and qty <= block.settings.threshold
+                    assign state = 'low'
+                  endif
+                  assign full_at = block.settings.full_at | at_least: 1
+                  assign meter = qty | times: 100 | divided_by: full_at | at_most: 100 | at_least: 6
+                  assign show_bar = false
+                  if block.settings.show_bar and tracked
+                    if state == 'low' or state == 'in-stock'
+                      assign show_bar = true
+                    endif
+                  endif
+                -%}
+                <div
+                  class="product-block product-inventory product-inventory--{{ state }}"
+                  role="status"
+                  data-variant-update="inventory-{{ block.id }}"
+                  {{ block.shopify_attributes }}
+                >
+                  <p class="product-inventory__text">
+                    <span class="product-inventory__dot" aria-hidden="true"></span>
+                    {%- case state -%}
+                      {%- when 'out' -%}
+                        {{ 'products.inventory_out' | t }}
+                      {%- when 'backorder' -%}
+                        {{ 'products.inventory_backorder' | t }}
+                      {%- when 'low' -%}
+                        {%- if block.settings.show_quantity -%}
+                          {{ 'products.inventory_low_count' | t: count: qty }}
+                        {%- else -%}
+                          {{ 'products.inventory_low' | t }}
+                        {%- endif -%}
+                      {%- else -%}
+                        {%- if block.settings.show_quantity and tracked and qty > 0 -%}
+                          {{ 'products.inventory_in_stock_count' | t: count: qty }}
+                        {%- else -%}
+                          {{ 'products.inventory_in_stock' | t }}
+                        {%- endif -%}
+                    {%- endcase -%}
+                  </p>
+                  {%- if show_bar -%}
+                    <span class="product-inventory__bar" aria-hidden="true"><span style="width: {{ meter }}%;"></span></span>
+                  {%- endif -%}
+                </div>
+
+              {%- when 'icon_badges' -%}
+                <ul class="product-block product-badges" role="list" {{ block.shopify_attributes }}>
+                  {%- for i in (1..5) -%}
+                    {%- capture icon_key %}icon_{{ i }}{% endcapture -%}
+                    {%- capture label_key %}label_{{ i }}{% endcapture -%}
+                    {%- if block.settings[label_key] != blank -%}
+                      <li class="product-badges__item">
+                        <span class="product-badges__icon">{% render 'icon', name: block.settings[icon_key] %}</span>
+                        <span class="product-badges__label">{{ block.settings[label_key] | escape }}</span>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+
               {%- when 'price' -%}
                 <div class="product-block product-price" {{ block.shopify_attributes }}>
                   {%- render 'price', product: product, variant: current_variant, size: 'large' -%}
@@ -94,8 +237,9 @@
                   {%- render 'buy-buttons', product: product, variant: form_variant, id: section.id, block: block -%}
                 </div>
               {%- when 'view_details' -%}
-                <a href="{{ product.url }}" class="product-block link" {{ block.shopify_attributes }}>
+                <a href="{{ product.url }}" class="product-block link featured-product__more" {{ block.shopify_attributes }}>
                   {{- 'products.view_details' | t -}}
+                  {%- render 'icon', name: 'arrow-right' -%}
                 </a>
               {%- when 'custom_liquid' -%}
                 <div class="product-block" {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
@@ -127,7 +271,16 @@
   "name": "t:sections.featured_product.name",
   "settings": [
     { "type": "product", "id": "product", "label": "t:sections.featured_product.product" },
-    { "type": "range", "id": "media_width", "label": "t:sections.main_product.media_width", "min": 40, "max": 65, "step": 1, "unit": "%", "default": 50 },
+    {
+      "type": "range",
+      "id": "media_width",
+      "label": "t:sections.main_product.media_width",
+      "min": 40,
+      "max": 65,
+      "step": 1,
+      "unit": "%",
+      "default": 50
+    },
     {
       "type": "select",
       "id": "media_aspect",
@@ -139,9 +292,52 @@
       ],
       "default": "1"
     },
-    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.main_collection.color_scheme", "default": "scheme-2" },
-    { "type": "range", "id": "padding_top", "label": "t:sections.main_collection.padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 },
-    { "type": "range", "id": "padding_bottom", "label": "t:sections.main_collection.padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 }
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "t:sections.featured_product.media_position",
+      "options": [
+        { "value": "left", "label": "t:sections.featured_product.position_left" },
+        { "value": "right", "label": "t:sections.featured_product.position_right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "t:sections.featured_product.vertical_alignment",
+      "options": [
+        { "value": "center", "label": "t:sections.featured_product.align_center" },
+        { "value": "top", "label": "t:sections.featured_product.align_top" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.main_collection.color_scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.main_collection.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.main_collection.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 48
+    }
   ],
   "blocks": [
     { "type": "@app" },
@@ -149,7 +345,12 @@
       "type": "text",
       "name": "t:sections.main_product.blocks.text.name",
       "settings": [
-        { "type": "inline_richtext", "id": "text", "label": "t:sections.main_product.blocks.text.text", "default": "Featured" },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "t:sections.main_product.blocks.text.text",
+          "default": "Featured"
+        },
         {
           "type": "select",
           "id": "style",
@@ -181,12 +382,236 @@
         }
       ]
     },
+    { "type": "vendor", "name": "t:sections.main_product.blocks.vendor.name", "limit": 1, "settings": [] },
+    {
+      "type": "rating",
+      "name": "t:sections.main_product.blocks.rating.name",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "t:sections.main_product.blocks.rating.info" },
+        { "type": "text", "id": "link", "label": "t:sections.main_product.blocks.rating.link", "default": "#reviews" }
+      ]
+    },
+    {
+      "type": "tags",
+      "name": "t:sections.main_product.blocks.tags.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "source",
+          "label": "t:sections.main_product.blocks.tags.source",
+          "options": [
+            { "value": "product", "label": "t:sections.main_product.blocks.tags.source_product" },
+            { "value": "manual", "label": "t:sections.main_product.blocks.tags.source_manual" }
+          ],
+          "default": "product"
+        },
+        {
+          "type": "text",
+          "id": "tags",
+          "label": "t:sections.main_product.blocks.tags.tags",
+          "info": "t:sections.main_product.blocks.tags.tags_info",
+          "default": "Clean formula, Vegan, Cruelty free"
+        },
+        {
+          "type": "range",
+          "id": "limit",
+          "label": "t:sections.main_product.blocks.tags.limit",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight_first",
+          "label": "t:sections.main_product.blocks.tags.highlight_first",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "benefits",
+      "name": "t:sections.main_product.blocks.benefits.name",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "items",
+          "label": "t:sections.main_product.blocks.benefits.items",
+          "info": "t:sections.main_product.blocks.benefits.items_info",
+          "default": "Clean, skin-loving formula\nGentle on sensitive skin\nVegan and cruelty free"
+        },
+        {
+          "type": "select",
+          "id": "columns",
+          "label": "t:sections.main_product.blocks.benefits.columns",
+          "options": [{"value": "1", "label": "1"}, {"value": "2", "label": "2"}],
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "type": "inventory",
+      "name": "t:sections.main_product.blocks.inventory.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "threshold",
+          "label": "t:sections.main_product.blocks.inventory.threshold",
+          "info": "t:sections.main_product.blocks.inventory.threshold_info",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "type": "checkbox",
+          "id": "show_quantity",
+          "label": "t:sections.main_product.blocks.inventory.show_quantity",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_bar",
+          "label": "t:sections.main_product.blocks.inventory.show_bar",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "full_at",
+          "label": "t:sections.main_product.blocks.inventory.full_at",
+          "info": "t:sections.main_product.blocks.inventory.full_at_info",
+          "min": 5,
+          "max": 100,
+          "step": 5,
+          "default": 30
+        }
+      ]
+    },
+    {
+      "type": "icon_badges",
+      "name": "t:sections.main_product.blocks.icon_badges.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon_1",
+          "label": "t:sections.main_product.blocks.icon_badges.icon_1",
+          "options": [
+            { "value": "leaf", "label": "t:sections.main_product.icons.leaf" },
+            { "value": "rabbit", "label": "t:sections.main_product.icons.rabbit" },
+            { "value": "shield", "label": "t:sections.main_product.icons.shield" },
+            { "value": "recycle", "label": "t:sections.main_product.icons.recycle" },
+            { "value": "flask", "label": "t:sections.main_product.icons.flask" },
+            { "value": "droplet", "label": "t:sections.main_product.icons.droplet" },
+            { "value": "sun", "label": "t:sections.main_product.icons.sun" },
+            { "value": "heart", "label": "t:sections.main_product.icons.heart" },
+            { "value": "sparkle", "label": "t:sections.main_product.icons.sparkle" }
+          ],
+          "default": "leaf"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "t:sections.main_product.blocks.icon_badges.label_1",
+          "default": "Vegan"
+        },
+        {
+          "type": "select",
+          "id": "icon_2",
+          "label": "t:sections.main_product.blocks.icon_badges.icon_2",
+          "options": [
+            { "value": "leaf", "label": "t:sections.main_product.icons.leaf" },
+            { "value": "rabbit", "label": "t:sections.main_product.icons.rabbit" },
+            { "value": "shield", "label": "t:sections.main_product.icons.shield" },
+            { "value": "recycle", "label": "t:sections.main_product.icons.recycle" },
+            { "value": "flask", "label": "t:sections.main_product.icons.flask" },
+            { "value": "droplet", "label": "t:sections.main_product.icons.droplet" },
+            { "value": "sun", "label": "t:sections.main_product.icons.sun" },
+            { "value": "heart", "label": "t:sections.main_product.icons.heart" },
+            { "value": "sparkle", "label": "t:sections.main_product.icons.sparkle" }
+          ],
+          "default": "rabbit"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "t:sections.main_product.blocks.icon_badges.label_2",
+          "default": "Cruelty free"
+        },
+        {
+          "type": "select",
+          "id": "icon_3",
+          "label": "t:sections.main_product.blocks.icon_badges.icon_3",
+          "options": [
+            { "value": "leaf", "label": "t:sections.main_product.icons.leaf" },
+            { "value": "rabbit", "label": "t:sections.main_product.icons.rabbit" },
+            { "value": "shield", "label": "t:sections.main_product.icons.shield" },
+            { "value": "recycle", "label": "t:sections.main_product.icons.recycle" },
+            { "value": "flask", "label": "t:sections.main_product.icons.flask" },
+            { "value": "droplet", "label": "t:sections.main_product.icons.droplet" },
+            { "value": "sun", "label": "t:sections.main_product.icons.sun" },
+            { "value": "heart", "label": "t:sections.main_product.icons.heart" },
+            { "value": "sparkle", "label": "t:sections.main_product.icons.sparkle" }
+          ],
+          "default": "shield"
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "t:sections.main_product.blocks.icon_badges.label_3",
+          "default": "Dermatologist tested"
+        },
+        {
+          "type": "select",
+          "id": "icon_4",
+          "label": "t:sections.main_product.blocks.icon_badges.icon_4",
+          "options": [
+            { "value": "leaf", "label": "t:sections.main_product.icons.leaf" },
+            { "value": "rabbit", "label": "t:sections.main_product.icons.rabbit" },
+            { "value": "shield", "label": "t:sections.main_product.icons.shield" },
+            { "value": "recycle", "label": "t:sections.main_product.icons.recycle" },
+            { "value": "flask", "label": "t:sections.main_product.icons.flask" },
+            { "value": "droplet", "label": "t:sections.main_product.icons.droplet" },
+            { "value": "sun", "label": "t:sections.main_product.icons.sun" },
+            { "value": "heart", "label": "t:sections.main_product.icons.heart" },
+            { "value": "sparkle", "label": "t:sections.main_product.icons.sparkle" }
+          ],
+          "default": "recycle"
+        },
+        { "type": "text", "id": "label_4", "label": "t:sections.main_product.blocks.icon_badges.label_4" },
+        {
+          "type": "select",
+          "id": "icon_5",
+          "label": "t:sections.main_product.blocks.icon_badges.icon_5",
+          "options": [
+            { "value": "leaf", "label": "t:sections.main_product.icons.leaf" },
+            { "value": "rabbit", "label": "t:sections.main_product.icons.rabbit" },
+            { "value": "shield", "label": "t:sections.main_product.icons.shield" },
+            { "value": "recycle", "label": "t:sections.main_product.icons.recycle" },
+            { "value": "flask", "label": "t:sections.main_product.icons.flask" },
+            { "value": "droplet", "label": "t:sections.main_product.icons.droplet" },
+            { "value": "sun", "label": "t:sections.main_product.icons.sun" },
+            { "value": "heart", "label": "t:sections.main_product.icons.heart" },
+            { "value": "sparkle", "label": "t:sections.main_product.icons.sparkle" }
+          ],
+          "default": "flask"
+        },
+        { "type": "text", "id": "label_5", "label": "t:sections.main_product.blocks.icon_badges.label_5" }
+      ]
+    },
     {
       "type": "price",
       "name": "t:sections.main_product.blocks.price.name",
       "limit": 1,
       "settings": [
-        { "type": "checkbox", "id": "show_installments", "label": "t:sections.main_product.blocks.price.show_installments", "default": true }
+        {
+          "type": "checkbox",
+          "id": "show_installments",
+          "label": "t:sections.main_product.blocks.price.show_installments",
+          "default": true
+        }
       ]
     },
     {
@@ -194,7 +619,15 @@
       "name": "t:sections.main_product.blocks.description.name",
       "limit": 1,
       "settings": [
-        { "type": "range", "id": "words", "label": "t:sections.featured_product.words", "min": 10, "max": 80, "step": 5, "default": 30 }
+        {
+          "type": "range",
+          "id": "words",
+          "label": "t:sections.featured_product.words",
+          "min": 10,
+          "max": 80,
+          "step": 5,
+          "default": 30
+        }
       ]
     },
     {
@@ -219,10 +652,31 @@
       "name": "t:sections.main_product.blocks.buy_buttons.name",
       "limit": 1,
       "settings": [
-        { "type": "checkbox", "id": "show_quantity", "label": "t:sections.main_product.blocks.buy_buttons.show_quantity", "default": true },
-        { "type": "checkbox", "id": "show_dynamic_checkout", "label": "t:sections.main_product.blocks.buy_buttons.show_dynamic_checkout", "info": "t:sections.main_product.blocks.buy_buttons.show_dynamic_checkout_info", "default": true },
-        { "type": "checkbox", "id": "show_pickup_availability", "label": "t:sections.main_product.blocks.buy_buttons.show_pickup_availability", "default": true },
-        { "type": "checkbox", "id": "show_gift_card_recipient", "label": "t:sections.main_product.blocks.buy_buttons.show_gift_card_recipient", "default": true }
+        {
+          "type": "checkbox",
+          "id": "show_quantity",
+          "label": "t:sections.main_product.blocks.buy_buttons.show_quantity",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "t:sections.main_product.blocks.buy_buttons.show_dynamic_checkout",
+          "info": "t:sections.main_product.blocks.buy_buttons.show_dynamic_checkout_info",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_pickup_availability",
+          "label": "t:sections.main_product.blocks.buy_buttons.show_pickup_availability",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_gift_card_recipient",
+          "label": "t:sections.main_product.blocks.buy_buttons.show_gift_card_recipient",
+          "default": true
+        }
       ]
     },
     { "type": "view_details", "name": "t:sections.featured_product.view_details", "limit": 1, "settings": [] },
@@ -230,7 +684,11 @@
       "type": "custom_liquid",
       "name": "t:sections.main_product.blocks.custom_liquid.name",
       "settings": [
-        { "type": "liquid", "id": "custom_liquid", "label": "t:sections.main_product.blocks.custom_liquid.custom_liquid" }
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:sections.main_product.blocks.custom_liquid.custom_liquid"
+        }
       ]
     }
   ],
@@ -238,10 +696,15 @@
     {
       "name": "t:sections.featured_product.name",
       "blocks": [
+        { "type": "text", "settings": {"text": "Product spotlight", "style": "eyebrow"} },
         { "type": "title" },
+        { "type": "rating" },
         { "type": "price" },
+        { "type": "description" },
+        { "type": "benefits" },
         { "type": "variant_picker" },
         { "type": "buy_buttons" },
+        { "type": "icon_badges" },
         { "type": "view_details" }
       ]
     }

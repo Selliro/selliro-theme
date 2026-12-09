@@ -11,7 +11,7 @@
 <section
   class="pdp-routine color-{{ section.settings.color_scheme }} pdp-routine--{{ section.settings.layout | default: 'carousel' }}"
   data-reveal
-  style="--pdp-rt-pad-top: {{ section.settings.padding_top }}px; --pdp-rt-pad-bottom: {{ section.settings.padding_bottom }}px; --pdp-rt-radius: {{ section.settings.card_radius }}px; --pdp-rt-accent: {{ section.settings.accent_color | default: '#f8d12f' }};"
+  style="--pdp-rt-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)); --pdp-rt-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1)); --pdp-rt-radius: {{ section.settings.card_radius }}px; --pdp-rt-accent: {{ section.settings.accent_color | default: '#f8d12f' }};"
 >
   {%- assign rt_layout = section.settings.layout | default: 'stepper' -%}
   {%- unless rt_layout == 'stepper' -%}

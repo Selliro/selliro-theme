@@ -19,7 +19,7 @@
 <section
   class="cmp page-width color-{{ section.settings.color_scheme }} cmp--intro-{{ section.settings.intro_position | default: 'side' }}"
   data-reveal
-  style="--cmp-pad-top: {{ section.settings.padding_top }}px; --cmp-pad-bottom: {{ section.settings.padding_bottom }}px; --cmp-accent: {{ section.settings.accent_color | default: '#1f3b1a' }}; --cmp-accent-text: {{ section.settings.accent_text | default: '#ffffff' }};"
+  style="--cmp-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)); --cmp-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1)); --cmp-accent: {{ section.settings.accent_color | default: '#1f3b1a' }}; --cmp-accent-text: {{ section.settings.accent_text | default: '#ffffff' }};"
 >
   <div class="cmp__intro">
     {%- if section.settings.heading != blank -%}

@@ -56,6 +56,77 @@
   box-shadow: none;
 }
 
+/* ------------------------------------------------------------------------------
+   Frosted glass (setting "Frosted glass while scrolling"): once the page scrolls, a see-through, blurred layer
+   replaces the solid color. It sits on a pseudo-element so the blur never changes how menus are positioned.
+   Browsers without backdrop-filter keep the solid header.
+   ------------------------------------------------------------------------------ */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header[data-glass]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(var(--color-background-rgb) / 0.68);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .header[data-glass][data-scrolled] {
+    background: transparent;
+  }
+
+  .header[data-glass][data-scrolled]::before {
+    opacity: 1;
+  }
+
+  .header[data-glass][data-scrolled][data-divider] {
+    border-bottom-color: rgb(var(--color-text-rgb) / 0.08);
+  }
+}
+
+/* ------------------------------------------------------------------------------
+   Transparent on the home page: the header overlaps the first section (pulled up by its own height) with white
+   text and the inverse logo. It turns solid (or glass) when the page scrolls, on hover, or while a menu is open.
+   ------------------------------------------------------------------------------ */
+.header-section:has(> header-component[data-transparent]) {
+  margin-bottom: calc(var(--header-height, 0px) * -1);
+}
+
+.header {
+  transition:
+    translate 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.header__logo-image--inverse {
+  display: none;
+}
+
+.header[data-transparent]:not([data-scrolled], :hover, :focus-within, :has([open], [aria-expanded='true'])) {
+  --color-text: #fff;
+  --color-text-rgb: 255 255 255;
+  --color-heading: #fff;
+  --color-border: rgb(255 255 255 / 0.22);
+
+  background: transparent;
+  color: #fff;
+}
+
+.header[data-transparent]:not([data-scrolled], :hover, :focus-within, :has([open], [aria-expanded='true'])) .header__logo-image--inverse {
+  display: block;
+}
+
+.header[data-transparent]:not([data-scrolled], :hover, :focus-within, :has([open], [aria-expanded='true'])) .header__logo-image:not(.header__logo-image--inverse) {
+  display: none;
+}
+
 /* ==============================================================================
    2. Row layout
    Mobile: menu button · logo (centred) · actions.

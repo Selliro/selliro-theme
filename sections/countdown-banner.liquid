@@ -90,7 +90,7 @@
   {% if has_end %}data-end="{{ end_iso }}"{% endif %}
   data-after-end="{{ expired_action }}"
   data-reveal
-  style="padding-top: {{ section.settings.padding_top | default: 0 }}px; padding-bottom: {{ section.settings.padding_bottom | default: 0 }}px;"
+  style="padding-top: calc({{ section.settings.padding_top | default: 0 }}px * var(--section-padding-scale, 1)); padding-bottom: calc({{ section.settings.padding_bottom | default: 0 }}px * var(--section-padding-scale, 1));"
 >
   <div class="cdb__grid">
     {%- comment -%} Left images {%- endcomment -%}

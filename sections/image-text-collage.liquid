@@ -204,8 +204,8 @@
   {% endif %}
   style="
     {{ pos_vars | strip }}
-    padding-top: {{ section.settings.padding_top | default: 72 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | default: 72 }}px;
+    padding-top: calc({{ section.settings.padding_top | default: 72 }}px * var(--section-padding-scale, 1));
+    padding-bottom: calc({{ section.settings.padding_bottom | default: 72 }}px * var(--section-padding-scale, 1));
     --itc-media-col: {{ section.settings.media_column_width | default: 50 }}%;
     --itc-gap: {{ section.settings.column_gap | default: 64 }}px;
     --itc-align: {{ section.settings.content_vertical_alignment | default: 'center' }};

@@ -24,8 +24,8 @@
 {% style %}
   #shopify-section-{{ section.id }} {
     --product-media-width: {{ section.settings.media_width }}%;
-    --section-padding-top: {{ section.settings.padding_top }}px;
-    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --section-padding-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --section-padding-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
   }
 {% endstyle %}
 

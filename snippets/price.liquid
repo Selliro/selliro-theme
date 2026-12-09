@@ -5,6 +5,8 @@
 
   @param {object} product - Product
   @param {object} [variant] - Show this variant's price (product page); without it the card shows the lowest
+    price. Only a variant price is swapped when the shopper picks another variant (data-variant-update), so
+    card prices inside the same product block (Pair it with) keep their own price.
   @param {boolean} [show_badge] - Show the Sale / Sold out badge (default true); large prices say "Save 20%"
   @param {string} [size] - 'large' (product page) or 'small' (cards, default)
   @param {string} [class] - Extra classes
@@ -43,7 +45,9 @@
 -%}
 <div
   class="price price--{{ size | default: 'small' }}{% if on_sale %} price--on-sale{% endif %}{% unless available %} price--sold-out{% endunless %}{% if class != blank %} {{ class }}{% endif %}"
-  data-variant-update="price"
+  {% if variant != blank %}
+    data-variant-update="price"
+  {% endif %}
 >
   <span class="price__current">
     {%- if on_sale -%}

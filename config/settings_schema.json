@@ -397,6 +397,13 @@
         "label": "t:settings_schema.animations.bottom_blur",
         "info": "t:settings_schema.animations.bottom_blur_info",
         "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "glass_ui",
+        "label": "t:settings_schema.animations.glass_ui",
+        "info": "t:settings_schema.animations.glass_ui_info",
+        "default": true
       }
     ]
   },

@@ -285,7 +285,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(0 0 0 / 0.55) 8%, rgb(0 0 0 / 0.05) 48%, transparent 72%);
+  background: linear-gradient(to top, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.45) 32%, rgb(0 0 0 / 0.08) 62%, transparent 78%);
   pointer-events: none;
 }
 
@@ -373,6 +373,12 @@ svg.featured-blog-posts-v2__media {
 
 .featured-blog-posts-v2__content--overlay .featured-blog-posts-v2__read-more {
   color: #fff;
+}
+
+/* Headings take the scheme's heading color from base.css, so the overlay title needs its own white */
+.featured-blog-posts-v2__content--overlay .featured-blog-posts-v2__title {
+  color: #fff;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.25);
 }
 
 .featured-blog-posts-v2__meta {
@@ -486,6 +492,53 @@ svg.featured-blog-posts-v2__media {
 }
 
 @media (max-width: 749px) {
+  /* The large post's frame is visible on phones (text sits under the image), so clip sideways here:
+     the zoomed-in image (.sr-zoom, 118% before it reveals) would otherwise widen the page. */
+  .featured-blog-posts-v2__split-main {
+    overflow-x: clip;
+  }
+
+  /* Phones: the large post shows its text under the image, like the two smaller posts */
+  .featured-blog-posts-v2__split-main .featured-blog-posts-v2__media-wrap--featured-overlay {
+    min-height: 0;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    transform: none;
+  }
+
+  .featured-blog-posts-v2__media-wrap--featured-overlay::after {
+    display: none;
+  }
+
+  .featured-blog-posts-v2__split-main .featured-blog-posts-v2__media-wrap--featured-overlay .featured-blog-posts-v2__media {
+    border-radius: 14px;
+  }
+
+  .featured-blog-posts-v2__content--overlay {
+    position: static;
+    margin-top: 0.85rem;
+    padding: 0;
+    color: inherit;
+  }
+
+  .featured-blog-posts-v2__content--overlay .featured-blog-posts-v2__meta {
+    color: rgb(var(--color-text-rgb) / 0.68);
+  }
+
+  .featured-blog-posts-v2__content--overlay .featured-blog-posts-v2__excerpt {
+    color: rgb(var(--color-text-rgb) / 0.86);
+  }
+
+  .featured-blog-posts-v2__content--overlay .featured-blog-posts-v2__title {
+    color: var(--color-heading, inherit);
+    text-shadow: none;
+  }
+
+  .featured-blog-posts-v2__content--overlay .featured-blog-posts-v2__read-more {
+    color: inherit;
+  }
+
   .featured-blog-posts-v2__header {
     align-items: flex-start;
     flex-direction: column;

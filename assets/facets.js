@@ -6,7 +6,7 @@
  * requests this section for the new URL (Section Rendering API) and swaps every [data-facets-update] region
  * (results, filters, chips, count, badge). Chip, "Clear all" and pagination links ([data-facet-link],
  * .pagination a) load the same way. The URL is pushed to history, and Back / Forward restore the results.
- * Open filter groups stay open and the focused field keeps focus. Without JavaScript the form submits normally.
+ * Open filter groups (and lists opened with "Show more") stay open and the focused field keeps focus. Without JavaScript the form submits normally.
  *
  * Columns (data-density): the toolbar's [data-columns] buttons set --columns (tablet and desktop) or
  * --columns-mobile (phones, below 750px) on this element, which the product grid inherits. The choice is kept
@@ -50,6 +50,11 @@ class FacetFilters extends Component {
       const href = /** @type {HTMLAnchorElement} */ (link).href;
       const toTop = link.closest('.pagination') !== null;
       this.#load(href, true, toTop);
+    });
+
+    this.on('click', '[data-facet-more]', (_event, button) => {
+      const expanded = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(expanded));
     });
 
     this.on('popstate', () => this.#load(window.location.href, false), { target: window });
@@ -130,6 +135,12 @@ class FacetFilters extends Component {
         Array.from(this.querySelectorAll('details.facet:not([open])')).map((el) => /** @type {HTMLElement} */ (el).dataset.facetKey)
       );
 
+      const expanded = new Set(
+        Array.from(this.querySelectorAll('[data-facet-more][aria-expanded="true"]')).map(
+          (el) => /** @type {HTMLElement} */ (el.closest('details.facet'))?.dataset.facetKey
+        )
+      );
+
       this.querySelectorAll('[data-facets-update]').forEach((region) => {
         const key = /** @type {HTMLElement} */ (region).dataset.facetsUpdate || '';
         const replacement = fresh.querySelector(`[data-facets-update="${CSS.escape(key)}"]`);
@@ -140,6 +151,7 @@ class FacetFilters extends Component {
         const details = /** @type {HTMLDetailsElement} */ (el);
         if (open.has(details.dataset.facetKey)) details.open = true;
         if (closed.has(details.dataset.facetKey)) details.open = false;
+        if (expanded.has(details.dataset.facetKey)) details.querySelector('[data-facet-more]')?.setAttribute('aria-expanded', 'true');
       });
       if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
 

@@ -327,7 +327,7 @@
   {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
   class="{{ classes }} {{ section.settings.section_width }} color-{{ section.settings.color_scheme }}"
   data-reveal
-  style="--p3d-pad-top: {{ section.settings.padding_top }}px; --p3d-pad-bottom: {{ section.settings.padding_bottom }}px; --p3d-h: {{ section.settings.stage_height }}px; --p3d-h-mobile: {{ section.settings.stage_height_mobile }}px; --p3d-radius: {{ section.settings.radius }}px; --p3d-accent: {{ section.settings.accent_color | default: '#f8d12f' }};{% if section.settings.stage_color != blank %} --p3d-stage: {{ section.settings.stage_color }};{% endif %} --p3d-rows: {{ rows }};"
+  style="--p3d-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)); --p3d-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1)); --p3d-h: {{ section.settings.stage_height }}px; --p3d-h-mobile: {{ section.settings.stage_height_mobile }}px; --p3d-radius: {{ section.settings.radius }}px; --p3d-accent: {{ section.settings.accent_color | default: '#f8d12f' }};{% if section.settings.stage_color != blank %} --p3d-stage: {{ section.settings.stage_color }};{% endif %} --p3d-rows: {{ rows }};"
 >
   {%- if layout == 'split' -%}
     <div class="p3d__layout">

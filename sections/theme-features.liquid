@@ -30,7 +30,7 @@
 <section
   class="tf {{ section.settings.section_width }} color-{{ section.settings.color_scheme }}"
   data-reveal
-  style="--tf-pad-top: {{ section.settings.padding_top }}px; --tf-pad-bottom: {{ section.settings.padding_bottom }}px; --tf-accent: {{ section.settings.accent_color | default: '#f8d12f' }}; --tf-card: {{ section.settings.card_color | default: '#ffffff' }}; --tf-radius: {{ section.settings.radius }}px;"
+  style="--tf-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)); --tf-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1)); --tf-accent: {{ section.settings.accent_color | default: '#f8d12f' }}; --tf-card: {{ section.settings.card_color | default: '#ffffff' }}; --tf-radius: {{ section.settings.radius }}px;"
 >
   {%- comment -%} ======================================================== hero {%- endcomment -%}
   {%- liquid

@@ -24,7 +24,7 @@
   {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
   class="pstory {{ section.settings.section_width }} color-{{ section.settings.color_scheme }} pstory--media-{{ media_side }} pstory--{{ transition }} pstory--layout-{{ layout }} pstory--panel-{{ panel_tone }}"
   data-reveal
-  style="--pstory-pad-top: {{ section.settings.padding_top }}px; --pstory-pad-bottom: {{ section.settings.padding_bottom }}px; --pstory-radius: {{ section.settings.radius }}px; --pstory-accent: {{ section.settings.accent_color | default: '#f8d12f' }}; --pstory-ratio: {{ section.settings.media_ratio | default: '4 / 5' }}; --pstory-card: {{ section.settings.card_color | default: '#f4f1ea' }}; --sr-radius: {{ section.settings.radius }}px;"
+  style="--pstory-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)); --pstory-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1)); --pstory-radius: {{ section.settings.radius }}px; --pstory-accent: {{ section.settings.accent_color | default: '#f8d12f' }}; --pstory-ratio: {{ section.settings.media_ratio | default: '4 / 5' }}; --pstory-card: {{ section.settings.card_color | default: '#f4f1ea' }}; --sr-radius: {{ section.settings.radius }}px;"
 >
   {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.text != blank -%}
     <header class="pstory__header">

@@ -315,6 +315,11 @@
 }
 
 @media (max-width: 549px) {
+  /* The section padding already spaces the photos from the next section */
+  .faq-split-gallery__media {
+    padding-bottom: 0;
+  }
+
   .faq-split-gallery__media-stack {
     gap: 10px;
   }

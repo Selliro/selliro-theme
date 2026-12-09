@@ -11,7 +11,8 @@
   Parts (param "part"):
     form      the empty form and hidden search fields
     toolbar   filter button, result count, sort select
-    filters   the filter panel (list, swatch, image, price range, availability)
+    filters   the filter panel (list, swatch, image, price range, availability). Lists longer than 6 values
+              (12 for swatches) show the rest behind a "Show more" button once assets/facets.js runs.
     active    active filter chips with "Clear all"
 
   @param {string} part - form, toolbar, filters or active
@@ -201,11 +202,25 @@
                     {%- if filter.presentation == 'swatch' or filter.presentation == 'image' -%}
                       {%- assign visual = true -%}
                     {%- endif -%}
-                    <fieldset class="facet__values{% if visual %} facet__values--visual{% endif %}">
+                    {%- liquid
+                      assign more_limit = 6
+                      if visual
+                        assign more_limit = 12
+                      endif
+                      assign has_more = false
+                      if filter.values.size > more_limit
+                        assign has_more = true
+                        assign more_count = filter.values.size | minus: more_limit
+                      endif
+                    -%}
+                    <fieldset
+                      id="{{ form_id }}-{{ key }}-values"
+                      class="facet__values{% if visual %} facet__values--visual{% endif %}{% if has_more %} facet__values--more{% endif %}"
+                    >
                       <legend class="visually-hidden">{{ filter.label | escape }}</legend>
                       {%- for value in filter.values -%}
                         {%- assign input_id = form_id | append: '-' | append: key | append: '-' | append: forloop.index -%}
-                        <div class="facet__value{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                        <div class="facet__value{% if value.count == 0 and value.active == false %} is-disabled{% endif %}{% if has_more and forloop.index > more_limit %} facet__value--extra{% endif %}">
                           <input
                             type="checkbox"
                             id="{{ input_id }}"
@@ -243,6 +258,19 @@
                         </div>
                       {%- endfor -%}
                     </fieldset>
+                    {%- if has_more -%}
+                      <button
+                        type="button"
+                        class="facet__more"
+                        aria-controls="{{ form_id }}-{{ key }}-values"
+                        aria-expanded="false"
+                        data-facet-more
+                      >
+                        <span class="facet__more-show">{{ 'facets.show_more' | t: count: more_count }}</span>
+                        <span class="facet__more-hide">{{ 'facets.show_less' | t }}</span>
+                        {%- render 'icon', name: 'chevron-down', class: 'facet__more-icon' -%}
+                      </button>
+                    {%- endif -%}
                 {%- endcase -%}
               </details>
             {%- endfor -%}

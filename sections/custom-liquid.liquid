@@ -6,7 +6,7 @@
 {%- comment -%} 1. CSS {%- endcomment -%}
 {% style %}
   #shopify-section-{{ section.id }} .custom-liquid {
-    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+    padding-block: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)) calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
   }
 {% endstyle %}
 

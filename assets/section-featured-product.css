@@ -1,0 +1,55 @@
+/* ==============================================================================
+   Whispo — featured product (sections/featured-product.liquid)
+   Builds on assets/section-main-product.css (gallery, blocks, buy buttons). Adds the layout choices: image left or
+   right, details centred beside the image or at the top, and a calmer reading width for the details.
+   ============================================================================== */
+@media screen and (min-width: 990px) {
+  .featured-product--align-center .main-product__inner {
+    align-items: center;
+  }
+
+  .featured-product--media-right .main-product__inner {
+    grid-template-columns: minmax(0, 1fr) var(--product-media-width, 50%);
+  }
+
+  .featured-product--media-right .main-product__media {
+    order: 2;
+  }
+
+  .featured-product .main-product__details-inner {
+    max-width: 36rem;
+  }
+
+  .featured-product--media-right .main-product__details-inner {
+    margin-inline-start: auto;
+  }
+}
+
+/* Description: a softer tone than the title and price */
+.featured-product .product-description__content {
+  color: rgb(var(--color-text-rgb) / 0.75);
+}
+
+/* "View full details" with an arrow that nudges forward on hover */
+.featured-product__more {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.4rem;
+}
+
+.featured-product__more .icon {
+  width: 1em;
+  height: 1em;
+  transition: translate 0.25s ease;
+}
+
+.featured-product__more:hover .icon {
+  translate: 3px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-product__more .icon {
+    transition: none;
+  }
+}

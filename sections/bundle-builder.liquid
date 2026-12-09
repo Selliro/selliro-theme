@@ -43,14 +43,9 @@
     --bb-cols: {{ section.settings.columns_desktop }};
     --bb-cols-mobile: {{ section.settings.columns_mobile }};
     --bb-ratio: {{ image_ratio }};
-    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+    padding-block: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)) calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
   }
 
-  @media screen and (max-width: 749px) {
-    #BundleBuilder-{{ section.id }} {
-      padding-block: {{ section.settings.padding_top | times: 0.6 | round }}px {{ section.settings.padding_bottom | times: 0.6 | round }}px;
-    }
-  }
 {% endstyle %}
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>

@@ -10,6 +10,8 @@
 
 .pdp-specs__grid {
   display: grid;
+  /* minmax(0, …) keeps the stacked column at the screen width instead of its widest content */
+  grid-template-columns: minmax(0, 1fr);
   gap: 0;
   border-radius: var(--pdp-sp-radius);
   overflow: hidden;
@@ -20,9 +22,9 @@
   border-radius: 0;
 }
 
+/* Stacked: the 4:3 shape sets the height (a min-height here forced a 427px-wide photo on phones) */
 .pdp-specs__media {
   position: relative;
-  min-height: 20rem;
   aspect-ratio: 4 / 3;
 }
 

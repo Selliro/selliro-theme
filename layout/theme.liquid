@@ -95,13 +95,27 @@
     {{ content_for_header }}
   </head>
 
-  <body class="color-{{ settings.color_schemes.first.id | default: 'scheme-1' }}">
+  <body class="color-{{ settings.color_schemes.first.id | default: 'scheme-1' }}{% if settings.glass_ui %} glass-ui{% endif %}">
     <a class="skip-link visually-hidden-focusable" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
 
     {% sections 'header-group' %}
 
     <main id="MainContent" role="main" tabindex="-1">
-      {{ content_for_layout }}
+      {%- if request.page_type == 'policy' -%}
+        {%- comment -%}
+          Store policies are rendered by Shopify (.shopify-policy__container), not by a template: they get a legal
+          layout here, with a sidebar of all policies and "On this page" links (snippets/policy-sidebar.liquid,
+          assets/template-policy.css, assets/policy-page.js).
+        {%- endcomment -%}
+        {{ 'template-policy.css' | asset_url | stylesheet_tag }}
+        <script src="{{ 'policy-page.js' | asset_url }}" type="module"></script>
+        <div class="policy-page page-width">
+          {%- render 'policy-sidebar' -%}
+          <div class="policy-page__main">{{ content_for_layout }}</div>
+        </div>
+      {%- else -%}
+        {{ content_for_layout }}
+      {%- endif -%}
     </main>
 
     {% sections 'footer-group' %}

@@ -19,8 +19,7 @@
           "settings": {
             "text": "Biggest Sale of the Year! Up to 60% OFF - BLACKFRIDAY",
             "link": "",
-            "icon_name": "none",
-            "icon": ""
+            "icon_name": "none"
           }
         },
         "announcement_truck": {
@@ -28,8 +27,7 @@
           "settings": {
             "text": "",
             "link": "",
-            "icon_name": "truck",
-            "icon": ""
+            "icon_name": "truck"
           }
         },
         "announcement_shipping": {
@@ -37,8 +35,7 @@
           "settings": {
             "text": "Free shipping over $40",
             "link": "",
-            "icon_name": "none",
-            "icon": ""
+            "icon_name": "none"
           }
         },
         "announcement_tag": {
@@ -46,8 +43,7 @@
           "settings": {
             "text": "",
             "link": "",
-            "icon_name": "tag",
-            "icon": ""
+            "icon_name": "tag"
           }
         }
       },
@@ -64,10 +60,10 @@
         "autoplay_speed": 5,
         "marquee_speed": 8,
         "full_width": true,
-        "padding_block": 8,
-        "color_scheme": "scheme-4",
         "uppercase": true,
-        "bold": false
+        "bold": false,
+        "padding_block": 8,
+        "color_scheme": "scheme-4"
       }
     },
     "header": {
@@ -105,6 +101,8 @@
         "logo_position": "left",
         "menu_position": "center",
         "sticky": "always",
+        "glass_effect": true,
+        "transparent_home": false,
         "padding_block": 14,
         "show_divider": true,
         "menu": "main-menu",
@@ -113,15 +111,15 @@
         "cta_label": "Take a quiz",
         "cta_link": "shopify://pages/skin-quiz",
         "cta_style": "primary",
+        "cta_icon": true,
         "show_search": true,
         "search_menu": "",
-        "show_country": true,
+        "show_country": false,
         "show_flags": true,
-        "show_language": true,
+        "show_language": false,
         "customer_account_menu": "customer-account-main-menu",
         "color_scheme": "scheme-1",
-        "menu_color_scheme": "scheme-1",
-        "cta_icon": true
+        "menu_color_scheme": "scheme-1"
       }
     }
   },

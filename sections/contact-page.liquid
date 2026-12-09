@@ -36,7 +36,7 @@
 <section
   class="ctc color-{{ section.settings.color_scheme }}"
   data-reveal
-  style="--ctc-pad-top: {{ section.settings.padding_top }}px; --ctc-pad-bottom: {{ section.settings.padding_bottom }}px; --ctc-accent: {{ section.settings.accent_color | default: '#f8d12f' }}; --ctc-radius: {{ section.settings.radius }}px; --ctc-banner-h: {{ section.settings.banner_height }}px; --ctc-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --ctc-map-h: {{ section.settings.map_height }}px;"
+  style="--ctc-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)); --ctc-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1)); --ctc-accent: {{ section.settings.accent_color | default: '#f8d12f' }}; --ctc-radius: {{ section.settings.radius }}px; --ctc-banner-h: {{ section.settings.banner_height }}px; --ctc-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --ctc-map-h: {{ section.settings.map_height }}px;"
 >
   {%- comment -%} ======================================================== banner {%- endcomment -%}
   {%- if section.settings.show_banner -%}

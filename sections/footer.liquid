@@ -25,8 +25,8 @@
 {{ 'section-footer.css' | asset_url | stylesheet_tag }}
 {% style %}
   #shopify-section-{{ section.id }} {
-    --footer-padding-top: {{ section.settings.padding_top }}px;
-    --footer-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --footer-padding-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --footer-padding-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
     --footer-logo-width: {{ section.settings.logo_width }}px;
   }
 {% endstyle %}

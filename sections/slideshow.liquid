@@ -17,8 +17,8 @@
   #shopify-section-{{ section.id }} {
     --slideshow-radius: {% if section.settings.full_width %}0px{% else %}{{ section.settings.corner_radius }}px{% endif %};
     --slideshow-heading: calc({{ section.settings.heading_size }}px * var(--heading-scale));
-    --slideshow-padding-top: {{ section.settings.padding_top }}px;
-    --slideshow-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --slideshow-padding-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --slideshow-padding-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
     --slideshow-speed: {{ section.settings.autoplay_speed }}s;
   }
 {% endstyle %}

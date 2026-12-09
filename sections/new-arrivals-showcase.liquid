@@ -9,8 +9,8 @@
 
 {% style %}
   #new-arrivals-{{ section.id }} {
-    padding-top: {{ section.settings.pad_top }}px;
-    padding-bottom: {{ section.settings.pad_bottom }}px;
+    padding-top: calc({{ section.settings.pad_top }}px * var(--section-padding-scale, 1));
+    padding-bottom: calc({{ section.settings.pad_bottom }}px * var(--section-padding-scale, 1));
     --new-arrivals-tab-active-bg: {{ section.settings.tab_on_bg }};
     --new-arrivals-tab-active-fg: {{ section.settings.tab_on_text }};
     --new-arrivals-tab-idle-bg: {{ section.settings.tab_off_bg }};
@@ -436,7 +436,7 @@
       "type": "text",
       "id": "image_hover_cta",
       "label": "t:sections.new_arrivals_showcase.settings.hover_image_button",
-      "default": "ADD TO CART"
+      "default": "Add to cart"
     },
     {
       "type": "range",

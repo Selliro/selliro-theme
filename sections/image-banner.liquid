@@ -11,8 +11,8 @@
   #shopify-section-{{ section.id }} {
     --banner-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
     --banner-radius: {% if section.settings.full_width %}0px{% else %}var(--radius-media){% endif %};
-    --banner-padding-top: {{ section.settings.padding_top }}px;
-    --banner-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --banner-padding-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --banner-padding-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
     {%- if section.settings.image != blank and section.settings.height == 'adapt' %}
       --banner-ratio: {{ section.settings.image.aspect_ratio }};
     {%- endif %}

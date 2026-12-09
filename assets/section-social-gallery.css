@@ -1,0 +1,326 @@
+/* ==============================================================================
+   Whispo — social gallery (sections/social-gallery.liquid)
+   ------------------------------------------------------------------------------
+     1. Section and header
+     2. Photo tiles (shared by both layouts)
+     3. Scrolling strip
+     4. Grid
+     5. Reduced motion
+   ============================================================================== */
+
+/* ==============================================================================
+   1. Section and header
+   ============================================================================== */
+.social-gallery {
+  display: block;
+  padding-block: var(--section-padding-top, 64px) var(--section-padding-bottom, 0px);
+  overflow-x: clip;
+}
+
+/* Placed in the footer group, it belongs to the page layer: the footer reveal (assets/section-footer.css §5) pins
+   the footer behind <main>, and the gallery must scroll above it like the rest of the page */
+body[data-footer-reveal] .section-social-gallery {
+  position: relative;
+  z-index: 1;
+}
+
+.social-gallery__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  text-align: center;
+}
+
+.social-gallery__header--split {
+  align-items: flex-start;
+  text-align: start;
+}
+
+@media screen and (min-width: 750px) {
+  .social-gallery__header--split {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+
+.social-gallery__intro {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 40rem;
+}
+
+.social-gallery__eyebrow,
+.social-gallery__text {
+  margin: 0;
+}
+
+.social-gallery__heading {
+  margin: 0;
+  font-size: var(--section-title-size);
+  font-weight: var(--section-title-weight);
+  line-height: var(--section-title-leading);
+  letter-spacing: var(--section-title-tracking);
+  color: var(--color-heading, var(--color-text));
+}
+
+.social-gallery__text {
+  color: rgb(var(--color-text-rgb) / 0.75);
+}
+
+.social-gallery__button {
+  flex: none;
+  gap: 0.5rem;
+}
+
+.social-gallery__button .icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.social-gallery__handle {
+  opacity: 0.65;
+  font-weight: var(--font-body-weight, 400);
+}
+
+/* An Instagram feed app's block (live feed) takes the place of the photos and keeps its own layout */
+.social-gallery__app {
+  min-height: 4rem;
+}
+
+/* ==============================================================================
+   2. Photo tiles
+   ============================================================================== */
+.social-gallery__item {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--social-radius, 0px);
+}
+
+.social-gallery__link {
+  position: relative;
+  display: block;
+  height: 100%;
+  color: #fff;
+  text-decoration: none;
+}
+
+.social-gallery__media {
+  display: block;
+  height: 100%;
+  aspect-ratio: var(--social-ratio, 1);
+  overflow: hidden;
+  background: rgb(var(--color-text-rgb) / 0.05);
+}
+
+.social-gallery__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.social-gallery__placeholder {
+  fill: rgb(var(--color-text-rgb) / 0.35);
+}
+
+.social-gallery__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.28);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.social-gallery__badge {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.18);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  scale: 0.85;
+  transition: scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.social-gallery__badge .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.social-gallery__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social-gallery__link:hover .social-gallery__image {
+    scale: 1.06;
+  }
+
+  .social-gallery__link:hover .social-gallery__overlay {
+    opacity: 1;
+  }
+
+  .social-gallery__link:hover .social-gallery__badge {
+    scale: 1;
+  }
+}
+
+.social-gallery__link:focus-visible .social-gallery__overlay {
+  opacity: 1;
+}
+
+/* ==============================================================================
+   3. Scrolling strip
+   Two identical runs move left by their own width, so the loop is seamless. Each run already repeats the photos
+   enough times to fill a wide screen (see the section's Liquid).
+   ============================================================================== */
+.social-gallery__strip {
+  position: relative;
+}
+
+.social-gallery__viewport {
+  display: flex;
+  overflow: hidden;
+}
+
+.social-gallery__run {
+  display: flex;
+  flex: none;
+  gap: var(--social-gap, 6px);
+  margin: 0;
+  padding: 0 var(--social-gap, 6px) 0 0;
+  list-style: none;
+  animation: social-gallery-scroll var(--social-duration, 40s) linear infinite;
+}
+
+.social-gallery[data-direction='right'] .social-gallery__run {
+  animation-direction: reverse;
+}
+
+.social-gallery--marquee .social-gallery__item {
+  height: var(--social-height-mobile, 240px);
+}
+
+@media screen and (min-width: 750px) {
+  .social-gallery--marquee .social-gallery__item {
+    height: var(--social-height, 420px);
+  }
+}
+
+.social-gallery__viewport:is(:hover, :focus-within) .social-gallery__run,
+.social-gallery[data-paused] .social-gallery__run,
+.social-gallery[data-offscreen] .social-gallery__run {
+  animation-play-state: paused;
+}
+
+@keyframes social-gallery-scroll {
+  to {
+    translate: -100% 0;
+  }
+}
+
+/* Pause / play: a small frosted button in the corner of the strip */
+.social-gallery__pause {
+  position: absolute;
+  right: max(var(--page-margin, 1.25rem), 0.75rem);
+  bottom: 0.75rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.28);
+  color: #fff;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background-color 0.2s ease;
+}
+
+.social-gallery__pause:hover {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.social-gallery__pause .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.social-gallery__play-icon,
+.social-gallery[data-paused] .social-gallery__pause-icon {
+  display: none;
+}
+
+.social-gallery[data-paused] .social-gallery__play-icon {
+  display: block;
+}
+
+/* ==============================================================================
+   4. Grid
+   ============================================================================== */
+.social-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--social-columns-mobile, 2), minmax(0, 1fr));
+  gap: var(--social-gap, 6px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media screen and (min-width: 750px) {
+  .social-gallery__grid {
+    grid-template-columns: repeat(min(var(--social-columns, 5), 4), minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .social-gallery__grid {
+    grid-template-columns: repeat(var(--social-columns, 5), minmax(0, 1fr));
+  }
+}
+
+.social-gallery--grid .social-gallery__media {
+  width: 100%;
+  height: auto;
+}
+
+/* ==============================================================================
+   5. Reduced motion: the strip stands still and can be swiped or scrolled instead
+   ============================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .social-gallery__viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .social-gallery__run {
+    animation: none;
+  }
+
+  .social-gallery__run[aria-hidden],
+  .social-gallery__item--copy,
+  .social-gallery__pause {
+    display: none;
+  }
+
+  .social-gallery__image,
+  .social-gallery__badge {
+    transition: none;
+  }
+}

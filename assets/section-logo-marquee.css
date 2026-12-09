@@ -8,8 +8,14 @@
   overflow: hidden;
 }
 
+/* Divider lines frame the band so it reads as its own section, with even space inside on every screen */
+.logo-marquee--dividers .logo-marquee__band {
+  padding-block: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  border-block: 1px solid rgb(var(--color-text-rgb) / 0.12);
+}
+
 .logo-marquee__heading {
-  margin-bottom: 1.5rem;
+  margin: 0 0 clamp(1rem, 0.75rem + 1vw, 1.5rem);
   color: rgb(var(--color-text-rgb) / 0.65);
   font-family: var(--font-body);
   font-size: var(--text-xs);

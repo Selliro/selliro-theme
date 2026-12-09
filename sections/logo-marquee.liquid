@@ -6,11 +6,20 @@
 
 {%- comment -%} 1. CSS {%- endcomment -%}
 {{ 'section-logo-marquee.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  comment
+    Each run must be at least as wide as the screen or a gap scrolls into view, so a short list is repeated
+    (about 12 logos per run). The loop time grows with it, so "Scrolling speed" stays the time for one pass.
+  endcomment
+  assign logo_count = section.blocks.size | at_least: 1
+  assign repeats = 12 | plus: logo_count | minus: 1 | divided_by: logo_count | at_least: 1
+  assign duration = section.settings.speed | times: repeats
+-%}
 {% style %}
   #shopify-section-{{ section.id }} {
-    --section-padding-top: {{ section.settings.padding_top }}px;
-    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
-    --marquee-duration: {{ section.settings.speed }}s;
+    --section-padding-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --section-padding-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
+    --marquee-duration: {{ duration }}s;
     --logo-height: {{ section.settings.logo_height }}px;
   }
 {% endstyle %}
@@ -36,13 +45,21 @@
   {%- endfor -%}
 {%- endcapture -%}
 
-<div class="logo-marquee color-{{ section.settings.color_scheme }}">
-  {%- if section.settings.heading != blank -%}
-    <h2 class="logo-marquee__heading page-width">{{ section.settings.heading | escape }}</h2>
-  {%- endif -%}
-  <div class="logo-marquee__viewport{% if section.settings.page_width %} page-width{% endif %}">
-    <ul class="logo-marquee__run" role="list">{{ logos }}</ul>
-    <ul class="logo-marquee__run" role="list" aria-hidden="true" inert>{{ logos }}</ul>
+{%- capture repeated -%}
+  {%- for i in (2..repeats) -%}{{ logos | replace: '<li class="logo-marquee__item"', '<li aria-hidden="true" class="logo-marquee__item logo-marquee__item--copy"' | replace: '<a href=', '<a tabindex="-1" href=' }}{%- endfor -%}
+{%- endcapture -%}
+
+<div class="logo-marquee color-{{ section.settings.color_scheme }}{% if section.settings.show_dividers %} logo-marquee--dividers{% endif %}">
+  <div class="logo-marquee__inner{% if section.settings.page_width %} page-width{% endif %}">
+    <div class="logo-marquee__band">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="logo-marquee__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <div class="logo-marquee__viewport">
+        <ul class="logo-marquee__run" role="list">{{ logos }}{{ repeated }}</ul>
+        <ul class="logo-marquee__run" role="list" aria-hidden="true" inert>{{ logos }}{{ repeated }}</ul>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -52,10 +69,11 @@
   "name": "t:sections.logo_marquee.name",
   "max_blocks": 16,
   "settings": [
-    { "type": "text", "id": "heading", "label": "t:sections.logo_marquee.heading" },
+    { "type": "text", "id": "heading", "label": "t:sections.logo_marquee.heading", "default": "As featured in" },
     { "type": "range", "id": "logo_height", "label": "t:sections.logo_marquee.logo_height", "min": 20, "max": 80, "step": 4, "unit": "px", "default": 36 },
     { "type": "range", "id": "speed", "label": "t:sections.logo_marquee.speed", "info": "t:sections.logo_marquee.speed_info", "min": 10, "max": 80, "step": 5, "unit": "s", "default": 30 },
     { "type": "checkbox", "id": "page_width", "label": "t:sections.logo_marquee.page_width", "default": true },
+    { "type": "checkbox", "id": "show_dividers", "label": "t:sections.logo_marquee.show_dividers", "default": true },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.main_collection.color_scheme", "default": "scheme-1" },
     { "type": "range", "id": "padding_top", "label": "t:sections.main_collection.padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
     { "type": "range", "id": "padding_bottom", "label": "t:sections.main_collection.padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 }

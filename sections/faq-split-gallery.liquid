@@ -83,8 +83,8 @@
     aria-label="{{ 'accessibility.faq_split_gallery' | t }}"
   {% endif %}
   style="
-    --fs-pad-top: {{ section.settings.padding_top }}px;
-    --fs-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --fs-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --fs-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
     --fs-image-radius: {{ section.settings.image_radius }}px;
     --sr-radius: {{ section.settings.image_radius }}px;
     --faq-parallax-intensity: {{ section.settings.image_scroll_parallax }};

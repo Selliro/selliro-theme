@@ -52,7 +52,8 @@ class ProductInfo extends Component {
       const html = await response.text();
       if (request.signal.aborted) return;
 
-      const next = parseHTML(html).querySelector(`product-info[data-section-id="${CSS.escape(sectionId)}"]`);
+      const fresh = parseHTML(html);
+      const next = fresh.querySelector(`product-info[data-section-id="${CSS.escape(sectionId)}"]`);
       if (!(next instanceof HTMLElement)) return;
 
       if (otherProduct) {
@@ -80,7 +81,7 @@ class ProductInfo extends Component {
       }
 
       document.querySelector(`sticky-buy-bar[data-section-id="${CSS.escape(sectionId)}"]`)?.dispatchEvent(
-        new CustomEvent('sticky-buy-bar:update', { detail: { next } })
+        new CustomEvent('sticky-buy-bar:update', { detail: { root: fresh } })
       );
       publish(EVENTS.VARIANT_CHANGED, { variantId, sectionId, productUrl: this.dataset.productUrl });
     } catch (error) {
@@ -252,8 +253,9 @@ class StickyBuyBar extends Component {
     this.#observer.observe(target);
 
     this.on('sticky-buy-bar:update', (event) => {
-      const next = /** @type {CustomEvent} */ (event).detail.next;
-      const fresh = next?.ownerDocument?.querySelector(`sticky-buy-bar[data-section-id="${CSS.escape(this.dataset.sectionId || '')}"]`);
+      // detail.root is the whole freshly rendered section (a fragment): the bar sits outside <product-info>
+      const root = /** @type {CustomEvent} */ (event).detail.root;
+      const fresh = root?.querySelector(`sticky-buy-bar[data-section-id="${CSS.escape(this.dataset.sectionId || '')}"]`);
       if (!fresh) return;
       this.querySelectorAll('[data-sticky-update]').forEach((part) => {
         const key = /** @type {HTMLElement} */ (part).dataset.stickyUpdate || '';

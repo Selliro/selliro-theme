@@ -33,6 +33,26 @@ class SlideshowComponent extends Component {
 
     if (previous) this.on('click', () => this.go(this.#index - 1, true), { target: previous });
     if (next) this.on('click', () => this.go(this.#index + 1, true), { target: next });
+
+    // Mouse: the left half of a slide shows a "previous" arrow cursor and the right half a "next" one (CSS reads
+    // data-cursor); clicking there changes slide. Links and buttons inside the slide keep their own cursor.
+    if (track && this.#slides().length > 1 && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const interactive = 'a, button, input, select, textarea, label, .slideshow__controls';
+      const sideOf = (/** @type {PointerEvent | MouseEvent} */ event) => {
+        const rect = track.getBoundingClientRect();
+        return event.clientX < rect.left + rect.width / 2 ? 'prev' : 'next';
+      };
+      this.on('pointermove', (/** @type {PointerEvent} */ event) => {
+        const overControl = event.target instanceof Element && event.target.closest(interactive);
+        if (overControl) delete this.dataset.cursor;
+        else this.dataset.cursor = sideOf(event);
+      }, { target: track, passive: true });
+      this.on('pointerleave', () => delete this.dataset.cursor, { target: track });
+      this.on('click', (/** @type {MouseEvent} */ event) => {
+        if (event.target instanceof Element && event.target.closest(interactive)) return;
+        this.go(this.#index + (sideOf(event) === 'prev' ? -1 : 1), true);
+      }, { target: track });
+    }
     this.on('click', '[data-ref="bar[]"]', (_event, bar) => this.go(Number(/** @type {HTMLElement} */ (bar).dataset.index), true));
     if (pause) this.on('click', () => this.#setPaused(!this.#userPaused), { target: pause });
 

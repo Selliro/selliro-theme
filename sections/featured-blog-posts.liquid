@@ -29,8 +29,8 @@
   id="FeaturedBlogPosts-{{ section.id }}"
   data-reveal
   style="
-    --fbp-pad-top: {{ section.settings.padding_top }}px;
-    --fbp-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --fbp-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --fbp-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
     --fbp-gap: {{ section.settings.card_gap }}px;
     --fbp-grid-columns: {{ grid_columns }};
     --fbp-mobile-columns: {{ mobile_columns }};

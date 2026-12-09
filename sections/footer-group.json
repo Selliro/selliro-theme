@@ -11,6 +11,117 @@
   "type": "footer",
   "name": "t:general.footer",
   "sections": {
+    "social_gallery": {
+      "type": "social-gallery",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/whispo-slide-serum-glow.jpg",
+            "link": ""
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/whispo-faq-cream-hands.jpg",
+            "link": ""
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/whispo-quiz-float-mirror.jpg",
+            "link": ""
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/serum-texture-swatch.jpg",
+            "link": ""
+          }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/whispo-faq-eye-cream.jpg",
+            "link": ""
+          }
+        },
+        "photo_6": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/whispo-faq-reform-products.jpg",
+            "link": ""
+          }
+        },
+        "photo_7": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/skincare-cleanse-foam.jpg",
+            "link": ""
+          }
+        },
+        "photo_8": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/whispo-quiz-float-swatches.jpg",
+            "link": ""
+          }
+        },
+        "photo_9": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/whispo-collage-hair-serum-woman.jpg",
+            "link": ""
+          }
+        },
+        "photo_10": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/story-ingredients-flatlay.jpg",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "photo_6",
+        "photo_7",
+        "photo_8",
+        "photo_9",
+        "photo_10"
+      ],
+      "settings": {
+        "eyebrow": "Follow along",
+        "heading": "Join the glow on Instagram",
+        "text": "Real routines, honest results and a first look at new launches. Tag us to be featured.",
+        "button_label": "Follow us",
+        "profile_link": "",
+        "header_alignment": "center",
+        "layout": "marquee",
+        "image_shape": "square",
+        "image_height": 420,
+        "image_height_mobile": 240,
+        "speed": 5,
+        "direction": "left",
+        "show_pause": true,
+        "columns": 5,
+        "columns_mobile": "2",
+        "gap": 6,
+        "corner_radius": 0,
+        "show_icon": true,
+        "full_width": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
     "footer": {
       "type": "footer",
       "blocks": {
@@ -78,6 +189,7 @@
     }
   },
   "order": [
+    "social_gallery",
     "footer"
   ]
 }

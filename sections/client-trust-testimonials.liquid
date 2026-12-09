@@ -26,8 +26,8 @@
   data-layout-mode="{{ layout_mode }}"
   {{ section.shopify_attributes }}
   style="
-    --client-trust-pad-top: {{ section.settings.padding_top }}px;
-    --client-trust-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --client-trust-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --client-trust-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
     --client-trust-marquee-duration: {{ dur }}s;
     --client-trust-card-gap: {{ section.settings.card_gap }}px;
     --client-trust-card-bg: {{ section.settings.card_background }};

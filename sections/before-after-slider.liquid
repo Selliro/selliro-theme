@@ -70,8 +70,8 @@
   style="
     --before-after-radius: {{ section.settings.image_radius }}px;
     --sr-radius: {{ section.settings.image_radius }}px;
-    --before-after-pad-top: {{ section.settings.padding_top }}px;
-    --before-after-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --before-after-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --before-after-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
     --before-after-aspect: {{ aspect_for_frame }} / 1;
     --badge-inset: {{ label_inset }}px;
     --particle-opacity: {{ section.settings.particle_opacity | divided_by: 100.0 }};

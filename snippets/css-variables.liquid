@@ -75,6 +75,14 @@
     --section-spacing-desktop: {{ settings.section_spacing | default: 96 }}px;
     --section-spacing-mobile: {{ settings.section_spacing_mobile | default: 56 }}px;
     --section-spacing: var(--section-spacing-mobile);
+    {%- liquid
+      assign spacing_desktop = settings.section_spacing | default: 96 | times: 1.0
+      assign spacing_mobile = settings.section_spacing_mobile | default: 56 | times: 1.0
+      assign padding_scale_mobile = spacing_mobile | divided_by: spacing_desktop | at_most: 1 | round: 3
+      assign padding_scale_tablet = padding_scale_mobile | plus: 1 | divided_by: 2 | round: 3
+    -%}
+    /* Every section's Padding top / bottom is multiplied by this: smaller on tablets and phones */
+    --section-padding-scale: {{ padding_scale_mobile }};
 
     /* Shapes */
     --radius-button: {{ settings.button_radius | default: 14 }}px;
@@ -107,6 +115,13 @@
     :root {
       --page-margin: var(--page-margin-desktop);
       --section-spacing: var(--section-spacing-desktop);
+      --section-padding-scale: {{ padding_scale_tablet }};
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    :root {
+      --section-padding-scale: 1;
     }
   }
 

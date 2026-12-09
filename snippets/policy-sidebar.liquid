@@ -1,0 +1,36 @@
+{%- doc -%}
+  Sidebar for store policy pages (layout/theme.liquid wraps Shopify's policy content with it): links to every
+  policy set in Settings > Policies (when there is more than one), with the current one marked, and an "On this page" list that
+  assets/policy-page.js fills from the policy's headings. Styles: assets/template-policy.css.
+{%- enddoc -%}
+<aside class="policy-page__aside">
+  <div class="policy-page__aside-inner">
+    <p class="eyebrow policy-page__eyebrow">{{ 'policies.legal' | t }}</p>
+    {%- if shop.policies.size > 1 -%}
+      <nav class="policy-page__nav" aria-label="{{ 'policies.all_policies' | t }}">
+        <ul class="policy-page__policies" role="list">
+          {%- for policy in shop.policies -%}
+            <li>
+              <a
+                href="{{ policy.url }}"
+                class="policy-page__policy-link"
+                {% if request.path == policy.url %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- policy.title | escape -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+    <details class="policy-page__toc" data-policy-toc hidden>
+      <summary class="policy-page__toc-summary">
+        {{- 'policies.on_this_page' | t -}}
+        {%- render 'icon', name: 'chevron-down', class: 'policy-page__toc-icon' -%}
+      </summary>
+      <ol class="policy-page__toc-list" role="list" data-policy-toc-list></ol>
+    </details>
+  </div>
+</aside>

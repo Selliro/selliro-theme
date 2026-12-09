@@ -22,7 +22,7 @@
         "stat_signature": {
           "type": "stat",
           "settings": {
-            "value": "30",
+            "value": "41",
             "label": "signature features"
           }
         },
@@ -43,7 +43,7 @@
         "feature_slideshow": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-slideshow.jpg",
+            "image": "shopify://shop_images/feature-v2-slideshow.jpg",
             "title": "Slideshow with flying product",
             "text": "Full-bleed slides with video or images, and a product image that flies down the page into the first New Arrivals card as you scroll.",
             "highlights": "Image, video or split slides\nScroll-linked product flight\nAutoplay, arrows and progress bars",
@@ -56,7 +56,7 @@
         "feature_new_arrivals": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-new-arrivals.jpg",
+            "image": "shopify://shop_images/feature-v2-new-arrivals.jpg",
             "title": "New Arrivals showcase",
             "text": "Tabbed product carousel with a promo card, image-scrub galleries, quick view and quick add.",
             "highlights": "Collection tabs with a promo tile\nQuick view and quick add to cart\nSale, New and rating badges",
@@ -69,7 +69,7 @@
         "feature_category_grid": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-category-grid.jpg",
+            "image": "shopify://shop_images/feature-v2-category-grid.jpg",
             "title": "Shop by category grid",
             "text": "An asymmetric bento grid of four cards and one tall feature card that turns into a tidy two-column grid on mobile.",
             "highlights": "Product or custom cards\nHover lift and image zoom\nTall card left or right",
@@ -82,7 +82,7 @@
         "feature_collage": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-collage.jpg",
+            "image": "shopify://shop_images/feature-v2-collage.jpg",
             "title": "Image with text collage",
             "text": "Layered photos with a rotating text badge, icon benefits and a button. Choose collage, editorial or mosaic designs.",
             "highlights": "Three layout designs\nRotating badge with custom font\nIcon benefit list",
@@ -95,7 +95,7 @@
         "feature_product_3d": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-product-3d.jpg",
+            "image": "shopify://shop_images/feature-v2-product-3d.jpg",
             "title": "3D product viewer",
             "text": "Show a product's real 3D model on a styled stage. Feature callouts turn the camera to each detail, with AR on phones.",
             "highlights": "Auto-rotate, drag and camera views\nClick a feature to turn the model\nView in your space (AR)",
@@ -108,7 +108,7 @@
         "feature_ticker": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-ticker.jpg",
+            "image": "shopify://shop_images/feature-v2-ticker.jpg",
             "title": "Ticker Duo",
             "text": "Two scrolling rows of text or images that speed up with your scroll. Tilted or straight, solid or outline text.",
             "highlights": "Text, images or both\nOutline and alternating styles\nScroll-reactive speed",
@@ -121,7 +121,7 @@
         "feature_countdown": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-countdown.jpg",
+            "image": "shopify://shop_images/feature-v2-countdown.jpg",
             "title": "Countdown banner",
             "text": "A sale banner with a live days, hours, minutes and seconds countdown and decorative product shots.",
             "highlights": "Ends on your chosen date\nBadge, text and button\nHides itself when the offer ends",
@@ -134,7 +134,7 @@
         "feature_bundle_builder": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-bundle-builder.jpg",
+            "image": "shopify://shop_images/feature-v2-bundle-builder.jpg",
             "title": "Build your bundle",
             "text": "Shoppers fill a box with products and unlock tiered discounts. Discount codes are applied to the cart automatically.",
             "highlights": "Tiered savings with progress bar\nVariant picks inside the box\nOne-click add bundle to cart",
@@ -147,7 +147,7 @@
         "feature_before_after": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-before-after.jpg",
+            "image": "shopify://shop_images/feature-v2-before-after.jpg",
             "title": "Before / after slider",
             "text": "A draggable comparison slider with labels and captions: ideal for skincare results.",
             "highlights": "Drag, tap or use the keyboard\nBefore and after labels\nOptional floating particles",
@@ -160,7 +160,7 @@
         "feature_product_story": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-product-story.jpg",
+            "image": "shopify://shop_images/feature-v2-product-story.jpg",
             "title": "Product story",
             "text": "A scroll-driven routine: the image column stays pinned while each step, with its product and add button, scrolls by.",
             "highlights": "Split, stacked or immersive layouts\nAdd each step's product to cart\nNumbered progress rail",
@@ -173,7 +173,7 @@
         "feature_routine_builder": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-routine-builder.jpg",
+            "image": "shopify://shop_images/feature-v2-routine-builder.jpg",
             "title": "Routine builder",
             "text": "A fill-in-the-blanks sentence (\"My skin feels… I'd love to fix…\") that recommends a routine from the answers.",
             "highlights": "Tap-to-choose answer chips\nProduct recommendations\nFloating parallax photos",
@@ -186,7 +186,7 @@
         "feature_quiz": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-quiz.jpg",
+            "image": "shopify://shop_images/feature-v2-quiz.jpg",
             "title": "Skin quiz page",
             "text": "A dedicated quiz page with a \"Take a quiz\" button in the header, so shoppers find the right products fast.",
             "highlights": "Linked from the header\nPersonalized results\nAdd recommendations to cart",
@@ -199,7 +199,7 @@
         "feature_beauty_bundle": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-beauty-bundle.jpg",
+            "image": "shopify://shop_images/feature-v2-beauty-bundle.jpg",
             "title": "Shop the look bundle",
             "text": "A lifestyle image next to a curated product list, with variant selectors and one-click \"Add bundle to cart\".",
             "highlights": "Choose any products\nVariant selectors per item\nAdd the whole set at once",
@@ -212,7 +212,7 @@
         "feature_wholesale": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-wholesale.jpg",
+            "image": "shopify://shop_images/feature-v2-wholesale.jpg",
             "title": "Wholesale & B2B",
             "text": "A trade pricing calculator with volume tiers, margin at retail price and a quote form. Supports Shopify B2B contract pricing.",
             "highlights": "Live tier and margin calculator\nQuote form pre-filled from the order\nReal B2B catalog pricing",
@@ -225,7 +225,7 @@
         "feature_faq": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-faq.jpg",
+            "image": "shopify://shop_images/feature-v2-faq.jpg",
             "title": "FAQ with gallery",
             "text": "Accordion questions beside a pair of photos, with an anchor so menus can link straight to it.",
             "highlights": "Smooth accordion\nSide image gallery\nLink to /#faq",
@@ -238,7 +238,7 @@
         "feature_testimonials": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-testimonials.jpg",
+            "image": "shopify://shop_images/feature-v2-testimonials.jpg",
             "title": "Client testimonials",
             "text": "Review cards in gently scrolling columns on desktop, a swipe row on phones and two columns on tablets.",
             "highlights": "Star ratings and product names\nAuto-scrolling columns\nMobile-friendly layouts",
@@ -251,7 +251,7 @@
         "feature_logos": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-logos.jpg",
+            "image": "shopify://shop_images/feature-v2-logos.jpg",
             "title": "Logo marquee",
             "text": "A smooth, endless row of partner or press logos.",
             "highlights": "Upload any logos\nAdjustable speed and spacing\nEdge fade",
@@ -264,7 +264,7 @@
         "feature_blog": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-blog.jpg",
+            "image": "shopify://shop_images/feature-v2-blog.jpg",
             "title": "Latest stories",
             "text": "A blog post carousel with tags, dates, excerpts and a \"view all\" link.",
             "highlights": "Tag pills and excerpts\nCarousel with progress bar\nPicks any blog",
@@ -277,7 +277,7 @@
         "feature_icons": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-icons.jpg",
+            "image": "shopify://shop_images/feature-v2-icons.jpg",
             "title": "Icon benefits row",
             "text": "Four icon-and-text benefits that become a neat two-by-two grid on phones.",
             "highlights": "Any icons or images\nCentered or left aligned\nResponsive grid",
@@ -290,7 +290,7 @@
         "feature_story_hero": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-story-hero.jpg",
+            "image": "shopify://shop_images/feature-v2-story-hero.jpg",
             "title": "Brand story hero",
             "text": "A video hero with headline and buttons that opens the Our Story page.",
             "highlights": "Video or image background\nTwo buttons\nVertical and horizontal alignment",
@@ -303,7 +303,7 @@
         "feature_timeline": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-timeline.jpg",
+            "image": "shopify://shop_images/feature-v2-timeline.jpg",
             "title": "Timeline",
             "text": "Brand milestones as a vertical scroll rail or a horizontal year slider with arrows.",
             "highlights": "Vertical and horizontal layouts\nAdjustable image heights\nProgress line that fills",
@@ -316,7 +316,7 @@
         "feature_collage_mosaic": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-collage-mosaic.jpg",
+            "image": "shopify://shop_images/feature-v2-collage-mosaic.jpg",
             "title": "Mosaic collage",
             "text": "The collage in its mosaic design: a photo grid beside the story, with the rotating badge.",
             "highlights": "Mosaic photo grid\nRotating badge\nIcon highlights",
@@ -329,7 +329,7 @@
         "feature_pdp": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-pdp.jpg",
+            "image": "shopify://shop_images/feature-v2-pdp.jpg",
             "title": "Conversion-ready product page",
             "text": "Gallery, rating, benefits, variant picker, social proof, \"pair it with\" and a sticky add-to-cart bar.",
             "highlights": "Live social proof and badges\nPair-with upsell\nSticky add-to-cart bar",
@@ -342,7 +342,7 @@
         "feature_ingredients": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-ingredients.jpg",
+            "image": "shopify://shop_images/feature-v2-ingredients.jpg",
             "title": "Ingredients spotlight",
             "text": "Key ingredients arranged around a hero texture image, each with a short benefit.",
             "highlights": "Numbered ingredient callouts\nHero texture image\nSticky product bar",
@@ -355,7 +355,7 @@
         "feature_pdp_routine": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-pdp-routine.jpg",
+            "image": "shopify://shop_images/feature-v2-pdp-routine.jpg",
             "title": "Routine steps",
             "text": "Show where a product fits in the routine with step-by-step images.",
             "highlights": "Step carousel\nHighlights the current product\nDots and arrows",
@@ -368,7 +368,7 @@
         "feature_product_facts": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-product-facts.jpg",
+            "image": "shopify://shop_images/feature-v2-product-facts.jpg",
             "title": "Product facts",
             "text": "A clean facts table (skin type, size, scent, key actives) beside a product image.",
             "highlights": "Rating summary\nAny number of facts\nImage left or right",
@@ -381,7 +381,7 @@
         "feature_comparison": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-comparison.jpg",
+            "image": "shopify://shop_images/feature-v2-comparison.jpg",
             "title": "Comparison table",
             "text": "Your product in a highlighted column against two alternatives, row by row.",
             "highlights": "Yes / no / some marks\nHighlighted \"ours\" column\nScrolls on small screens",
@@ -394,10 +394,10 @@
         "feature_collection": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-collection.jpg",
+            "image": "shopify://shop_images/feature-v2-collection.jpg",
             "title": "Collection page",
-            "text": "A collection hero with breadcrumbs and links, filters and the New Arrivals style product cards.",
-            "highlights": "Hero with sub-collection links\nFilters and sorting\nQuick add from the grid",
+            "text": "A collection hero with breadcrumbs and links, filters with color swatches, and the New Arrivals style product cards.",
+            "highlights": "Filters, swatches and sorting\nGrid column switcher\nQuick add from the grid",
             "category": "merchandising",
             "badge": "none",
             "size": "normal",
@@ -407,7 +407,7 @@
         "feature_announcement": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-announcement.jpg",
+            "image": "shopify://shop_images/feature-v2-announcement.jpg",
             "title": "Announcement bar",
             "text": "A scrolling announcement strip with icons and gradient background above the header.",
             "highlights": "Icons per message\nGradient or solid color\nMarquee or static",
@@ -420,14 +420,157 @@
         "feature_footer": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-footer.jpg",
-            "title": "Footer with wordmark",
-            "text": "Menus, newsletter, social links and a giant animated wordmark. The page slides up to reveal it.",
-            "highlights": "Animated wordmark\nReveal on scroll\nMobile accordions",
+            "image": "shopify://shop_images/feature-v2-footer.jpg",
+            "title": "Footer with reveal",
+            "text": "Menus, newsletter, country and language selectors and payment icons. The page lifts away to reveal it.",
+            "highlights": "Reveal on scroll\nCountry and language selectors\nMobile accordions",
             "category": "global",
             "badge": "none",
             "size": "normal",
             "link": "/"
+          }
+        },
+        "feature_featured_product": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v2-featured-product.jpg",
+            "title": "Featured product spotlight",
+            "text": "One product on the home page with its gallery, ingredient tags, benefits, variant picker, trust icons and add to cart.",
+            "highlights": "Image left or right\nIngredient tags and benefits\nBuy without leaving the page",
+            "category": "merchandising",
+            "badge": "new",
+            "size": "normal",
+            "link": "/"
+          }
+        },
+        "feature_quick_view": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v2-quick-view.jpg",
+            "title": "Quick view",
+            "text": "Open any product from a card in a side panel with its gallery, variants and buy buttons, without leaving the page.",
+            "highlights": "Opens from every product card\nVariant picker and buy buttons\nLink to the full product page",
+            "category": "merchandising",
+            "badge": "popular",
+            "size": "normal",
+            "link": "/collections/all"
+          }
+        },
+        "feature_swatches": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v2-swatches.jpg",
+            "title": "Color swatches and size options",
+            "text": "Real color swatches for shades, and buttons or a dropdown for sizes, with prices that update as you choose.",
+            "highlights": "Shopify color swatches\nButtons or dropdown style\nSwatch dots on product cards",
+            "category": "product",
+            "badge": "new",
+            "size": "normal",
+            "link": "/products/comfort-matte-bullet-lipstick"
+          }
+        },
+        "feature_store_locator": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v2-store-locator.jpg",
+            "title": "Store locator",
+            "text": "A searchable list of your shops with opening hours, services and directions on a live map.",
+            "highlights": "Search and \"use my location\"\nOpening hours and services\nLive map with directions",
+            "category": "interactive",
+            "badge": "new",
+            "size": "normal",
+            "link": "/"
+          }
+        },
+        "feature_reveal_image": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v2-reveal-image.jpg",
+            "title": "Scroll reveal image",
+            "text": "A framed photo that grows to fill the screen as you scroll, with a heading and button on top.",
+            "highlights": "Grows to full width on scroll\nHeading, text and button\nWorks with any photo",
+            "category": "storytelling",
+            "badge": "unique",
+            "size": "normal",
+            "link": "/"
+          }
+        },
+        "feature_cart_drawer": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v2-cart-drawer.jpg",
+            "title": "Frosted glass cart drawer",
+            "text": "A slide-out cart with a free-shipping progress bar, product suggestions, discount codes and a frosted glass finish.",
+            "highlights": "Free-shipping progress bar\n\"You may also like\" suggestions\nFrosted glass you can switch off",
+            "category": "global",
+            "badge": "new",
+            "size": "wide",
+            "link": "/"
+          }
+        },
+        "feature_localization": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v2-localization.jpg",
+            "title": "Country and language selectors",
+            "text": "Shoppers choose their country and language in the header or footer, and prices switch to their local currency.",
+            "highlights": "Flags and local currencies\nWorks with Shopify Markets\nIn the header and footer",
+            "category": "global",
+            "badge": "new",
+            "size": "normal",
+            "link": "/"
+          }
+        },
+        "feature_social_gallery": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v2-social-gallery.jpg",
+            "title": "Instagram gallery",
+            "text": "A scrolling strip or grid of your Instagram photos above the footer, with a follow button.",
+            "highlights": "Marquee or grid layout\nLinks to your Instagram\nWorks with Instagram feed apps",
+            "category": "global",
+            "badge": "new",
+            "size": "normal",
+            "link": "/"
+          }
+        },
+        "feature_search": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v2-search.jpg",
+            "title": "Search results",
+            "text": "Search results in the same product cards as your collections, with filters and sorting.",
+            "highlights": "Filters and sorting\nQuick view and quick add\nSearch bar on the results page",
+            "category": "global",
+            "badge": "none",
+            "size": "normal",
+            "link": "/search?q=serum"
+          }
+        },
+        "feature_policy": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v2-policy.jpg",
+            "title": "Legal pages with contents",
+            "text": "Privacy, refund and terms pages laid out for easy reading, with a sticky table of contents and links between policies.",
+            "highlights": "Sticky \"On this page\" menu\nLinks to every policy\nComfortable reading width",
+            "category": "global",
+            "badge": "new",
+            "size": "normal",
+            "link": "/policies/privacy-policy"
+          }
+        },
+        "feature_contact": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v2-contact.jpg",
+            "title": "Contact page",
+            "text": "A photo banner, contact form and store details with a link to the map.",
+            "highlights": "Photo banner\nContact form\nStore address and map link",
+            "category": "global",
+            "badge": "none",
+            "size": "normal",
+            "link": "/pages/contact"
           }
         }
       },
@@ -438,6 +581,8 @@
         "stat_nocode",
         "feature_slideshow",
         "feature_new_arrivals",
+        "feature_featured_product",
+        "feature_quick_view",
         "feature_category_grid",
         "feature_collage",
         "feature_product_3d",
@@ -448,6 +593,7 @@
         "feature_product_story",
         "feature_routine_builder",
         "feature_quiz",
+        "feature_store_locator",
         "feature_beauty_bundle",
         "feature_wholesale",
         "feature_faq",
@@ -456,22 +602,30 @@
         "feature_blog",
         "feature_icons",
         "feature_story_hero",
+        "feature_reveal_image",
         "feature_timeline",
         "feature_collage_mosaic",
         "feature_pdp",
+        "feature_swatches",
         "feature_ingredients",
         "feature_pdp_routine",
         "feature_product_facts",
         "feature_comparison",
         "feature_collection",
         "feature_announcement",
-        "feature_footer"
+        "feature_footer",
+        "feature_cart_drawer",
+        "feature_localization",
+        "feature_social_gallery",
+        "feature_search",
+        "feature_policy",
+        "feature_contact"
       ],
       "settings": {
         "eyebrow": "Theme features",
         "heading": "Everything your store needs to sell more",
         "highlight_word": "sell more",
-        "text": "<p>Thirty signature sections and tools built for beauty and lifestyle brands, from a scroll-linked hero to 3D products, quizzes, bundles and wholesale pricing. Every one is editable in the theme editor.</p>",
+        "text": "<p>Forty-one signature sections and tools built for beauty and lifestyle brands, from a scroll-linked hero to 3D products, quizzes, bundles and wholesale pricing. Every one is editable in the theme editor.</p>",
         "button_label_1": "Explore features",
         "button_label_2": "View the live store",
         "button_link_2": "/",
@@ -479,7 +633,7 @@
         "padding_top": 32,
         "padding_bottom": 40,
         "hero_style": "banner",
-        "hero_image": "shopify://shop_images/theme-features-banner.png",
+        "hero_image": "shopify://shop_images/theme-features-banner-v2.png",
         "banner_media_position": "right",
         "banner_color": "#161616"
       }
@@ -586,7 +740,7 @@
             "wrap": "balance",
             "separator": "sparkle",
             "direction": "forward",
-            "speed": 24,
+            "speed": 55,
             "padding_top": 20,
             "padding_bottom": 20,
             "rotation": 0,
@@ -604,7 +758,8 @@
         "section_width": "full-width",
         "color_scheme": "scheme-1",
         "pause_on_hover": true,
-        "edge_fade": true
+        "edge_fade": true,
+        "scroll_boost_strength": 2
       }
     },
     "cta": {
@@ -620,7 +775,7 @@
         "cta_label": "Start shopping",
         "cta_link": "/collections/all",
         "padding_top": 40,
-        "padding_bottom": 80
+        "padding_bottom": 24
       }
     }
   },

@@ -501,6 +501,52 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
   font-size: var(--text-xs);
 }
 
+/* "Show more" on long lists: only once assets/facets.js runs, so every value stays reachable without it.
+   A checked value is never hidden. */
+.facet__values--more {
+  max-height: none;
+}
+
+.facet__more {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  margin: -0.5rem 0 1rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-body-weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.facet__more-icon {
+  width: 12px;
+  height: 12px;
+  transition: rotate 0.25s ease;
+}
+
+.facet__more[aria-expanded='true'] .facet__more-icon {
+  rotate: 180deg;
+}
+
+.facet__more[aria-expanded='true'] .facet__more-show,
+.facet__more[aria-expanded='false'] .facet__more-hide {
+  display: none;
+}
+
+facet-filters:defined .facet__more {
+  display: inline-flex;
+}
+
+facet-filters:defined .facet:has([data-facet-more][aria-expanded='false']) .facet__value--extra:not(:has(:checked)) {
+  display: none;
+}
+
 /* ==============================================================================
    6. Active filter chips
    ============================================================================== */

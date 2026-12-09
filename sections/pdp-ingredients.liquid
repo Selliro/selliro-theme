@@ -32,7 +32,7 @@
 <section
   class="pdp-ingredients {{ section.settings.section_width }} color-{{ section.settings.color_scheme }}"
   data-reveal
-  style="--pdp-ing-pad-top: {{ section.settings.padding_top }}px; --pdp-ing-pad-bottom: {{ section.settings.padding_bottom }}px; --pdp-ing-halo: {{ section.settings.halo_color | default: '#f6eadb' }};"
+  style="--pdp-ing-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)); --pdp-ing-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1)); --pdp-ing-halo: {{ section.settings.halo_color | default: '#f6eadb' }};"
 >
   <header class="pdp-ingredients__header">
     {%- if section.settings.eyebrow != blank -%}

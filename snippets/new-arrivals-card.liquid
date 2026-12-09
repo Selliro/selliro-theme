@@ -1,5 +1,8 @@
 {%- doc -%}
   New Arrivals style product card (image gallery scrub, quick view, quick add, badges, stars).
+  Products with variants: the price reads "From …" when variant prices differ, color options show as swatch dots
+  under the price, and the quick add button opens quick view to choose a variant ("Choose options") instead of
+  adding the first one.
   Used by the New Arrivals showcase section and the collection page grid.
   Requires a `[data-new-arrivals-root]` ancestor with `data-new-arrivals-qv-id` for quick view / quick add,
   plus assets: section-new-arrivals-showcase.css, new-arrivals-components.js, new-arrivals-showcase.js, image-loader.js.
@@ -23,6 +26,12 @@
 {%- liquid
   assign heading_level = heading_level | default: 'h3'
   assign accent = accent | default: '#f5c518'
+  # Quick add label: dark on light button colors, white on dark ones
+  assign accent_text = '#111111'
+  assign accent_brightness = accent | color_brightness
+  if accent_brightness < 150
+    assign accent_text = '#ffffff'
+  endif
   assign star_color = star_color | default: '#e6b800'
   assign new_days = new_days | default: 45
   assign new_label = new_label | default: 'New'
@@ -55,6 +64,17 @@
   if na_variant and na_variant.quantity_rule.min
     assign na_qty = na_variant.quantity_rule.min
   endif
+  assign na_choose = false
+  unless product.has_only_default_variant
+    assign na_choose = true
+  endunless
+  assign na_swatch_option = nil
+  for option in product.options_with_values
+    if option.values.first.swatch
+      assign na_swatch_option = option
+      break
+    endif
+  endfor
   assign na_gallery_limit = 6
   assign na_qv_url = product.url
   if na_variant
@@ -185,6 +205,13 @@
         {%- endunless -%}
         {%- if product.available and product.compare_at_price > product.price -%}
           <span class="new-arrivals-card__tag new-arrivals-card__tag--sale">{{ 'content.product_badge_sale' | t }}</span>
+          {%- liquid
+            assign saving = product.compare_at_price | minus: product.price | times: 100.0
+            assign percent_off = saving | divided_by: product.compare_at_price | round
+          -%}
+          {%- if percent_off >= 1 -%}
+            <span class="new-arrivals-card__tag new-arrivals-card__tag--percent">{{ 'content.product_badge_percent_off' | t: percent: percent_off }}</span>
+          {%- endif -%}
         {%- endif -%}
         {%- if product.available and is_new -%}
           <span class="new-arrivals-card__tag new-arrivals-card__tag--new">{{ new_label | escape }}</span>
@@ -195,7 +222,7 @@
           <button
             type="button"
             class="new-arrivals-card__quick-add-btn new-arrivals-card__quick-add-btn--bundle"
-            style="--new-arrivals-cta: {{ accent }};"
+            style="--new-arrivals-cta: {{ accent }}; --new-arrivals-cta-text: {{ accent_text }};"
             data-bb-add
             aria-pressed="false"
             aria-label="{{ bundle_aria | escape }}"
@@ -209,11 +236,22 @@
               {%- if product.available -%}{{ add_label | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
             </span>
           </button>
+        {%- elsif na_variant and na_choose -%}
+          <button
+            type="button"
+            class="new-arrivals-card__quick-add-btn"
+            style="--new-arrivals-cta: {{ accent }}; --new-arrivals-cta-text: {{ accent_text }};"
+            data-quick-view="{{ product.url | escape }}"
+            aria-haspopup="dialog"
+            aria-label="{{ 'products.choose_options' | t }}: {{ product.title | escape }}"
+          >
+            <span class="new-arrivals-card__quick-add-label">{{ 'products.choose_options' | t }}</span>
+          </button>
         {%- elsif na_variant -%}
           <button
             type="button"
             class="new-arrivals-card__quick-add-btn"
-            style="--new-arrivals-cta: {{ accent }}; --icon-stroke-width: 1.25px;"
+            style="--new-arrivals-cta: {{ accent }}; --new-arrivals-cta-text: {{ accent_text }}; --icon-stroke-width: 1.25px;"
             data-new-arrivals-add
             data-variant-id="{{ na_variant.id }}"
             data-product-id="{{ product.id }}"
@@ -225,7 +263,7 @@
             <span class="new-arrivals-card__quick-add-label">{{ add_label | escape }}</span>
           </button>
         {%- else -%}
-          <button type="button" class="new-arrivals-card__quick-add-btn" style="--new-arrivals-cta: {{ accent }};" disabled>
+          <button type="button" class="new-arrivals-card__quick-add-btn" style="--new-arrivals-cta: {{ accent }}; --new-arrivals-cta-text: {{ accent_text }};" disabled>
             <span class="new-arrivals-card__quick-add-label">{{ 'products.product.sold_out' | t }}</span>
           </button>
         {%- endif -%}
@@ -245,8 +283,36 @@
         {%- if product.compare_at_price > product.price -%}
           <span class="new-arrivals-card__price new-arrivals-card__price--compare">{{ product.compare_at_price | money }}</span>
         {%- endif -%}
-        <span class="new-arrivals-card__price new-arrivals-card__price--current">{{ product.price | money }}</span>
+        <span class="new-arrivals-card__price new-arrivals-card__price--current">
+          {%- if product.price_varies -%}
+            {%- assign na_price = product.price | money -%}
+            {{ 'products.price_from_html' | t: price: na_price }}
+          {%- else -%}
+            {{ product.price | money }}
+          {%- endif -%}
+        </span>
       </div>
+      {%- if na_swatch_option -%}
+        <ul class="new-arrivals-card__swatches" role="list" aria-label="{{ na_swatch_option.name | escape }}">
+          {%- for value in na_swatch_option.values limit: 5 -%}
+            {%- liquid
+              assign na_swatch_style = ''
+              if value.swatch.image
+                assign na_swatch_url = value.swatch.image | image_url: width: 40
+                assign na_swatch_style = 'background-image: url(' | append: na_swatch_url | append: ');'
+              elsif value.swatch.color
+                assign na_swatch_style = 'background-color: ' | append: value.swatch.color | append: ';'
+              endif
+            -%}
+            <li class="new-arrivals-card__swatch" style="{{ na_swatch_style }}" title="{{ value | escape }}">
+              <span class="visually-hidden">{{ value | escape }}</span>
+            </li>
+          {%- endfor -%}
+          {%- if na_swatch_option.values.size > 5 -%}
+            <li class="new-arrivals-card__swatch-more">+{{ na_swatch_option.values.size | minus: 5 }}</li>
+          {%- endif -%}
+        </ul>
+      {%- endif -%}
       {%- if extra != blank -%}
         {{ extra }}
       {%- endif -%}

@@ -21,8 +21,8 @@
 {%- comment -%} Values that come from this section's settings (the rest is in section-b2b-wholesale.css) {%- endcomment -%}
 {% style %}
   #shopify-section-{{ section.id }} .b2b {
-    --b2b-pad-top: {{ section.settings.padding_top }}px;
-    --b2b-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --b2b-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --b2b-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
     --b2b-accent: {{ section.settings.accent_color | default: '#f8d12f' }};
     --b2b-card: {{ section.settings.card_color | default: '#ffffff' }};
     --b2b-radius: {{ section.settings.radius }}px;

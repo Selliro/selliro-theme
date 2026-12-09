@@ -1702,13 +1702,35 @@
   .rb-float--2 { right: 1%; }
 }
 
+/* Phones: no room beside the sentence, and rising photos pass over the words and buttons. Show them
+   instead as a still, overlapping pair of tilted photos above the eyebrow. */
 @media screen and (max-width: 749px) {
-  .rb-float,
-  .rb-float--2 {
-    top: -1.5rem;
-    width: 22vw;
+  .rb-floats:not(.rb-floats--hide-mobile) {
+    position: relative;
+    inset: auto;
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    padding-top: 0.25rem;
   }
 
-  .rb-float--1 { left: -3vw; }
-  .rb-float--2 { right: -3vw; }
+  .rb-floats .rb-float {
+    position: relative;
+    inset: auto;
+    width: 6.25rem;
+    max-width: none;
+    transform: none;
+    visibility: visible !important;
+    will-change: auto;
+  }
+
+  .rb-floats .rb-float--2 {
+    margin-left: -1.25rem;
+    margin-top: 0.85rem;
+  }
+
+  .rb-floats .rb-float__inner {
+    border-width: 4px;
+    box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.45);
+  }
 }

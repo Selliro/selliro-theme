@@ -169,7 +169,7 @@
       "width_wide": "Wide",
       "page_margin": "Page margin",
       "section_spacing": "Space between sections",
-      "section_spacing_info": "Desktop. Sections with their own spacing setting can override it.",
+      "section_spacing_info": "Desktop. Sections with their own spacing setting can override it. On tablets and phones, each section's Padding top and bottom shrink by the mobile ÷ desktop ratio.",
       "section_spacing_mobile": "Space between sections on mobile"
     },
     "shapes": {
@@ -191,7 +191,9 @@
       "back_to_top": "Show back to top button",
       "back_to_top_info": "A round button in the corner that fills up as visitors scroll, and takes them back to the top.",
       "bottom_blur": "Blur the bottom edge of the screen",
-      "bottom_blur_info": "A soft frosted fade over content at the bottom of the window. Hidden near the footer."
+      "bottom_blur_info": "A soft frosted fade over content at the bottom of the window. Hidden near the footer.",
+      "glass_ui": "Frosted glass on drawers and menus",
+      "glass_ui_info": "The cart, menu, filter and quick view drawers, the search window, dropdown menus and the sticky add to cart bar become see-through and blurred, like frosted glass."
     },
     "cart": {
       "name": "Cart",
@@ -249,6 +251,10 @@
       "name": "Header",
       "logo_info": "Edit your logo in Theme settings → Logo and favicon.",
       "use_inverse_logo": "Use logo for dark backgrounds",
+      "glass_effect": "Frosted glass while scrolling",
+      "glass_effect_info": "The sticky header turns see-through with a soft blur once the page scrolls.",
+      "transparent_home": "Transparent on the home page",
+      "transparent_home_info": "The header sits over the first section with white text and the inverse logo (Theme settings → Logo), and turns solid when you scroll or open a menu. Works best with a full-width slideshow or image banner first.",
       "layout": "Layout",
       "logo_position": "Logo position on desktop",
       "menu_position": "Navigation position on desktop",
@@ -861,6 +867,55 @@
         }
       }
     },
+    "social_gallery": {
+      "name": "Social gallery",
+      "header_content": "Header",
+      "eyebrow": "Eyebrow",
+      "heading": "Heading",
+      "text": "Text",
+      "button_label": "Button label",
+      "connect": "Connect Instagram",
+      "instagram_handle": "Instagram username",
+      "instagram_handle_info": "Without the @. Links the button and every photo to your Instagram profile, and shows @username on the button.",
+      "profile_link": "Other profile link",
+      "profile_link_info": "Use instead of a username, for example a TikTok or Pinterest profile. With neither, the Instagram link from Theme settings > Social media is used.",
+      "feed_app_info": "To show your latest Instagram posts automatically, install an Instagram feed app from the [Shopify App Store](https://apps.shopify.com/search?q=instagram%20feed), then add the app's block to this section with Add block. The live feed replaces the photos.",
+      "header_alignment": "Header layout",
+      "align_center": "Centered",
+      "align_split": "Heading left, button right",
+      "photos": "Photos",
+      "layout": "Layout",
+      "layout_marquee": "Scrolling strip",
+      "layout_grid": "Grid",
+      "image_shape": "Photo shape",
+      "shape_square": "Square",
+      "shape_portrait": "Portrait (4:5)",
+      "shape_tall": "Tall (2:3)",
+      "shape_landscape": "Landscape (4:3)",
+      "image_height": "Photo height on desktop",
+      "image_height_mobile": "Photo height on mobile",
+      "speed": "Scrolling speed",
+      "speed_info": "Seconds each photo takes to pass. Higher is slower.",
+      "direction": "Scrolling direction",
+      "direction_left": "Left",
+      "direction_right": "Right",
+      "show_pause": "Show pause button",
+      "columns": "Columns on desktop",
+      "columns_mobile": "Columns on mobile",
+      "gap": "Space between photos",
+      "corner_radius": "Corner radius",
+      "show_icon": "Show Instagram icon on hover",
+      "full_width": "Full width",
+      "section_style": "Section style",
+      "blocks": {
+        "photo": {
+          "name": "Photo",
+          "image": "Image",
+          "link": "Link",
+          "link_info": "For example the Instagram post. Leave empty to use the profile link."
+        }
+      }
+    },
     "logo_marquee": {
       "name": "Logo marquee",
       "heading": "Heading",
@@ -868,6 +923,7 @@
       "speed": "Scrolling speed",
       "speed_info": "Time for one full loop. Higher is slower.",
       "page_width": "Keep within page width",
+      "show_dividers": "Show divider lines",
       "blocks": {
         "logo": {
           "name": "Logo",
@@ -938,7 +994,13 @@
       "name": "Featured product",
       "product": "Product",
       "view_details": "View details link",
-      "words": "Description length (words)"
+      "words": "Description length (words)",
+      "media_position": "Image position on desktop",
+      "position_left": "Left",
+      "position_right": "Right",
+      "vertical_alignment": "Details alignment on desktop",
+      "align_center": "Centered beside the image",
+      "align_top": "Top"
     },
     "new_arrivals_showcase": {
       "settings": {

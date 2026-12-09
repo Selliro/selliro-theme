@@ -210,6 +210,11 @@
     "page": "Page",
     "no_results_hint": "Check the spelling or try a more general word."
   },
+  "policies": {
+    "legal": "Legal",
+    "all_policies": "Store policies",
+    "on_this_page": "On this page"
+  },
   "accessibility": {
     "skip_to_content": "Skip to content",
     "close": "Close",
@@ -232,6 +237,8 @@
     "play_slideshow": "Play slideshow",
     "pause_scrolling": "Pause scrolling text",
     "play_scrolling": "Play scrolling text",
+    "pause_gallery": "Pause scrolling photos",
+    "play_gallery": "Play scrolling photos",
     "before_after_after_alt": "After image",
     "before_after_before_alt": "Before image",
     "before_after_before_visible": "before image visible",
@@ -413,6 +420,8 @@
       "other": "{{ count }} products"
     },
     "remove_filter": "Remove filter",
+    "show_more": "Show {{ count }} more",
+    "show_less": "Show less",
     "sort_by": "Sort by",
     "columns": "Columns",
     "columns_count": {
@@ -570,6 +579,7 @@
       "page": "Page {{ page }}"
     },
     "product_badge_sale": "Sale",
+    "product_badge_percent_off": "{{ percent }}% off",
     "product_badge_sold_out": "Sold out",
     "product_card_placeholder": "Product title",
     "quick_view": "Quick view",

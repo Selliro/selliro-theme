@@ -817,7 +817,7 @@
         "intent": "related",
         "products_to_show": 4,
         "columns_desktop": 4,
-        "add_label": "ADD TO CART",
+        "add_label": "Add to cart",
         "cta_color": "#f5c518",
         "star_color": "#e6b800",
         "section_width": "page-width",
