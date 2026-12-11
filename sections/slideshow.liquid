@@ -141,7 +141,7 @@
                   <{{ heading_tag }} class="slideshow__heading">
                     {%- for word in heading_words -%}
                       <span class="slideshow__word"><span style="--word: {{ forloop.index0 }};">{{ word }}</span></span>
-                      {%- unless forloop.last %} {% endunless -%}
+                      {%- unless forloop.last -%}&#32;{%- endunless -%}
                     {%- endfor -%}
                   </{{ heading_tag }}>
                 {%- endif -%}
