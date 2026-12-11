@@ -104,20 +104,9 @@
       this.cards.forEach((card) => this.markAvailability(card));
       this.render();
 
-      // Keep the sticky box just below a sticky header (if any).
-      this.setStickyTop = () => {
-        const header = document.querySelector('#header-component[sticky], header-component[sticky]');
-        // Sticky header pins at the top of the viewport, so its own height is the offset we need.
-        const h = header && header.getAttribute('sticky') === 'always' ? header.offsetHeight : 0;
-        this.style.setProperty('--bb-sticky-top', `${h}px`);
-      };
-      this.setStickyTop();
-      window.addEventListener('resize', this.setStickyTop, { passive: true });
-      window.addEventListener('load', this.setStickyTop, { once: true });
     }
 
     disconnectedCallback() {
-      if (this.setStickyTop) window.removeEventListener('resize', this.setStickyTop);
       this.barIo?.disconnect();
       clearTimeout(this.successTimer);
     }
@@ -223,6 +212,12 @@
       this.markAvailability(card);
       this.renderCardPrice(card, v);
       if (!v) return;
+
+      // Show the chosen shade's image on the card (assets/card-swatches.js draws it)
+      if (v.card_image) {
+        const target = card.querySelector('.new-arrivals-card') || card;
+        target.dispatchEvent(new CustomEvent('card:variant-image', { bubbles: true, detail: { src: v.card_image, srcset: v.card_srcset || '' } }));
+      }
 
       // If this product is already in the box, swap the variant in place.
       const [key, line] = this.lineForProduct(productId);

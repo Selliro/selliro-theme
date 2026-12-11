@@ -6,8 +6,11 @@
  *   - the visible slide is tracked (IntersectionObserver) → [data-active] slide, aria-current thumbnail,
  *     dots and the "2 / 5" counter; videos and 3D models on other slides are paused;
  *   - thumbnails, arrows and showMedia(id) (variant change) scroll the track to a slide;
- *   - layout "grid" on desktop shows every slide stacked; a variant change then moves its image first;
- *   - zoom: a click on an image opens the full-screen viewer (<dialog>) at that image;
+ *   - grid layouts (grid, grid_equal, stacked → [data-stack]) show every slide on desktop; a variant change
+ *     then moves its image first;
+ *   - zoom: a click on an image opens the full-screen viewer (<dialog>) at that image: one image at a time,
+ *     arrows / arrow keys / swipe move, a click zooms in where it lands and the pointer pans, another click
+ *     zooms out;
  *   - 3D models: loads Shopify's model viewer UI and XR ("View in your space") when the product has models.
  */
 import { Component } from '@whispo/component';
@@ -43,6 +46,7 @@ class MediaGallery extends Component {
 
     if (viewer) {
       this.on('click', '[data-zoom-index]', (_event, button) => this.#openViewer(Number(/** @type {HTMLElement} */ (button).dataset.zoomIndex)));
+      this.#setupViewer(viewer);
     }
 
     this.#setupModels();
@@ -58,7 +62,7 @@ class MediaGallery extends Component {
   }
 
   get #isGrid() {
-    return this.dataset.layout === 'grid' && DESKTOP.matches;
+    return this.hasAttribute('data-stack') && DESKTOP.matches;
   }
 
   /**
@@ -154,12 +158,125 @@ class MediaGallery extends Component {
     slide.querySelectorAll('model-viewer').forEach((model) => /** @type {any} */ (model).pause?.());
   }
 
+  /* ---------- Zoom viewer: one image at a time; arrows, keys and swipe move; click zooms and the pointer pans ---------- */
+
+  #viewerIndex = 0;
+
+  /** @returns {HTMLElement[]} */
+  #viewerItems() {
+    return [...this.refs.viewer.querySelectorAll('.media-viewer__item')];
+  }
+
   /** @param {number} index slide index of the clicked image */
   #openViewer(index) {
     const { viewer } = this.refs;
     openDialog(viewer);
-    const item = viewer.querySelector(`[data-viewer-index="${index}"]`);
-    window.requestAnimationFrame(() => item?.scrollIntoView({ block: 'start' }));
+    const items = this.#viewerItems();
+    const position = Math.max(0, items.findIndex((item) => item.dataset.viewerIndex === String(index)));
+    window.requestAnimationFrame(() => this.#viewerGo(position, true));
+  }
+
+  /**
+   * @param {number} position
+   * @param {boolean} [instant]
+   */
+  #viewerGo(position, instant = false) {
+    const items = this.#viewerItems();
+    if (!items.length) return;
+    const target = (position + items.length) % items.length;
+    const list = /** @type {HTMLElement} */ (this.refs.viewer.querySelector('[data-viewer-list]'));
+    this.#unzoom();
+    list.scrollTo({ left: items[target].offsetLeft - list.offsetLeft, behavior: instant || prefersReducedMotion() ? 'auto' : 'smooth' });
+    this.#setViewerIndex(target);
+  }
+
+  /** @param {number} position */
+  #setViewerIndex(position) {
+    this.#viewerIndex = position;
+    const current = this.refs.viewer.querySelector('[data-viewer-current]');
+    if (current) current.textContent = String(position + 1);
+  }
+
+  #unzoom() {
+    const { viewer } = this.refs;
+    viewer.removeAttribute('data-zoomed');
+    viewer.querySelectorAll('.media-viewer__item[data-zoomed]').forEach((item) => item.removeAttribute('data-zoomed'));
+  }
+
+  /**
+   * Point the zoom at the pointer: transform-origin follows it, which pans the enlarged image.
+   * @param {HTMLElement} item
+   * @param {PointerEvent | MouseEvent} event
+   */
+  #panTo(item, event) {
+    const image = item.querySelector('img');
+    if (!image) return;
+    // Measure the unscaled layout box (offset* ignore transforms; the item is the offset parent), so moving
+    // the origin never moves the box being measured
+    const box = item.getBoundingClientRect();
+    const x = Math.min(100, Math.max(0, ((event.clientX - box.left - image.offsetLeft) / image.offsetWidth) * 100));
+    const y = Math.min(100, Math.max(0, ((event.clientY - box.top - image.offsetTop) / image.offsetHeight) * 100));
+    image.style.transformOrigin = `${x}% ${y}%`;
+  }
+
+  /** @param {HTMLElement} viewer */
+  #setupViewer(viewer) {
+    const list = viewer.querySelector('[data-viewer-list]');
+    if (!(list instanceof HTMLElement)) return;
+
+    this.on('click', '[data-viewer-step]', (_event, button) => {
+      this.#viewerGo(this.#viewerIndex + Number(/** @type {HTMLElement} */ (button).dataset.viewerStep));
+    });
+
+    this.on(
+      'keydown',
+      (/** @type {KeyboardEvent} */ event) => {
+        if (event.key === 'ArrowRight') this.#viewerGo(this.#viewerIndex + 1);
+        else if (event.key === 'ArrowLeft') this.#viewerGo(this.#viewerIndex - 1);
+        else return;
+        event.preventDefault();
+      },
+      { target: viewer }
+    );
+
+    // Swipe or trackpad scrolling: keep the counter in step
+    let frame = 0;
+    this.on(
+      'scroll',
+      () => {
+        window.cancelAnimationFrame(frame);
+        frame = window.requestAnimationFrame(() => {
+          const position = Math.round(list.scrollLeft / Math.max(1, list.clientWidth));
+          if (position !== this.#viewerIndex) {
+            this.#unzoom();
+            this.#setViewerIndex(position);
+          }
+        });
+      },
+      { target: list, passive: true }
+    );
+
+    this.on('click', '.media-viewer__image', (/** @type {MouseEvent} */ event, image) => {
+      const item = /** @type {HTMLElement} */ (image.closest('.media-viewer__item'));
+      if (item.hasAttribute('data-zoomed')) {
+        this.#unzoom();
+        return;
+      }
+      this.#panTo(item, event);
+      item.setAttribute('data-zoomed', '');
+      viewer.setAttribute('data-zoomed', '');
+    });
+
+    this.on(
+      'pointermove',
+      (/** @type {PointerEvent} */ event) => {
+        const item = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest?.('.media-viewer__item[data-zoomed]'));
+        if (item) this.#panTo(item, event);
+      },
+      { target: list }
+    );
+
+    this.on('close', () => this.#unzoom(), { target: viewer });
   }
 
   #setupModels() {

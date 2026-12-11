@@ -134,25 +134,7 @@
       {%- endif -%}
       {%- render 'price', product: product, show_badge: false -%}
       {%- if swatch_option -%}
-        <ul class="product-card__swatches" role="list" aria-label="{{ swatch_option.name | escape }}">
-          {%- for value in swatch_option.values limit: 5 -%}
-            {%- liquid
-              assign swatch_style = ''
-              if value.swatch.image
-                assign swatch_url = value.swatch.image | image_url: width: 40
-                assign swatch_style = 'background-image: url(' | append: swatch_url | append: ');'
-              elsif value.swatch.color
-                assign swatch_style = 'background-color: ' | append: value.swatch.color | append: ';'
-              endif
-            -%}
-            <li class="product-card__swatch" style="{{ swatch_style }}" title="{{ value | escape }}">
-              <span class="visually-hidden">{{ value | escape }}</span>
-            </li>
-          {%- endfor -%}
-          {%- if swatch_option.values.size > 5 -%}
-            <li class="product-card__swatch-more">+{{ swatch_option.values.size | minus: 5 }}</li>
-          {%- endif -%}
-        </ul>
+        {%- render 'card-swatches', product: product, option: swatch_option, prefix: 'product-card' -%}
       {%- endif -%}
     </div>
   </div>

@@ -214,8 +214,10 @@
 
   .bb__box-inner {
     position: sticky;
-    top: calc(var(--bb-sticky-top, 0px) + 1.25rem);
-    max-height: calc(100vh - var(--bb-sticky-top, 0px) - 2.5rem);
+    /* --header-bottom (assets/header.js) is where the sticky header ends, 0 when it is hidden. */
+    top: calc(var(--header-bottom, 0px) + 1.25rem);
+    max-height: calc(100vh - var(--header-bottom, 0px) - 2.5rem);
+    transition: top 0.25s ease;
     overflow-y: auto;
     scrollbar-width: thin;
   }

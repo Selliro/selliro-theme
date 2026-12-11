@@ -1,16 +1,24 @@
 {%- doc -%}
   Product media gallery (assets/media-gallery.js → <media-gallery>).
 
-  Layouts (section setting "Gallery layout"):
-    thumbnails_left / thumbnails_bottom   one image at a time with thumbnails (desktop); swipe with dots on mobile
-    grid                                  all media stacked in two columns on desktop (large first image);
-                                          swipe with dots on mobile
-  The selected variant's image is shown first. With zoom on, images open in a full-screen viewer.
+  Desktop layouts (section setting "Gallery layout"):
+    thumbnails_left / thumbnails_bottom   carousel, one item at a time, with thumbnails beside or below
+    carousel                              carousel with arrows, counter and dots, no thumbnails
+    grid                                  every item on the page in two columns, the first one full width
+    grid_equal                            every item on the page in two even columns
+    stacked                               every item on the page in one column
+  An odd item left alone on the last grid row spans both columns, so the grid never ends with a gap.
+  Mobile (below 990px) is always a swipeable carousel; "mobile" picks its style:
+    dots (default) · thumbnails (a strip below) · peek (the next item shows at the edge)
+  The selected variant's image is shown first. With zoom on, images open in a full-screen viewer: one image at a
+  time fitted to the screen, arrows / arrow keys / swipe to move, click or tap to zoom in and move to pan.
   Video, external video and 3D models play in place. Styles: assets/section-main-product.css ("Media").
 
   @param {object} product - Product
   @param {object} [variant] - Selected variant (its image is shown first)
-  @param {string} [layout] - thumbnails_left, thumbnails_bottom or grid
+  @param {string} [layout] - thumbnails_left, thumbnails_bottom, carousel, grid, grid_equal or stacked
+  @param {string} [mobile] - Mobile carousel style: dots, thumbnails or peek
+  @param {number} [thumb_size] - Thumbnail width in px on desktop (default 72)
   @param {boolean} [zoom] - Open images in the viewer on click
   @param {boolean} [loop_video] - Loop Shopify-hosted videos
   @param {string} [aspect] - CSS aspect ratio for the slides ('adapt' keeps each image's own ratio)
@@ -20,6 +28,16 @@
 {%- enddoc -%}
 {%- liquid
   assign layout = layout | default: 'thumbnails_left'
+  assign mobile = mobile | default: 'dots'
+  assign thumb_size = thumb_size | default: 72
+  assign stack = false
+  if layout == 'grid' or layout == 'grid_equal' or layout == 'stacked'
+    assign stack = true
+  endif
+  assign show_thumbs = false
+  if layout contains 'thumbnails' or mobile == 'thumbnails'
+    assign show_thumbs = true
+  endif
   assign featured = variant.featured_media | default: product.featured_media
   assign count = product.media.size
   assign has_3d = false
@@ -36,12 +54,15 @@
   endif
 -%}
 <media-gallery
-  class="media-gallery media-gallery--{{ layout }}{% if count < 2 %} media-gallery--single{% endif %}"
+  class="media-gallery media-gallery--{{ layout }} media-gallery--mobile-{{ mobile }}{% if stack %} media-gallery--stack{% endif %}{% if aspect == blank or aspect == 'adapt' %} media-gallery--adapt{% endif %}{% if count < 2 %} media-gallery--single{% endif %}"
   data-layout="{{ layout }}"
+  {% if stack %}
+    data-stack
+  {% endif %}
   {% if zoom %}
     data-zoom
   {% endif %}
-  style="--media-ratio: {{ ratio }};"
+  style="--media-ratio: {{ ratio }}; --thumb-size: {{ thumb_size }}px;"
   data-variant-update="media-root"
 >
   {%- if count == 0 -%}
@@ -68,6 +89,11 @@
             assign sizes = '(min-width: 990px) 55vw, 100vw'
             if layout == 'grid' and forloop.first == false
               assign sizes = '(min-width: 990px) 28vw, 100vw'
+            elsif layout == 'grid_equal'
+              assign sizes = '(min-width: 990px) 28vw, 100vw'
+            endif
+            if mobile == 'peek'
+              assign sizes = sizes | replace: '100vw', '88vw'
             endif
           -%}
           <li
@@ -114,7 +140,8 @@
       {%- endif -%}
     </div>
 
-    {%- if count > 1 and layout != 'grid' -%}
+    {%- if count > 1 and show_thumbs -%}
+      {%- assign sizes_thumb = thumb_size | append: 'px' -%}
       <ul class="media-gallery__thumbs" role="list" data-ref="thumbs">
         {%- for media in ordered -%}
           <li>
@@ -129,8 +156,8 @@
             >
               {{
                 media.preview_image
-                | image_url: width: 200
-                | image_tag: widths: '100, 150, 200', sizes: '72px', loading: 'lazy', alt: ''
+                | image_url: width: 240
+                | image_tag: widths: '120, 180, 240', sizes: sizes_thumb, loading: 'lazy', alt: ''
               }}
               {%- if media.media_type != 'image' -%}
                 <span class="media-gallery__thumb-badge">{% render 'icon', name: 'play' %}</span>
@@ -143,25 +170,50 @@
     {%- endif -%}
 
     {%- if zoom -%}
+      {%- assign viewer_images = ordered | where: 'media_type', 'image' -%}
       <dialog class="dialog media-viewer" aria-label="{{ 'products.media_viewer' | t }}" data-ref="viewer">
         <div class="dialog__panel media-viewer__panel">
-          <button type="button" class="icon-button media-viewer__close" data-dialog-close>
-            {%- render 'icon', name: 'close' -%}
-            <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
-          </button>
-          <ul class="media-viewer__list" role="list">
+          <div class="media-viewer__bar">
+            {%- if viewer_images.size > 1 -%}
+              <p class="media-viewer__counter" aria-live="polite">
+                <span data-viewer-current>1</span> / {{ viewer_images.size }}
+              </p>
+            {%- endif -%}
+            <button type="button" class="icon-button media-viewer__close" data-dialog-close>
+              {%- render 'icon', name: 'close' -%}
+              <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
+            </button>
+          </div>
+          <ul class="media-viewer__list" role="list" data-viewer-list>
             {%- for media in ordered -%}
               {%- if media.media_type == 'image' -%}
                 <li class="media-viewer__item" data-viewer-index="{{ forloop.index0 }}">
                   {%- assign image_alt = media.alt | default: product.title -%}
                   {{
                     media
-                    | image_url: width: 3000
-                    | image_tag: widths: '1200, 1800, 2400, 3000', sizes: '100vw', loading: 'lazy', alt: image_alt }}
+                    | image_url: width: 2400
+                    | image_tag:
+                      widths: '800, 1200, 1600, 2000, 2400',
+                      sizes: '(min-width: 990px) 80vw, 100vw',
+                      loading: 'lazy',
+                      alt: image_alt,
+                      class: 'media-viewer__image',
+                      draggable: 'false'
+                  }}
                 </li>
               {%- endif -%}
             {%- endfor -%}
           </ul>
+          {%- if viewer_images.size > 1 -%}
+            <button type="button" class="media-viewer__arrow media-viewer__arrow--previous" data-viewer-step="-1">
+              {%- render 'icon', name: 'chevron-left' -%}
+              <span class="visually-hidden">{{ 'products.previous_media' | t }}</span>
+            </button>
+            <button type="button" class="media-viewer__arrow media-viewer__arrow--next" data-viewer-step="1">
+              {%- render 'icon', name: 'chevron-right' -%}
+              <span class="visually-hidden">{{ 'products.next_media' | t }}</span>
+            </button>
+          {%- endif -%}
         </div>
       </dialog>
     {%- endif -%}
@@ -169,6 +221,13 @@
 </media-gallery>
 
 {%- if has_3d -%}
+  {%- comment -%} Shopify's 3D viewer controls (zoom, full screen); loaded without blocking the page {%- endcomment -%}
+  <link
+    rel="stylesheet"
+    href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css"
+    media="print"
+    onload="this.media='all'"
+  >
   <script type="application/json" data-product-models>
     {{- product.media | where: 'media_type', 'model' | json -}}
   </script>

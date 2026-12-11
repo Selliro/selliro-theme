@@ -12,6 +12,39 @@
   assign limit = section.settings.products_to_show
   assign intent = section.settings.intent | default: 'related'
   assign per_row = section.settings.columns_desktop
+
+  # Shopify can return fewer recommendations than asked for (small catalogs). With "Fill empty spots" on,
+  # the rest come from the product's first collection (or all products), skipping this product, sold-out
+  # products and ones already recommended.
+  assign rec_count = 0
+  assign shown = ''
+  if recommendations.performed?
+    assign rec_count = recommendations.products_count
+    if rec_count > limit
+      assign rec_count = limit
+    endif
+    assign shown = recommendations.products | map: 'handle' | join: '|' | prepend: '|' | append: '|'
+  endif
+  assign fill_count = 0
+  assign fill_source = nil
+  if recommendations.performed? and section.settings.fill_empty and rec_count < limit and product
+    assign fill_needed = limit | minus: rec_count
+    assign fill_source = product.collections.first.products
+    if product.collections.first.products_count < 3
+      assign fill_source = collections.all.products
+    endif
+    for candidate in fill_source
+      assign key = '|' | append: candidate.handle | append: '|'
+      unless candidate.id == product.id or candidate.available == false or shown contains key
+        assign fill_count = fill_count | plus: 1
+        assign shown = shown | append: candidate.handle | append: '|'
+      endunless
+      if fill_count >= fill_needed
+        break
+      endif
+    endfor
+  endif
+  assign total_count = rec_count | plus: fill_count
 -%}
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
@@ -26,7 +59,7 @@
       class="pdp-recs__loader"
       data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ limit }}&intent={{ intent }}"
     >
-      {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+      {%- if recommendations.performed? and total_count > 0 -%}
         <div class="pdp-recs__content" data-pdp-recs-ready>
           <header class="pdp-recs__header">
             {%- if section.settings.layout == 'slider' -%}
@@ -59,6 +92,30 @@
                 -%}
               </li>
             {%- endfor -%}
+            {%- if fill_count > 0 -%}
+              {%- assign filled = 0 -%}
+              {%- for item in fill_source -%}
+                {%- assign key = '|' | append: item.handle | append: '|' -%}
+                {%- if item.id == product.id or item.available == false -%}{%- continue -%}{%- endif -%}
+                {%- assign in_recs = false -%}
+                {%- for rec in recommendations.products limit: limit -%}
+                  {%- if rec.id == item.id -%}{%- assign in_recs = true -%}{%- endif -%}
+                {%- endfor -%}
+                {%- if in_recs -%}{%- continue -%}{%- endif -%}
+                <li class="pdp-recs__item" data-reveal-card>
+                  {%- render 'new-arrivals-card',
+                    product: item,
+                    accent: section.settings.cta_color,
+                    star_color: section.settings.star_color,
+                    add_label: section.settings.add_label,
+                    cta_bottom: true,
+                    image_sizes: '(min-width: 990px) 24vw, (min-width: 750px) 33vw, 62vw'
+                  -%}
+                </li>
+                {%- assign filled = filled | plus: 1 -%}
+                {%- if filled >= fill_count -%}{%- break -%}{%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
           </ul>
         </div>
       {%- elsif request.design_mode and recommendations.performed? == false -%}
@@ -209,6 +266,13 @@
       "max": 12,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "fill_empty",
+      "label": "Fill empty spots with products from the same collection",
+      "info": "Used when Shopify returns fewer recommendations than the number of products to show.",
+      "default": true
     },
     {
       "type": "range",

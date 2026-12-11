@@ -47,6 +47,7 @@
       endif
       if poster == blank
         assign poster = model_media.preview_image
+        assign poster_from_model = true
       endif
     endif
   endif
@@ -72,6 +73,17 @@
     assign stage_brightness = section.settings.stage_color | color_brightness
     if stage_brightness < 110
       assign stage_dark = true
+    endif
+  endif
+
+  # Shopify's generated model preview is a JPG on white: a white card on a dark stage while the model loads.
+  # Dark stage: no poster (the loading indicator shows). Light stage: blended into the stage (multiply).
+  assign poster_class = 'p3d__poster-img'
+  if poster_from_model
+    if stage_dark
+      assign poster = blank
+    else
+      assign poster_class = 'p3d__poster-img p3d__poster-img--preview'
     endif
   endif
 
@@ -203,8 +215,8 @@
 
     <div class="p3d__poster" data-p3d-poster>
       {%- if poster != blank -%}
-        {{ poster | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 34vw, 100vw', widths: '500, 800, 1100, 1400', alt: model_alt, class: 'p3d__poster-img' }}
-      {%- else -%}
+        {{ poster | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 34vw, 100vw', widths: '500, 800, 1100, 1400', alt: model_alt, class: poster_class }}
+      {%- elsif model_src == blank -%}
         {{ 'product-1' | placeholder_svg_tag: 'p3d__placeholder' }}
       {%- endif -%}
     </div>

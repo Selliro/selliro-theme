@@ -1702,9 +1702,10 @@
   .rb-float--2 { right: 1%; }
 }
 
-/* Phones: no room beside the sentence, and rising photos pass over the words and buttons. Show them
-   instead as a still, overlapping pair of tilted photos above the eyebrow. */
-@media screen and (max-width: 749px) {
+/* Phones and tablets: no room beside the sentence, and rising photos pass over the words and buttons (on
+   tablets they also spill into the section above). Show them instead as a still, overlapping pair of tilted
+   photos above the eyebrow. */
+@media screen and (max-width: 989px) {
   .rb-floats:not(.rb-floats--hide-mobile) {
     position: relative;
     inset: auto;

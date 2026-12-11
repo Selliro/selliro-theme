@@ -183,13 +183,13 @@ tbody tr:last-child .cmp__cell--ours {
   }
 
   .cmp__price {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   .cmp__feature {
     padding-inline-end: 0.5rem;
-    font-size: 0.625rem;
-    letter-spacing: 0.04em;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
   }
 
   .cmp__cell {
@@ -202,7 +202,7 @@ tbody tr:last-child .cmp__cell--ours {
   }
 
   .cmp__mark--some {
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
   }
 
   tbody tr:last-child .cmp__cell--ours {

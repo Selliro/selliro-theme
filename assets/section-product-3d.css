@@ -1003,3 +1003,8 @@
     animation: none !important;
   }
 }
+
+/* Shopify's generated model preview (white background) blends into a light stage while the model loads */
+.p3d__poster-img--preview {
+  mix-blend-mode: multiply;
+}

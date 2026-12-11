@@ -86,6 +86,17 @@
   .footer-block--text {
     grid-column: span 2;
   }
+
+  /* Tablet: brand and newsletter share the first row, the menus line up in an even row below */
+  .footer__grid:has(> .footer-block--brand):has(> .footer-block--newsletter) > .footer-block--brand {
+    grid-column: 1 / span 3;
+    grid-row: 1;
+  }
+
+  .footer__grid:has(> .footer-block--brand):has(> .footer-block--newsletter) > .footer-block--newsletter {
+    grid-column: 4 / span 3;
+    grid-row: 1;
+  }
 }
 
 @media screen and (min-width: 990px) {

@@ -1380,6 +1380,90 @@ body:has(sticky-buy-bar[data-visible]) .progress-wrap {
   }
 }
 
+/* ==============================================================================
+   Card swatches (snippets/card-swatches.liquid, assets/card-swatches.js)
+   The dot's size and color come from the card's own {prefix}__swatch class.
+   ============================================================================== */
+.card-swatches > li {
+  display: flex;
+}
+
+.card-swatch {
+  position: relative;
+  z-index: 2; /* above the card's full-card link */
+  flex: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 24px target around the small dot */
+.card-swatch::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+@media (hover: hover) {
+  .card-swatch:hover {
+    transform: scale(1.15);
+  }
+}
+
+.card-swatch[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.12),
+    0 0 0 2px var(--color-background),
+    0 0 0 3.5px var(--color-text);
+}
+
+.card-swatch:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* The selected / pointed-at variant's image, laid over the card's image */
+.card-swatch-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.card-swatch-image.is-visible {
+  opacity: 1;
+}
+
+/* New arrivals cards stack their gallery images at z-index 1; their bar, tags and buttons sit at 3 and up */
+.new-arrivals-card .card-swatch-image {
+  z-index: 2;
+}
+
+/* Step aside while the card's own images are scrubbed (new arrivals) or swapped on hover (product card) */
+.new-arrivals-card__media-link[data-scrubbing] .card-swatch-image.is-visible {
+  opacity: 0;
+  transition-duration: 0.12s;
+}
+
+@media (hover: hover) {
+  .product-card--secondary .product-card__media:hover .card-swatch-image.is-visible {
+    opacity: 0;
+    transition-duration: 0.12s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-swatch,
+  .card-swatch-image {
+    transition: none;
+  }
+}
+
 /* Off-screen sections (assets/theme.js sets [data-offscreen]): their animations wait until the section is near the
    screen, so looping decorations further down the page don't keep the browser busy */
 main .shopify-section[data-offscreen] *,

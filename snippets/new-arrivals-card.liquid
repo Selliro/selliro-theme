@@ -20,6 +20,7 @@
   @param {boolean} [bundle] - Bundle builder mode: the bar becomes an "add to bundle" toggle (no cart request)
   @param {string} [bundle_aria] - Accessible label for the bundle toggle
   @param {string} [extra] - Extra markup rendered under the price (e.g. variant swatches)
+  @param {boolean} [swatches] - Show the color swatch dots (default true; off where the card has its own picker)
   @param {string} [heading_level] - Title element: 'h3' (default, under a section heading) or 'h2' (collection grid)
   @param {boolean} [cta_bottom] - Show the Add to cart bar at the bottom of the card, always visible (instead of on image hover)
 {%- enddoc -%}
@@ -292,26 +293,21 @@
           {%- endif -%}
         </span>
       </div>
-      {%- if na_swatch_option -%}
-        <ul class="new-arrivals-card__swatches" role="list" aria-label="{{ na_swatch_option.name | escape }}">
-          {%- for value in na_swatch_option.values limit: 5 -%}
-            {%- liquid
-              assign na_swatch_style = ''
-              if value.swatch.image
-                assign na_swatch_url = value.swatch.image | image_url: width: 40
-                assign na_swatch_style = 'background-image: url(' | append: na_swatch_url | append: ');'
-              elsif value.swatch.color
-                assign na_swatch_style = 'background-color: ' | append: value.swatch.color | append: ';'
-              endif
-            -%}
-            <li class="new-arrivals-card__swatch" style="{{ na_swatch_style }}" title="{{ value | escape }}">
-              <span class="visually-hidden">{{ value | escape }}</span>
-            </li>
-          {%- endfor -%}
-          {%- if na_swatch_option.values.size > 5 -%}
-            <li class="new-arrivals-card__swatch-more">+{{ na_swatch_option.values.size | minus: 5 }}</li>
+      {%- assign na_unit_variant = product.selected_or_first_available_variant -%}
+      {%- if na_unit_variant.unit_price_measurement -%}
+        <span class="new-arrivals-card__unit-price">
+          <span class="visually-hidden">{{ 'products.unit_price' | t }}</span>
+          {{- na_unit_variant.unit_price | money -}}
+          <span aria-hidden="true">/</span>
+          <span class="visually-hidden">{{ 'products.per' | t }}</span>
+          {%- if na_unit_variant.unit_price_measurement.reference_value != 1 -%}
+            {{- na_unit_variant.unit_price_measurement.reference_value -}}
           {%- endif -%}
-        </ul>
+          {{- na_unit_variant.unit_price_measurement.reference_unit -}}
+        </span>
+      {%- endif -%}
+      {%- if na_swatch_option and swatches != false -%}
+        {%- render 'card-swatches', product: product, option: na_swatch_option, prefix: 'new-arrivals-card' -%}
       {%- endif -%}
       {%- if extra != blank -%}
         {{ extra }}

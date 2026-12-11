@@ -149,6 +149,11 @@
         </p>
       {%- endif -%}
 
+      {%- comment -%} As the first section of a page, the page title is the (hidden) h1. {%- endcomment -%}
+      {%- if template.name == 'page' and section.index == 1 -%}
+        <h1 class="visually-hidden">{{ page.title | escape }}</h1>
+      {%- endif -%}
+
       {%- comment -%} The sentence {%- endcomment -%}
       <h2 class="rb__sentence">
         {%- assign b_index = 0 -%}

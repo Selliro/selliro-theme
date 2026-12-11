@@ -1,0 +1,69 @@
+{%- doc -%}
+  Color / shade swatches on a product card (snippets/product-card.liquid, snippets/new-arrivals-card.liquid).
+  Each swatch is a button carrying its variant's image and URL: pointing at it previews that image on the card,
+  clicking or tapping selects it (the image stays and the card's links open that variant).
+  Behaviour: assets/card-swatches.js. Shared styles: assets/base.css ("Card swatches"); the dot itself is styled
+  by the card's own {prefix}__swatch class.
+
+  @param {object} product - Product
+  @param {object} option - The product option that has swatches (product_option)
+  @param {string} prefix - Card class prefix, e.g. 'product-card' or 'new-arrivals-card'
+  @param {number} [limit] - Swatches to show before "+N" (default 5)
+
+  @example
+  {% render 'card-swatches', product: product, option: swatch_option, prefix: 'product-card' %}
+{%- enddoc -%}
+{%- liquid
+  assign limit = limit | default: 5
+  assign option_index = option.position | minus: 1
+-%}
+<ul class="{{ prefix }}__swatches card-swatches" role="list" aria-label="{{ option.name | escape }}">
+  {%- for value in option.values limit: limit -%}
+    {%- liquid
+      comment
+        The variant for this value: value.variant follows the card's current selection; otherwise the first
+        variant with this value (the first available one if there is one)
+      endcomment
+      assign swatch_variant = value.variant
+      if swatch_variant == blank
+        for v in product.variants
+          if v.options[option_index] == value.name
+            if swatch_variant == blank or v.available and swatch_variant.available == false
+              assign swatch_variant = v
+            endif
+          endif
+        endfor
+      endif
+      assign swatch_media = swatch_variant.featured_media
+
+      assign swatch_style = ''
+      if value.swatch.image
+        assign swatch_url = value.swatch.image | image_url: width: 40
+        assign swatch_style = 'background-image: url(' | append: swatch_url | append: ');'
+      elsif value.swatch.color
+        assign swatch_style = 'background-color: ' | append: value.swatch.color | append: ';'
+      endif
+    -%}
+    <li>
+      <button
+        type="button"
+        class="{{ prefix }}__swatch card-swatch"
+        style="{{ swatch_style }}"
+        title="{{ value | escape }}"
+        aria-label="{{ option.name | escape }}: {{ value | escape }}"
+        aria-pressed="false"
+        data-card-swatch
+        {% if swatch_variant %}
+          data-variant-url="{{ swatch_variant.url }}"
+        {% endif %}
+        {% if swatch_media %}
+          data-image-src="{{ swatch_media | image_url: width: 800 }}"
+          data-image-srcset="{{ swatch_media | image_url: width: 300 }} 300w, {{ swatch_media | image_url: width: 500 }} 500w, {{ swatch_media | image_url: width: 800 }} 800w, {{ swatch_media | image_url: width: 1100 }} 1100w"
+        {% endif %}
+      ></button>
+    </li>
+  {%- endfor -%}
+  {%- if option.values.size > limit -%}
+    <li class="{{ prefix }}__swatch-more">+{{ option.values.size | minus: limit }}</li>
+  {%- endif -%}
+</ul>

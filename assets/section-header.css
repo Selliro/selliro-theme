@@ -676,6 +676,27 @@
   }
 }
 
+/* Small laptops and landscape tablets: tighten the row so the menu stays on one line */
+@media screen and (min-width: 990px) and (max-width: 1199px) {
+  .header--logo-left .header__inner,
+  .header--logo-center .header__inner {
+    column-gap: 1.25rem;
+  }
+
+  .header__menu {
+    column-gap: 0.95rem;
+  }
+
+  .header__link {
+    font-size: var(--text-sm);
+  }
+
+  .header__cta {
+    margin-inline-end: 0.25rem;
+    padding-inline: 0.9rem;
+  }
+}
+
 /* Account component: same size and color as the other icons (Shopify draws the signed-in avatar) */
 .header__account {
   --shopify-account-signed-in-avatar-size: 30px;

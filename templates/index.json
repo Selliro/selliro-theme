@@ -250,15 +250,15 @@
         "feature_HnJpjx": {
           "type": "feature",
           "settings": {
-            "icon_preset": "lips",
-            "title": "Healthy & Soft"
+            "icon_preset": "sun",
+            "title": "Visibly Brighter"
           }
         },
         "feature_Jdk3PU": {
           "type": "feature",
           "settings": {
-            "icon_preset": "globe",
-            "title": "Free from Sulfates"
+            "icon_preset": "droplet",
+            "title": "Lightweight & Fast-Absorbing"
           }
         },
         "feature_Y8qJiX": {
@@ -307,7 +307,7 @@
         "image_radius": 16,
         "image_shadow": true,
         "image_hover": "lift",
-        "image_1": "shopify://shop_images/whispo-collage-hair-serum-woman.webp",
+        "image_1": "shopify://shop_images/whispo-slide-serum-glow.jpg",
         "image_1_rotation": 2,
         "image_1_width": 76,
         "image_1_height": 40,
@@ -316,7 +316,7 @@
         "image_1_right": 0,
         "image_1_bottom": -1,
         "image_1_left": -1,
-        "image_2": "shopify://shop_images/whispo-collage-hair-oil-bottle.webp",
+        "image_2": "shopify://shop_images/whispo-story-test-batches.jpg",
         "image_2_rotation": -3,
         "image_2_width": 68,
         "image_2_height": 72,
@@ -325,7 +325,7 @@
         "image_2_right": -1,
         "image_2_bottom": -1,
         "image_2_left": 0,
-        "image_3": "shopify://shop_images/whispo-collage-hair-comb.webp",
+        "image_3": "shopify://shop_images/whispo-quiz-float-swatches.jpg",
         "image_3_rotation": 3,
         "image_3_width": 48,
         "image_3_height": 50,
@@ -336,12 +336,12 @@
         "image_3_left": -1,
         "show_subtitle": true,
         "subtitle": "Pure and simple",
-        "heading": "Intensive Hair Serum for Radiant Shine & Lasting Strength",
+        "heading": "Vitamin C Serum for a Brighter, More Even Glow",
         "heading_size": "medium",
         "heading_weight": "700",
         "heading_max_width": 20,
         "show_description": true,
-        "description": "<p>Our concentrated serum helps smooth the look of damage and adds luminous shine with plant-based actives you can feel good about.</p>",
+        "description": "<p>Our concentrated serum brightens dull skin and evens the look of dark spots with plant-based vitamin C and antioxidants you can feel good about.</p>",
         "description_size": "medium",
         "show_feature_grid": true,
         "feature_columns": "2",
@@ -350,8 +350,8 @@
         "feature_icon_color": "",
         "feature_label_size": 17,
         "show_cta": true,
-        "button_label": "Explore sale",
-        "button_link": "",
+        "button_label": "Shop the serum",
+        "button_link": "shopify://products/vitamin-c-brightening-serum",
         "button_new_tab": false,
         "button_style": "filled",
         "btn_bg": "#f5c518",
@@ -416,7 +416,7 @@
           "type": "ticker_row",
           "settings": {
             "content_type": "text",
-            "text": "Face Mask  •  Cleanser  •  Hair Care  •  Sun Protection  •  Toner / Mist  •  Skin Care",
+            "text": "Face Mask  •  Cleanser  •  Body Care  •  Sun Protection  •  Toner / Mist  •  Skin Care",
             "textarea": "",
             "text_style": "solid",
             "outline_width": 1,
@@ -580,7 +580,7 @@
         "show_end_date": true,
         "after_end": "message",
         "expired_message": "This offer has ended",
-        "eyebrow": "Black Friday sale",
+        "eyebrow": "Winter glow sale",
         "heading": "Your favorites, now for less",
         "text": "<p>Save up to 25% on everyday skincare essentials. Build a routine that works for your skin before the offer ends.</p>",
         "button_label": "Shop the sale",
@@ -711,32 +711,32 @@
         "f_cap": {
           "type": "feature",
           "settings": {
-            "title": "Slanted bullet tip",
-            "text": "Apply from the center outward. The angled tip follows your lip line.",
+            "title": "Bakuchiol, a retinol alternative",
+            "text": "Smooths the look of fine lines overnight, gentle enough for sensitive skin.",
             "turn_model": true,
-            "view_angle": 90,
-            "view_height": 30,
+            "view_angle": 0,
+            "view_height": 10,
             "hotspot": ""
           }
         },
         "f_alu": {
           "type": "feature",
           "settings": {
-            "title": "Velvet matte finish",
-            "text": "A soft, blurred edge with rich color in a single swipe.",
+            "title": "Peptides and ceramides",
+            "text": "Firm and strengthen the skin barrier, so moisture stays locked in until morning.",
             "turn_model": true,
-            "view_angle": 30,
-            "view_height": 20,
+            "view_angle": 75,
+            "view_height": 15,
             "hotspot": ""
           }
         },
         "f_lining": {
           "type": "feature",
           "settings": {
-            "title": "Color that doesn't feather",
-            "text": "Long-wearing color stays put. Blot and reapply for a deeper shade.",
+            "title": "Rosehip oil and squalane",
+            "text": "Nourish dry skin and melt in fast, with no greasy feel on your pillow.",
             "turn_model": true,
-            "view_angle": -45,
+            "view_angle": -75,
             "view_height": 10,
             "hotspot": ""
           }
@@ -744,11 +744,11 @@
         "f_refill": {
           "type": "feature",
           "settings": {
-            "title": "Shea butter and vitamin E",
-            "text": "Keep lips cushioned and comfortable for hours, never dry or cakey.",
+            "title": "Frosted glass jar, 50 ml",
+            "text": "A weighty glass jar with a lavender lid that keeps the formula fresh on your nightstand.",
             "turn_model": true,
-            "view_angle": 0,
-            "view_height": 5,
+            "view_angle": 30,
+            "view_height": 55,
             "hotspot": ""
           }
         }
@@ -760,10 +760,10 @@
         "f_refill"
       ],
       "settings": {
-        "eyebrow": "Comfort Matte · 360° view",
-        "heading": "Velvet matte color, from every angle",
-        "text": "<p>Rich, even color in one swipe that stays comfortable for hours, never dry or cakey. Turn the REFORM Comfort Matte Bullet Lipstick to see the shade, the slanted bullet and the gold sleeve up close.</p>",
-        "product": "comfort-matte-bullet-lipstick",
+        "eyebrow": "Overnight Repair · 360° view",
+        "heading": "Your nightly reset, from every angle",
+        "text": "<p>A rich night cream that works while you sleep, so you wake up to smoother, softer skin. Turn the REFORM Overnight Repair Night Cream to see the frosted glass jar, the lavender lid and the label up close.</p>",
+        "product": "overnight-repair-night-cream",
         "model_url": "",
         "model_usdz_url": "",
         "load_mode": "scroll",
@@ -773,15 +773,15 @@
         "stage_height_mobile": 420,
         "radius": 28,
         "backdrop": "rings",
-        "stage_color": "#1c1a17",
-        "accent_color": "#f8d12f",
+        "stage_color": "#1f1b26",
+        "accent_color": "#c3b5ea",
         "background_text": "",
         "shadow_intensity": 10,
         "exposure": 10,
         "auto_rotate": true,
         "rotate_speed": 20,
-        "model_size": 80,
-        "start_angle": 30,
+        "model_size": 60,
+        "start_angle": 15,
         "start_height": 15,
         "allow_drag": true,
         "allow_zoom": false,
@@ -791,7 +791,7 @@
         "show_hint": true,
         "show_product_info": true,
         "show_price": true,
-        "button_label": "Shop Comfort Matte",
+        "button_label": "Shop Overnight Repair",
         "button_link": "",
         "section_width": "page-width",
         "color_scheme": "",
@@ -1361,9 +1361,9 @@
             "name": "Jenny W.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Absolutely love this product! My hair feels so much softer and healthier after just one week of use.</p>",
+            "quote": "<p>Absolutely love this cream! My skin feels so much softer and calmer after just one week of use.</p>",
             "product": "",
-            "product_title": "Detangling Hair Spray",
+            "product_title": "Luxury Face Creams",
             "product_link": ""
           }
         },
@@ -1375,7 +1375,7 @@
             "rating": 5,
             "quote": "<p>Great quality and fast shipping. Will definitely order again.</p>",
             "product": "",
-            "product_title": "Daily Serum",
+            "product_title": "Vitamin C Brightening Serum",
             "product_link": ""
           }
         },
@@ -1387,7 +1387,7 @@
             "rating": 5,
             "quote": "<p>Finally found something that works for my sensitive skin. Highly recommend!</p>",
             "product": "",
-            "product_title": "Gentle Cleanser",
+            "product_title": "Gentle Foaming Face Wash",
             "product_link": ""
           }
         },
@@ -1399,7 +1399,7 @@
             "rating": 5,
             "quote": "<p>Clean ingredients and visible results. Worth every penny.</p>",
             "product": "",
-            "product_title": "Night Cream",
+            "product_title": "Overnight Repair Night Cream",
             "product_link": ""
           }
         },
@@ -1409,9 +1409,9 @@
             "name": "Emma K.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Smells amazing and absorbs quickly. A staple in my routine now.</p>",
+            "quote": "<p>Rich but never greasy, and it sinks in fast. A staple in my routine now.</p>",
             "product": "",
-            "product_title": "Body Oil",
+            "product_title": "Shea Butter Body Lotion",
             "product_link": ""
           }
         },
@@ -1423,7 +1423,7 @@
             "rating": 5,
             "quote": "<p>Customer service was excellent and the product exceeded expectations.</p>",
             "product": "",
-            "product_title": "Face Mist",
+            "product_title": "Rose Water Facial Toner",
             "product_link": ""
           }
         }
@@ -1645,119 +1645,6 @@
         "padding_top": 64,
         "padding_bottom": 64
       }
-    },
-    "featured_product_ezLLcp": {
-      "type": "featured-product",
-      "blocks": {
-        "title_YVbkp6": {
-          "type": "title",
-          "settings": {
-            "size": "h2"
-          }
-        },
-        "price_Tfa9QJ": {
-          "type": "price",
-          "settings": {
-            "show_installments": true
-          }
-        },
-        "variant_picker_YJUUKr": {
-          "type": "variant_picker",
-          "settings": {
-            "style": "buttons"
-          }
-        },
-        "buy_buttons_riNjP6": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_quantity": true,
-            "show_dynamic_checkout": true,
-            "show_pickup_availability": true,
-            "show_gift_card_recipient": true
-          }
-        },
-        "view_details_pTbRnD": {
-          "type": "view_details",
-          "settings": {}
-        },
-        "text_spotlight": {
-          "type": "text",
-          "settings": {
-            "text": "Product spotlight",
-            "style": "eyebrow"
-          }
-        },
-        "tags_ingredients": {
-          "type": "tags",
-          "settings": {
-            "source": "manual",
-            "tags": "Kaolin clay, Charcoal, Tea tree",
-            "limit": 4,
-            "highlight_first": true
-          }
-        },
-        "description_short": {
-          "type": "description",
-          "settings": {
-            "words": 30
-          }
-        },
-        "benefits_mask": {
-          "type": "benefits",
-          "settings": {
-            "items": "Kaolin and bentonite clay draw out excess oil and impurities\nCharcoal lifts away everyday dirt, sweat and pollution\nTea tree and aloe vera leave skin clear, calm and never tight",
-            "columns": "1"
-          }
-        },
-        "inventory_status": {
-          "type": "inventory",
-          "settings": {
-            "threshold": 10,
-            "show_quantity": false,
-            "show_bar": false,
-            "full_at": 30
-          }
-        },
-        "icon_badges_trust": {
-          "type": "icon_badges",
-          "settings": {
-            "icon_1": "leaf",
-            "label_1": "Vegan",
-            "icon_2": "rabbit",
-            "label_2": "Cruelty free",
-            "icon_3": "shield",
-            "label_3": "Dermatologist tested",
-            "icon_4": "recycle",
-            "label_4": "",
-            "icon_5": "flask",
-            "label_5": ""
-          }
-        }
-      },
-      "block_order": [
-        "text_spotlight",
-        "title_YVbkp6",
-        "tags_ingredients",
-        "price_Tfa9QJ",
-        "description_short",
-        "benefits_mask",
-        "variant_picker_YJUUKr",
-        "inventory_status",
-        "buy_buttons_riNjP6",
-        "icon_badges_trust",
-        "view_details_pTbRnD"
-      ],
-      "name": "t:sections.featured_product.name",
-      "settings": {
-        "product": "clay-detox-face-mask",
-        "media_width": 52,
-        "media_aspect": "1",
-        "color_scheme": "scheme-2",
-        "padding_top": 80,
-        "padding_bottom": 80,
-        "media_position": "left",
-        "vertical_alignment": "center"
-      }
     }
   },
   "order": [
@@ -1781,7 +1668,6 @@
     "client_trust_testimonials_D4AhAL",
     "store_locator",
     "marquee_xXM4Hr",
-    "featured_blog_posts_8riExY",
-    "featured_product_ezLLcp"
+    "featured_blog_posts_8riExY"
   ]
 }

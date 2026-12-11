@@ -62,6 +62,11 @@
   .icons-with-text__list[role='list'] {
     grid-template-columns: repeat(min(var(--columns, 4), 3), minmax(0, 1fr));
   }
+
+  /* Exactly four items: one even row instead of three plus an orphan */
+  .icons-with-text__list[role='list']:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(min(var(--columns, 4), 4), minmax(0, 1fr));
+  }
 }
 
 @media screen and (min-width: 990px) {

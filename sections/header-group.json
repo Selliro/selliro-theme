@@ -17,7 +17,7 @@
         "announcement_sale": {
           "type": "announcement",
           "settings": {
-            "text": "Biggest Sale of the Year! Up to 60% OFF - BLACKFRIDAY",
+            "text": "Free shipping on all orders over $40",
             "link": "",
             "icon_name": "none"
           }
@@ -29,29 +29,11 @@
             "link": "",
             "icon_name": "truck"
           }
-        },
-        "announcement_shipping": {
-          "type": "announcement",
-          "settings": {
-            "text": "Free shipping over $40",
-            "link": "",
-            "icon_name": "none"
-          }
-        },
-        "announcement_tag": {
-          "type": "announcement",
-          "settings": {
-            "text": "",
-            "link": "",
-            "icon_name": "tag"
-          }
         }
       },
       "block_order": [
-        "announcement_sale",
         "announcement_truck",
-        "announcement_shipping",
-        "announcement_tag"
+        "announcement_sale"
       ],
       "settings": {
         "style": "marquee",

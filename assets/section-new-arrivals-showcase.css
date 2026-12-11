@@ -1010,11 +1010,11 @@ image-loader.image-loader[data-loaded]::before {
 }
 
 .new-arrivals-card__tag {
-  font-size: 0.5rem;
+  font-size: 0.625rem;
   font-weight: 800;
-  letter-spacing: normal;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  padding: 4px 12px;
+  padding: 4px 10px;
   border-radius: 9999px;
   line-height: 1.2;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
@@ -1137,7 +1137,7 @@ image-loader.image-loader[data-loaded]::before {
 
 .new-arrivals-card__type {
   margin: 0 0 0.2rem;
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.11em;
   color: rgb(var(--color-text-rgb) / 0.7);
@@ -1169,6 +1169,13 @@ image-loader.image-loader[data-loaded]::before {
   align-items: baseline;
   gap: 0.35rem;
   margin-bottom: 0.3rem;
+}
+
+.new-arrivals-card__unit-price {
+  display: block;
+  margin: -0.15rem 0 0.3rem;
+  font-size: 0.75rem;
+  color: #4a4a4a;
 }
 
 /* Color options as small swatch dots under the price (products with a color / shade option) */

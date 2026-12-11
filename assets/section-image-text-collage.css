@@ -126,6 +126,14 @@
   max-width: 100%;
 }
 
+/* Tablet (stacked): at full width the collage gets very tall; keep it to a comfortable size, centered */
+@media (min-width: 750px) and (max-width: 989px) {
+  .itc__collage-wrap {
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+}
+
 .itc__stack {
   position: relative;
   width: 100%;

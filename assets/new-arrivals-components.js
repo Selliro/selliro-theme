@@ -64,25 +64,27 @@
         return Math.min(imgs.length - 1, Math.floor(ratio * imgs.length));
       }
 
+      // [data-scrubbing] while the images are being scrubbed: a chosen swatch's image (assets/card-swatches.js)
+      // steps aside so the scrub shows, and comes back when it ends
+      function stop() {
+        link.removeAttribute('data-scrubbing');
+        setActive(0);
+      }
       link.addEventListener('mousemove', function (e) {
+        link.setAttribute('data-scrubbing', '');
         setActive(pickIndex(e.clientX));
       });
-      link.addEventListener('mouseleave', function () {
-        setActive(0);
-      });
+      link.addEventListener('mouseleave', stop);
       link.addEventListener(
         'touchmove',
         function (e) {
+          link.setAttribute('data-scrubbing', '');
           if (e.touches && e.touches[0]) setActive(pickIndex(e.touches[0].clientX));
         },
         { passive: true }
       );
-      link.addEventListener('touchend', function () {
-        setActive(0);
-      });
-      link.addEventListener('touchcancel', function () {
-        setActive(0);
-      });
+      link.addEventListener('touchend', stop);
+      link.addEventListener('touchcancel', stop);
     }
   }
 

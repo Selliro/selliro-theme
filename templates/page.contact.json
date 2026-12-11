@@ -29,9 +29,9 @@
           "settings": {
             "icon": "phone",
             "title": "Call us",
-            "text": "+1 (555) 010-0100\nMon – Fri, 9:00 – 18:00",
+            "text": "+44 20 7946 0123\nMon – Fri, 9:00 – 18:00",
             "link_label": "Call now",
-            "link": "tel:+15550100100"
+            "link": "tel:+442079460123"
           }
         },
         "card_visit": {
@@ -39,10 +39,10 @@
           "disabled": true,
           "settings": {
             "icon": "pin",
-            "title": "Visit the studio",
-            "text": "Spring Street, SoHo\nNew York, NY 10012",
+            "title": "Visit our flagship",
+            "text": "21 Greek Street, Soho\nLondon W1D 4DZ",
             "link_label": "Get directions",
-            "link": "https://www.google.com/maps/dir/?api=1&destination=SoHo%2C+New+York%2C+NY"
+            "link": "https://www.google.com/maps/dir/?api=1&destination=21+Greek+Street%2C+London+W1D+4DZ"
           }
         },
         "card_help": {
@@ -92,11 +92,11 @@
         "privacy_note": "We only use your details to reply to your message.",
         "success_text": "Thanks for reaching out! We'll get back to you within one business day.",
         "map_position": "right",
-        "map_address": "Bengaluru",
+        "map_address": "21 Greek Street, London W1D 4DZ",
         "map_zoom": 14,
         "map_grayscale": true,
         "map_height": 560,
-        "map_title": "Our studio on the map",
+        "map_title": "Our flagship store on the map",
         "store_name": "",
         "store_address": "",
         "store_hours": "",

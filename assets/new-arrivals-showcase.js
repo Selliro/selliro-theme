@@ -309,6 +309,8 @@
       observeSlideChildren: true,
       resizeObserver: true,
       watchOverflow: true,
+      // Two-finger trackpad swipes and shift + wheel move the slides; vertical page scrolling is left alone
+      mousewheel: { forceToAxis: true, thresholdDelta: 12, releaseOnEdges: true },
       navigation: prev && next ? { prevEl: prev, nextEl: next } : undefined,
       breakpoints: {
         // Tablets: the phone setting (≈1 card) makes each card huge, so show a little over two

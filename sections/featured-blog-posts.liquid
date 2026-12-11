@@ -231,6 +231,7 @@
               spaceBetween: parseInt(root.dataset.mobileSpace, 10) || 16,
               grabCursor: true,
               watchOverflow: true,
+              mousewheel: { forceToAxis: true, thresholdDelta: 12, releaseOnEdges: true },
               navigation: { prevEl: prev, nextEl: next },
               breakpoints: {
                 768: {
