@@ -199,9 +199,9 @@ body[data-footer-reveal] .section-social-gallery {
 .social-gallery__run {
   display: flex;
   flex: none;
-  gap: var(--social-gap, 6px);
+  gap: var(--social-gap, 0px);
   margin: 0;
-  padding: 0 var(--social-gap, 6px) 0 0;
+  padding: 0 var(--social-gap, 0px) 0 0;
   list-style: none;
   animation: social-gallery-scroll var(--social-duration, 40s) linear infinite;
 }
@@ -277,7 +277,7 @@ body[data-footer-reveal] .section-social-gallery {
 .social-gallery__grid {
   display: grid;
   grid-template-columns: repeat(var(--social-columns-mobile, 2), minmax(0, 1fr));
-  gap: var(--social-gap, 6px);
+  gap: var(--social-gap, 0px);
   margin: 0;
   padding: 0;
   list-style: none;
