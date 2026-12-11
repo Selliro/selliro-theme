@@ -212,7 +212,7 @@
   display: grid;
   justify-items: start;
   gap: 1rem;
-  max-width: 36rem;
+  max-width: 40rem;
 }
 
 .slideshow__slide--text-center .slideshow__text {
@@ -238,13 +238,14 @@
 .slideshow__heading {
   margin: 0;
   font-size: clamp(2.25rem, 1.4rem + 3.6vw, var(--slideshow-heading, 64px));
+  max-width: 36rem;
   line-height: 1.02;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 .slideshow__body {
-  max-width: 30rem;
+  max-width: 38rem;
   font-size: var(--text-lg);
   opacity: 0.92;
 }
@@ -268,26 +269,109 @@
   --button-border: rgb(255 255 255 / 0.8);
 }
 
-.slideshow[data-moved] .slideshow__slide[data-active] .slideshow__text > * {
-  animation: slideshow-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Mobile: every slide's text sits left (or centred) above the controls; buttons stack full width so labels of
+   different lengths line up */
+@media screen and (max-width: 749px) {
+  .slideshow__slide--text-right .slideshow__content {
+    justify-content: flex-start;
+  }
+
+  .slideshow__text {
+    width: 100%;
+    max-width: none;
+    gap: 0.85rem;
+  }
+
+  .slideshow__heading,
+  .slideshow__body {
+    max-width: none;
+  }
+
+  .slideshow__body {
+    font-size: var(--text-md);
+    line-height: 1.55;
+  }
+
+  .slideshow__buttons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 0.6rem;
+    margin-top: 0.35rem;
+  }
+
+  .slideshow__button {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
-.slideshow[data-moved] .slideshow__slide[data-active] .slideshow__text > :nth-child(2) {
-  animation-delay: 0.08s;
+/* ------------------------------------------------------------------------------
+   Text animation, replayed each time a slide becomes active: the eyebrow slides in, the heading rises word by
+   word out of a mask (each word's --word index staggers it), then the text and the buttons follow once the
+   heading is in (--words, the heading's word count). Transform and opacity only.
+   ------------------------------------------------------------------------------ */
+.slideshow__word {
+  display: inline-block;
+  overflow: hidden;
+  /* room for descenders inside the mask */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: top;
 }
 
-.slideshow[data-moved] .slideshow__slide[data-active] .slideshow__text > :nth-child(3) {
-  animation-delay: 0.16s;
+.slideshow__word > span {
+  display: inline-block;
 }
 
-.slideshow[data-moved] .slideshow__slide[data-active] .slideshow__text > :nth-child(4) {
-  animation-delay: 0.24s;
+@media (prefers-reduced-motion: no-preference) {
+  .slideshow__slide[data-active] .slideshow__eyebrow {
+    animation: slideshow-eyebrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+
+  .slideshow__slide[data-active] .slideshow__word > span {
+    animation: slideshow-word 1s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--word, 0) * 0.07s) both;
+  }
+
+  .slideshow__slide[data-active] .slideshow__body {
+    animation: slideshow-rise 1s cubic-bezier(0.22, 1, 0.36, 1) calc(0.4s + var(--words, 0) * 0.07s) both;
+  }
+
+  .slideshow__slide[data-active] .slideshow__button {
+    animation: slideshow-button 0.85s cubic-bezier(0.22, 1, 0.36, 1) calc(0.55s + var(--words, 0) * 0.07s) both;
+  }
+
+  .slideshow__slide[data-active] .slideshow__button + .slideshow__button {
+    animation-delay: calc(0.67s + var(--words, 0) * 0.07s);
+  }
+}
+
+@keyframes slideshow-eyebrow {
+  from {
+    opacity: 0;
+    translate: -18px 0;
+    letter-spacing: 0.3em;
+  }
+}
+
+@keyframes slideshow-word {
+  from {
+    translate: 0 110%;
+  }
 }
 
 @keyframes slideshow-rise {
   from {
     opacity: 0;
-    translate: 0 24px;
+    translate: 0 20px;
+  }
+}
+
+@keyframes slideshow-button {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.94;
   }
 }
 

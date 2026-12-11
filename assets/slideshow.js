@@ -7,8 +7,9 @@
  *     Pauses while hovered or focused and with the pause button; reduced motion starts paused. While paused,
  *     slide changes are announced (aria-live="polite").
  *   - Videos play only on the visible slide.
- *   - Until the shopper engages, the other slides are not rendered ([data-engaged]) and the first slide's text
- *     shows without its rise animation ([data-moved] turns it on), so the first slide paints as early as it can.
+ *   - Until the shopper engages, the other slides are not rendered ([data-engaged]), so the first slide paints as
+ *     early as it can. Each active slide's text animates in (CSS only, assets/section-slideshow.css); the image
+ *     is the main (LCP) element and shows at once. [data-moved] marks that the slideshow has changed slide.
  *   - Theme editor: selecting a slide block shows it and pauses; deselecting resumes.
  */
 import { Component } from '@whispo/component';

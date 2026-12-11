@@ -131,17 +131,25 @@
 
             <div class="slideshow__content page-width">
               <div class="slideshow__text">
+                {%- comment -%} Word count sets when the text and buttons below the heading come in {%- endcomment -%}
+                {%- assign heading_words = s.heading | escape | split: ' ' -%}
                 {%- if s.eyebrow != blank -%}
                   <p class="slideshow__eyebrow">{{ s.eyebrow | escape }}</p>
                 {%- endif -%}
                 {%- if s.heading != blank -%}
-                  <{{ heading_tag }} class="slideshow__heading">{{ s.heading | escape }}</{{ heading_tag }}>
+                  {%- comment -%} Each word rises out of its own mask in turn (assets/section-slideshow.css, "Text animation") {%- endcomment -%}
+                  <{{ heading_tag }} class="slideshow__heading">
+                    {%- for word in heading_words -%}
+                      <span class="slideshow__word"><span style="--word: {{ forloop.index0 }};">{{ word }}</span></span>
+                      {%- unless forloop.last %} {% endunless -%}
+                    {%- endfor -%}
+                  </{{ heading_tag }}>
                 {%- endif -%}
                 {%- if s.text != blank -%}
-                  <div class="slideshow__body rte">{{ s.text }}</div>
+                  <div class="slideshow__body rte" style="--words: {{ heading_words.size | default: 0 }};">{{ s.text }}</div>
                 {%- endif -%}
                 {%- if s.button_label_1 != blank or s.button_label_2 != blank -%}
-                  <div class="slideshow__buttons">
+                  <div class="slideshow__buttons" style="--words: {{ heading_words.size | default: 0 }};">
                     {%- if s.button_label_1 != blank -%}
                       <a href="{{ s.button_link_1 | default: routes.all_products_collection_url }}" class="button slideshow__button">{{ s.button_label_1 | escape }}</a>
                     {%- endif -%}
