@@ -1569,6 +1569,7 @@
         "logo_1": {
           "type": "logo",
           "settings": {
+            "image": "shopify://shop_images/whispo-brand-aurelle.png",
             "name": "Aurelle",
             "link": ""
           }
@@ -1576,6 +1577,7 @@
         "logo_2": {
           "type": "logo",
           "settings": {
+            "image": "shopify://shop_images/whispo-brand-fernwood.png",
             "name": "Fernwood",
             "link": ""
           }
@@ -1583,6 +1585,7 @@
         "logo_3": {
           "type": "logo",
           "settings": {
+            "image": "shopify://shop_images/whispo-brand-solene.png",
             "name": "Solene",
             "link": ""
           }
@@ -1590,6 +1593,7 @@
         "logo_4": {
           "type": "logo",
           "settings": {
+            "image": "shopify://shop_images/whispo-brand-dew-daily.png",
             "name": "Dew Daily",
             "link": ""
           }
@@ -1597,7 +1601,48 @@
         "logo_5": {
           "type": "logo",
           "settings": {
+            "image": "shopify://shop_images/whispo-brand-norva.png",
             "name": "Norva",
+            "link": ""
+          }
+        },
+        "logo_6": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/whispo-brand-petal-pine.png",
+            "name": "Petal & Pine",
+            "link": ""
+          }
+        },
+        "logo_7": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/whispo-brand-halcyra.png",
+            "name": "Halcyra",
+            "link": ""
+          }
+        },
+        "logo_8": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/whispo-brand-oakmere.png",
+            "name": "Oakmere",
+            "link": ""
+          }
+        },
+        "logo_9": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/whispo-brand-brume-studio.png",
+            "name": "Brume Studio",
+            "link": ""
+          }
+        },
+        "logo_10": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/whispo-brand-kindra.png",
+            "name": "Kindra",
             "link": ""
           }
         }
@@ -1607,7 +1652,12 @@
         "logo_2",
         "logo_3",
         "logo_4",
-        "logo_5"
+        "logo_5",
+        "logo_6",
+        "logo_7",
+        "logo_8",
+        "logo_9",
+        "logo_10"
       ],
       "settings": {
         "heading": "As featured in",
