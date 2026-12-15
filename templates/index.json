@@ -28,8 +28,12 @@
             "button_label_2": "Take the skin quiz",
             "button_link_2": "shopify://pages/skin-quiz",
             "product_position": "right",
-            "product_size": 85,
-            "image_mobile": "shopify://shop_images/whispo-hero-1-mobile.jpg"
+            "product_size": 35,
+            "image_mobile": "shopify://shop_images/whispo-hero-1-mobile.jpg",
+            "product_image": "shopify://shop_images/178f66ad-0815-4cba-97b9-3e0c01eb32ed.png",
+            "product_style": "photo",
+            "product_mobile": false,
+            "product_fly": true
           }
         },
         "slide_ca9DCF": {
