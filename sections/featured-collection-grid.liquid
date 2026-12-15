@@ -117,7 +117,7 @@
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <section
-  class="featured-collection-grid {{ section.settings.section_width | default: 'page-width' }} color-{{ section.settings.color_scheme }}"
+  class="featured-collection-grid {{ section.settings.section_width | default: 'page-width' }} color-{{ section.settings.color_scheme }}{% if section.settings.small_card_image == 'corner' %} featured-collection-grid--corner-images{% endif %}"
   id="FeaturedCollectionGrid-{{ section.id }}"
   data-section-id="{{ section.id }}"
   data-reveal
@@ -169,7 +169,9 @@
                   {%- elsif block.settings.link != blank -%}
                     <a class="featured-collection-grid__card-link" href="{{ block.settings.link }}" aria-label="{% if block.settings.title != blank %}{{ block.settings.title | escape }}{% else %}{{ 'content.view_item' | t | escape }}{% endif %}"></a>
                   {%- endif -%}
-                  <div class="featured-collection-grid__card-image-wrap">
+                  {%- comment -%} Tiny copy of the photo, blurred behind it in the "Top right" image layout {%- endcomment -%}
+                  {%- assign fcg_img = block.settings.image -%}{%- if block_product != blank and block_product.featured_image != blank -%}{%- assign fcg_img = block_product.featured_image -%}{%- endif -%}
+                  <div class="featured-collection-grid__card-image-wrap"{% if fcg_img != blank %} style="--fcg-backdrop: url({{ fcg_img | image_url: width: 100 }});"{% endif %}>
                     {%- if block_product != blank and block_product.featured_image != blank -%}
                       {{ block_product.featured_image | image_url: width: 1400 | image_tag:
                         loading: 'lazy',
@@ -222,7 +224,9 @@
               {%- if product != blank -%}
                 <a class="featured-collection-grid__card-link" href="{{ product.url }}" aria-label="{{ product.title | escape }}"></a>
               {%- endif -%}
-              <div class="featured-collection-grid__card-image-wrap">
+              {%- comment -%} Tiny copy of the photo, blurred behind it in the "Top right" image layout {%- endcomment -%}
+              {%- assign fcg_img = product.featured_image -%}
+              <div class="featured-collection-grid__card-image-wrap"{% if fcg_img != blank %} style="--fcg-backdrop: url({{ fcg_img | image_url: width: 100 }});"{% endif %}>
                 {%- if product != blank and product.featured_image != blank -%}
                   {{ product.featured_image | image_url: width: 1400 | image_tag:
                     loading: 'lazy',
@@ -283,7 +287,9 @@
                   {%- elsif block.settings.link != blank -%}
                     <a class="featured-collection-grid__card-link" href="{{ block.settings.link }}" aria-label="{% if block.settings.title != blank %}{{ block.settings.title | escape }}{% else %}{{ 'content.view_item' | t | escape }}{% endif %}"></a>
                   {%- endif -%}
-                  <div class="featured-collection-grid__card-image-wrap">
+                  {%- comment -%} Tiny copy of the photo, blurred behind it in the "Top right" image layout {%- endcomment -%}
+                  {%- assign fcg_img = block.settings.image -%}{%- if block_product != blank and block_product.featured_image != blank -%}{%- assign fcg_img = block_product.featured_image -%}{%- endif -%}
+                  <div class="featured-collection-grid__card-image-wrap"{% if fcg_img != blank %} style="--fcg-backdrop: url({{ fcg_img | image_url: width: 100 }});"{% endif %}>
                     {%- if block_product != blank and block_product.featured_image != blank -%}
                       {{ block_product.featured_image | image_url: width: 1400 | image_tag:
                         loading: 'lazy',
@@ -336,7 +342,9 @@
               {%- if product != blank -%}
                 <a class="featured-collection-grid__card-link" href="{{ product.url }}" aria-label="{{ product.title | escape }}"></a>
               {%- endif -%}
-              <div class="featured-collection-grid__card-image-wrap">
+              {%- comment -%} Tiny copy of the photo, blurred behind it in the "Top right" image layout {%- endcomment -%}
+              {%- assign fcg_img = product.featured_image -%}
+              <div class="featured-collection-grid__card-image-wrap"{% if fcg_img != blank %} style="--fcg-backdrop: url({{ fcg_img | image_url: width: 100 }});"{% endif %}>
                 {%- if product != blank and product.featured_image != blank -%}
                   {{ product.featured_image | image_url: width: 1400 | image_tag:
                     loading: 'lazy',
@@ -661,6 +669,17 @@
         { "value": "top", "label": "Top" }
       ],
       "default": "bottom"
+    },
+    {
+      "type": "select",
+      "id": "small_card_image",
+      "label": "Small card image",
+      "info": "Top right keeps the product clear of the text on desktop. The rest of the card shows a soft blur of the same photo.",
+      "options": [
+        { "value": "corner", "label": "Top right" },
+        { "value": "cover", "label": "Fill card" }
+      ],
+      "default": "corner"
     },
     {
       "type": "checkbox",
