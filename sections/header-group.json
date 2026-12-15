@@ -72,11 +72,23 @@
             "link_label": "Explore the collection",
             "link": "shopify://collections/moisturizer"
           }
+        },
+        "promo_collections": {
+          "type": "mega_promo",
+          "settings": {
+            "menu_item": "Collections",
+            "image": "shopify://shop_images/whispo-collection-promo-essentials.jpg",
+            "subheading": "Curated edits",
+            "heading": "Everyday essentials",
+            "link_label": "Browse all collections",
+            "link": "/collections"
+          }
         }
       },
       "block_order": [
         "promo_holiday",
-        "promo_moisturizer"
+        "promo_moisturizer",
+        "promo_collections"
       ],
       "settings": {
         "use_inverse_logo": false,

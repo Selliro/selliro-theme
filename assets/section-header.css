@@ -459,7 +459,7 @@
 
 .mega__links {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
   align-content: start;
   gap: 1.75rem 2rem;
   margin: 0;
@@ -503,10 +503,28 @@
   letter-spacing: -0.01em;
 }
 
+/* Grouped mega menu: each column starts with a small label, and its links sit underneath */
 .mega__link--heading {
-  margin-bottom: 0.35rem;
+  min-height: 0;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.7rem;
+  width: 100%;
+  border-bottom: 1px solid rgb(var(--color-text-rgb) / 0.1);
   color: var(--color-heading);
+  font-size: var(--text-xs);
   font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mega__sublinks .mega__link {
+  min-height: 34px;
+  font-size: var(--text-sm);
+}
+
+/* "View all" gets its own row under the columns */
+.mega__links:not(.mega__links--flat) .mega__column--all {
+  grid-column: 1 / -1;
 }
 
 .mega__sublinks {
