@@ -1398,7 +1398,7 @@ body:has(sticky-buy-bar[data-visible]) .progress-wrap {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* 24px target around the small dot */
+/* Larger hit area around the small dot (the 24px spacing itself comes from each card's swatch gap) */
 .card-swatch::before {
   content: '';
   position: absolute;

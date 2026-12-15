@@ -194,7 +194,7 @@
 .product-card__swatches {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 8px; /* 16px dots + 8px gap = 24px spacing, the WCAG 2.5.8 target-size minimum */
   margin-top: 0.2rem;
 }
 
