@@ -1009,6 +1009,11 @@ image-loader.image-loader[data-loaded]::before {
   pointer-events: none;
 }
 
+/* Leave room for the quick view button (top right) so badges wrap instead of sliding under it on narrow cards */
+.new-arrivals-card__quick-view ~ .new-arrivals-card__tags {
+  max-width: calc(100% - 3.6rem);
+}
+
 .new-arrivals-card__tag {
   font-size: 0.625rem;
   font-weight: 800;
