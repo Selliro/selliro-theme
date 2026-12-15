@@ -15,14 +15,14 @@
         "stat_sections": {
           "type": "stat",
           "settings": {
-            "value": "40+",
+            "value": "55+",
             "label": "sections & blocks"
           }
         },
         "stat_signature": {
           "type": "stat",
           "settings": {
-            "value": "41",
+            "value": "44",
             "label": "signature features"
           }
         },
@@ -43,10 +43,10 @@
         "feature_slideshow": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-v2-slideshow.jpg",
+            "image": "shopify://shop_images/feature-v3-slideshow.jpg",
             "title": "Slideshow with flying product",
-            "text": "Full-bleed slides with video or images, and a product image that flies down the page into the first New Arrivals card as you scroll.",
-            "highlights": "Image, video or split slides\nScroll-linked product flight\nAutoplay, arrows and progress bars",
+            "text": "Full-bleed image or video slides with their own phone images, a word-by-word headline animation and a cut-out product that flies into the first New Arrivals card as you scroll.",
+            "highlights": "Separate desktop and mobile images\nAnimated headline, text and buttons\nCut-out product that flies on scroll\nAutoplay, arrows and progress bars",
             "category": "homepage",
             "badge": "unique",
             "size": "wide",
@@ -227,8 +227,8 @@
           "settings": {
             "image": "shopify://shop_images/feature-v2-faq.jpg",
             "title": "FAQ with gallery",
-            "text": "Accordion questions beside a pair of photos, with an anchor so menus can link straight to it.",
-            "highlights": "Smooth accordion\nSide image gallery\nLink to /#faq",
+            "text": "Accordion questions beside a pair of photos. Give it an anchor so menus and buttons can jump straight to it.",
+            "highlights": "Smooth accordion\nPhotos on the left or right\nAnchor links such as /#faq",
             "category": "storytelling",
             "badge": "none",
             "size": "normal",
@@ -251,10 +251,10 @@
         "feature_logos": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-v2-logos.jpg",
+            "image": "shopify://shop_images/feature-v3-logos.jpg",
             "title": "Logo marquee",
-            "text": "A smooth, endless row of partner or press logos.",
-            "highlights": "Upload any logos\nAdjustable speed and spacing\nEdge fade",
+            "text": "An endless row of partner or press logos, with an edge fade and compact spacing that tightens further on phones.",
+            "highlights": "Upload any logos\nAdjustable speed and spacing\nCompact padding on mobile\nEdge fade",
             "category": "homepage",
             "badge": "none",
             "size": "normal",
@@ -461,8 +461,8 @@
           "settings": {
             "image": "shopify://shop_images/feature-v2-swatches.jpg",
             "title": "Color swatches and size options",
-            "text": "Real color swatches for shades, and buttons or a dropdown for sizes, with prices that update as you choose.",
-            "highlights": "Shopify color swatches\nButtons or dropdown style\nSwatch dots on product cards",
+            "text": "Real color swatches for shades and buttons or a dropdown for sizes. On product cards, a swatch shows that shade's photo and links to it.",
+            "highlights": "Shopify color swatches\nButtons or dropdown style\nCard swatches switch the product image",
             "category": "product",
             "badge": "new",
             "size": "normal",
@@ -472,14 +472,14 @@
         "feature_store_locator": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-v2-store-locator.jpg",
+            "image": "shopify://shop_images/feature-v3-store-locator.jpg",
             "title": "Store locator",
-            "text": "A searchable list of your shops with opening hours, services and directions on a live map.",
-            "highlights": "Search and \"use my location\"\nOpening hours and services\nLive map with directions",
+            "text": "A searchable list of your shops with store types, opening hours, services and directions on a live map.",
+            "highlights": "Search and \"use my location\"\nFilter by store type\nOpening hours and services\nLive map with directions",
             "category": "interactive",
             "badge": "new",
             "size": "normal",
-            "link": "/"
+            "link": "/pages/store-locator"
           }
         },
         "feature_reveal_image": {
@@ -524,10 +524,10 @@
         "feature_social_gallery": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-v2-social-gallery.jpg",
+            "image": "shopify://shop_images/feature-v3-social-gallery.jpg",
             "title": "Instagram gallery",
-            "text": "A scrolling strip or grid of your Instagram photos above the footer, with a follow button.",
-            "highlights": "Marquee or grid layout\nLinks to your Instagram\nWorks with Instagram feed apps",
+            "text": "An edge-to-edge strip or grid of your Instagram photos above the footer, gap-free on every screen, with a follow button.",
+            "highlights": "Marquee or grid layout\nSeamless images, or set your own gap\nLinks to your Instagram\nWorks with Instagram feed apps",
             "category": "global",
             "badge": "new",
             "size": "normal",
@@ -572,6 +572,45 @@
             "size": "normal",
             "link": "/pages/contact"
           }
+        },
+        "feature_mega_menu": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v3-mega-menu.jpg",
+            "title": "Mega menu and dropdowns",
+            "text": "Collections and products in tidy columns with image promo cards, and simple dropdowns for shorter menus. Built from your Shopify navigation.",
+            "highlights": "Columns from nested menu links\nImage promo cards per menu\nMega or dropdown chosen automatically\nMobile drawer with sub-menus",
+            "category": "global",
+            "badge": "new",
+            "size": "wide",
+            "link": "/"
+          }
+        },
+        "feature_faq_page": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v3-faq-page.jpg",
+            "title": "FAQ help centre page",
+            "text": "A ready-made FAQ page: a banner with jump links, topic groups for orders, products and returns, and a contact call to action.",
+            "highlights": "Ready-to-use page template\nJump links to each topic\nWith photos or full width",
+            "category": "storytelling",
+            "badge": "new",
+            "size": "normal",
+            "link": "/pages/faq"
+          }
+        },
+        "feature_product_gallery": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/feature-v3-product-zoom.jpg",
+            "title": "Product gallery and zoom",
+            "text": "Six gallery layouts, from thumbnails to grids and stacked images, plus a full-screen viewer to zoom in and pan on every photo.",
+            "highlights": "Thumbnails, carousel, grid or stacked\nDots, thumbnails or peek on phones\nClick to zoom, move to pan\nSwipe and arrow-key navigation",
+            "category": "product",
+            "badge": "new",
+            "size": "normal",
+            "link": "/products/vitamin-c-brightening-serum"
+          }
         }
       },
       "block_order": [
@@ -597,6 +636,7 @@
         "feature_beauty_bundle",
         "feature_wholesale",
         "feature_faq",
+        "feature_faq_page",
         "feature_testimonials",
         "feature_logos",
         "feature_blog",
@@ -606,6 +646,7 @@
         "feature_timeline",
         "feature_collage_mosaic",
         "feature_pdp",
+        "feature_product_gallery",
         "feature_swatches",
         "feature_ingredients",
         "feature_pdp_routine",
@@ -613,6 +654,7 @@
         "feature_comparison",
         "feature_collection",
         "feature_announcement",
+        "feature_mega_menu",
         "feature_footer",
         "feature_cart_drawer",
         "feature_localization",
@@ -625,7 +667,7 @@
         "eyebrow": "Theme features",
         "heading": "Everything your store needs to sell more",
         "highlight_word": "sell more",
-        "text": "<p>Forty-one signature sections and tools built for beauty and lifestyle brands, from a scroll-linked hero to 3D products, quizzes, bundles and wholesale pricing. Every one is editable in the theme editor.</p>",
+        "text": "<p>Forty-four signature sections and tools built for beauty and lifestyle brands, from a scroll-linked hero to 3D products, a mega menu, quizzes, bundles and wholesale pricing. Every one is editable in the theme editor.</p>",
         "button_label_1": "Explore features",
         "button_label_2": "View the live store",
         "button_link_2": "/",
@@ -694,12 +736,22 @@
             "other_1": "yes",
             "other_2": "yes"
           }
+        },
+        "row_menu": {
+          "type": "row",
+          "settings": {
+            "feature": "Mega menu with image cards",
+            "ours": "yes",
+            "other_1": "some",
+            "other_2": "no"
+          }
         }
       },
       "block_order": [
         "row_sections",
         "row_apps",
         "row_b2b",
+        "row_menu",
         "row_scroll",
         "row_mobile",
         "row_os2"
@@ -728,7 +780,7 @@
           "type": "ticker_row",
           "settings": {
             "content_type": "text",
-            "text": "3D products  •  Bundle builder  •  Skin quiz  •  Wholesale pricing  •  Product story  •  Timeline  •  Before / after",
+            "text": "3D products  •  Mega menu  •  Bundle builder  •  Skin quiz  •  Wholesale pricing  •  Product story  •  Timeline  •  Before / after  •  Store locator",
             "text_style": "alternate",
             "outline_width": 1,
             "type_preset": "custom",
