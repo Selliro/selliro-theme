@@ -93,7 +93,26 @@
                   {%- elsif media_image != blank -%}
                     {%- if i == 1 and s.image_mobile != blank -%}
                       <picture>
-                        <source media="(max-width: 749px)" srcset="{{ s.image_mobile | image_url: width: 1200 }}">
+                        {%- liquid
+                          comment
+                            Phones get the portrait image at their own sizes; the shape of the slide on a phone is set
+                            by the slide's height setting, so the image fills it with object-fit like the desktop one
+                          endcomment
+                          assign mobile_srcset = ''
+                          for step in (1..3)
+                            assign w = step | times: 375
+                            if w >= s.image_mobile.width
+                              break
+                            endif
+                            assign url = s.image_mobile | image_url: width: w
+                            assign mobile_srcset = mobile_srcset | append: url | append: ' ' | append: w | append: 'w, '
+                          endfor
+                          assign w = s.image_mobile.width | at_most: 1500
+                          assign url = s.image_mobile | image_url: width: w
+                          assign mobile_srcset = mobile_srcset | append: url | append: ' ' | append: w | append: 'w'
+                          assign mobile_height = s.image_mobile.width | divided_by: s.image_mobile.aspect_ratio | round
+                        -%}
+                        <source media="(max-width: 749px)" srcset="{{ mobile_srcset }}" sizes="100vw" width="{{ s.image_mobile.width }}" height="{{ mobile_height }}">
                         {%- assign image_alt = media_image.alt | default: '' -%}
                         {{ media_image | image_url: width: 2800 | image_tag: widths: '750, 1100, 1500, 1900, 2400, 2800', sizes: sizes, loading: loading, fetchpriority: image_priority, alt: image_alt }}
                       </picture>
