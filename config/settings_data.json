@@ -125,7 +125,7 @@
     }
   },
   "presets": {
-    "Reform": {
+    "Whispo": {
       "logo_width": 120,
       "logo_width_mobile": 96,
       "color_schemes": {
@@ -221,7 +221,7 @@
       "type_body_font": "figtree_n4",
       "body_scale": 100,
       "type_accent_font": "fraunces_i4",
-      "page_width": "1440px",
+      "page_width": "1840px",
       "page_margin": 40,
       "section_spacing": 96,
       "section_spacing_mobile": 56,
