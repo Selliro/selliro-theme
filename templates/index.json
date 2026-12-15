@@ -28,7 +28,8 @@
             "button_label_2": "Take the skin quiz",
             "button_link_2": "shopify://pages/skin-quiz",
             "product_position": "right",
-            "product_size": 85
+            "product_size": 85,
+            "image_mobile": "shopify://shop_images/whispo-hero-1-mobile.jpg"
           }
         },
         "slide_ca9DCF": {
@@ -57,7 +58,7 @@
           "settings": {
             "layout": "full",
             "image_1": "shopify://shop_images/slipt.jpg",
-            "image_mobile": "shopify://shop_images/slipt.jpg",
+            "image_mobile": "shopify://shop_images/whispo-hero-3-mobile.jpg",
             "overlay_opacity": 35,
             "eyebrow": "Customer favorites",
             "heading": "The bestsellers our community swears by",
