@@ -268,7 +268,7 @@
     right: 0;
     width: 58%;
     height: 72%;
-    object-position: center;
+    object-position: center 30%; /* keep the tops of tall products (droppers, caps) in frame */
     transform-origin: top right;
     -webkit-mask-image: linear-gradient(to left, #000 62%, transparent), linear-gradient(to top, transparent, #000 38%);
     -webkit-mask-composite: source-in;
