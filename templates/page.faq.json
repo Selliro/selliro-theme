@@ -1,0 +1,306 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "faq_hero": {
+      "type": "image-banner",
+      "blocks": {
+        "eyebrow": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "Help centre"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "How can we help?",
+            "size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Answers to the questions we hear most, from delivery and returns to ingredients and routines.</p>"
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {
+            "label_1": "Orders & shipping",
+            "link_1": "/pages/faq#orders",
+            "label_2": "Contact us",
+            "link_2": "shopify://pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "text",
+        "buttons"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/whispo-collection-hero-flatlay.jpg",
+        "height": "small",
+        "content_position": "middle-center",
+        "overlay_opacity": 40,
+        "text_light": true,
+        "full_width": false,
+        "color_scheme": "scheme-5",
+        "padding_top": 16,
+        "padding_bottom": 0
+      }
+    },
+    "faq_orders": {
+      "type": "faq-split-gallery",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Standard delivery arrives in 3–5 business days and express in 1–2. As soon as your order ships you'll get an email with a tracking link.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "Do you offer free shipping?",
+            "answer": "<p>Yes. Standard shipping is free on every order over $40. Below that, shipping is calculated at checkout before you pay.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>We start packing quickly, so get in touch within one hour of placing your order and we'll do our best to change or cancel it.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>We ship to most countries. Delivery times, duties and taxes for your country are shown at checkout, so there are no surprises on arrival.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "Can I collect my order from a store?",
+            "answer": "<p>Choose click &amp; collect at checkout and pick your order up from a participating store, usually within two hours. <a href=\"/pages/store-locator\">Find a store near you</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "settings": {
+        "title": "Orders & shipping",
+        "anchor_id": "orders",
+        "color_scheme": "scheme-1",
+        "column_layout": "faq_left",
+        "swap_gallery_images": false,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "gallery_image_tall": "shopify://shop_images/whispo-faq-cream-hands.jpg",
+        "gallery_image_front": "shopify://shop_images/whispo-faq-eye-cream.jpg",
+        "image_radius": 16,
+        "image_scroll_parallax": 30,
+        "expand_first_item": true,
+        "allow_collapse_active": false
+      }
+    },
+    "faq_products": {
+      "type": "faq-split-gallery",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "Are your products suitable for sensitive skin?",
+            "answer": "<p>Our formulas are fragrance-free and made without parabens or sulfates. If your skin is reactive, patch test on your inner arm for 24 hours before using a new product on your face.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "Are your formulas cruelty-free?",
+            "answer": "<p>We never test on animals, at any stage. Every product page lists the full ingredient list so you can check each formula before you buy.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "How do I find the right routine for my skin?",
+            "answer": "<p>Take our two-minute <a href=\"/pages/skin-quiz\">skin quiz</a>. It suggests a morning and evening routine for your skin type and concerns.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "Can I use vitamin C and retinol together?",
+            "answer": "<p>Yes, at different times of day: vitamin C in the morning under sunscreen, and retinol in the evening. Start retinol two or three nights a week and build up.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "How long does a product last once opened?",
+            "answer": "<p>Look for the open-jar symbol on the pack: it shows how many months the product stays at its best once opened, usually 6 to 12. Store products away from heat and direct sun.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "settings": {
+        "title": "Products & ingredients",
+        "anchor_id": "products",
+        "color_scheme": "scheme-2",
+        "column_layout": "gallery_left",
+        "swap_gallery_images": false,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "gallery_image_tall": "shopify://shop_images/story-mortar-botanicals.jpg",
+        "gallery_image_front": "shopify://shop_images/story-small-batch.jpg",
+        "image_radius": 16,
+        "image_scroll_parallax": 30,
+        "expand_first_item": true,
+        "allow_collapse_active": false
+      }
+    },
+    "faq_returns": {
+      "type": "faq-split-gallery",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>If you're not happy, you can return unopened products within 30 days of delivery. Opened products that caused a reaction can be returned too; just let us know what happened.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "How do I start a return?",
+            "answer": "<p>Sign in to your account, open the order and choose the items to return. Checked out as a guest? <a href=\"/pages/contact\">Contact us</a> with your order number instead.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "When will I get my refund?",
+            "answer": "<p>Refunds go back to your original payment method within 5–10 business days of your return reaching us. We'll email you when it's on its way.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "Do I need an account to place an order?",
+            "answer": "<p>No, you can check out as a guest. An account lets you track orders, start returns and save your addresses for next time.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq_entry",
+          "settings": {
+            "question": "How do I update my details or stop emails?",
+            "answer": "<p>Update your name, addresses and email preferences from your account. To stop marketing emails, use the unsubscribe link at the bottom of any email.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "settings": {
+        "title": "Returns & your account",
+        "anchor_id": "returns",
+        "color_scheme": "scheme-1",
+        "column_layout": "faq_left",
+        "swap_gallery_images": false,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "gallery_image_tall": "",
+        "gallery_image_front": "",
+        "image_radius": 16,
+        "image_scroll_parallax": 30,
+        "expand_first_item": true,
+        "allow_collapse_active": false
+      }
+    },
+    "faq_contact": {
+      "type": "image-banner",
+      "blocks": {
+        "eyebrow": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "Still need help?"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "We're here for you",
+            "size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our care team replies within one business day, Monday to Saturday.</p>"
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {
+            "label_1": "Contact us",
+            "link_1": "shopify://pages/contact",
+            "label_2": "Find a store",
+            "link_2": "shopify://pages/store-locator"
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "text",
+        "buttons"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/whispo-reveal-collection.jpg",
+        "height": "small",
+        "content_position": "middle-center",
+        "overlay_opacity": 40,
+        "text_light": true,
+        "full_width": false,
+        "color_scheme": "scheme-5",
+        "padding_top": 0,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "faq_hero",
+    "faq_orders",
+    "faq_products",
+    "faq_returns",
+    "faq_contact"
+  ]
+}
