@@ -250,6 +250,38 @@
   max-width: 320px;
 }
 
+/* ─── Small cards, "Top right" image (desktop) ──────────────────
+   The photo sits in the top right corner and fades into a blurred copy of itself (--fcg-backdrop, a 100px
+   version of the same image), so the product stays clear of the text in the bottom left. */
+@media screen and (min-width: 1025px) {
+  .featured-collection-grid--corner-images .featured-collection-grid__card--half .featured-collection-grid__card-image-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    background: var(--fcg-backdrop) center / cover no-repeat;
+    filter: blur(28px) saturate(1.1);
+  }
+
+  .featured-collection-grid--corner-images .featured-collection-grid__card--half .featured-collection-grid__card-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 58%;
+    height: 72%;
+    object-position: center;
+    transform-origin: top right;
+    -webkit-mask-image: linear-gradient(to left, #000 62%, transparent), linear-gradient(to top, transparent, #000 38%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to left, #000 62%, transparent), linear-gradient(to top, transparent, #000 38%);
+    mask-composite: intersect;
+  }
+
+  /* The text sits on the soft backdrop, so no glass layer is needed on these cards */
+  .featured-collection-grid--corner-images .featured-collection-grid__card--half::after {
+    display: none;
+  }
+}
+
 /* ─── Tablets & phones ───────────────────────────────────────
    The text-over-photo cards only work when the photo leaves room at the bottom (desktop). Below 1025px
    every card puts its photo on top and its text underneath, in an even 2-column grid; the tall card
