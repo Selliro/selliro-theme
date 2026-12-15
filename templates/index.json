@@ -27,14 +27,15 @@
             "button_link_1": "shopify://collections/all",
             "button_label_2": "Take the skin quiz",
             "button_link_2": "shopify://pages/skin-quiz",
-            "product_position": "center",
+            "product_position": "right",
             "product_size": 50,
             "image_mobile": "shopify://shop_images/whispo-hero-1-mobile.jpg",
             "product_image": "shopify://shop_images/whispo-glass-skin-mask-cutout.png",
             "product_style": "cutout",
             "product_mobile": false,
             "product_fly": true,
-            "product_lift": 6
+            "product_lift": 0,
+            "product_vertical": "middle"
           }
         },
         "slide_ca9DCF": {
