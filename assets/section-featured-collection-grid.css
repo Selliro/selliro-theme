@@ -206,13 +206,21 @@
   line-height: 1;
 }
 
+/* Title on one line (ends in "…" if it still doesn't fit); a smaller size on the small cards so most names fit */
 .featured-collection-grid__card-title {
   margin: 0 0 8px;
-  font-size: clamp(1.25rem, 1.9vw, 1.6875rem);
+  overflow: hidden;
+  font-size: clamp(1.125rem, 1.45vw, 1.5rem);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: #111111;
+}
+
+.featured-collection-grid__card-body--tall .featured-collection-grid__card-title {
+  font-size: clamp(1.25rem, 1.9vw, 1.6875rem);
 }
 
 .featured-collection-grid__card-title a {
@@ -226,11 +234,16 @@
 }
 
 .featured-collection-grid__card-desc {
+  display: -webkit-box;
   margin: 0;
+  overflow: hidden;
   font-size: 13px;
   line-height: 1.6;
   color: #333333;
-  max-width: 260px;
+  max-width: 300px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .featured-collection-grid__card-body--tall .featured-collection-grid__card-desc {
@@ -291,17 +304,9 @@
     font-size: clamp(1.05rem, 2.4vw, 1.35rem);
   }
 
-  .featured-collection-grid__card-desc {
-    display: -webkit-box;
-    max-width: none;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
+  .featured-collection-grid__card-desc,
   .featured-collection-grid__card-body--tall .featured-collection-grid__card-desc {
     max-width: none;
-    -webkit-line-clamp: 3;
   }
 }
 
