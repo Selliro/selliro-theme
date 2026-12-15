@@ -95,7 +95,7 @@
         "feature_product_3d": {
           "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/feature-v2-product-3d.jpg",
+            "image": "shopify://shop_images/feature-v3-product-3d.jpg",
             "title": "3D product viewer",
             "text": "Show a product's real 3D model on a styled stage. Feature callouts turn the camera to each detail, with AR on phones.",
             "highlights": "Auto-rotate, drag and camera views\nClick a feature to turn the model\nView in your space (AR)",
