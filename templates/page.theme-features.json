@@ -136,7 +136,7 @@
           "settings": {
             "image": "shopify://shop_images/feature-v2-bundle-builder.jpg",
             "title": "Build your bundle",
-            "text": "Shoppers fill a box with products and unlock tiered discounts. Discount codes are applied to the cart automatically.",
+            "text": "Shoppers fill a box with products and unlock tiered savings, priced in the cart by Shopify's own automatic discounts.",
             "highlights": "Tiered savings with progress bar\nVariant picks inside the box\nOne-click add bundle to cart",
             "category": "merchandising",
             "badge": "unique",
