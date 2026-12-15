@@ -67,6 +67,10 @@ const ignored = new Set(
     .filter((line) => line && !line.startsWith('#') && THEME_DIRS.some((dir) => line.startsWith(`${dir}/`)) && !line.includes('*'))
 );
 
+// Demo-only templates that market the theme itself. Shopify's ZIP guidance: don't ship JSON that showcases what the
+// theme does instead of what a merchant would use on install. They stay in the repo and on the demo store.
+const ZIP_ONLY_EXCLUDES = new Set(['templates/page.theme-features.json']);
+
 /* ------------------------------------------------------------------ copy */
 if (existsSync(buildDir)) rmSync(buildDir, { recursive: true, force: true });
 mkdirSync(buildDir, { recursive: true });
@@ -77,7 +81,7 @@ for (const dir of THEME_DIRS) {
     recursive: true,
     filter: (src) => {
       const rel = relative(root, src);
-      if (ignored.has(rel)) return false;
+      if (ignored.has(rel) || ZIP_ONLY_EXCLUDES.has(rel)) return false;
       const base = rel.split('/').pop() || '';
       return !base.startsWith('.');
     },
