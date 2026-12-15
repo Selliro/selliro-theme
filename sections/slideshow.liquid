@@ -143,8 +143,18 @@
             <div class="slideshow__overlay" aria-hidden="true"></div>
 
             {%- if s.product_image != blank -%}
-              <div class="slideshow__product slideshow__product--{{ s.product_position }}" style="--product-size: {{ s.product_size }}%;" aria-hidden="true">
-                {{ s.product_image | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1200', sizes: '40vw', loading: loading, alt: '' }}
+              {%- liquid
+                assign product_style = s.product_style | default: 'cutout'
+                assign product_classes = 'slideshow__product slideshow__product--' | append: s.product_position | append: ' slideshow__product--' | append: product_style
+                if s.product_mobile == false
+                  assign product_classes = product_classes | append: ' slideshow__product--desktop'
+                endif
+                if s.product_fly
+                  assign fly_products = true
+                endif
+              -%}
+              <div class="{{ product_classes }}" style="--product-size: {{ s.product_size }}%;" aria-hidden="true"{% if s.product_fly %} data-fly-product{% endif %}>
+                {{ s.product_image | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1200', sizes: '(min-width: 750px) 30vw, 50vw', loading: loading, alt: '' }}
               </div>
             {%- endif -%}
 
@@ -230,6 +240,9 @@
       {%- endif -%}
     </slideshow-component>
   </div>
+  {%- if fly_products -%}
+    <script src="{{ 'slide-product-fly.js' | asset_url }}" defer></script>
+  {%- endif -%}
 {%- endif -%}
 
 {%- comment -%} 3. Schema {%- endcomment -%}
@@ -331,7 +344,19 @@
           ],
           "default": "right"
         },
-        { "type": "range", "id": "product_size", "label": "t:sections.slideshow.blocks.slide.product_size", "min": 30, "max": 100, "step": 5, "unit": "%", "default": 85 }
+        { "type": "range", "id": "product_size", "label": "t:sections.slideshow.blocks.slide.product_size", "min": 30, "max": 100, "step": 5, "unit": "%", "default": 85 },
+        {
+          "type": "select",
+          "id": "product_style",
+          "label": "t:sections.slideshow.blocks.slide.product_style",
+          "options": [
+            { "value": "cutout", "label": "t:sections.slideshow.blocks.slide.product_style_cutout" },
+            { "value": "photo", "label": "t:sections.slideshow.blocks.slide.product_style_photo" }
+          ],
+          "default": "cutout"
+        },
+        { "type": "checkbox", "id": "product_mobile", "label": "t:sections.slideshow.blocks.slide.product_mobile", "default": true },
+        { "type": "checkbox", "id": "product_fly", "label": "t:sections.slideshow.blocks.slide.product_fly", "info": "t:sections.slideshow.blocks.slide.product_fly_info", "default": false }
       ]
     }
   ],

@@ -989,7 +989,13 @@
           "product_image": "Product image",
           "product_image_info": "A cut-out product photo (.png with a transparent background) shown over the slide.",
           "product_position": "Position",
-          "product_size": "Size"
+          "product_size": "Size",
+          "product_style": "Image style",
+          "product_style_cutout": "Cut-out (transparent .png)",
+          "product_style_photo": "Photo with rounded corners",
+          "product_mobile": "Show on mobile",
+          "product_fly": "Fly into New Arrivals while scrolling",
+          "product_fly_info": "Scrolling down carries the image to the first product in the New Arrivals section below and lands it on that product's image. Use the same product's image here."
         }
       }
     },
