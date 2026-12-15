@@ -146,6 +146,9 @@
               {%- liquid
                 assign product_style = s.product_style | default: 'cutout'
                 assign product_classes = 'slideshow__product slideshow__product--' | append: s.product_position | append: ' slideshow__product--' | append: product_style
+                if s.product_vertical == 'middle'
+                  assign product_classes = product_classes | append: ' slideshow__product--middle'
+                endif
                 if s.product_mobile == false
                   assign product_classes = product_classes | append: ' slideshow__product--desktop'
                 endif
@@ -345,7 +348,17 @@
           ],
           "default": "right"
         },
-        { "type": "range", "id": "product_lift", "label": "t:sections.slideshow.blocks.slide.product_lift", "min": 0, "max": 30, "step": 1, "unit": "%", "default": 0 },
+        {
+          "type": "select",
+          "id": "product_vertical",
+          "label": "t:sections.slideshow.blocks.slide.product_vertical",
+          "options": [
+            { "value": "bottom", "label": "t:sections.slideshow.blocks.slide.product_vertical_bottom" },
+            { "value": "middle", "label": "t:sections.slideshow.blocks.slide.product_vertical_middle" }
+          ],
+          "default": "bottom"
+        },
+        { "type": "range", "id": "product_lift", "label": "t:sections.slideshow.blocks.slide.product_lift", "min": 0, "max": 30, "step": 1, "unit": "%", "default": 0, "visible_if": "{{ block.settings.product_vertical != 'middle' }}" },
         { "type": "range", "id": "product_size", "label": "t:sections.slideshow.blocks.slide.product_size", "min": 30, "max": 100, "step": 5, "unit": "%", "default": 85 },
         {
           "type": "select",

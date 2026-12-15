@@ -178,9 +178,23 @@
   }
 }
 
+/* Middle: the box spans the slide with the same top and bottom padding as the text, so the product's centre lines
+   up with the text block's centre */
+.slideshow__product--middle {
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(5rem, 9vw, 7rem);
+}
+
 /* A product photo (not a cut-out) floats as a rounded card a little above the slide's edge */
 .slideshow__product--photo {
   bottom: calc(clamp(1.5rem, 4vw, 3.5rem) + var(--product-lift, 0%));
+}
+
+.slideshow__product--middle.slideshow__product--photo {
+  bottom: 0;
 }
 
 .slideshow__product--photo img {
@@ -201,6 +215,11 @@
     top: 6%;
     bottom: auto;
     width: calc(var(--product-size, 85%) * 0.55);
+  }
+
+  .slideshow__product--middle {
+    display: block;
+    padding-block: 0;
   }
 
   .slideshow__product--desktop {
