@@ -106,6 +106,18 @@
     return null;
   };
 
+  /** The slide image's smallest srcset file that is still sharp at the flyer's largest size */
+  const sharpSource = (/** @type {HTMLImageElement} */ img, /** @type {number} */ needed) => {
+    const candidates = (img.getAttribute('srcset') || '')
+      .split(',')
+      .map((entry) => entry.trim().split(/\s+/))
+      .map(([url, width]) => ({ url, width: parseInt(width, 10) || 0 }))
+      .filter((c) => c.url && c.width)
+      .sort((a, b) => a.width - b.width);
+    const fit = candidates.find((c) => c.width >= needed) || candidates[candidates.length - 1];
+    return fit?.url || img.currentSrc || img.src;
+  };
+
   const hold = (/** @type {any} */ show) => {
     if (show === held) return;
     held?.resume?.();
@@ -180,12 +192,11 @@
     }
 
     if (!flyer) makeFlyer();
-    const src = source.currentSrc || source.src;
-    if (flyerImg && src && flyerImg.getAttribute('src') !== src) flyerImg.src = src;
-
     // One fixed box (the larger of the two sizes), so the image only ever scales down and stays sharp
     const w = Math.max(s.width, t.width);
     const h = w * (s.height / s.width);
+    const src = sharpSource(source, w * (window.devicePixelRatio || 1));
+    if (flyerImg && src && flyerImg.getAttribute('src') !== src) flyerImg.src = src;
     if (flyer && (Math.abs(base.w - w) > 0.5 || Math.abs(base.h - h) > 0.5)) {
       base = { w, h };
       flyer.style.width = `${w}px`;
