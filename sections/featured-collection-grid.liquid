@@ -37,14 +37,14 @@
     /* Frosted glass: blur + tint, strongest at the bottom and fading out towards the top */
     background: linear-gradient(
       to top,
-      {{ section.settings.card_gradient_color | color_modify: 'alpha', 0.55 }} 0%,
-      {{ section.settings.card_gradient_color | color_modify: 'alpha', 0.3 }} 35%,
+      {{ section.settings.card_gradient_color | color_modify: 'alpha', 0.6 }} 0%,
+      {{ section.settings.card_gradient_color | color_modify: 'alpha', 0.4 }} 45%,
       {{ section.settings.card_gradient_color | color_modify: 'alpha', 0 }} 100%
     );
-    -webkit-backdrop-filter: blur(8px) saturate(1.1);
-    backdrop-filter: blur(8px) saturate(1.1);
-    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 30%, transparent 62%);
-    mask-image: linear-gradient(to top, #000 0%, #000 30%, transparent 62%);
+    -webkit-backdrop-filter: blur(16px) saturate(1.1);
+    backdrop-filter: blur(16px) saturate(1.1);
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 45%, transparent 72%);
+    mask-image: linear-gradient(to top, #000 0%, #000 45%, transparent 72%);
     {% else %}
     background: linear-gradient(
       to top,
@@ -62,8 +62,8 @@
     {% elsif section.settings.card_gradient == 'glass' %}
     background: linear-gradient(
       to top,
-      {{ section.settings.card_gradient_color_tall | color_modify: 'alpha', 0.55 }} 0%,
-      {{ section.settings.card_gradient_color_tall | color_modify: 'alpha', 0.3 }} 30%,
+      {{ section.settings.card_gradient_color_tall | color_modify: 'alpha', 0.6 }} 0%,
+      {{ section.settings.card_gradient_color_tall | color_modify: 'alpha', 0.4 }} 30%,
       {{ section.settings.card_gradient_color_tall | color_modify: 'alpha', 0 }} 100%
     );
     -webkit-mask-image: linear-gradient(to top, #000 0%, #000 30%, transparent 55%);
