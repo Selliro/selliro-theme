@@ -37,14 +37,14 @@
     /* Frosted glass: blur + tint, strongest at the bottom and fading out towards the top */
     background: linear-gradient(
       to top,
-      {{ section.settings.card_gradient_color | color_modify: 'alpha', 0.82 }} 0%,
-      {{ section.settings.card_gradient_color | color_modify: 'alpha', 0.6 }} 40%,
+      {{ section.settings.card_gradient_color | color_modify: 'alpha', 0.78 }} 0%,
+      {{ section.settings.card_gradient_color | color_modify: 'alpha', 0.5 }} 35%,
       {{ section.settings.card_gradient_color | color_modify: 'alpha', 0 }} 100%
     );
-    -webkit-backdrop-filter: blur(14px) saturate(1.15);
-    backdrop-filter: blur(14px) saturate(1.15);
-    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 45%, transparent 80%);
-    mask-image: linear-gradient(to top, #000 0%, #000 45%, transparent 80%);
+    -webkit-backdrop-filter: blur(12px) saturate(1.15);
+    backdrop-filter: blur(12px) saturate(1.15);
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 35%, transparent 68%);
+    mask-image: linear-gradient(to top, #000 0%, #000 35%, transparent 68%);
     {% else %}
     background: linear-gradient(
       to top,
