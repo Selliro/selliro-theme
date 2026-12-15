@@ -3,9 +3,9 @@
   Shoppers add products into a visual box with slots. Discount tiers unlock along a milestone
   track as the box fills, totals update live, and the whole box is added to the cart in one go.
 
-  Discounts: the section displays the tier savings and, when a tier has a discount code,
-  applies that code to the cart after adding the bundle. Create the matching discount codes in
-  Shopify admin → Discounts (e.g. a code that takes 20% off when 3+ items are in the cart).
+  Discounts: the section only displays the tier savings. The price itself comes from Shopify's own
+  automatic discounts: create a matching one in Shopify admin → Discounts (e.g. 20% off when 3+
+  items are in the cart) and Shopify applies it in the cart and at checkout.
 
   Files: assets/section-bundle-builder.css, assets/bundle-builder.js
 {%- endcomment -%}
@@ -228,11 +228,10 @@
                 {%- liquid
                   assign kq = 'tier_' | append: i | append: '_qty'
                   assign kd = 'tier_' | append: i | append: '_discount'
-                  assign kc = 'tier_' | append: i | append: '_code'
                   assign q = section.settings[kq]
                 -%}
                 {%- if q > 0 -%}
-                  <li class="bb__tier" data-bb-tier data-qty="{{ q }}" data-pct="{{ section.settings[kd] }}" data-code="{{ section.settings[kc] | escape }}">
+                  <li class="bb__tier" data-bb-tier data-qty="{{ q }}" data-pct="{{ section.settings[kd] }}">
                     <span class="bb__tier-dot" aria-hidden="true">
                       <svg viewBox="0 0 16 16" width="10" height="10" fill="none" focusable="false"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </span>
@@ -463,12 +462,6 @@
       "default": 30
     },
     {
-      "type": "text",
-      "id": "tier_1_code",
-      "label": "t:bundle_builder.discount_code",
-      "info": "t:bundle_builder.code_info"
-    },
-    {
       "type": "header",
       "content": "t:bundle_builder.tier_2"
     },
@@ -493,12 +486,6 @@
       "default": 20
     },
     {
-      "type": "text",
-      "id": "tier_2_code",
-      "label": "t:bundle_builder.discount_code",
-      "info": "t:bundle_builder.code_info"
-    },
-    {
       "type": "header",
       "content": "t:bundle_builder.tier_3"
     },
@@ -521,12 +508,6 @@
       "step": 1,
       "unit": "%",
       "default": 30
-    },
-    {
-      "type": "text",
-      "id": "tier_3_code",
-      "label": "t:bundle_builder.discount_code",
-      "info": "t:bundle_builder.code_info"
     },
     {
       "type": "text",

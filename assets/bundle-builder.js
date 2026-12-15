@@ -2,8 +2,8 @@
  * Bundle builder — <bundle-builder>
  *
  * Shoppers add products into a "box". Discount tiers (qty → % off) unlock as the box fills.
- * The box is added to the cart in one request; if the reached tier has a discount code, the code is
- * applied to the cart afterwards (the discount itself must exist in Shopify admin → Discounts).
+ * The box is added to the cart in one request. Tier savings are display-only: the price comes from a
+ * matching automatic discount in Shopify admin → Discounts, which Shopify applies in the cart.
  */
 (() => {
   if (customElements.get('bundle-builder')) return;
@@ -62,7 +62,7 @@
       this.slotCount = Math.max(1, parseInt(this.dataset.slots || '4', 10));
       this.moneyFormat = this.dataset.moneyFormat;
       this.tiers = Array.from(this.querySelectorAll('[data-bb-tier]'))
-        .map((el) => ({ el, qty: Number(el.dataset.qty), pct: Number(el.dataset.pct), code: el.dataset.code || '' }))
+        .map((el) => ({ el, qty: Number(el.dataset.qty), pct: Number(el.dataset.pct) }))
         .filter((t) => t.qty > 0)
         .sort((a, b) => a.qty - b.qty);
 
@@ -468,7 +468,6 @@
       const btn = this.el.cta;
       if (!btn || btn.disabled || btn.getAttribute('aria-busy') === 'true') return;
       const n = this.count();
-      const tier = this.activeTier(n);
       const bundleId = `${this.dataset.sectionId || 'bundle'}-${Date.now().toString(36)}`;
       const form = new FormData();
       let i = 0;
@@ -481,7 +480,7 @@
       const sections = Array.from(document.querySelectorAll('cart-items-component'))
         .map((el) => el.dataset && el.dataset.sectionId)
         .filter(Boolean);
-      if (sections.length && !(tier && tier.code)) form.append('sections', sections.join(','));
+      if (sections.length) form.append('sections', sections.join(','));
 
       btn.setAttribute('aria-busy', 'true');
       btn.disabled = true;
@@ -493,18 +492,8 @@
           headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json' },
           body: form,
         });
-        let json = await res.json();
+        const json = await res.json();
         if (json.status) throw new Error(json.description || json.message || 'Error');
-
-        // Apply the tier's discount code to the cart (the discount must exist in Shopify admin).
-        if (tier && tier.code) {
-          const update = await fetch(routes.cart_update_url || '/cart/update.js', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ discount: tier.code, sections: sections.join(',') || undefined }),
-          });
-          if (update.ok) json = await update.json();
-        }
 
         document.dispatchEvent(
           new CustomEvent('cart:update', {
