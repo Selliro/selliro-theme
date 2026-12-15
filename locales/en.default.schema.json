@@ -990,6 +990,8 @@
           "product_image_info": "A cut-out product photo (.png with a transparent background) shown over the slide.",
           "product_position": "Position",
           "product_size": "Size",
+          "product_lift": "Lift from bottom",
+          "position_center": "Center",
           "product_style": "Image style",
           "product_style_cutout": "Cut-out (transparent .png)",
           "product_style_photo": "Photo with rounded corners",

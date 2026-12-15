@@ -142,7 +142,7 @@
 
 .slideshow__product {
   position: absolute;
-  bottom: 0;
+  bottom: var(--product-lift, 0%);
   z-index: 1;
   width: calc(var(--product-size, 85%) * 0.42);
   max-width: 34rem;
@@ -155,6 +155,10 @@
 
 .slideshow__product--left {
   left: 4%;
+}
+
+.slideshow__product--center {
+  left: calc(50% - min(var(--product-size, 85%) * 0.42, 34rem) / 2);
 }
 
 .slideshow__product img {
@@ -176,7 +180,7 @@
 
 /* A product photo (not a cut-out) floats as a rounded card a little above the slide's edge */
 .slideshow__product--photo {
-  bottom: clamp(1.5rem, 4vw, 3.5rem);
+  bottom: calc(clamp(1.5rem, 4vw, 3.5rem) + var(--product-lift, 0%));
 }
 
 .slideshow__product--photo img {
