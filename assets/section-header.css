@@ -522,9 +522,21 @@
   font-size: var(--text-sm);
 }
 
-/* "View all" gets its own row under the columns */
+/* Grouped columns share the free width (up to a comfortable line length); "View all" gets its own row */
+.mega__links:not(.mega__links--flat) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem clamp(1.5rem, 3vw, 3rem);
+}
+
+.mega__links:not(.mega__links--flat) .mega__column {
+  flex: 1 1 10.5rem;
+  max-width: 16rem;
+}
+
 .mega__links:not(.mega__links--flat) .mega__column--all {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
+  max-width: none;
 }
 
 .mega__sublinks {
@@ -556,6 +568,7 @@
 
 .mega__promos {
   display: grid;
+  align-items: start;
   grid-auto-flow: column;
   grid-auto-columns: clamp(13rem, 19vw, 19.5rem);
   gap: 1.25rem;
