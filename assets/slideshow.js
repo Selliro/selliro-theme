@@ -25,6 +25,9 @@ class SlideshowComponent extends Component {
 
   #holding = false;
 
+  /** Held by another script (the product flying to New Arrivals, assets/slide-product-fly.js) */
+  #suspended = false;
+
   /** @type {number | null} */
   #touchX = null;
 
@@ -120,6 +123,19 @@ class SlideshowComponent extends Component {
     this.setAttribute('data-engaged', '');
   }
 
+  /** Keep the current slide (autoplay waits) until resume() */
+  suspend() {
+    if (this.#suspended) return;
+    this.#suspended = true;
+    this.#sync();
+  }
+
+  resume() {
+    if (!this.#suspended) return;
+    this.#suspended = false;
+    this.#sync(true);
+  }
+
   teardown() {
     window.clearTimeout(this.#timer);
   }
@@ -177,7 +193,8 @@ class SlideshowComponent extends Component {
 
   /** @param {boolean} [restart] */
   #sync(restart = false) {
-    const playing = this.hasAttribute('data-autoplay') && this.#engaged && !this.#userPaused && !this.#holding;
+    const playing =
+      this.hasAttribute('data-autoplay') && this.#engaged && !this.#userPaused && !this.#holding && !this.#suspended;
     this.toggleAttribute('data-playing', playing);
     this.refs.track?.setAttribute('aria-live', playing ? 'off' : 'polite');
     if (!playing) {

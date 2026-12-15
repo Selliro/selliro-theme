@@ -174,11 +174,33 @@
   }
 }
 
+/* A product photo (not a cut-out) floats as a rounded card a little above the slide's edge */
+.slideshow__product--photo {
+  bottom: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.slideshow__product--photo img {
+  aspect-ratio: var(--product-ratio, auto);
+  border-radius: var(--media-radius, 16px);
+  object-fit: cover;
+  filter: drop-shadow(0 24px 32px rgb(0 0 0 / 0.28));
+}
+
+/* While it flies to New Arrivals (assets/slide-product-fly.js) a copy travels the page and this one waits unseen.
+   No fade, so the take-off never shows two images */
+.slideshow__product[data-flying] img {
+  visibility: hidden;
+}
+
 @media screen and (max-width: 749px) {
   .slideshow__product {
     top: 6%;
     bottom: auto;
     width: calc(var(--product-size, 85%) * 0.55);
+  }
+
+  .slideshow__product--desktop {
+    display: none;
   }
 }
 
