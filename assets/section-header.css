@@ -530,7 +530,7 @@
 }
 
 .mega__links:not(.mega__links--flat) .mega__column {
-  flex: 1 1 10.5rem;
+  flex: 1 1 9rem;
   max-width: 16rem;
 }
 
