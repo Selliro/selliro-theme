@@ -7,8 +7,8 @@
  * - Contract mode (logged-in Shopify B2B customer): the variant's real quantity price breaks and quantity rules
  *   from the customer's B2B catalog; the tier ladder is rebuilt from those breaks.
  * - Shows unit price, total, saving, the margin at retail price and how many more units unlock the next tier.
- * Add to cart (B2B customers, or everyone when "Let retail customers order" is on): adds the quantity and, in
- * preview mode, applies the reached tier's discount code to the cart.
+ * Add to cart (B2B customers, or everyone when "Let retail customers order" is on): adds the quantity. In preview
+ * mode the tier prices are display-only; a matching automatic discount in Shopify admin sets the cart price.
  * Request a quote: fills the contact form with the product, variant, quantity and estimate and opens that tab.
  */
 (() => {
@@ -428,7 +428,6 @@
         .map((el) => el.dataset && el.dataset.sectionId)
         .filter(Boolean)
         .join(',');
-      const code = !this.contract && this.current.tier ? (this.current.tier.code || '').trim() : '';
 
       button.setAttribute('aria-busy', 'true');
       if (this.el.error) this.el.error.hidden = true;
@@ -438,20 +437,11 @@
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             items: [{ id: this.variantData.id, quantity: this.current.qty }],
-            sections: sections && !code ? sections : undefined,
+            sections: sections || undefined,
           }),
         });
-        let json = await res.json();
+        const json = await res.json();
         if (!res.ok || json.status) throw new Error(json.description || json.message || this.dataset.textError);
-
-        if (code) {
-          const update = await fetch(routes.cart_update_url || '/cart/update.js', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ discount: code, sections: sections || undefined }),
-          });
-          if (update.ok) json = await update.json();
-        }
 
         document.dispatchEvent(
           new CustomEvent('cart:update', {

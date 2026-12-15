@@ -1222,8 +1222,7 @@
           "settings": {
             "label": "Starter",
             "min_qty": 12,
-            "discount": 20,
-            "discount_code": ""
+            "discount": 20
           }
         },
         "tier_pro": {
@@ -1231,8 +1230,7 @@
           "settings": {
             "label": "Pro",
             "min_qty": 48,
-            "discount": 30,
-            "discount_code": ""
+            "discount": 30
           }
         },
         "tier_distributor": {
@@ -1240,8 +1238,7 @@
           "settings": {
             "label": "Distributor",
             "min_qty": 120,
-            "discount": 40,
-            "discount_code": ""
+            "discount": 40
           }
         }
       },

@@ -7,7 +7,7 @@
       Request a quote — Shopify contact form (emails the store), pre-filled from the calculator.
   · Logged-in Shopify B2B customers: real catalog pricing (quantity price breaks + quantity rules), their company
     and location, and add to cart. Everyone else: a labelled preview of the tiers below; add to cart only if
-    "Let retail customers order" is on (each tier's discount code is applied to the cart).
+    "Let retail customers order" is on (tier prices come from a matching automatic discount in Shopify admin).
   Blocks: benefit, stat, tier.
   Files:  assets/section-b2b-wholesale.css (styles), assets/b2b-wholesale.js (behavior),
           shared assets/section-reveal.css + .js (scroll-in animation).
@@ -308,7 +308,7 @@
             {
               "tiers": [
                 {%- for block in tiers -%}
-                  { "qty": {{ block.settings.min_qty | json }}, "off": {{ block.settings.discount | json }}, "label": {{ block.settings.label | json }}, "code": {{ block.settings.discount_code | strip | json }} }{% unless forloop.last %},{% endunless %}
+                  { "qty": {{ block.settings.min_qty | json }}, "off": {{ block.settings.discount | json }}, "label": {{ block.settings.label | json }} }{% unless forloop.last %},{% endunless %}
                 {%- endfor -%}
               ],
               "products": [
@@ -551,7 +551,7 @@
       "id": "retail_ordering",
       "label": "Let retail customers order",
       "default": false,
-      "info": "Shows Add to cart to everyone, not just logged-in B2B customers. Each tier's discount code is added to the cart, so create matching discount codes in Shopify first."
+      "info": "Shows Add to cart to everyone, not just logged-in B2B customers. Tier savings are shown only; create matching automatic discounts in Shopify admin to change the cart price."
     },
     {
       "type": "header",
@@ -762,12 +762,6 @@
           "step": 1,
           "unit": "%",
           "default": 20
-        },
-        {
-          "type": "text",
-          "id": "discount_code",
-          "label": "Discount code (optional)",
-          "info": "Only used when \"Let retail customers order\" is on: added to the cart for orders in this tier. Create the code in Shopify › Discounts first."
         }
       ]
     }
