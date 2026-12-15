@@ -1069,7 +1069,7 @@
       },
       "options": {
         "layout": {
-          "slider": "Slider",
+          "slider": "Carousel",
           "grid": "Grid"
         },
         "scribble": {
