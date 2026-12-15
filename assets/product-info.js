@@ -244,13 +244,22 @@ class StickyBuyBar extends Component {
 
     const target = document.getElementById(`ProductForm-${this.dataset.sectionId}`)?.querySelector('[name="add"]');
     if (!target) return;
-    this.#observer = new IntersectionObserver(([entry]) => {
-      const past = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+    // Shown only once the main button has scrolled above the viewport. Checked on scroll as well as by the observer:
+    // a jump back to the top (Home key, instant "back to top") skips over the button without an intersection change.
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const past = target.getBoundingClientRect().bottom < 0;
+      if (past === this.hasAttribute('data-visible')) return;
       this.toggleAttribute('data-visible', past);
       this.setAttribute('aria-hidden', String(!past));
       this.inert = !past;
-    });
+    };
+    const schedule = () => { frame ||= requestAnimationFrame(update); };
+    this.#observer = new IntersectionObserver(schedule);
     this.#observer.observe(target);
+    window.addEventListener('scroll', schedule, { passive: true, signal: this.signal });
+    window.addEventListener('resize', schedule, { passive: true, signal: this.signal });
 
     this.on('sticky-buy-bar:update', (event) => {
       // detail.root is the whole freshly rendered section (a fragment): the bar sits outside <product-info>
