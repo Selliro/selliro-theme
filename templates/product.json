@@ -551,8 +551,8 @@
     "results": {
       "type": "before-after-slider",
       "settings": {
-        "before_image": "shopify://shop_images/reform-before-breakouts.jpg",
-        "after_image": "shopify://shop_images/reform-after-clear-skin.jpg",
+        "before_image": "shopify://shop_images/whispo-before-breakouts.jpg",
+        "after_image": "shopify://shop_images/whispo-after-clear-skin.jpg",
         "initial_position": 50,
         "image_radius": 16,
         "show_image_labels": true,

@@ -18,7 +18,7 @@
             "layout": "full",
             "image_1": "shopify://shop_images/Generated_Image.jpg",
             "overlay_opacity": 35,
-            "eyebrow": "Clean skincare by REFORM",
+            "eyebrow": "Clean skincare by WHISPO",
             "heading": "Skin that feels like yours again",
             "text": "<p>Gentle, plant-powered formulas with dermatologist-tested actives that hydrate, calm and brighten. No parabens, sulfates or synthetic fragrance, just a calmer, brighter complexion you can feel every day.</p>",
             "text_position": "left",
@@ -672,8 +672,8 @@
     "before_after_slider_CUEk9V": {
       "type": "before-after-slider",
       "settings": {
-        "before_image": "shopify://shop_images/reform-before-breakouts.jpg",
-        "after_image": "shopify://shop_images/reform-after-clear-skin.jpg",
+        "before_image": "shopify://shop_images/whispo-before-breakouts.jpg",
+        "after_image": "shopify://shop_images/whispo-after-clear-skin.jpg",
         "initial_position": 50,
         "image_radius": 16,
         "show_image_labels": true,
@@ -766,7 +766,7 @@
       "settings": {
         "eyebrow": "Overnight Repair · 360° view",
         "heading": "Your nightly reset, from every angle",
-        "text": "<p>A rich night cream that works while you sleep, so you wake up to smoother, softer skin. Turn the REFORM Overnight Repair Night Cream to see the frosted glass jar, the lavender lid and the label up close.</p>",
+        "text": "<p>A rich night cream that works while you sleep, so you wake up to smoother, softer skin. Turn the WHISPO Overnight Repair Night Cream to see the frosted glass jar, the lavender lid and the label up close.</p>",
         "product": "overnight-repair-night-cream",
         "model_url": "",
         "model_usdz_url": "",
@@ -1143,7 +1143,7 @@
         "item_AfnLjM"
       ],
       "settings": {
-        "image": "shopify://shop_images/reform-beauty-bundle-shelf.jpg",
+        "image": "shopify://shop_images/whispo-beauty-bundle-shelf.jpg",
         "image_position": "left",
         "eyebrow": "Be yourself",
         "heading": "Beauty Cream Bundles",
@@ -1346,7 +1346,7 @@
         "padding_top": 64,
         "padding_bottom": 64,
         "gallery_image_tall": "shopify://shop_images/whispo-faq-skincare-portrait.jpg",
-        "gallery_image_front": "shopify://shop_images/whispo-faq-reform-products.jpg",
+        "gallery_image_front": "shopify://shop_images/whispo-faq-products.jpg",
         "image_radius": 16,
         "image_scroll_parallax": 44,
         "expand_first_item": true,
