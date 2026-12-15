@@ -11,6 +11,8 @@
  *     early as it can. Each active slide's text animates in (CSS only, assets/section-slideshow.css); the image
  *     is the main (LCP) element and shows at once. [data-moved] marks that the slideshow has changed slide.
  *   - Theme editor: selecting a slide block shows it and pauses; deselecting resumes.
+ *   - suspend() / resume(): another script can keep the current slide for a while (the product flying to New
+ *     Arrivals, assets/slide-product-fly.js).
  */
 import { Component } from '@whispo/component';
 import { prefersReducedMotion } from '@whispo/utilities';
