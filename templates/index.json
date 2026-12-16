@@ -17,6 +17,7 @@
           "settings": {
             "layout": "full",
             "image_1": "shopify://shop_images/Generated_Image.jpg",
+            "image_mobile": "shopify://shop_images/whispo-hero-1-mobile.jpg",
             "overlay_opacity": 35,
             "eyebrow": "Clean skincare by WHISPO",
             "heading": "Skin that feels like yours again",
@@ -27,15 +28,14 @@
             "button_link_1": "shopify://collections/all",
             "button_label_2": "Take the skin quiz",
             "button_link_2": "shopify://pages/skin-quiz",
-            "product_position": "right",
-            "product_size": 40,
-            "image_mobile": "shopify://shop_images/whispo-hero-1-mobile.jpg",
             "product_image": "shopify://shop_images/whispo-glass-skin-mask-cutout.png",
+            "product_position": "right",
+            "product_vertical": "bottom",
+            "product_lift": 0,
+            "product_size": 60,
             "product_style": "cutout",
             "product_mobile": false,
-            "product_fly": true,
-            "product_lift": 0,
-            "product_vertical": "middle"
+            "product_fly": true
           }
         },
         "slide_ca9DCF": {
@@ -56,7 +56,12 @@
             "button_label_2": "",
             "button_link_2": "",
             "product_position": "right",
-            "product_size": 85
+            "product_vertical": "bottom",
+            "product_lift": 0,
+            "product_size": 85,
+            "product_style": "cutout",
+            "product_mobile": true,
+            "product_fly": false
           }
         },
         "slide_mkVqxG": {
@@ -76,7 +81,12 @@
             "button_label_2": "",
             "button_link_2": "",
             "product_position": "right",
-            "product_size": 85
+            "product_vertical": "bottom",
+            "product_lift": 0,
+            "product_size": 85,
+            "product_style": "cutout",
+            "product_mobile": true,
+            "product_fly": false
           }
         }
       },
@@ -568,6 +578,7 @@
         "card_gradient_color": "#f7f1ea",
         "card_gradient_color_tall": "#f7f1ea",
         "card_body_alignment": "bottom",
+        "small_card_image": "corner",
         "show_tag": true,
         "tag_source": "product_type",
         "show_description": true,
@@ -1466,11 +1477,11 @@
             "badge": "Skin lab",
             "address": "12 Linden Row\nLondon W1",
             "phone": "+44 20 7946 0123",
+            "email": "",
             "hours": "Mon–Sat: 10:00–20:00\nSun: 12:00–18:00",
             "services": "Free skin consultation, Facials, Click & collect",
             "latitude": "51.5154",
             "longitude": "-0.1320",
-            "email": "",
             "map_query": ""
           }
         },
@@ -1482,11 +1493,11 @@
             "badge": "New",
             "address": "48 Marlowe Gardens\nLondon SW7",
             "phone": "+44 20 7946 0789",
+            "email": "",
             "hours": "Tue–Sat: 09:00–20:00\nSun: 10:00–16:00\nMon: Closed",
             "services": "Signature facials, Skin consultation",
             "latitude": "51.5066",
             "longitude": "-0.1790",
-            "email": "",
             "map_query": ""
           }
         },
@@ -1498,11 +1509,11 @@
             "badge": "",
             "address": "5 Orchard Yard\nLondon N1",
             "phone": "+44 20 7946 0321",
+            "email": "",
             "hours": "Mon–Sat: 08:30–21:00\nSun: 10:00–18:00",
             "services": "",
             "latitude": "51.5364",
             "longitude": "-0.1031",
-            "email": "",
             "map_query": ""
           }
         }
