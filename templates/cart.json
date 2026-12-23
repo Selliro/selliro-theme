@@ -12,8 +12,8 @@
     "product_list_NNFgcy": {
       "type": "featured-collection",
       "settings": {
-        "collection": "all",
-        "heading": "You may also like",
+        "collection": "earrings",
+        "heading": "Complete the look",
         "limit": 4,
         "layout": "grid",
         "columns": 4,
@@ -22,9 +22,9 @@
         "show_vendor": false,
         "show_quick_add": true,
         "show_view_all": true,
-        "color_scheme": "scheme-1",
-        "padding_top": 48,
-        "padding_bottom": 48
+        "color_scheme": "scheme-2",
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "main": {
@@ -34,10 +34,70 @@
         "padding_top": 40,
         "padding_bottom": 80
       }
+    },
+    "cart_promises": {
+      "type": "icons-with-text",
+      "blocks": {
+        "cp_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "heading": "Free gift-box delivery",
+            "text": "On every order over $60, with a polishing cloth inside.",
+            "link": ""
+          }
+        },
+        "cp_2": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "heading": "30-day returns",
+            "text": "Free returns and ring resizing within 30 days.",
+            "link": ""
+          }
+        },
+        "cp_3": {
+          "type": "item",
+          "settings": {
+            "icon": "heart",
+            "heading": "Free cleaning for life",
+            "text": "Send any piece back for a professional clean and polish.",
+            "link": ""
+          }
+        },
+        "cp_4": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "heading": "Secure checkout",
+            "text": "Encrypted payments with all major cards and wallets.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "cp_1",
+        "cp_2",
+        "cp_3",
+        "cp_4"
+      ],
+      "settings": {
+        "heading": "",
+        "text": "",
+        "style": "dividers",
+        "icon_style": "circle",
+        "alignment": "center",
+        "icon_size": 56,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-7",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
     }
   },
   "order": [
     "main",
+    "cart_promises",
     "product_list_NNFgcy"
   ]
 }
