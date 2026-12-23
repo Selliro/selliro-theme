@@ -45,16 +45,16 @@
         "announcement_resize"
       ],
       "settings": {
-        "style": "marquee",
+        "style": "slideshow",
         "show_pause": false,
         "autoplay": true,
         "autoplay_speed": 5,
         "marquee_speed": 8,
         "full_width": true,
-        "uppercase": true,
+        "uppercase": false,
         "bold": false,
-        "padding_block": 8,
-        "color_scheme": "scheme-4"
+        "padding_block": 10,
+        "color_scheme": "scheme-5"
       }
     },
     "header": {
@@ -89,19 +89,19 @@
       ],
       "settings": {
         "use_inverse_logo": false,
-        "logo_position": "left",
-        "menu_position": "center",
-        "sticky": "always",
+        "logo_position": "center",
+        "menu_position": "left",
+        "sticky": "scroll-up",
         "glass_effect": true,
-        "transparent_home": false,
-        "padding_block": 14,
-        "show_divider": true,
+        "transparent_home": true,
+        "padding_block": 18,
+        "show_divider": false,
         "menu": "lumoro-main-menu",
-        "submenu_style": "auto",
+        "submenu_style": "mega",
         "show_cta": true,
         "cta_label": "Shop new in",
         "cta_link": "shopify://collections/all",
-        "cta_style": "primary",
+        "cta_style": "secondary",
         "cta_icon": true,
         "show_search": true,
         "search_menu": "",

@@ -12,20 +12,20 @@
     "slideshow_AnCCTe": {
       "type": "slideshow",
       "blocks": {
-        "slide_mxTnik": {
+        "slide_velvet": {
           "type": "slide",
           "settings": {
             "layout": "full",
-            "overlay_opacity": 10,
+            "overlay_opacity": 0,
             "eyebrow": "The Heirloom collection",
-            "heading": "Jewellery to treasure, today and always",
-            "text": "<p>Pearls, halos and fine silver, made by hand for the moments you will remember. Every piece arrives gift-ready in a keepsake box.</p>",
+            "heading": "Made to be treasured",
+            "text": "<p>Pearls, halos and fine silver, finished by hand for the moments you will remember.</p>",
             "text_position": "left",
-            "text_tone": "scheme",
+            "text_tone": "light",
             "button_label_1": "Shop the collection",
             "button_link_1": "shopify://collections/all",
-            "button_label_2": "Shop gifts",
-            "button_link_2": "shopify://collections/all",
+            "button_label_2": "Bridal edit",
+            "button_link_2": "shopify://collections/earrings",
             "product_position": "right",
             "product_vertical": "bottom",
             "product_lift": 0,
@@ -33,22 +33,22 @@
             "product_style": "cutout",
             "product_mobile": false,
             "product_fly": false,
-            "image_1": "shopify://shop_images/lumoro-hero-1-desktop.jpg",
-            "image_mobile": "shopify://shop_images/lumoro-hero-1-mobile.jpg"
+            "image_1": "shopify://shop_images/lumoro-hero-velvet-desktop.jpg",
+            "image_mobile": "shopify://shop_images/lumoro-hero-velvet-mobile.jpg"
           }
         },
         "slide_ca9DCF": {
           "type": "slide",
           "settings": {
             "layout": "split",
-            "overlay_opacity": 30,
+            "overlay_opacity": 35,
             "eyebrow": "Rings & stacks",
             "heading": "Say yes to a little sparkle",
             "text": "<p>Halo rings, eternity bands and slim bangles, designed to be stacked and worn every day.</p>",
             "text_position": "center",
             "text_tone": "light",
             "button_label_1": "Shop rings",
-            "button_link_1": "shopify://products/lumoro-celeste-halo-ring",
+            "button_link_1": "shopify://collections/finger-rings",
             "button_label_2": "",
             "button_link_2": "",
             "product_position": "right",
@@ -58,15 +58,16 @@
             "product_style": "cutout",
             "product_mobile": true,
             "product_fly": false,
-            "image_1": "shopify://shop_images/lumoro-hero-2-ring-box.jpg",
-            "image_2": "shopify://shop_images/lumoro-hero-2-bangles.jpg"
+            "image_1": "shopify://shop_images/lumoro-story-finish.jpg",
+            "image_2": "shopify://shop_images/lumoro-hero-2-bangles.jpg",
+            "video_1": "shopify://files/videos/lumoro-promo-ring-box.mp4"
           }
         },
         "slide_mkVqxG": {
           "type": "slide",
           "settings": {
             "layout": "full",
-            "overlay_opacity": 20,
+            "overlay_opacity": 25,
             "eyebrow": "Evening edit",
             "heading": "Pearls for every chapter",
             "text": "<p>Layered pearls and engraved lockets that move from wedding day to every day after.</p>",
@@ -89,22 +90,22 @@
         }
       },
       "block_order": [
-        "slide_mxTnik",
+        "slide_velvet",
         "slide_ca9DCF",
         "slide_mkVqxG"
       ],
       "settings": {
         "label": "",
         "height": "full",
-        "full_width": false,
-        "corner_radius": 16,
-        "heading_size": 64,
+        "full_width": true,
+        "corner_radius": 0,
+        "heading_size": 72,
         "autoplay": true,
-        "autoplay_speed": 6,
+        "autoplay_speed": 7,
         "media_effect": "zoom",
-        "color_scheme": "scheme-3",
-        "padding_top": 12,
-        "padding_bottom": 16
+        "color_scheme": "scheme-5",
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     },
     "product_list_fa6P9H": {
@@ -171,15 +172,15 @@
         "tab_anklets"
       ],
       "settings": {
-        "section_width": "page-width",
-        "color_scheme": "scheme-1",
-        "product_layout": "slider",
+        "section_width": "full-width",
+        "color_scheme": "scheme-2",
+        "product_layout": "grid",
         "heading": "New Arrivals",
         "subheading": "Fresh from the bench: our newest pieces",
         "highlight_word": "Arrivals",
-        "highlight_style": "marker",
+        "highlight_style": "none",
         "highlight_color": "#E8D9C0",
-        "heading_scribble": "squiggle",
+        "heading_scribble": "arc",
         "heading_scribble_color": "#4A1F2E",
         "tabs_a11y": "Collection tabs",
         "tab_on_bg": "#4A1F2E",
@@ -188,16 +189,16 @@
         "tab_off_text": "#3A2A30",
         "show_promotion": true,
         "promo_width_pct": 25,
-        "promo_media_type": "image",
+        "promo_media_type": "video_upload",
         "promo_video_autoplay": true,
         "promo_video_loop": true,
         "promo_video_controls": false,
-        "promo_badge": "GIFT SETS",
-        "promo_heading": "Wrapped & ready",
-        "promo_text": "Keepsake boxes on every order",
-        "promo_btn_text": "Shop gifts",
-        "promo_url": "shopify://collections/all",
-        "product_count": 12,
+        "promo_badge": "EVENING EDIT",
+        "promo_heading": "Pearls after dark",
+        "promo_text": "Gold, pearls and a little sparkle",
+        "promo_btn_text": "Shop pearls",
+        "promo_url": "shopify://collections/earrings",
+        "product_count": 8,
         "new_window_days": 45,
         "new_label": "New",
         "image_hover_cta": "Add to cart",
@@ -210,9 +211,10 @@
         "spv_desktop": 3.2,
         "gap_mobile": 14,
         "gap_desktop": 8,
-        "pad_top": 32,
-        "pad_bottom": 32,
-        "promo_image": "shopify://shop_images/lumoro-countdown-gift-box.jpg"
+        "pad_top": 88,
+        "pad_bottom": 88,
+        "promo_image": "shopify://shop_images/lumoro-countdown-gift-box.jpg",
+        "promo_video": "shopify://files/videos/lumoro-promo-velvet.mp4"
       }
     },
     "section_cp3z68": {
@@ -264,14 +266,14 @@
       "settings": {
         "heading": "",
         "text": "",
-        "style": "dividers",
-        "icon_style": "circle",
-        "alignment": "center",
+        "style": "cards",
+        "icon_style": "plain",
+        "alignment": "left",
         "icon_size": 72,
         "columns_mobile": "2",
-        "color_scheme": "",
-        "padding_top": 64,
-        "padding_bottom": 64
+        "color_scheme": "scheme-1",
+        "padding_top": 24,
+        "padding_bottom": 72
       }
     },
     "image_text_collage_bBArGe": {
@@ -313,7 +315,7 @@
         "feature_hjE68w"
       ],
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-3",
         "background_color": "",
         "background_image_show_mobile": true,
         "background_image_fit": "cover",
@@ -324,18 +326,18 @@
         "pattern_opacity": 60,
         "pattern_fit": "cover",
         "section_width": "page-width",
-        "media_position": "left",
+        "media_position": "right",
         "mobile_media_position": "top",
         "media_column_width": 48,
         "column_gap": 72,
         "content_vertical_alignment": "center",
         "content_max_width": 560,
-        "design": "collage",
+        "design": "editorial",
         "collage_layout": "stack",
         "collage_ratio": 118,
         "image_radius": 16,
         "image_shadow": true,
-        "image_hover": "lift",
+        "image_hover": "straighten",
         "image_1_rotation": 2,
         "image_1_width": 76,
         "image_1_height": 40,
@@ -363,8 +365,8 @@
         "show_subtitle": true,
         "subtitle": "Made by hand",
         "heading": "Heirlooms in the making",
-        "heading_size": "medium",
-        "heading_weight": "700",
+        "heading_size": "large",
+        "heading_weight": "500",
         "heading_max_width": 20,
         "show_description": true,
         "description": "<p>Every Lumoro piece starts as a pencil sketch at our bench. We set each stone and pearl by hand, then polish it until it is ready to be worn for a lifetime and passed on.</p>",
@@ -379,7 +381,7 @@
         "button_label": "Shop the collection",
         "button_link": "shopify://collections/all",
         "button_new_tab": false,
-        "button_style": "filled",
+        "button_style": "outline",
         "btn_bg": "#f5c518",
         "btn_fg": "#111111",
         "btn_hover_bg": "#ddb015",
@@ -401,8 +403,8 @@
         "badge_top": 40,
         "badge_left": 78,
         "hide_badge_mobile": false,
-        "padding_top": 64,
-        "padding_bottom": 64,
+        "padding_top": 96,
+        "padding_bottom": 96,
         "background_image": "shopify://shop_images/lumoro-collage-background.jpg",
         "image_1": "shopify://shop_images/lumoro-collage-atelier.jpg",
         "image_2": "shopify://shop_images/lumoro-collage-pearls.jpg",
@@ -478,12 +480,12 @@
         "ticker_row_inztn9"
       ],
       "settings": {
-        "layout": "tilted",
-        "padding_top": 64,
-        "padding_bottom": 12,
+        "layout": "straight",
+        "padding_top": 0,
+        "padding_bottom": 0,
         "row_gap": 6,
         "section_width": "full-width",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-4",
         "scroll_boost": true,
         "scroll_boost_strength": 5,
         "scroll_up_behavior": "faster",
@@ -573,20 +575,20 @@
         "title": "Shop the bridal edit",
         "subtitle": "Our most-loved pieces for brides, bridesmaids and the people who love them",
         "highlight_word": "bridal",
-        "highlight_style": "marker",
+        "highlight_style": "none",
         "highlight_color": "#f8d12f",
         "title_font_size": 38,
         "subtitle_font_size": 15,
-        "padding_top": 64,
-        "padding_bottom": 64,
-        "header_alignment": "center",
+        "padding_top": 96,
+        "padding_bottom": 48,
+        "header_alignment": "left",
         "section_width": "page-width",
-        "tall_card_side": "right",
-        "card_gradient": "glass",
+        "tall_card_side": "left",
+        "card_gradient": "soft",
         "card_gradient_color": "#f7f1ea",
         "card_gradient_color_tall": "#f7f1ea",
         "card_body_alignment": "bottom",
-        "small_card_image": "corner",
+        "small_card_image": "cover",
         "show_tag": true,
         "tag_source": "product_type",
         "show_description": true,
@@ -598,10 +600,10 @@
     "countdown_banner_bf": {
       "type": "countdown-banner",
       "settings": {
-        "layout": "collage",
+        "layout": "split",
         "end_date": "2027-2-14",
         "end_time": "23:59",
-        "timer_style": "tiles",
+        "timer_style": "plain",
         "show_labels": true,
         "show_end_date": true,
         "after_end": "message",
@@ -616,11 +618,11 @@
         "image_padding": 32,
         "image_parallax": 38,
         "mobile_images": "show",
-        "color_scheme": "scheme-3",
+        "color_scheme": "scheme-5",
         "section_width": "page-width",
-        "height": "medium",
+        "height": "large",
         "heading_size": 56,
-        "heading_case": "uppercase",
+        "heading_case": "default",
         "number_size": 72,
         "number_color": "",
         "button_background": "",
@@ -639,7 +641,7 @@
         "eyebrow": "",
         "heading": "Build your gift set",
         "highlight_word": "gift set",
-        "highlight_style": "squiggle",
+        "highlight_style": "none",
         "highlight_color": "#f4c9a8",
         "text": "<p>Pick any three pieces, from studs to stacking rings, and save 15% on the set. Perfect for bridesmaids.</p>",
         "products": [
@@ -666,7 +668,7 @@
         "tier_label": "[count] products · [discount]% off",
         "add_property": true,
         "box_title": "Your gift set",
-        "box_position": "left",
+        "box_position": "right",
         "slots": 3,
         "msg_min": "Add [count] more to proceed and save [discount]",
         "msg_more": "Add [count] more to save [discount]",
@@ -684,17 +686,17 @@
         "card_radius": 18,
         "columns_desktop": 3,
         "columns_mobile": "2",
-        "image_ratio": "1 / 1",
+        "image_ratio": "4 / 5",
         "show_compare_price": true,
-        "padding_top": 64,
-        "padding_bottom": 64
+        "padding_top": 104,
+        "padding_bottom": 104
       }
     },
     "before_after_slider_CUEk9V": {
       "type": "before-after-slider",
       "settings": {
         "initial_position": 50,
-        "image_radius": 16,
+        "image_radius": 28,
         "show_image_labels": true,
         "before_label": "Before",
         "before_label_vertical": "top",
@@ -703,31 +705,32 @@
         "after_label_vertical": "top",
         "after_label_horizontal": "right",
         "label_inset": 16,
-        "before_caption": "Breakouts & redness",
-        "after_caption": "Clear, glowing skin",
-        "show_content": false,
-        "eyebrow": "Real results",
-        "heading": "Clearer skin in eight weeks",
-        "description": "<p>Our Niacinamide 10% Serum calms redness, visibly reduces blemishes and refines the look of pores, for skin that looks smooth, even and healthy. Drag the slider to see the difference.</p>",
-        "button_label": "Shop Niacinamide Serum",
-        "button_link": "shopify://products/niacinamide-10-serum",
-        "stat_1_value": "87%",
-        "stat_1_label": "saw fewer breakouts",
-        "stat_2_value": "92%",
-        "stat_2_label": "said skin looked more even",
-        "stat_3_value": "8 wks",
-        "stat_3_label": "to visible results",
-        "footnote": "Images and results are for illustration.",
-        "layout": "media_left",
-        "enable_particles": false,
-        "particle_opacity": 16,
+        "before_caption": "Dull and tarnished",
+        "after_caption": "Restored to a mirror shine",
+        "show_content": true,
+        "eyebrow": "Lifetime care",
+        "heading": "Bring the shine back",
+        "description": "<p>Silver darkens with time, perfume and air. Send your Lumoro piece back to us any time for a free professional clean and polish. Drag the slider to see the difference.</p>",
+        "button_label": "How lifetime care works",
+        "button_link": "shopify://pages/contact",
+        "stat_1_value": "Free",
+        "stat_1_label": "cleaning for life",
+        "stat_2_value": "30 days",
+        "stat_2_label": "free resizing",
+        "stat_3_value": "925",
+        "stat_3_label": "sterling silver",
+        "footnote": "Images are for illustration.",
+        "layout": "media_right",
+        "enable_particles": true,
+        "particle_opacity": 12,
         "particle_size": 150,
         "particle_speed": 22,
-        "color_scheme": "",
-        "padding_top": 64,
-        "padding_bottom": 64
-      },
-      "disabled": true
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "before_image": "shopify://shop_images/lumoro-care-before.jpg",
+        "after_image": "shopify://shop_images/lumoro-care-after.jpg"
+      }
     },
     "product_3d_bC9kEE": {
       "type": "product-3d",
@@ -828,78 +831,68 @@
     "product_story_ritual": {
       "type": "product-story",
       "blocks": {
-        "step_tone": {
+        "step_sketch": {
           "type": "step",
           "settings": {
-            "label": "Tone",
-            "heading": "Rebalance in seconds",
-            "text": "<p>Sweep on toner to reset your skin's pH, refine pores and prep it to drink in everything that follows.</p>",
-            "product": "luminous-balance-toner",
+            "image": "shopify://shop_images/lumoro-story-sketch.jpg",
+            "label": "Design",
+            "heading": "It begins with a sketch",
+            "text": "<p>Each piece is drawn by hand, refined for comfort and balance, and matched with pearls and stones chosen for their glow.</p>",
+            "product": "lumoro-aurelia-pearl-drop-earrings",
             "button_label": "",
             "button_link": ""
           }
         },
-        "step_moisturise": {
+        "step_bench": {
           "type": "step",
           "settings": {
-            "label": "Moisturize",
-            "heading": "Seal in all-day softness",
-            "text": "<p>A rich yet weightless cream that locks in hydration and keeps your barrier calm and comfortable.</p>",
-            "product": "luxury-face-creams",
+            "image": "shopify://shop_images/lumoro-story-bench.jpg",
+            "label": "Craft",
+            "heading": "Shaped at the bench",
+            "text": "<p>Sterling silver is cut, soldered and set by skilled hands, then plated in silver, rose gold or gold for a lasting finish.</p>",
+            "product": "lumoro-vivienne-eternity-band",
             "button_label": "",
             "button_link": ""
           }
         },
-        "step_renew": {
+        "step_finish": {
           "type": "step",
           "settings": {
-            "label": "Renew",
-            "heading": "Wake up to glass skin",
-            "text": "<p>Twice a week, finish with an overnight mask so skin repairs, plumps and glows while you sleep.</p>",
-            "product": "glass-skin-overnight-mask",
-            "button_label": "",
-            "button_link": ""
-          }
-        },
-        "step_protect": {
-          "type": "step",
-          "settings": {
-            "label": "Protect",
-            "heading": "Never skip the last step",
-            "text": "<p>Broad-spectrum SPF shields today's glow from tomorrow's dark spots — light, invisible and kind to skin.</p>",
-            "product": "sun-cream-spf-protection",
-            "button_label": "Shop the full routine",
-            "button_link": "shopify://collections/all"
+            "image": "shopify://shop_images/lumoro-story-finish.jpg",
+            "label": "Finish",
+            "heading": "Polished, checked and boxed",
+            "text": "<p>Every stone is inspected under the loupe before your piece is polished and tucked into its keepsake box.</p>",
+            "product": "lumoro-celeste-halo-ring",
+            "button_label": "Shop rings",
+            "button_link": "shopify://collections/finger-rings"
           }
         }
       },
       "block_order": [
-        "step_tone",
-        "step_moisturise",
-        "step_renew",
-        "step_protect"
+        "step_sketch",
+        "step_bench",
+        "step_finish"
       ],
       "settings": {
-        "eyebrow": "The routine",
-        "heading": "Your glow ritual, step by step",
-        "text": "<p>Four simple steps, one radiant result. Scroll through — and add each one as you go.</p>",
-        "layout": "stacked",
-        "media_position": "left",
+        "eyebrow": "From sketch to keepsake",
+        "heading": "How a Lumoro piece is made",
+        "text": "<p>Every design starts on paper and ends in your hands, finished and checked one piece at a time.</p>",
+        "layout": "split",
+        "media_position": "right",
         "media_ratio": "4 / 5",
-        "transition": "wipe",
+        "transition": "fade",
         "show_rail": true,
-        "radius": 24,
-        "card_color": "#f4f1ea",
+        "radius": 28,
+        "card_color": "#F4E6E1",
         "panel_tone": "light",
         "add_label": "Add",
-        "accent_color": "#f8d12f",
+        "accent_color": "#4A1F2E",
         "section_width": "page-width",
         "color_scheme": "scheme-1",
         "anchor_id": "",
-        "padding_top": 64,
-        "padding_bottom": 64
-      },
-      "disabled": true
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
     },
     "routine_builder_main": {
       "type": "routine-builder",
@@ -1023,17 +1016,17 @@
         "hint": "Tap the underlined words to find the perfect gift",
         "multiple_note": "Pick as many as you like",
         "done_label": "Done",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-3",
         "section_width": "page-width",
         "palette": "berry",
-        "panel_style": "card",
+        "panel_style": "open",
         "accent_color": "#f8d12f",
         "accent_text_color": "#000000",
         "show_mood": true,
         "mood_strength": 55,
         "card_radius": 18,
-        "float_first": "left",
-        "float_shape": "rounded",
+        "float_first": "right",
+        "float_shape": "arch",
         "float_size": 17,
         "float_tilt": 5,
         "float_speed": 4,
@@ -1049,8 +1042,8 @@
         "add_label": "Add to cart",
         "reset_label": "Start over",
         "remember": true,
-        "padding_top": 64,
-        "padding_bottom": 64,
+        "padding_top": 96,
+        "padding_bottom": 96,
         "float_image_1": "shopify://shop_images/lumoro-countdown-ring-boxes.jpg",
         "float_image_2": "shopify://shop_images/lumoro-collage-pearls.jpg"
       }
@@ -1058,24 +1051,25 @@
     "reveal_image_yFL9GW": {
       "type": "reveal-image",
       "settings": {
-        "media_type": "image",
+        "media_type": "video",
         "heading": "The Bridal Collection",
         "subheading": "Made for the day you say yes, and every day after.",
         "button_label": "Shop bridal",
         "button_url": "shopify://collections/all",
-        "button_style": "solid_dark",
-        "text_position": "center",
-        "text_vertical": "middle",
+        "button_style": "outline_light",
+        "text_position": "left",
+        "text_vertical": "bottom",
         "scroll_distance": 1000,
-        "start_inset": 35,
-        "start_inset_h": 35,
-        "overlay_opacity": 35,
-        "border_radius_start": 16,
+        "start_inset": 20,
+        "start_inset_h": 24,
+        "overlay_opacity": 30,
+        "border_radius_start": 28,
         "border_radius_end": 0,
         "color_scheme": "scheme-1",
-        "padding_top": 64,
-        "padding_bottom": 64,
-        "image": "shopify://shop_images/lumoro-reveal-bridal-flatlay.jpg"
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "image": "shopify://shop_images/lumoro-reveal-bridal-flatlay.jpg",
+        "video": "shopify://files/videos/lumoro-reveal-bridal.mp4"
       }
     },
     "beauty_bundle_feature_RdWw6Q": {
@@ -1127,21 +1121,21 @@
         "item_iH7jaV"
       ],
       "settings": {
-        "image_position": "left",
+        "image_position": "right",
         "eyebrow": "Shop the look",
         "heading": "The bridal set",
         "subheading": "Pearls and crystals that work together from ceremony to first dance.",
         "show_rating": true,
-        "divider_style": "lines",
+        "divider_style": "none",
         "max_items": 3,
         "card_background": "#ffffff",
         "card_radius": 14,
         "button_label": "Shop bridal",
         "button_link": "shopify://collections/all",
-        "padding_top": 64,
-        "padding_bottom": 64,
+        "padding_top": 96,
+        "padding_bottom": 96,
         "section_width": "page-width",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "image": "shopify://shop_images/lumoro-bridal-set-feature.jpg"
       }
     },
@@ -1326,10 +1320,10 @@
         "title": "Questions, answered",
         "anchor_id": "faq",
         "color_scheme": "scheme-2",
-        "column_layout": "faq_left",
+        "column_layout": "gallery_left",
         "swap_gallery_images": false,
-        "padding_top": 64,
-        "padding_bottom": 64,
+        "padding_top": 96,
+        "padding_bottom": 96,
         "image_radius": 16,
         "image_scroll_parallax": 44,
         "expand_first_item": true,
@@ -1424,20 +1418,20 @@
       ],
       "settings": {
         "section_width": "page-width",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "heading": "Loved by brides and gift-givers",
         "subheading": "",
-        "heading_alignment": "center",
+        "heading_alignment": "left",
         "animation_duration": 36,
-        "layout_mode": "marquee",
+        "layout_mode": "slider",
         "show_slider_arrows": true,
         "show_slider_dragger": true,
         "card_gap": 16,
         "star_color": "#e6b800",
         "card_background": "#ffffff",
         "anchor_id": "",
-        "padding_top": 64,
-        "padding_bottom": 64
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
     "store_locator": {
@@ -1521,70 +1515,56 @@
         "logo_1": {
           "type": "logo",
           "settings": {
-            "name": "Aurelle",
+            "name": "925 sterling silver",
             "link": ""
           }
         },
         "logo_2": {
           "type": "logo",
           "settings": {
-            "name": "Fernwood",
+            "name": "Hypoallergenic",
             "link": ""
           }
         },
         "logo_3": {
           "type": "logo",
           "settings": {
-            "name": "Solene",
+            "name": "Hand finished",
             "link": ""
           }
         },
         "logo_4": {
           "type": "logo",
           "settings": {
-            "name": "Dew Daily",
+            "name": "Free resizing",
             "link": ""
           }
         },
         "logo_5": {
           "type": "logo",
           "settings": {
-            "name": "Norva",
+            "name": "Gift-ready boxes",
             "link": ""
           }
         },
         "logo_6": {
           "type": "logo",
           "settings": {
-            "name": "Petal & Pine",
+            "name": "Lifetime care",
             "link": ""
           }
         },
         "logo_7": {
           "type": "logo",
           "settings": {
-            "name": "Halcyra",
+            "name": "Free shipping over $75",
             "link": ""
           }
         },
         "logo_8": {
           "type": "logo",
           "settings": {
-            "name": "Oakmere",
-            "link": ""
-          }
-        },
-        "logo_9": {
-          "type": "logo",
-          "settings": {
-            "name": "Brume Studio",
-            "link": ""
-          }
-        },
-        "logo_10": {
-          "type": "logo",
-          "settings": {
-            "name": "Kindra",
+            "name": "Made to be treasured",
             "link": ""
           }
         }
@@ -1597,9 +1577,7 @@
         "logo_5",
         "logo_6",
         "logo_7",
-        "logo_8",
-        "logo_9",
-        "logo_10"
+        "logo_8"
       ],
       "settings": {
         "heading": "As featured in",
@@ -1607,9 +1585,9 @@
         "speed": 30,
         "page_width": true,
         "show_dividers": true,
-        "color_scheme": "scheme-1",
-        "padding_top": 32,
-        "padding_bottom": 32
+        "color_scheme": "scheme-5",
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "featured_blog_posts_8riExY": {
@@ -1642,24 +1620,24 @@
   },
   "order": [
     "slideshow_AnCCTe",
-    "section_cp3z68",
-    "featured_collection_grid_LHPfHM",
-    "new_arrivals_showcase_6GTQmq",
-    "image_text_collage_bBArGe",
     "ticker_duo_UeLfnF",
-    "countdown_banner_bf",
-    "bundle_builder_box",
+    "featured_collection_grid_LHPfHM",
+    "section_cp3z68",
+    "new_arrivals_showcase_6GTQmq",
+    "product_story_ritual",
+    "image_text_collage_bBArGe",
     "reveal_image_yFL9GW",
+    "bundle_builder_box",
+    "countdown_banner_bf",
+    "before_after_slider_CUEk9V",
     "beauty_bundle_feature_RdWw6Q",
     "routine_builder_main",
     "client_trust_testimonials_D4AhAL",
     "faq_split_gallery_LpzKU4",
-    "store_locator",
     "marquee_xXM4Hr",
+    "store_locator",
     "product_list_fa6P9H",
-    "before_after_slider_CUEk9V",
     "product_3d_bC9kEE",
-    "product_story_ritual",
     "b2b_wholesale",
     "featured_blog_posts_8riExY"
   ]

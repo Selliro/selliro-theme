@@ -48,41 +48,6 @@
             "image": "shopify://shop_images/lumoro-reveal-bridal-flatlay.jpg",
             "link": ""
           }
-        },
-        "photo_6": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/lumoro-hero-2-bangles.jpg",
-            "link": ""
-          }
-        },
-        "photo_7": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/lumoro-collage-atelier.jpg",
-            "link": ""
-          }
-        },
-        "photo_8": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/lumoro-countdown-ring-boxes.jpg",
-            "link": ""
-          }
-        },
-        "photo_9": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/lumoro-bridal-set-feature.jpg",
-            "link": ""
-          }
-        },
-        "photo_10": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/lumoro-faq-care-kit.jpg",
-            "link": ""
-          }
         }
       },
       "block_order": [
@@ -90,12 +55,7 @@
         "photo_2",
         "photo_3",
         "photo_4",
-        "photo_5",
-        "photo_6",
-        "photo_7",
-        "photo_8",
-        "photo_9",
-        "photo_10"
+        "photo_5"
       ],
       "settings": {
         "eyebrow": "Follow along",
@@ -103,9 +63,9 @@
         "text": "Styling ideas, bridal stories and a first look at new pieces. Tag us to be featured.",
         "button_label": "Follow us",
         "profile_link": "",
-        "header_alignment": "center",
-        "layout": "marquee",
-        "image_shape": "square",
+        "header_alignment": "split",
+        "layout": "grid",
+        "image_shape": "portrait",
         "image_height": 420,
         "image_height_mobile": 240,
         "speed": 5,
@@ -113,13 +73,13 @@
         "show_pause": true,
         "columns": 5,
         "columns_mobile": "2",
-        "gap": 0,
-        "corner_radius": 0,
+        "gap": 8,
+        "corner_radius": 20,
         "show_icon": true,
-        "full_width": true,
+        "full_width": false,
         "color_scheme": "scheme-1",
-        "padding_top": 40,
-        "padding_bottom": 0
+        "padding_top": 96,
+        "padding_bottom": 24
       }
     },
     "footer": {
