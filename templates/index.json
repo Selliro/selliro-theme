@@ -172,7 +172,7 @@
         "tab_anklets"
       ],
       "settings": {
-        "section_width": "full-width",
+        "section_width": "page-width",
         "color_scheme": "scheme-2",
         "product_layout": "grid",
         "heading": "New Arrivals",
@@ -198,7 +198,7 @@
         "promo_text": "Gold, pearls and a little sparkle",
         "promo_btn_text": "Shop pearls",
         "promo_url": "shopify://collections/earrings",
-        "product_count": 8,
+        "product_count": 10,
         "new_window_days": 45,
         "new_label": "New",
         "image_hover_cta": "Add to cart",
