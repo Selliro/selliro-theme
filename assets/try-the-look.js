@@ -5,7 +5,6 @@
  * arrows move it; autoplay advances it until the shopper takes over. The front look's pieces show in the panel,
  * where shoppers pick options and add one piece or the whole look to the cart (one /cart/add.js request, then a
  * "cart:update" event so the header count and cart drawer refresh). "View look" opens a dialog with pins.
- * The bundle discount is display only; a real discount needs an automatic discount in Shopify admin.
  */
 (() => {
   if (customElements.get('try-the-look')) return;
@@ -66,7 +65,6 @@
       this.cursor = this.querySelector('.ttl__cursor');
       this.cursorLabel = this.querySelector('[data-ttl-cursor]');
       this.names = this.looks.map((fig) => fig.dataset.name || '');
-      this.discount = Number(this.dataset.discount) || 0;
       this.required = (this.dataset.required || '')
         .split(',')
         .map((s) => s.trim().toLowerCase())
@@ -132,6 +130,7 @@
       cancelAnimationFrame(this.raf);
       clearTimeout(this.timer);
       if (this.onVisibility) document.removeEventListener('visibilitychange', this.onVisibility);
+      if (this.onBlockSelect) document.removeEventListener('shopify:block:select', this.onBlockSelect);
     }
 
     /* ---------------- layout ---------------- */
@@ -504,13 +503,14 @@
       }
 
       // Theme editor
-      document.addEventListener('shopify:block:select', (e) => {
+      this.onBlockSelect = (e) => {
         if (!this.contains(e.target)) return;
         const fig = e.target.closest('.ttl__fig');
         if (!fig) return;
         this.stop();
         this.goTo(Number(fig.dataset.index));
-      });
+      };
+      document.addEventListener('shopify:block:select', this.onBlockSelect);
     }
 
     moveCursor(e) {
@@ -683,16 +683,10 @@
 
     updateBundle(panel) {
       if (!panel) return;
-      const totalEl = panel.querySelector('[data-ttl-total]');
       const bundleEl = panel.querySelector('[data-ttl-bundle]');
-      const saveEl = panel.querySelector('[data-ttl-save]');
       if (!bundleEl) return;
       const total = Array.from(panel.querySelectorAll('[data-ttl-item]')).reduce((sum, el) => sum + (Number(el.dataset.price) || 0), 0);
-      const off = Math.floor((total * this.discount) / 100);
-      const fmt = this.dataset.moneyFormat;
-      if (totalEl) totalEl.textContent = formatMoney(total, fmt);
-      bundleEl.textContent = formatMoney(total - off, fmt);
-      if (saveEl) saveEl.textContent = (this.dataset.textSave || '').replace('[amount]', formatMoney(off, fmt));
+      bundleEl.textContent = formatMoney(total, this.dataset.moneyFormat);
     }
 
     async addItems(states, button) {

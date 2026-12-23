@@ -1157,8 +1157,6 @@
       "bundle": "Complete the look",
       "show_bundle": "Show look total",
       "bundle_label": "Total label",
-      "bundle_discount": "Look discount shown",
-      "bundle_discount_info": "Display only. To charge the lower price, create a matching automatic discount in Shopify admin.",
       "bundle_note": "Note under total",
       "colors": "Colors",
       "color_scheme": "Color scheme",

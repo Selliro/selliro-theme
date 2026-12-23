@@ -11,7 +11,6 @@
 {%- liquid
   assign looks = section.blocks | where: 'type', 'look'
   assign look_count = looks.size
-  assign discount = section.settings.bundle_discount | default: 0
 -%}
 
 {{ 'section-try-the-look.css' | asset_url | stylesheet_tag }}
@@ -28,7 +27,6 @@
     data-speed="{{ section.settings.autoplay_speed }}"
     data-layout="{{ section.settings.layout }}"
     data-cursor="{{ section.settings.custom_cursor }}"
-    data-discount="{{ discount }}"
     data-required="{{ section.settings.required_options | escape }}"
     data-money-format="{{ shop.money_format | escape }}"
     data-cart-url="{{ routes.cart_url }}"
@@ -41,7 +39,6 @@
     data-text-count="{{ 'try_the_look.look_count' | t: current: '[current]', total: '[total]' | escape }}"
     data-text-drag="{{ 'try_the_look.drag' | t | escape }}"
     data-text-view="{{ 'try_the_look.view' | t | escape }}"
-    data-text-save="{{ 'try_the_look.save' | t: amount: '[amount]' | escape }}"
   >
     {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.text != blank -%}
       <div class="ttl__head page-width">
@@ -52,9 +49,11 @@
     {%- endif -%}
 
     {%- if look_count == 0 -%}
-      <div class="ttl__body page-width">
-        <p class="ttl__empty">{{ 'try_the_look.empty' | t }}</p>
-      </div>
+      {%- if request.design_mode -%}
+        <div class="ttl__body page-width">
+          <p class="ttl__empty">{{ 'try_the_look.empty' | t }}</p>
+        </div>
+      {%- endif -%}
     {%- else -%}
       <div class="ttl__body page-width">
         <div
@@ -82,7 +81,7 @@
                 {{ block.shopify_attributes }}
               >
                 {%- if block.settings.image != blank -%}
-                  {{ block.settings.image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 320px, 60vw', loading: 'lazy', class: 'ttl__fig-img', alt: '', draggable: 'false' }}
+                  {{ block.settings.image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 750px) 260px, 50vw', loading: 'lazy', class: 'ttl__fig-img', alt: '', draggable: 'false' }}
                 {%- else -%}
                   <span class="ttl__fig-placeholder">{{ 'product-apparel-1' | placeholder_svg_tag: 'ttl__fig-img' }}</span>
                 {%- endif -%}
@@ -161,8 +160,6 @@
                   assign piece_count = piece_count | plus: 1
                 endif
               endfor
-              assign off = total | times: discount | divided_by: 100
-              assign bundle_total = total | minus: off
             -%}
             <div class="ttl__look" data-look-panel="{{ look_index }}"{% unless forloop.first %} hidden{% endunless %}>
               <div class="ttl__panel-head">
@@ -176,7 +173,7 @@
               </div>
 
               {%- if piece_count == 0 -%}
-                <p class="ttl__empty">{{ 'try_the_look.no_products' | t }}</p>
+                {%- if request.design_mode -%}<p class="ttl__empty">{{ 'try_the_look.no_products' | t }}</p>{%- endif -%}
               {%- else -%}
                 <ol class="ttl__items">
                   {%- for n in (1..4) -%}
@@ -254,14 +251,9 @@
                     <div class="ttl__bundle-row">
                       <span class="ttl__bundle-label">{{ section.settings.bundle_label | escape }}</span>
                       <span class="ttl__bundle-price">
-                        {%- if discount > 0 -%}<s data-ttl-total>{{ total | money }}</s>{%- endif -%}
-                        <strong data-ttl-bundle>{{ bundle_total | money }}</strong>
+                        <strong data-ttl-bundle>{{ total | money }}</strong>
                       </span>
                     </div>
-                    {%- if discount > 0 -%}
-                      {%- assign off_money = off | money -%}
-                      <p class="ttl__bundle-save" data-ttl-save>{{ 'try_the_look.save' | t: amount: off_money }}</p>
-                    {%- endif -%}
                     {%- if section.settings.bundle_note != blank -%}
                       <p class="ttl__bundle-note">{{ section.settings.bundle_note | escape }}</p>
                     {%- endif -%}
@@ -384,7 +376,6 @@
     { "type": "header", "content": "t:sections.try_the_look.bundle" },
     { "type": "checkbox", "id": "show_bundle", "label": "t:sections.try_the_look.show_bundle", "default": true },
     { "type": "text", "id": "bundle_label", "label": "t:sections.try_the_look.bundle_label", "default": "Complete the look" },
-    { "type": "range", "id": "bundle_discount", "label": "t:sections.try_the_look.bundle_discount", "info": "t:sections.try_the_look.bundle_discount_info", "min": 0, "max": 30, "step": 1, "unit": "%", "default": 0 },
     { "type": "text", "id": "bundle_note", "label": "t:sections.try_the_look.bundle_note" },
     { "type": "header", "content": "t:sections.try_the_look.colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.try_the_look.color_scheme", "default": "scheme-2" },
