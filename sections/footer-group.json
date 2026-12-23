@@ -17,70 +17,70 @@
         "photo_1": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/whispo-slide-serum-glow.jpg",
+            "image": "shopify://shop_images/lumoro-hero-1-desktop.jpg",
             "link": ""
           }
         },
         "photo_2": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/whispo-faq-cream-hands.jpg",
+            "image": "shopify://shop_images/lumoro-collage-pearls.jpg",
             "link": ""
           }
         },
         "photo_3": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/whispo-quiz-float-mirror.jpg",
+            "image": "shopify://shop_images/lumoro-hero-2-ring-box.jpg",
             "link": ""
           }
         },
         "photo_4": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/serum-texture-swatch.jpg",
+            "image": "shopify://shop_images/lumoro-collage-earrings-tray.jpg",
             "link": ""
           }
         },
         "photo_5": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/whispo-faq-eye-cream.jpg",
+            "image": "shopify://shop_images/lumoro-reveal-bridal-flatlay.jpg",
             "link": ""
           }
         },
         "photo_6": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/whispo-faq-products.jpg",
+            "image": "shopify://shop_images/lumoro-hero-2-bangles.jpg",
             "link": ""
           }
         },
         "photo_7": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/skincare-cleanse-foam.jpg",
+            "image": "shopify://shop_images/lumoro-collage-atelier.jpg",
             "link": ""
           }
         },
         "photo_8": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/whispo-quiz-float-swatches.jpg",
+            "image": "shopify://shop_images/lumoro-countdown-ring-boxes.jpg",
             "link": ""
           }
         },
         "photo_9": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/whispo-collage-hair-serum-woman.jpg",
+            "image": "shopify://shop_images/lumoro-bridal-set-feature.jpg",
             "link": ""
           }
         },
         "photo_10": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/story-ingredients-flatlay.jpg",
+            "image": "shopify://shop_images/lumoro-faq-care-kit.jpg",
             "link": ""
           }
         }
@@ -99,8 +99,8 @@
       ],
       "settings": {
         "eyebrow": "Follow along",
-        "heading": "Join the glow on Instagram",
-        "text": "Real routines, honest results and a first look at new launches. Tag us to be featured.",
+        "heading": "Shine with us on Instagram",
+        "text": "Styling ideas, bridal stories and a first look at new pieces. Tag us to be featured.",
         "button_label": "Follow us",
         "profile_link": "",
         "header_alignment": "center",
@@ -130,46 +130,46 @@
           "settings": {
             "use_theme_logo": true,
             "logo": "",
-            "text": "<p>Skincare powered by botanicals and backed by science, for healthy, radiant skin you can feel good about.</p>",
+            "text": "<p>Demi-fine jewellery, hand-finished to be treasured, for every chapter from first dates to forever.</p>",
             "show_social": true
           }
         },
-        "menu_company": {
-          "type": "menu",
+        "newsletter": {
+          "type": "newsletter",
           "settings": {
-            "heading": "Company",
-            "menu": "company"
+            "heading": "Join the Lumoro list for first looks and private offers.",
+            "text": "<p>New collections, styling notes and member-only offers, once a month.</p>",
+            "button_label": "Subscribe",
+            "note": "<p>By subscribing you agree to receive marketing emails. Unsubscribe at any time.</p>"
           }
         },
-        "menu_collection": {
+        "menu_shop": {
           "type": "menu",
           "settings": {
-            "heading": "Collection",
-            "menu": "footer-collection"
+            "heading": "Shop",
+            "menu": "lumoro-footer-shop"
           }
         },
         "menu_explore": {
           "type": "menu",
           "settings": {
             "heading": "Explore",
-            "menu": "footer-explore"
+            "menu": "lumoro-footer-explore"
           }
         },
-        "newsletter": {
-          "type": "newsletter",
+        "menu_help": {
+          "type": "menu",
           "settings": {
-            "heading": "Never miss a beat. Subscribe to our weekly newsletter.",
-            "text": "<p>New launches, routines and member-only offers, once a week.</p>",
-            "button_label": "Subscribe",
-            "note": "<p>By subscribing you agree to receive marketing emails. Unsubscribe at any time.</p>"
+            "heading": "Help",
+            "menu": "lumoro-footer-help"
           }
         }
       },
       "block_order": [
         "brand",
-        "menu_company",
-        "menu_collection",
+        "menu_shop",
         "menu_explore",
+        "menu_help",
         "newsletter"
       ],
       "settings": {

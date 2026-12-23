@@ -14,26 +14,35 @@
     "announcement_bar": {
       "type": "announcement-bar",
       "blocks": {
-        "announcement_sale": {
+        "announcement_ship": {
           "type": "announcement",
           "settings": {
-            "text": "Free shipping on all orders over $40",
-            "link": "",
-            "icon_name": "none"
+            "text": "Free shipping on orders over $75",
+            "link": "shopify://collections/all",
+            "icon_name": "truck"
           }
         },
-        "announcement_truck": {
+        "announcement_wrap": {
           "type": "announcement",
           "settings": {
-            "text": "",
-            "link": "",
-            "icon_name": "truck"
+            "text": "Complimentary gift wrapping on every order",
+            "link": "shopify://collections/all",
+            "icon_name": "gift"
+          }
+        },
+        "announcement_resize": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free resizing within 30 days",
+            "link": "shopify://collections/all",
+            "icon_name": "return"
           }
         }
       },
       "block_order": [
-        "announcement_truck",
-        "announcement_sale"
+        "announcement_ship",
+        "announcement_wrap",
+        "announcement_resize"
       ],
       "settings": {
         "style": "marquee",
@@ -51,44 +60,32 @@
     "header": {
       "type": "header",
       "blocks": {
-        "promo_holiday": {
+        "promo_bridal": {
           "type": "mega_promo",
           "settings": {
             "menu_item": "Shop",
-            "image": "shopify://shop_images/whispo-menu-holiday-set.jpg",
+            "image": "shopify://shop_images/lumoro-hero-2-ring-box.jpg",
+            "subheading": "Bridal",
+            "heading": "Rings for the big yes",
+            "link_label": "Shop rings",
+            "link": "shopify://collections/finger-rings"
+          }
+        },
+        "promo_gifts": {
+          "type": "mega_promo",
+          "settings": {
+            "menu_item": "Shop",
+            "image": "shopify://shop_images/lumoro-countdown-gift-box.jpg",
             "subheading": "Gift sets",
-            "heading": "The holiday set",
-            "link_label": "Shop now",
+            "heading": "Wrapped & ready to give",
+            "link_label": "Shop gifts",
             "link": "shopify://collections/all"
-          }
-        },
-        "promo_moisturizer": {
-          "type": "mega_promo",
-          "settings": {
-            "menu_item": "Shop",
-            "image": "shopify://shop_images/whispo-menu-moisturizer-edit.jpg",
-            "subheading": "New collection",
-            "heading": "The moisturizer edit",
-            "link_label": "Explore the collection",
-            "link": "shopify://collections/moisturizer"
-          }
-        },
-        "promo_collections": {
-          "type": "mega_promo",
-          "settings": {
-            "menu_item": "Collections",
-            "image": "shopify://shop_images/whispo-collection-promo-essentials.jpg",
-            "subheading": "Curated edits",
-            "heading": "Everyday essentials",
-            "link_label": "Browse all collections",
-            "link": "/collections"
           }
         }
       },
       "block_order": [
-        "promo_holiday",
-        "promo_moisturizer",
-        "promo_collections"
+        "promo_bridal",
+        "promo_gifts"
       ],
       "settings": {
         "use_inverse_logo": false,
@@ -99,11 +96,11 @@
         "transparent_home": false,
         "padding_block": 14,
         "show_divider": true,
-        "menu": "main-menu",
+        "menu": "lumoro-main-menu",
         "submenu_style": "auto",
         "show_cta": true,
-        "cta_label": "Take a quiz",
-        "cta_link": "shopify://pages/skin-quiz",
+        "cta_label": "Shop new in",
+        "cta_link": "shopify://collections/all",
         "cta_style": "primary",
         "cta_icon": true,
         "show_search": true,

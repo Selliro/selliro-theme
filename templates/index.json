@@ -135,16 +135,40 @@
     "new_arrivals_showcase_6GTQmq": {
       "type": "new-arrivals-showcase",
       "blocks": {
-        "collection_tab_XBE6wc": {
+        "tab_earrings": {
           "type": "collection_tab",
           "settings": {
-            "label": "New in",
-            "collection": "all"
+            "label": "Earrings",
+            "collection": "earrings"
+          }
+        },
+        "tab_finger_rings": {
+          "type": "collection_tab",
+          "settings": {
+            "label": "Finger Rings",
+            "collection": "finger-rings"
+          }
+        },
+        "tab_bracelets": {
+          "type": "collection_tab",
+          "settings": {
+            "label": "Bracelets",
+            "collection": "bracelets"
+          }
+        },
+        "tab_anklets": {
+          "type": "collection_tab",
+          "settings": {
+            "label": "Anklets",
+            "collection": "anklets"
           }
         }
       },
       "block_order": [
-        "collection_tab_XBE6wc"
+        "tab_earrings",
+        "tab_finger_rings",
+        "tab_bracelets",
+        "tab_anklets"
       ],
       "settings": {
         "section_width": "page-width",
@@ -154,14 +178,14 @@
         "subheading": "Fresh from the bench: our newest pieces",
         "highlight_word": "Arrivals",
         "highlight_style": "marker",
-        "highlight_color": "#f8d12f",
+        "highlight_color": "#E8D9C0",
         "heading_scribble": "squiggle",
-        "heading_scribble_color": "#0a0a0a",
+        "heading_scribble_color": "#4A1F2E",
         "tabs_a11y": "Collection tabs",
-        "tab_on_bg": "#2563eb",
+        "tab_on_bg": "#4A1F2E",
         "tab_on_text": "#ffffff",
-        "tab_off_bg": "#f0f0f0",
-        "tab_off_text": "#555555",
+        "tab_off_bg": "#F4E6E1",
+        "tab_off_text": "#3A2A30",
         "show_promotion": true,
         "promo_width_pct": 25,
         "promo_media_type": "image",
@@ -178,8 +202,8 @@
         "new_label": "New",
         "image_hover_cta": "Add to cart",
         "fallback_stars": 5,
-        "star_color": "#e6b800",
-        "cta_yellow": "#f5c518",
+        "star_color": "#B8924A",
+        "cta_yellow": "#E8D9C0",
         "demo_type": "FACE SERUMS",
         "demo_title": "Mens daily serum",
         "spv_mobile": 1.1,

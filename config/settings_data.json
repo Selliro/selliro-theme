@@ -8,7 +8,122 @@
  * ------------------------------------------------------------
  */
 {
-  "current": "Lumoro",
+  "current": {
+    "logo_width": 120,
+    "logo_width_mobile": 96,
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#FFFBF8",
+          "background_gradient": "",
+          "text": "#3A2A30",
+          "heading": "#2B151E",
+          "accent": "#4A1F2E",
+          "accent_text": "#FFFFFF",
+          "border": "#EEDFD9",
+          "button": "#4A1F2E",
+          "button_text": "#FFFFFF",
+          "secondary_button": "#FFFFFF",
+          "secondary_button_text": "#4A1F2E",
+          "input": "#FFFFFF",
+          "input_text": "#3A2A30"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#F4E6E1",
+          "background_gradient": "",
+          "text": "#3A2A30",
+          "heading": "#2B151E",
+          "accent": "#4A1F2E",
+          "accent_text": "#FFFFFF",
+          "border": "#E6D0C8",
+          "button": "#4A1F2E",
+          "button_text": "#FFFFFF",
+          "secondary_button": "#FFFFFF",
+          "secondary_button_text": "#4A1F2E",
+          "input": "#FFFFFF",
+          "input_text": "#3A2A30"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#F7F0E6",
+          "background_gradient": "",
+          "text": "#3A2A30",
+          "heading": "#2B151E",
+          "accent": "#4A1F2E",
+          "accent_text": "#FFFFFF",
+          "border": "#E5D8C4",
+          "button": "#4A1F2E",
+          "button_text": "#FFFFFF",
+          "secondary_button": "#FFFFFF",
+          "secondary_button_text": "#4A1F2E",
+          "input": "#FFFFFF",
+          "input_text": "#3A2A30"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#E8D9C0",
+          "background_gradient": "",
+          "text": "#3A2A30",
+          "heading": "#2B151E",
+          "accent": "#4A1F2E",
+          "accent_text": "#FFFFFF",
+          "border": "#D6C2A0",
+          "button": "#4A1F2E",
+          "button_text": "#FFFFFF",
+          "secondary_button": "#E8D9C0",
+          "secondary_button_text": "#4A1F2E",
+          "input": "#FFFFFF",
+          "input_text": "#3A2A30"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#4A1F2E",
+          "background_gradient": "",
+          "text": "#F6E9E4",
+          "heading": "#FFFFFF",
+          "accent": "#E8D9C0",
+          "accent_text": "#4A1F2E",
+          "border": "#6A3446",
+          "button": "#E8D9C0",
+          "button_text": "#4A1F2E",
+          "secondary_button": "#4A1F2E",
+          "secondary_button_text": "#FFFFFF",
+          "input": "#5A2838",
+          "input_text": "#FFFFFF"
+        }
+      }
+    },
+    "type_heading_font": "playfair_display_n5",
+    "heading_scale": 105,
+    "heading_case": "none",
+    "type_body_font": "dm_sans_n4",
+    "body_scale": 100,
+    "type_accent_font": "playfair_display_i4",
+    "page_width": "1440px",
+    "page_margin": 40,
+    "section_spacing": 104,
+    "section_spacing_mobile": 64,
+    "button_radius": 40,
+    "button_height": 50,
+    "input_radius": 24,
+    "card_radius": 28,
+    "media_radius": 24,
+    "animations_reveal": true,
+    "animations_hover": true,
+    "cart_type": "drawer",
+    "cart_show_note": true,
+    "show_currency_code": false,
+    "predictive_search": true,
+    "search_show_price": true,
+    "custom_cursor": false,
+    "logo": "shopify://shop_images/lumoro-logo.png",
+    "logo_inverse": "shopify://shop_images/lumoro-logo-inverse.png"
+  },
   "presets": {
     "Whispo": {
       "logo_width": 120,
