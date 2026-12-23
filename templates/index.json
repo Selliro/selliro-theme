@@ -1729,35 +1729,6 @@
         "padding_bottom": 64
       }
     },
-    "spotlight_lumoro": {
-      "type": "spotlight-reveal",
-      "settings": {
-        "image": "shopify://shop_images/lumoro-hero-1-desktop.jpg",
-        "image_mobile": "shopify://shop_images/lumoro-hero-1-mobile.jpg",
-        "darkness": 75,
-        "spotlight_size": 280,
-        "softness": 60,
-        "glow_color": "#F3E3C3",
-        "show_sparkles": true,
-        "auto_drift": true,
-        "start_x": 75,
-        "start_y": 55,
-        "eyebrow": "Under the light",
-        "heading": "Made to catch the light",
-        "text": "<p>Every stone is set by hand to sparkle from every angle. Move across the image and watch it shine.</p>",
-        "button_label": "Shop earrings",
-        "button_link": "shopify://collections/earrings",
-        "hint": "Move to explore",
-        "text_position": "left",
-        "text_vertical": "middle",
-        "height": "large",
-        "full_width": true,
-        "corner_radius": 0,
-        "color_scheme": "scheme-5",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "try_the_look_lumoro": {
       "type": "try-the-look",
       "blocks": {
@@ -1920,7 +1891,6 @@
     "featured_collection_grid_LHPfHM",
     "section_cp3z68",
     "new_arrivals_showcase_6GTQmq",
-    "spotlight_lumoro",
     "product_story_ritual",
     "image_text_collage_bBArGe",
     "try_the_look_lumoro",
