@@ -107,9 +107,6 @@
         "proof": {
           "type": "social_proof",
           "settings": {
-            "avatar_1": "shopify://shop_images/whispo-avatar-1.jpg",
-            "avatar_2": "shopify://shop_images/whispo-avatar-2.jpg",
-            "avatar_3": "shopify://shop_images/whispo-avatar-3.jpg",
             "text": "Made in <strong>small batches</strong> with clean, plant-based ingredients"
           }
         },
@@ -245,49 +242,43 @@
         "ing_vitamin_c": {
           "type": "ingredient",
           "settings": {
-            "image": "{{ product.metafields.custom.ingredient_1_image.value }}",
-            "name": "{{ product.metafields.custom.ingredient_1_name.value }}",
-            "benefit": "{{ product.metafields.custom.ingredient_1_benefit.value }}"
+            "name": "Vitamin C",
+            "benefit": "Brightens dull skin and evens out tone."
           }
         },
         "ing_niacinamide": {
           "type": "ingredient",
           "settings": {
-            "image": "{{ product.metafields.custom.ingredient_2_image.value }}",
-            "name": "{{ product.metafields.custom.ingredient_2_name.value }}",
-            "benefit": "{{ product.metafields.custom.ingredient_2_benefit.value }}"
+            "name": "Niacinamide",
+            "benefit": "Refines pores and fades dark spots."
           }
         },
         "ing_licorice": {
           "type": "ingredient",
           "settings": {
-            "image": "{{ product.metafields.custom.ingredient_3_image.value }}",
-            "name": "{{ product.metafields.custom.ingredient_3_name.value }}",
-            "benefit": "{{ product.metafields.custom.ingredient_3_benefit.value }}"
+            "name": "Licorice root",
+            "benefit": "Calms redness and soothes irritation."
           }
         },
         "ing_hyaluronic": {
           "type": "ingredient",
           "settings": {
-            "image": "{{ product.metafields.custom.ingredient_4_image.value }}",
-            "name": "{{ product.metafields.custom.ingredient_4_name.value }}",
-            "benefit": "{{ product.metafields.custom.ingredient_4_benefit.value }}"
+            "name": "Hyaluronic acid",
+            "benefit": "Pulls in moisture for plump, bouncy skin."
           }
         },
         "ing_green_tea": {
           "type": "ingredient",
           "settings": {
-            "image": "{{ product.metafields.custom.ingredient_5_image.value }}",
-            "name": "{{ product.metafields.custom.ingredient_5_name.value }}",
-            "benefit": "{{ product.metafields.custom.ingredient_5_benefit.value }}"
+            "name": "Green tea",
+            "benefit": "Antioxidants that defend against daily stress."
           }
         },
         "ing_rosehip": {
           "type": "ingredient",
           "settings": {
-            "image": "{{ product.metafields.custom.ingredient_6_image.value }}",
-            "name": "{{ product.metafields.custom.ingredient_6_name.value }}",
-            "benefit": "{{ product.metafields.custom.ingredient_6_benefit.value }}"
+            "name": "Rosehip oil",
+            "benefit": "Nourishes and restores a healthy glow."
           }
         }
       },
@@ -304,7 +295,6 @@
         "eyebrow": "Our formulas",
         "heading": "What's inside?",
         "text": "<p>The hard-working, natural actives behind our skincare.</p>",
-        "image": "{{ product.metafields.custom.ingredients_image.value }}",
         "halo_color": "#f6efe4",
         "section_width": "page-width",
         "color_scheme": "scheme-1",
@@ -318,7 +308,6 @@
         "step_cleanse": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/routine-cleanse.jpg",
             "title": "Cleanse",
             "text": "Wash your face with a gentle cleanser to remove dirt and oil.",
             "duration": "60 sec",
@@ -330,7 +319,6 @@
         "step_tone": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/routine-tone.jpg",
             "title": "Tone",
             "text": "Sweep on toner to rebalance and prep your skin.",
             "duration": "10 sec",
@@ -342,7 +330,6 @@
         "step_serum": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/routine-serum.jpg",
             "title": "Treat",
             "text": "Press in your serum or treatment while skin is still damp.",
             "duration": "30 sec",
@@ -354,7 +341,6 @@
         "step_moisturize": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/routine-moisturize.jpg",
             "title": "Moisturize",
             "text": "Seal it all in with a light moisturizer — and SPF by day.",
             "duration": "20 sec",
@@ -392,7 +378,6 @@
       "type": "reveal-image",
       "settings": {
         "media_type": "image",
-        "image": "shopify://shop_images/young-beautiful-blonde-girl-cares-face-skin-with-moisturizer-front-mirror.jpg",
         "video_url": "",
         "heading": "100% natural actives",
         "subheading": "Made in harmony with nature — powered by botanicals, backed by science.",
@@ -532,7 +517,6 @@
         "row_when"
       ],
       "settings": {
-        "image": "shopify://shop_images/skincare-serum-drop.jpg",
         "image_position": "left",
         "show_stars": true,
         "eyebrow": "Why customers choose it",
@@ -551,8 +535,6 @@
     "results": {
       "type": "before-after-slider",
       "settings": {
-        "before_image": "shopify://shop_images/whispo-before-breakouts.jpg",
-        "after_image": "shopify://shop_images/whispo-after-clear-skin.jpg",
         "initial_position": 50,
         "image_radius": 16,
         "show_image_labels": true,
@@ -818,8 +800,6 @@
         "swap_gallery_images": false,
         "padding_top": 64,
         "padding_bottom": 64,
-        "gallery_image_tall": "shopify://shop_images/whispo-faq-eye-cream.jpg",
-        "gallery_image_front": "shopify://shop_images/whispo-faq-cream-hands.jpg",
         "image_radius": 16,
         "image_scroll_parallax": 32,
         "expand_first_item": true,

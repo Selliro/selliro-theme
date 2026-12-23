@@ -16,8 +16,6 @@
           "type": "slide",
           "settings": {
             "layout": "full",
-            "image_1": "shopify://shop_images/Generated_Image.jpg",
-            "image_mobile": "shopify://shop_images/whispo-hero-1-mobile.jpg",
             "overlay_opacity": 35,
             "eyebrow": "Clean skincare by WHISPO",
             "heading": "Skin that feels like yours again",
@@ -28,7 +26,6 @@
             "button_link_1": "shopify://collections/all",
             "button_label_2": "Take the skin quiz",
             "button_link_2": "shopify://pages/skin-quiz",
-            "product_image": "shopify://shop_images/whispo-glass-skin-mask-cutout.png",
             "product_position": "right",
             "product_vertical": "bottom",
             "product_lift": 0,
@@ -42,9 +39,6 @@
           "type": "slide",
           "settings": {
             "layout": "split",
-            "image_1": "shopify://shop_images/slipt.jpg",
-            "video_1": "shopify://files/videos/beauty_care_products.mp4",
-            "image_2": "shopify://shop_images/face-treatment-with-a-smile.jpg",
             "overlay_opacity": 35,
             "eyebrow": "The serum edit",
             "heading": "Targeted serums for a lit-from-within glow",
@@ -68,9 +62,6 @@
           "type": "slide",
           "settings": {
             "layout": "full",
-            "image_1": "shopify://shop_images/slipt.jpg",
-            "image_mobile": "shopify://shop_images/whispo-hero-3-mobile.jpg",
-            "video_1": "shopify://files/videos/video_banner3.mp4",
             "overlay_opacity": 35,
             "eyebrow": "Customer favorites",
             "heading": "The bestsellers our community swears by",
@@ -176,7 +167,6 @@
         "show_promotion": true,
         "promo_width_pct": 25,
         "promo_media_type": "video_upload",
-        "promo_video": "shopify://files/videos/promo_video.mp4",
         "promo_video_url": "",
         "promo_video_autoplay": true,
         "promo_video_loop": true,
@@ -303,7 +293,6 @@
       "settings": {
         "color_scheme": "scheme-1",
         "background_color": "",
-        "background_image": "shopify://shop_images/whispo-collage-rosemary-background.jpg",
         "background_image_show_mobile": true,
         "background_image_fit": "cover",
         "background_image_position": "focal",
@@ -325,7 +314,6 @@
         "image_radius": 16,
         "image_shadow": true,
         "image_hover": "lift",
-        "image_1": "shopify://shop_images/whispo-slide-serum-glow.jpg",
         "image_1_rotation": 2,
         "image_1_width": 76,
         "image_1_height": 40,
@@ -334,7 +322,6 @@
         "image_1_right": 0,
         "image_1_bottom": -1,
         "image_1_left": -1,
-        "image_2": "shopify://shop_images/whispo-story-test-batches.jpg",
         "image_2_rotation": -3,
         "image_2_width": 68,
         "image_2_height": 72,
@@ -343,7 +330,6 @@
         "image_2_right": -1,
         "image_2_bottom": -1,
         "image_2_left": 0,
-        "image_3": "shopify://shop_images/whispo-quiz-float-swatches.jpg",
         "image_3_rotation": 3,
         "image_3_width": 48,
         "image_3_height": 50,
@@ -488,7 +474,6 @@
             "product": "luminous-balance-toner",
             "column": "left",
             "position": "1",
-            "image": "shopify://shop_images/whispo-product-toner.jpg",
             "tag": "Bodycare",
             "title": "Luminous Balance Toner",
             "color_scheme": "scheme-4",
@@ -502,7 +487,6 @@
             "product": "luxury-face-creams",
             "column": "left",
             "position": "2",
-            "image": "shopify://shop_images/whispo-product-face-cream.jpg",
             "tag": "Smooth",
             "title": "Luxury Face Creams",
             "color_scheme": "scheme-4",
@@ -516,7 +500,6 @@
             "product": "vitamin-c-brightening-serum",
             "column": "middle",
             "position": "1",
-            "image": "shopify://shop_images/whispo-product-vitc-serum.jpg",
             "tag": "Organic",
             "title": "Brightening Serum",
             "color_scheme": "scheme-4",
@@ -530,7 +513,6 @@
             "product": "glass-skin-overnight-mask",
             "column": "middle",
             "position": "2",
-            "image": "shopify://shop_images/whispo-product-gel-mask.jpg",
             "tag": "Chemical Free",
             "title": "Glass Skin Overnight Mask",
             "color_scheme": "scheme-4",
@@ -544,7 +526,6 @@
             "product": "comfort-matte-bullet-lipstick",
             "column": "right",
             "position": "2",
-            "image": "shopify://shop_images/whispo-product-lipstick.jpg",
             "tag": "Natural",
             "title": "Comfort Matte Bullet Lipstick",
             "color_scheme": "scheme-4",
@@ -604,11 +585,7 @@
         "text": "<p>Save up to 25% on everyday skincare essentials. Build a routine that works for your skin before the offer ends.</p>",
         "button_label": "Shop the sale",
         "button_link": "shopify://collections/all",
-        "image_left_1": "shopify://shop_images/skincare-cleanse-foam.webp",
         "badge_text": "Up to 25% off",
-        "image_left_2": "shopify://shop_images/skincare-shelf_1c8946c7-81b0-4e21-9344-010af3c3384b.webp",
-        "image_right_1": "shopify://shop_images/skincare-serum-drop.webp",
-        "image_right_2": "shopify://shop_images/whispo-countdown-gift-set.webp",
         "image_radius": 24,
         "image_padding": 32,
         "image_parallax": 38,
@@ -684,8 +661,6 @@
     "before_after_slider_CUEk9V": {
       "type": "before-after-slider",
       "settings": {
-        "before_image": "shopify://shop_images/whispo-before-breakouts.jpg",
-        "after_image": "shopify://shop_images/whispo-after-clear-skin.jpg",
         "initial_position": 50,
         "image_radius": 16,
         "show_image_labels": true,
@@ -822,7 +797,6 @@
         "step_tone": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/routine-tone.webp",
             "label": "Tone",
             "heading": "Rebalance in seconds",
             "text": "<p>Sweep on toner to reset your skin's pH, refine pores and prep it to drink in everything that follows.</p>",
@@ -834,7 +808,6 @@
         "step_moisturise": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/routine-moisturize.webp",
             "label": "Moisturize",
             "heading": "Seal in all-day softness",
             "text": "<p>A rich yet weightless cream that locks in hydration and keeps your barrier calm and comfortable.</p>",
@@ -846,7 +819,6 @@
         "step_renew": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/skincare-shelf_1c8946c7-81b0-4e21-9344-010af3c3384b.webp",
             "label": "Renew",
             "heading": "Wake up to glass skin",
             "text": "<p>Twice a week, finish with an overnight mask so skin repairs, plumps and glows while you sleep.</p>",
@@ -858,7 +830,6 @@
         "step_protect": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/whispo-story-step-protect.webp",
             "label": "Protect",
             "heading": "Never skip the last step",
             "text": "<p>Broad-spectrum SPF shields today's glow from tomorrow's dark spots — light, invisible and kind to skin.</p>",
@@ -1042,8 +1013,6 @@
         "show_mood": true,
         "mood_strength": 55,
         "card_radius": 18,
-        "float_image_1": "shopify://shop_images/whispo-routine-float-towel.webp",
-        "float_image_2": "shopify://shop_images/whispo-routine-float-clay.webp",
         "float_first": "left",
         "float_shape": "rounded",
         "float_size": 17,
@@ -1069,7 +1038,6 @@
       "type": "reveal-image",
       "settings": {
         "media_type": "video",
-        "video": "shopify://files/videos/dark_circle_treatment.mp4",
         "video_url": "",
         "heading": "Discover the Collection",
         "subheading": "Crafted with intention. Worn with purpose.",
@@ -1098,7 +1066,6 @@
             "product": "comfort-matte-bullet-lipstick",
             "hotspot_x": 26,
             "hotspot_y": 64,
-            "image": "shopify://shop_images/whispo-product-lipstick.jpg",
             "title": "Face Cream",
             "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
             "price": "$100",
@@ -1125,7 +1092,6 @@
             "product": "glass-skin-overnight-mask",
             "hotspot_x": 56,
             "hotspot_y": 58,
-            "image": "shopify://shop_images/whispo-product-concealer.jpg",
             "title": "Face Cream",
             "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
             "price": "$100",
@@ -1139,7 +1105,6 @@
             "product": "sun-cream-spf-protection",
             "hotspot_x": 78,
             "hotspot_y": 47,
-            "image": "shopify://shop_images/whispo-product-gel-mask.jpg",
             "title": "Face Cream",
             "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
             "price": "$100",
@@ -1155,7 +1120,6 @@
         "item_AfnLjM"
       ],
       "settings": {
-        "image": "shopify://shop_images/whispo-beauty-bundle-shelf.jpg",
         "image_position": "left",
         "eyebrow": "Be yourself",
         "heading": "Beauty Cream Bundles",
@@ -1357,8 +1321,6 @@
         "swap_gallery_images": false,
         "padding_top": 64,
         "padding_bottom": 64,
-        "gallery_image_tall": "shopify://shop_images/whispo-faq-skincare-portrait.jpg",
-        "gallery_image_front": "shopify://shop_images/whispo-faq-products.jpg",
         "image_radius": 16,
         "image_scroll_parallax": 44,
         "expand_first_item": true,
@@ -1548,7 +1510,6 @@
         "logo_1": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-brand-aurelle.png",
             "name": "Aurelle",
             "link": ""
           }
@@ -1556,7 +1517,6 @@
         "logo_2": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-brand-fernwood.png",
             "name": "Fernwood",
             "link": ""
           }
@@ -1564,7 +1524,6 @@
         "logo_3": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-brand-solene.png",
             "name": "Solene",
             "link": ""
           }
@@ -1572,7 +1531,6 @@
         "logo_4": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-brand-dew-daily.png",
             "name": "Dew Daily",
             "link": ""
           }
@@ -1580,7 +1538,6 @@
         "logo_5": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-brand-norva.png",
             "name": "Norva",
             "link": ""
           }
@@ -1588,7 +1545,6 @@
         "logo_6": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-brand-petal-pine.png",
             "name": "Petal & Pine",
             "link": ""
           }
@@ -1596,7 +1552,6 @@
         "logo_7": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-brand-halcyra.png",
             "name": "Halcyra",
             "link": ""
           }
@@ -1604,7 +1559,6 @@
         "logo_8": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-brand-oakmere.png",
             "name": "Oakmere",
             "link": ""
           }
@@ -1612,7 +1566,6 @@
         "logo_9": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-brand-brume-studio.png",
             "name": "Brume Studio",
             "link": ""
           }
@@ -1620,7 +1573,6 @@
         "logo_10": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/whispo-brand-kindra.png",
             "name": "Kindra",
             "link": ""
           }
