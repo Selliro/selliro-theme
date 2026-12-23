@@ -14,155 +14,155 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#FFF8F5",
+          "background": "#FBF8F5",
           "background_gradient": "",
-          "text": "#6B4450",
-          "heading": "#8A3E54",
-          "accent": "#A44A63",
+          "text": "#5E4E4A",
+          "heading": "#5B3F3C",
+          "accent": "#86655E",
           "accent_text": "#FFFFFF",
-          "border": "#F0DCD6",
-          "button": "#A44A63",
+          "border": "#E9DFD8",
+          "button": "#86655E",
           "button_text": "#FFFFFF",
           "secondary_button": "#FFFFFF",
-          "secondary_button_text": "#8A3E54",
+          "secondary_button_text": "#5B3F3C",
           "input": "#FFFFFF",
-          "input_text": "#6B4450"
+          "input_text": "#5E4E4A"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#FBEAE6",
+          "background": "#F3EAE4",
           "background_gradient": "",
-          "text": "#6B4450",
-          "heading": "#8A3E54",
-          "accent": "#A44A63",
+          "text": "#5E4E4A",
+          "heading": "#5B3F3C",
+          "accent": "#86655E",
           "accent_text": "#FFFFFF",
-          "border": "#EED0C9",
-          "button": "#A44A63",
+          "border": "#E3D5CC",
+          "button": "#86655E",
           "button_text": "#FFFFFF",
           "secondary_button": "#FFFFFF",
-          "secondary_button_text": "#8A3E54",
+          "secondary_button_text": "#5B3F3C",
           "input": "#FFFFFF",
-          "input_text": "#6B4450"
+          "input_text": "#5E4E4A"
         }
       },
       "scheme-3": {
         "settings": {
-          "background": "#F7EDE2",
+          "background": "#EFE6DA",
           "background_gradient": "",
-          "text": "#6B4450",
-          "heading": "#8A3E54",
-          "accent": "#A44A63",
+          "text": "#5E4E4A",
+          "heading": "#5B3F3C",
+          "accent": "#86655E",
           "accent_text": "#FFFFFF",
-          "border": "#E8D8C3",
-          "button": "#A44A63",
+          "border": "#DDD0BE",
+          "button": "#86655E",
           "button_text": "#FFFFFF",
           "secondary_button": "#FFFFFF",
-          "secondary_button_text": "#8A3E54",
+          "secondary_button_text": "#5B3F3C",
           "input": "#FFFFFF",
-          "input_text": "#6B4450"
+          "input_text": "#5E4E4A"
         }
       },
       "scheme-4": {
         "settings": {
-          "background": "#F4D9DB",
+          "background": "#E8DCD4",
           "background_gradient": "",
-          "text": "#6B4450",
-          "heading": "#7B2F45",
-          "accent": "#A44A63",
+          "text": "#5E4E4A",
+          "heading": "#5B3F3C",
+          "accent": "#86655E",
           "accent_text": "#FFFFFF",
-          "border": "#E5BFC3",
-          "button": "#A44A63",
+          "border": "#D6C6BB",
+          "button": "#86655E",
           "button_text": "#FFFFFF",
-          "secondary_button": "#F4D9DB",
-          "secondary_button_text": "#7B2F45",
+          "secondary_button": "#FFFFFF",
+          "secondary_button_text": "#5B3F3C",
           "input": "#FFFFFF",
-          "input_text": "#6B4450"
+          "input_text": "#5E4E4A"
         }
       },
       "scheme-5": {
         "settings": {
-          "background": "#A44A63",
+          "background": "#86655E",
           "background_gradient": "",
-          "text": "#FFF4F2",
+          "text": "#FBF3EF",
           "heading": "#FFFFFF",
-          "accent": "#F4D9DB",
-          "accent_text": "#7B2F45",
-          "border": "#B8687D",
-          "button": "#FFF4F2",
-          "button_text": "#8A3E54",
-          "secondary_button": "#A44A63",
+          "accent": "#FBF8F5",
+          "accent_text": "#5B3F3C",
+          "border": "#9A7B74",
+          "button": "#FBF8F5",
+          "button_text": "#5B3F3C",
+          "secondary_button": "#86655E",
           "secondary_button_text": "#FFFFFF",
-          "input": "#B35E75",
+          "input": "#93736C",
           "input_text": "#FFFFFF"
         }
       },
       "scheme-6": {
         "settings": {
-          "background": "#EBC9C0",
+          "background": "#F4E7E4",
           "background_gradient": "",
-          "text": "#5E3640",
-          "heading": "#7B2F45",
-          "accent": "#A44A63",
+          "text": "#5E4E4A",
+          "heading": "#5B3F3C",
+          "accent": "#86655E",
           "accent_text": "#FFFFFF",
-          "border": "#DDB2A8",
-          "button": "#7B2F45",
+          "border": "#E6D2CD",
+          "button": "#86655E",
           "button_text": "#FFFFFF",
-          "secondary_button": "#EBC9C0",
-          "secondary_button_text": "#7B2F45",
+          "secondary_button": "#FFFFFF",
+          "secondary_button_text": "#5B3F3C",
           "input": "#FFFFFF",
-          "input_text": "#6B4450"
+          "input_text": "#5E4E4A"
         }
       },
       "scheme-7": {
         "settings": {
-          "background": "#EFE0EA",
+          "background": "#EFE4D6",
           "background_gradient": "",
-          "text": "#6B4450",
-          "heading": "#7B2F45",
-          "accent": "#A44A63",
+          "text": "#5E4E4A",
+          "heading": "#5B3F3C",
+          "accent": "#86655E",
           "accent_text": "#FFFFFF",
-          "border": "#DFCAD8",
-          "button": "#A44A63",
+          "border": "#DECDB8",
+          "button": "#86655E",
           "button_text": "#FFFFFF",
-          "secondary_button": "#EFE0EA",
-          "secondary_button_text": "#7B2F45",
+          "secondary_button": "#FFFFFF",
+          "secondary_button_text": "#5B3F3C",
           "input": "#FFFFFF",
-          "input_text": "#6B4450"
+          "input_text": "#5E4E4A"
         }
       },
       "scheme-8": {
         "settings": {
-          "background": "#7B2F45",
+          "background": "#F1E7E1",
           "background_gradient": "",
-          "text": "#F8E6E8",
-          "heading": "#FFFFFF",
-          "accent": "#F4D9DB",
-          "accent_text": "#7B2F45",
-          "border": "#93485E",
-          "button": "#F4D9DB",
-          "button_text": "#7B2F45",
-          "secondary_button": "#7B2F45",
-          "secondary_button_text": "#FFFFFF",
-          "input": "#8A3E54",
-          "input_text": "#FFFFFF"
+          "text": "#5E4E4A",
+          "heading": "#5B3F3C",
+          "accent": "#86655E",
+          "accent_text": "#FFFFFF",
+          "border": "#DFD0C6",
+          "button": "#86655E",
+          "button_text": "#FFFFFF",
+          "secondary_button": "#FFFFFF",
+          "secondary_button_text": "#5B3F3C",
+          "input": "#FFFFFF",
+          "input_text": "#5E4E4A"
         }
       },
       "scheme-9": {
         "settings": {
           "background": "#FFFFFF",
           "background_gradient": "",
-          "text": "#6B4450",
-          "heading": "#8A3E54",
-          "accent": "#A44A63",
+          "text": "#5E4E4A",
+          "heading": "#5B3F3C",
+          "accent": "#86655E",
           "accent_text": "#FFFFFF",
-          "border": "#F1E3DF",
-          "button": "#8A3E54",
+          "border": "#EDE4DE",
+          "button": "#86655E",
           "button_text": "#FFFFFF",
           "secondary_button": "#FFFFFF",
-          "secondary_button_text": "#8A3E54",
+          "secondary_button_text": "#5B3F3C",
           "input": "#FFFFFF",
-          "input_text": "#6B4450"
+          "input_text": "#5E4E4A"
         }
       }
     },
@@ -189,8 +189,8 @@
     "predictive_search": true,
     "search_show_price": true,
     "custom_cursor": false,
-    "logo": "shopify://shop_images/lumoro-logo-v2.png",
-    "logo_inverse": "shopify://shop_images/lumoro-logo-v2-inverse.png"
+    "logo": "shopify://shop_images/lumoro-logo-v3.png",
+    "logo_inverse": "shopify://shop_images/lumoro-logo-v3-inverse.png"
   },
   "presets": {
     "Whispo": {
@@ -380,155 +380,155 @@
       "color_schemes": {
         "scheme-1": {
           "settings": {
-            "background": "#FFF8F5",
+            "background": "#FBF8F5",
             "background_gradient": "",
-            "text": "#6B4450",
-            "heading": "#8A3E54",
-            "accent": "#A44A63",
+            "text": "#5E4E4A",
+            "heading": "#5B3F3C",
+            "accent": "#86655E",
             "accent_text": "#FFFFFF",
-            "border": "#F0DCD6",
-            "button": "#A44A63",
+            "border": "#E9DFD8",
+            "button": "#86655E",
             "button_text": "#FFFFFF",
             "secondary_button": "#FFFFFF",
-            "secondary_button_text": "#8A3E54",
+            "secondary_button_text": "#5B3F3C",
             "input": "#FFFFFF",
-            "input_text": "#6B4450"
+            "input_text": "#5E4E4A"
           }
         },
         "scheme-2": {
           "settings": {
-            "background": "#FBEAE6",
+            "background": "#F3EAE4",
             "background_gradient": "",
-            "text": "#6B4450",
-            "heading": "#8A3E54",
-            "accent": "#A44A63",
+            "text": "#5E4E4A",
+            "heading": "#5B3F3C",
+            "accent": "#86655E",
             "accent_text": "#FFFFFF",
-            "border": "#EED0C9",
-            "button": "#A44A63",
+            "border": "#E3D5CC",
+            "button": "#86655E",
             "button_text": "#FFFFFF",
             "secondary_button": "#FFFFFF",
-            "secondary_button_text": "#8A3E54",
+            "secondary_button_text": "#5B3F3C",
             "input": "#FFFFFF",
-            "input_text": "#6B4450"
+            "input_text": "#5E4E4A"
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#F7EDE2",
+            "background": "#EFE6DA",
             "background_gradient": "",
-            "text": "#6B4450",
-            "heading": "#8A3E54",
-            "accent": "#A44A63",
+            "text": "#5E4E4A",
+            "heading": "#5B3F3C",
+            "accent": "#86655E",
             "accent_text": "#FFFFFF",
-            "border": "#E8D8C3",
-            "button": "#A44A63",
+            "border": "#DDD0BE",
+            "button": "#86655E",
             "button_text": "#FFFFFF",
             "secondary_button": "#FFFFFF",
-            "secondary_button_text": "#8A3E54",
+            "secondary_button_text": "#5B3F3C",
             "input": "#FFFFFF",
-            "input_text": "#6B4450"
+            "input_text": "#5E4E4A"
           }
         },
         "scheme-4": {
           "settings": {
-            "background": "#F4D9DB",
+            "background": "#E8DCD4",
             "background_gradient": "",
-            "text": "#6B4450",
-            "heading": "#7B2F45",
-            "accent": "#A44A63",
+            "text": "#5E4E4A",
+            "heading": "#5B3F3C",
+            "accent": "#86655E",
             "accent_text": "#FFFFFF",
-            "border": "#E5BFC3",
-            "button": "#A44A63",
+            "border": "#D6C6BB",
+            "button": "#86655E",
             "button_text": "#FFFFFF",
-            "secondary_button": "#F4D9DB",
-            "secondary_button_text": "#7B2F45",
+            "secondary_button": "#FFFFFF",
+            "secondary_button_text": "#5B3F3C",
             "input": "#FFFFFF",
-            "input_text": "#6B4450"
+            "input_text": "#5E4E4A"
           }
         },
         "scheme-5": {
           "settings": {
-            "background": "#A44A63",
+            "background": "#86655E",
             "background_gradient": "",
-            "text": "#FFF4F2",
+            "text": "#FBF3EF",
             "heading": "#FFFFFF",
-            "accent": "#F4D9DB",
-            "accent_text": "#7B2F45",
-            "border": "#B8687D",
-            "button": "#FFF4F2",
-            "button_text": "#8A3E54",
-            "secondary_button": "#A44A63",
+            "accent": "#FBF8F5",
+            "accent_text": "#5B3F3C",
+            "border": "#9A7B74",
+            "button": "#FBF8F5",
+            "button_text": "#5B3F3C",
+            "secondary_button": "#86655E",
             "secondary_button_text": "#FFFFFF",
-            "input": "#B35E75",
+            "input": "#93736C",
             "input_text": "#FFFFFF"
           }
         },
         "scheme-6": {
           "settings": {
-            "background": "#EBC9C0",
+            "background": "#F4E7E4",
             "background_gradient": "",
-            "text": "#5E3640",
-            "heading": "#7B2F45",
-            "accent": "#A44A63",
+            "text": "#5E4E4A",
+            "heading": "#5B3F3C",
+            "accent": "#86655E",
             "accent_text": "#FFFFFF",
-            "border": "#DDB2A8",
-            "button": "#7B2F45",
+            "border": "#E6D2CD",
+            "button": "#86655E",
             "button_text": "#FFFFFF",
-            "secondary_button": "#EBC9C0",
-            "secondary_button_text": "#7B2F45",
+            "secondary_button": "#FFFFFF",
+            "secondary_button_text": "#5B3F3C",
             "input": "#FFFFFF",
-            "input_text": "#6B4450"
+            "input_text": "#5E4E4A"
           }
         },
         "scheme-7": {
           "settings": {
-            "background": "#EFE0EA",
+            "background": "#EFE4D6",
             "background_gradient": "",
-            "text": "#6B4450",
-            "heading": "#7B2F45",
-            "accent": "#A44A63",
+            "text": "#5E4E4A",
+            "heading": "#5B3F3C",
+            "accent": "#86655E",
             "accent_text": "#FFFFFF",
-            "border": "#DFCAD8",
-            "button": "#A44A63",
+            "border": "#DECDB8",
+            "button": "#86655E",
             "button_text": "#FFFFFF",
-            "secondary_button": "#EFE0EA",
-            "secondary_button_text": "#7B2F45",
+            "secondary_button": "#FFFFFF",
+            "secondary_button_text": "#5B3F3C",
             "input": "#FFFFFF",
-            "input_text": "#6B4450"
+            "input_text": "#5E4E4A"
           }
         },
         "scheme-8": {
           "settings": {
-            "background": "#7B2F45",
+            "background": "#F1E7E1",
             "background_gradient": "",
-            "text": "#F8E6E8",
-            "heading": "#FFFFFF",
-            "accent": "#F4D9DB",
-            "accent_text": "#7B2F45",
-            "border": "#93485E",
-            "button": "#F4D9DB",
-            "button_text": "#7B2F45",
-            "secondary_button": "#7B2F45",
-            "secondary_button_text": "#FFFFFF",
-            "input": "#8A3E54",
-            "input_text": "#FFFFFF"
+            "text": "#5E4E4A",
+            "heading": "#5B3F3C",
+            "accent": "#86655E",
+            "accent_text": "#FFFFFF",
+            "border": "#DFD0C6",
+            "button": "#86655E",
+            "button_text": "#FFFFFF",
+            "secondary_button": "#FFFFFF",
+            "secondary_button_text": "#5B3F3C",
+            "input": "#FFFFFF",
+            "input_text": "#5E4E4A"
           }
         },
         "scheme-9": {
           "settings": {
             "background": "#FFFFFF",
             "background_gradient": "",
-            "text": "#6B4450",
-            "heading": "#8A3E54",
-            "accent": "#A44A63",
+            "text": "#5E4E4A",
+            "heading": "#5B3F3C",
+            "accent": "#86655E",
             "accent_text": "#FFFFFF",
-            "border": "#F1E3DF",
-            "button": "#8A3E54",
+            "border": "#EDE4DE",
+            "button": "#86655E",
             "button_text": "#FFFFFF",
             "secondary_button": "#FFFFFF",
-            "secondary_button_text": "#8A3E54",
+            "secondary_button_text": "#5B3F3C",
             "input": "#FFFFFF",
-            "input_text": "#6B4450"
+            "input_text": "#5E4E4A"
           }
         }
       },

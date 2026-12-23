@@ -117,7 +117,7 @@
         "subheading": "",
         "highlight_word": "",
         "highlight_style": "marker",
-        "highlight_color": "#f8d12f",
+        "highlight_color": "#C9A96E",
         "limit": 8,
         "layout": "grid",
         "card_style": "showcase",
@@ -179,14 +179,14 @@
         "subheading": "Fresh from the bench: our newest pieces",
         "highlight_word": "Arrivals",
         "highlight_style": "none",
-        "highlight_color": "#F4D9DB",
+        "highlight_color": "#EFE4DC",
         "heading_scribble": "none",
-        "heading_scribble_color": "#A44A63",
+        "heading_scribble_color": "#86655E",
         "tabs_a11y": "Collection tabs",
-        "tab_on_bg": "#A44A63",
+        "tab_on_bg": "#86655E",
         "tab_on_text": "#FFFFFF",
         "tab_off_bg": "#FFFFFF",
-        "tab_off_text": "#6B4450",
+        "tab_off_text": "#5E4E4A",
         "show_promotion": true,
         "promo_width_pct": 25,
         "promo_media_type": "video_upload",
@@ -203,8 +203,8 @@
         "new_label": "New",
         "image_hover_cta": "Add to cart",
         "fallback_stars": 5,
-        "star_color": "#C98B5E",
-        "cta_yellow": "#A44A63",
+        "star_color": "#B8924A",
+        "cta_yellow": "#86655E",
         "demo_type": "FACE SERUMS",
         "demo_title": "Mens daily serum",
         "spv_mobile": 1.3,
@@ -322,7 +322,7 @@
         "background_image_position": "focal",
         "background_overlay_color": "#000000",
         "background_overlay_opacity": 0,
-        "pattern_color": "#F4D9DB",
+        "pattern_color": "#EFE4DC",
         "pattern_opacity": 60,
         "pattern_fit": "cover",
         "section_width": "page-width",
@@ -382,9 +382,9 @@
         "button_link": "shopify://collections/all",
         "button_new_tab": false,
         "button_style": "outline",
-        "btn_bg": "#A44A63",
+        "btn_bg": "#86655E",
         "btn_fg": "#FFFFFF",
-        "btn_hover_bg": "#7B2F45",
+        "btn_hover_bg": "#5B3F3C",
         "show_badge": true,
         "badge_text": "HANDCRAFTED ~ HANDCRAFTED ~",
         "badge_separator": "sparkle",
@@ -392,9 +392,9 @@
         "badge_center": "arrow",
         "badge_center_text": "2019",
         "badge_link": "",
-        "badge_bg": "#F4D9DB",
-        "badge_fg": "#7B2F45",
-        "badge_inner_color": "#7B2F45",
+        "badge_bg": "#EFE4DC",
+        "badge_fg": "#5B3F3C",
+        "badge_inner_color": "#5B3F3C",
         "badge_inner_style": "dashed",
         "badge_outline": true,
         "badge_speed": 14,
@@ -576,7 +576,7 @@
         "subtitle": "Our most-loved pieces for brides, bridesmaids and the people who love them",
         "highlight_word": "bridal",
         "highlight_style": "none",
-        "highlight_color": "#F4D9DB",
+        "highlight_color": "#EFE4DC",
         "title_font_size": 38,
         "subtitle_font_size": 15,
         "padding_top": 96,
@@ -585,8 +585,8 @@
         "section_width": "page-width",
         "tall_card_side": "left",
         "card_gradient": "soft",
-        "card_gradient_color": "#FBEAE6",
-        "card_gradient_color_tall": "#FBEAE6",
+        "card_gradient_color": "#F3EAE4",
+        "card_gradient_color_tall": "#F3EAE4",
         "card_body_alignment": "bottom",
         "small_card_image": "cover",
         "show_tag": true,
@@ -642,7 +642,7 @@
         "heading": "Build your gift set",
         "highlight_word": "gift set",
         "highlight_style": "none",
-        "highlight_color": "#F4D9DB",
+        "highlight_color": "#EFE4DC",
         "text": "<p>Pick any three pieces, from studs to stacking rings, and save 15% on the set. Perfect for bridesmaids.</p>",
         "products": [
           "lumoro-aurelia-pearl-drop-earrings",
@@ -681,7 +681,7 @@
         "note": "Discount applied at checkout",
         "color_scheme": "scheme-1",
         "section_width": "page-width",
-        "accent_color": "#A44A63",
+        "accent_color": "#86655E",
         "accent_text_color": "#FFFFFF",
         "card_radius": 18,
         "columns_desktop": 3,
@@ -883,10 +883,10 @@
         "transition": "fade",
         "show_rail": true,
         "radius": 28,
-        "card_color": "#FBEAE6",
+        "card_color": "#F3EAE4",
         "panel_tone": "light",
         "add_label": "Add",
-        "accent_color": "#A44A63",
+        "accent_color": "#86655E",
         "section_width": "page-width",
         "color_scheme": "scheme-9",
         "anchor_id": "",
@@ -906,25 +906,25 @@
             "question": "Who is it for?",
             "allow_multiple": false,
             "answer_1_label": "my partner",
-            "answer_1_color": "#f4d6cf",
+            "answer_1_color": "#F3E6E0",
             "answer_1_products": [
               "lumoro-celeste-halo-ring",
               "lumoro-juliette-heart-locket"
             ],
             "answer_2_label": "my bridesmaids",
-            "answer_2_color": "#ead9bf",
+            "answer_2_color": "#EFE6DA",
             "answer_2_products": [
               "lumoro-rosalind-mother-of-pearl-pendant-set",
               "lumoro-elodie-charm-anklet"
             ],
             "answer_3_label": "my mum",
-            "answer_3_color": "#e3cfe0",
+            "answer_3_color": "#ECE3E4",
             "answer_3_products": [
               "lumoro-margot-tennis-bracelet",
               "lumoro-juliette-heart-locket"
             ],
             "answer_4_label": "myself",
-            "answer_4_color": "#d9e3d6",
+            "answer_4_color": "#E6E4DA",
             "answer_4_products": [
               "lumoro-aurelia-pearl-drop-earrings",
               "lumoro-isadora-layered-pearl-necklace"
@@ -940,25 +940,25 @@
             "question": "What is their style?",
             "allow_multiple": false,
             "answer_1_label": "classic pearls",
-            "answer_1_color": "#f4d6cf",
+            "answer_1_color": "#F3E6E0",
             "answer_1_products": [
               "lumoro-aurelia-pearl-drop-earrings",
               "lumoro-isadora-layered-pearl-necklace"
             ],
             "answer_2_label": "a little sparkle",
-            "answer_2_color": "#ead9bf",
+            "answer_2_color": "#EFE6DA",
             "answer_2_products": [
               "lumoro-margot-tennis-bracelet",
               "lumoro-celeste-halo-ring"
             ],
             "answer_3_label": "dainty pieces",
-            "answer_3_color": "#e3cfe0",
+            "answer_3_color": "#ECE3E4",
             "answer_3_products": [
               "lumoro-elodie-charm-anklet",
               "lumoro-vivienne-eternity-band"
             ],
             "answer_4_label": "statement looks",
-            "answer_4_color": "#d9e3d6",
+            "answer_4_color": "#E6E4DA",
             "answer_4_products": [
               "lumoro-seraphine-chandelier-earrings",
               "lumoro-amara-stackable-bangle-set"
@@ -974,25 +974,25 @@
             "question": "What is the occasion?",
             "allow_multiple": false,
             "answer_1_label": "a wedding",
-            "answer_1_color": "#f4d6cf",
+            "answer_1_color": "#F3E6E0",
             "answer_1_products": [
               "lumoro-seraphine-chandelier-earrings",
               "lumoro-margot-tennis-bracelet"
             ],
             "answer_2_label": "an anniversary",
-            "answer_2_color": "#ead9bf",
+            "answer_2_color": "#EFE6DA",
             "answer_2_products": [
               "lumoro-vivienne-eternity-band",
               "lumoro-celeste-halo-ring"
             ],
             "answer_3_label": "a birthday",
-            "answer_3_color": "#e3cfe0",
+            "answer_3_color": "#ECE3E4",
             "answer_3_products": [
               "lumoro-juliette-heart-locket",
               "lumoro-amara-stackable-bangle-set"
             ],
             "answer_4_label": "just because",
-            "answer_4_color": "#d9e3d6",
+            "answer_4_color": "#E6E4DA",
             "answer_4_products": [
               "lumoro-elodie-charm-anklet",
               "lumoro-rosalind-mother-of-pearl-pendant-set"
@@ -1020,7 +1020,7 @@
         "section_width": "page-width",
         "palette": "berry",
         "panel_style": "open",
-        "accent_color": "#A44A63",
+        "accent_color": "#86655E",
         "accent_text_color": "#FFFFFF",
         "show_mood": true,
         "mood_strength": 55,
@@ -1128,7 +1128,7 @@
         "show_rating": true,
         "divider_style": "none",
         "max_items": 3,
-        "card_background": "#FFFBF8",
+        "card_background": "#FBF8F5",
         "card_radius": 14,
         "button_label": "Shop bridal",
         "button_link": "shopify://collections/all",
@@ -1259,7 +1259,7 @@
         "form_note": "We reply within one business day. No commitment.",
         "success_text": "",
         "success_delay": "8",
-        "accent_color": "#f8d12f",
+        "accent_color": "#C9A96E",
         "card_color": "#ffffff",
         "radius": 26,
         "section_width": "page-width",
@@ -1428,7 +1428,7 @@
         "show_slider_dragger": true,
         "card_gap": 16,
         "star_color": "#B8924A",
-        "card_background": "#FBEAE6",
+        "card_background": "#F3EAE4",
         "anchor_id": "",
         "padding_top": 96,
         "padding_bottom": 96
@@ -1502,12 +1502,13 @@
         "show_map": true,
         "map_zoom": 15,
         "map_height": 600,
-        "accent_color": "#A44A63",
+        "accent_color": "#86655E",
         "radius": 20,
         "color_scheme": "scheme-1",
         "padding_top": 64,
         "padding_bottom": 64
-      }
+      },
+      "disabled": true
     },
     "marquee_xXM4Hr": {
       "type": "logo-marquee",
@@ -1593,10 +1594,10 @@
     "featured_blog_posts_8riExY": {
       "type": "featured-blog-posts",
       "settings": {
-        "blog": "skincare-journal",
-        "heading": "Latest Stories",
-        "layout_mode": "split",
-        "grid_columns": 3,
+        "blog": "journal",
+        "heading": "From the Journal",
+        "layout_mode": "grid",
+        "grid_columns": 4,
         "mobile_columns": "2",
         "mobile_slides_per_view": "1.1",
         "tablet_slides_per_view": "2.1",
@@ -1607,15 +1608,14 @@
         "card_gap": 24,
         "show_tags": true,
         "show_excerpt": true,
-        "show_comments": true,
+        "show_comments": false,
         "show_view_all": true,
-        "view_all_text": "View All Posts",
+        "view_all_text": "Read the journal",
         "section_width": "page-width",
-        "color_scheme": "",
-        "padding_top": 64,
-        "padding_bottom": 64
-      },
-      "disabled": true
+        "color_scheme": "scheme-1",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
     }
   },
   "order": [
@@ -1634,11 +1634,11 @@
     "routine_builder_main",
     "client_trust_testimonials_D4AhAL",
     "faq_split_gallery_LpzKU4",
+    "featured_blog_posts_8riExY",
     "marquee_xXM4Hr",
     "store_locator",
     "product_list_fa6P9H",
     "product_3d_bC9kEE",
-    "b2b_wholesale",
-    "featured_blog_posts_8riExY"
+    "b2b_wholesale"
   ]
 }
