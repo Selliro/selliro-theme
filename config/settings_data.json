@@ -8,122 +8,7 @@
  * ------------------------------------------------------------
  */
 {
-  "current": {
-    "logo": "shopify://shop_images/Logo_whispo.svg",
-    "logo_inverse": "shopify://shop_images/whispo-logo-white.svg",
-    "logo_width": 120,
-    "logo_width_mobile": 96,
-    "type_heading_font": "fraunces_n6",
-    "heading_scale": 100,
-    "heading_case": "none",
-    "type_body_font": "figtree_n4",
-    "body_scale": 100,
-    "type_accent_font": "fraunces_i4",
-    "page_width": "1840px",
-    "page_margin": 40,
-    "section_spacing": 96,
-    "section_spacing_mobile": 56,
-    "button_radius": 14,
-    "button_height": 52,
-    "input_radius": 12,
-    "card_radius": 20,
-    "media_radius": 16,
-    "animations_reveal": true,
-    "animations_hover": true,
-    "cart_type": "drawer",
-    "cart_show_note": true,
-    "show_currency_code": false,
-    "predictive_search": true,
-    "search_show_price": true,
-    "content_for_index": [],
-    "color_schemes": {
-      "scheme-1": {
-        "settings": {
-          "background": "#ffffff",
-          "background_gradient": "",
-          "text": "#1a1a1a",
-          "heading": "#000000",
-          "accent": "#fad02c",
-          "accent_text": "#000000",
-          "border": "#e6e6e6",
-          "button": "#000000",
-          "button_text": "#ffffff",
-          "secondary_button": "#ffffff",
-          "secondary_button_text": "#000000",
-          "input": "#ffffff",
-          "input_text": "#1a1a1a"
-        }
-      },
-      "scheme-2": {
-        "settings": {
-          "background": "#f5f5f2",
-          "background_gradient": "",
-          "text": "#1a1a1a",
-          "heading": "#000000",
-          "accent": "#fad02c",
-          "accent_text": "#000000",
-          "border": "#e2e2dc",
-          "button": "#000000",
-          "button_text": "#ffffff",
-          "secondary_button": "#ffffff",
-          "secondary_button_text": "#000000",
-          "input": "#ffffff",
-          "input_text": "#1a1a1a"
-        }
-      },
-      "scheme-3": {
-        "settings": {
-          "background": "#eef1ea",
-          "background_gradient": "",
-          "text": "#1f2a1c",
-          "heading": "#141c12",
-          "accent": "#fad02c",
-          "accent_text": "#000000",
-          "border": "#d6dccf",
-          "button": "#141c12",
-          "button_text": "#ffffff",
-          "secondary_button": "#ffffff",
-          "secondary_button_text": "#141c12",
-          "input": "#ffffff",
-          "input_text": "#1f2a1c"
-        }
-      },
-      "scheme-4": {
-        "settings": {
-          "background": "#fad02c",
-          "background_gradient": "",
-          "text": "#1a1a1a",
-          "heading": "#000000",
-          "accent": "#000000",
-          "accent_text": "#fad02c",
-          "border": "#e0b820",
-          "button": "#000000",
-          "button_text": "#ffffff",
-          "secondary_button": "#fad02c",
-          "secondary_button_text": "#000000",
-          "input": "#ffffff",
-          "input_text": "#1a1a1a"
-        }
-      },
-      "scheme-5": {
-        "settings": {
-          "background": "#222222",
-          "background_gradient": "",
-          "text": "#f2f2f2",
-          "heading": "#ffffff",
-          "accent": "#fad02c",
-          "accent_text": "#000000",
-          "border": "#3a3a3a",
-          "button": "#fad02c",
-          "button_text": "#000000",
-          "secondary_button": "#222222",
-          "secondary_button_text": "#ffffff",
-          "input": "#2e2e2e",
-          "input_text": "#ffffff"
-        }
-      }
-    }
-  },
+  "current": "Lumoro",
   "presets": {
     "Whispo": {
       "logo_width": 120,
@@ -237,6 +122,120 @@
       "show_currency_code": false,
       "predictive_search": true,
       "search_show_price": true
+    },
+    "Lumoro": {
+      "logo_width": 120,
+      "logo_width_mobile": 96,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFBF8",
+            "background_gradient": "",
+            "text": "#3A2A30",
+            "heading": "#2B151E",
+            "accent": "#4A1F2E",
+            "accent_text": "#FFFFFF",
+            "border": "#EEDFD9",
+            "button": "#4A1F2E",
+            "button_text": "#FFFFFF",
+            "secondary_button": "#FFFFFF",
+            "secondary_button_text": "#4A1F2E",
+            "input": "#FFFFFF",
+            "input_text": "#3A2A30"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F4E6E1",
+            "background_gradient": "",
+            "text": "#3A2A30",
+            "heading": "#2B151E",
+            "accent": "#4A1F2E",
+            "accent_text": "#FFFFFF",
+            "border": "#E6D0C8",
+            "button": "#4A1F2E",
+            "button_text": "#FFFFFF",
+            "secondary_button": "#FFFFFF",
+            "secondary_button_text": "#4A1F2E",
+            "input": "#FFFFFF",
+            "input_text": "#3A2A30"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#F7F0E6",
+            "background_gradient": "",
+            "text": "#3A2A30",
+            "heading": "#2B151E",
+            "accent": "#4A1F2E",
+            "accent_text": "#FFFFFF",
+            "border": "#E5D8C4",
+            "button": "#4A1F2E",
+            "button_text": "#FFFFFF",
+            "secondary_button": "#FFFFFF",
+            "secondary_button_text": "#4A1F2E",
+            "input": "#FFFFFF",
+            "input_text": "#3A2A30"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#E8D9C0",
+            "background_gradient": "",
+            "text": "#3A2A30",
+            "heading": "#2B151E",
+            "accent": "#4A1F2E",
+            "accent_text": "#FFFFFF",
+            "border": "#D6C2A0",
+            "button": "#4A1F2E",
+            "button_text": "#FFFFFF",
+            "secondary_button": "#E8D9C0",
+            "secondary_button_text": "#4A1F2E",
+            "input": "#FFFFFF",
+            "input_text": "#3A2A30"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#4A1F2E",
+            "background_gradient": "",
+            "text": "#F6E9E4",
+            "heading": "#FFFFFF",
+            "accent": "#E8D9C0",
+            "accent_text": "#4A1F2E",
+            "border": "#6A3446",
+            "button": "#E8D9C0",
+            "button_text": "#4A1F2E",
+            "secondary_button": "#4A1F2E",
+            "secondary_button_text": "#FFFFFF",
+            "input": "#5A2838",
+            "input_text": "#FFFFFF"
+          }
+        }
+      },
+      "type_heading_font": "playfair_display_n5",
+      "heading_scale": 105,
+      "heading_case": "none",
+      "type_body_font": "dm_sans_n4",
+      "body_scale": 100,
+      "type_accent_font": "playfair_display_i4",
+      "page_width": "1440px",
+      "page_margin": 40,
+      "section_spacing": 104,
+      "section_spacing_mobile": 64,
+      "button_radius": 40,
+      "button_height": 50,
+      "input_radius": 24,
+      "card_radius": 28,
+      "media_radius": 24,
+      "animations_reveal": true,
+      "animations_hover": true,
+      "cart_type": "drawer",
+      "cart_show_note": true,
+      "show_currency_code": false,
+      "predictive_search": true,
+      "search_show_price": true,
+      "custom_cursor": false
     }
   }
 }

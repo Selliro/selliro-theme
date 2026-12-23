@@ -731,7 +731,7 @@
   },
   "routine_builder": {
     "editor_hint": "Add a “Blank” block to start building the sentence.",
-    "ready": "Your routine is ready. {{ count }} products recommended."
+    "ready": "Your picks are ready. {{ count }} products recommended."
   },
   "sections": {
     "beauty_bundle": {
