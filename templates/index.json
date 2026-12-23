@@ -1375,7 +1375,6 @@
         "cmp_5",
         "cmp_6"
       ],
-      "disabled": true,
       "settings": {
         "intro_position": "side",
         "heading": "Demi-fine, explained",
@@ -1733,6 +1732,7 @@
     "image_text_collage_bBArGe",
     "reveal_image_yFL9GW",
     "bundle_builder_box",
+    "comparison_everyday",
     "countdown_banner_bf",
     "before_after_slider_CUEk9V",
     "beauty_bundle_feature_RdWw6Q",
@@ -1741,7 +1741,6 @@
     "faq_split_gallery_LpzKU4",
     "featured_blog_posts_8riExY",
     "marquee_xXM4Hr",
-    "comparison_everyday",
     "store_locator",
     "product_list_fa6P9H",
     "product_3d_bC9kEE",

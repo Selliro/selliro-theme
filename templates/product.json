@@ -19,7 +19,7 @@
         "eyebrow": {
           "type": "text",
           "settings": {
-            "text": "Whispo Skin",
+            "text": "Lumoro Atelier",
             "style": "eyebrow"
           }
         },
@@ -60,7 +60,7 @@
         "benefits": {
           "type": "benefits",
           "settings": {
-            "items": "Clean, skin-loving formula\nDermatologist tested, gentle on sensitive skin\nVegan and cruelty free\nFree from parabens and sulfates",
+            "items": "Solid 925 sterling silver\nNickel free and gentle on sensitive skin\nHand-finished and hallmarked\nArrives gift-ready in a velvet box",
             "columns": "1"
           }
         },
@@ -101,42 +101,42 @@
             "min_days": 3,
             "max_days": 6,
             "business_days": true,
-            "returns": "<strong>Free returns</strong> within 30 days"
+            "returns": "<strong>Free returns</strong> and resizing within 30 days"
           }
         },
         "proof": {
           "type": "social_proof",
           "settings": {
-            "text": "Made in <strong>small batches</strong> with clean, plant-based ingredients"
+            "text": "Made in <strong>small batches</strong> and finished by hand in our atelier"
           }
         },
         "badges": {
           "type": "icon_badges",
           "settings": {
-            "icon_1": "leaf",
-            "label_1": "Vegan",
-            "icon_2": "rabbit",
-            "label_2": "Cruelty free",
-            "icon_3": "shield",
-            "label_3": "Derm tested",
+            "icon_1": "shield",
+            "label_1": "925 silver",
+            "icon_2": "sparkle",
+            "label_2": "Hand-finished",
+            "icon_3": "heart",
+            "label_3": "Nickel free",
             "icon_4": "recycle",
-            "label_4": "Recyclable",
-            "icon_5": "flask",
-            "label_5": "Paraben free"
+            "label_4": "Recycled packaging",
+            "icon_5": "droplet",
+            "label_5": ""
           }
         },
         "pair": {
           "type": "pair_with",
           "settings": {
-            "heading": "Pair it with",
+            "heading": "Complete the look",
             "layout": "carousel",
             "source": "manual",
             "products": [
-              "luxury-face-creams",
-              "glass-skin-overnight-mask",
-              "vitamin-c-brightening-serum",
-              "luminous-balance-toner",
-              "daily-moisturizing-cream"
+              "lumoro-isadora-layered-pearl-necklace",
+              "lumoro-aurelia-pearl-drop-earrings",
+              "lumoro-margot-tennis-bracelet",
+              "lumoro-vivienne-eternity-band",
+              "lumoro-juliette-heart-locket"
             ],
             "limit": 4
           }
@@ -144,9 +144,9 @@
         "how_to": {
           "type": "collapsible",
           "settings": {
-            "heading": "How to use",
+            "heading": "Materials & finish",
             "icon": "clipboard",
-            "content": "<p>Apply to clean skin morning and/or evening, or as directed on the pack. Patch test before first use and follow with SPF during the day.</p>",
+            "content": "<p>Solid 925 sterling silver, finished in bright rhodium, 18k gold vermeil or rose gold. Stones are AAA cubic zirconia and pearls are freshwater, so each one is slightly unique.</p>",
             "page": "",
             "open": true
           }
@@ -154,9 +154,9 @@
         "ingredients": {
           "type": "collapsible",
           "settings": {
-            "heading": "Ingredients",
+            "heading": "Size & fit",
             "icon": "leaf",
-            "content": "<p>Made with plant-powered actives and no parabens, sulfates or synthetic fragrance. See the full ingredient list on the packaging.</p>",
+            "content": "<p>Rings come in US sizes 5 to 9. Not sure of your size? Order your best guess: resizing is free within 30 days. Bracelets and anklets have a 2 cm extender chain.</p>",
             "page": "",
             "open": false
           }
@@ -164,9 +164,9 @@
         "love": {
           "type": "collapsible",
           "settings": {
-            "heading": "Why you will love it",
+            "heading": "Jewellery care",
             "icon": "heart",
-            "content": "<p>Lightweight, layers easily with the rest of your routine and is made to be kind to every skin type.</p>",
+            "content": "<p>Put jewellery on last and take it off before swimming, showering or exercising. Wipe it with the polishing cloth after wearing and store it in its pouch. Send it back any time for a free professional clean.</p>",
             "page": "",
             "open": false
           }
@@ -176,7 +176,7 @@
           "settings": {
             "heading": "Shipping and returns",
             "icon": "truck",
-            "content": "<p>Free shipping on orders over $60. Not in love? Return it within 30 days, even if opened.</p>",
+            "content": "<p>Free shipping on orders over $60, in a velvet gift box with a polishing cloth. Not in love? Return unworn pieces within 30 days for a full refund.</p>",
             "page": "",
             "open": false
           }
@@ -185,11 +185,11 @@
           "type": "promo_cards",
           "settings": {
             "icon_1": "truck",
-            "title_1": "Free shipping and a gift",
-            "text_1": "Free delivery and a travel-size cleanser on orders over $60.",
+            "title_1": "Free shipping in a gift box",
+            "text_1": "Free delivery in a velvet gift box on orders over $60.",
             "icon_2": "sparkle",
-            "title_2": "20% off your first order",
-            "text_2": "Applied automatically at checkout."
+            "title_2": "Free cleaning for life",
+            "text_2": "Send your piece back any time for a professional clean and polish."
           }
         },
         "share": {
@@ -300,7 +300,8 @@
         "color_scheme": "scheme-1",
         "padding_top": 80,
         "padding_bottom": 80
-      }
+      },
+      "disabled": true
     },
     "routine": {
       "type": "pdp-routine",
@@ -308,10 +309,10 @@
         "step_cleanse": {
           "type": "step",
           "settings": {
-            "title": "Cleanse",
-            "text": "Wash your face with a gentle cleanser to remove dirt and oil.",
-            "duration": "60 sec",
-            "tip": "Use lukewarm water: hot water strips the skin and leaves it tight.",
+            "title": "Put it on last",
+            "text": "Add jewellery after perfume, lotion and hairspray, so they never coat the metal.",
+            "duration": "Daily",
+            "tip": "Take rings off before washing your hands or swimming.",
             "product": "",
             "highlight": false
           }
@@ -319,33 +320,33 @@
         "step_tone": {
           "type": "step",
           "settings": {
-            "title": "Tone",
-            "text": "Sweep on toner to rebalance and prep your skin.",
+            "title": "Wipe after wearing",
+            "text": "Give each piece a quick wipe with the soft polishing cloth from your box.",
             "duration": "10 sec",
-            "tip": "Pat it in, don't rub. Give it a few seconds to sink in.",
-            "product": "luminous-balance-toner",
+            "tip": "Wipe in one direction to avoid fine scratches.",
+            "product": "",
             "highlight": false
           }
         },
         "step_serum": {
           "type": "step",
           "settings": {
-            "title": "Treat",
-            "text": "Press in your serum or treatment while skin is still damp.",
-            "duration": "30 sec",
-            "tip": "Apply while skin is still slightly damp so it absorbs better.",
-            "product": "vitamin-c-brightening-serum",
+            "title": "Store it separately",
+            "text": "Keep pieces in their pouch or a lined box, away from air and moisture.",
+            "duration": "Overnight",
+            "tip": "A silica sachet in the box slows tarnish.",
+            "product": "",
             "highlight": false
           }
         },
         "step_moisturize": {
           "type": "step",
           "settings": {
-            "title": "Moisturize",
-            "text": "Seal it all in with a light moisturizer — and SPF by day.",
-            "duration": "20 sec",
-            "tip": "In the morning, finish with SPF 30 or higher.",
-            "product": "luxury-face-creams",
+            "title": "Polish when it dulls",
+            "text": "Use the cloth for a quick shine, or send it to us for a free professional clean.",
+            "duration": "Any time",
+            "tip": "Never use toothpaste or harsh dips on gold vermeil.",
+            "product": "",
             "highlight": false
           }
         }
@@ -357,18 +358,18 @@
         "step_moisturize"
       ],
       "settings": {
-        "eyebrow": "How to use",
-        "heading": "Your daily routine",
-        "intro": "Four simple steps, morning and night. Tap a step to see how.",
+        "eyebrow": "Jewellery care",
+        "heading": "Keep it shining",
+        "intro": "Four small habits that keep silver and gold vermeil bright for years. Tap a step to see how.",
         "layout": "grid",
         "step_label": "Step",
         "start_step": 1,
         "autoplay": true,
         "autoplay_speed": 6,
-        "highlight_label": "This product",
-        "product_label": "Use with",
+        "highlight_label": "This piece",
+        "product_label": "Shop",
         "card_radius": 24,
-        "accent_color": "#f8d12f",
+        "accent_color": "#4A1F2E",
         "color_scheme": "scheme-3",
         "padding_top": 80,
         "padding_bottom": 80
@@ -377,10 +378,10 @@
     "natural_banner": {
       "type": "reveal-image",
       "settings": {
-        "media_type": "image",
+        "media_type": "video",
         "video_url": "",
-        "heading": "100% natural actives",
-        "subheading": "Made in harmony with nature — powered by botanicals, backed by science.",
+        "heading": "Finished by hand",
+        "subheading": "Every Lumoro piece is cast in 925 sterling silver, set by hand and polished three times before it reaches you.",
         "button_label": "",
         "button_url": "",
         "button_style": "outline_light",
@@ -394,54 +395,56 @@
         "border_radius_end": 0,
         "color_scheme": "scheme-1",
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "image": "shopify://shop_images/lumoro-reveal-bridal-flatlay.jpg",
+        "video": "shopify://files/videos/lumoro-reveal-bridal.mp4"
       }
     },
     "promises": {
       "type": "icons-with-text",
       "blocks": {
-        "item_1": {
+        "pr_1": {
           "type": "item",
           "settings": {
-            "icon": "natural",
-            "heading": "Natural Ingredients",
-            "text": "Botanicals from small organic farms, chosen for how well they work on skin.",
+            "icon": "shield",
+            "heading": "Solid 925 silver",
+            "text": "Hallmarked sterling silver, finished in rhodium or 18k gold vermeil.",
             "link": ""
           }
         },
-        "item_2": {
+        "pr_2": {
           "type": "item",
           "settings": {
-            "icon": "fragrance-free",
-            "heading": "Fragrance Free",
-            "text": "No synthetic perfumes, just the gentle, natural scent of the plants.",
+            "icon": "heart",
+            "heading": "Gentle on skin",
+            "text": "Nickel and lead free, so it is kind to sensitive ears and skin.",
             "link": ""
           }
         },
-        "item_3": {
+        "pr_3": {
           "type": "item",
           "settings": {
-            "icon": "allergy-tested",
-            "heading": "Allergy Tested",
-            "text": "Every formula is patch tested on sensitive skin before it reaches you.",
+            "icon": "return",
+            "heading": "Free resizing",
+            "text": "Rings resized free within 30 days of delivery.",
             "link": ""
           }
         },
-        "item_4": {
+        "pr_4": {
           "type": "item",
           "settings": {
-            "icon": "paraben-free",
-            "heading": "Paraben Free",
-            "text": "Clean preservation systems keep every formula fresh and safe.",
+            "icon": "truck",
+            "heading": "Gift-ready delivery",
+            "text": "Every order arrives in a velvet box with a polishing cloth.",
             "link": ""
           }
         }
       },
       "block_order": [
-        "item_1",
-        "item_2",
-        "item_3",
-        "item_4"
+        "pr_1",
+        "pr_2",
+        "pr_3",
+        "pr_4"
       ],
       "settings": {
         "heading": "",
@@ -451,7 +454,7 @@
         "alignment": "center",
         "icon_size": 72,
         "columns_mobile": "2",
-        "color_scheme": "",
+        "color_scheme": "scheme-7",
         "padding_top": 56,
         "padding_bottom": 56
       }
@@ -462,48 +465,48 @@
         "row_benefits": {
           "type": "row",
           "settings": {
-            "label": "Skin benefits",
-            "value": "Nourishes, balances and protects",
+            "label": "Metal",
+            "value": "925 sterling silver",
             "indent": false
           }
         },
         "row_type": {
           "type": "row",
           "settings": {
-            "label": "Skin type",
-            "value": "All skin types, incl. sensitive",
+            "label": "Finishes",
+            "value": "Silver, 18k gold vermeil, rose gold",
             "indent": false
           }
         },
         "row_texture": {
           "type": "row",
           "settings": {
-            "label": "Texture",
-            "value": "Lightweight, fast-absorbing",
+            "label": "Stones",
+            "value": "Cubic zirconia or freshwater pearl",
             "indent": false
           }
         },
         "row_scent": {
           "type": "row",
           "settings": {
-            "label": "Scent",
-            "value": "Fragrance free",
+            "label": "Skin friendly",
+            "value": "Nickel and lead free",
             "indent": false
           }
         },
         "row_area": {
           "type": "row",
           "settings": {
-            "label": "Application area",
-            "value": "Face, neck and décolleté",
+            "label": "Packaging",
+            "value": "Velvet gift box and polishing cloth",
             "indent": false
           }
         },
         "row_when": {
           "type": "row",
           "settings": {
-            "label": "When to use",
-            "value": "Morning and/or evening",
+            "label": "Aftercare",
+            "value": "Free cleaning for life",
             "indent": false
           }
         }
@@ -519,24 +522,25 @@
       "settings": {
         "image_position": "left",
         "show_stars": true,
-        "eyebrow": "Why customers choose it",
+        "eyebrow": "The details",
         "heading": "",
-        "text": "<p>Clean, effective skincare made with natural actives and nothing you don't need.</p>",
-        "note": "Dermatologist tested. Free from parabens, sulfates and synthetic fragrance.",
-        "card_background": "#dff0e3",
-        "card_text": "#1d2b20",
+        "text": "<p>Fine materials, finished by hand and made to be worn for years.</p>",
+        "note": "Stones are cubic zirconia and pearls are freshwater. Sizes vary by piece.",
+        "card_background": "#F4E6E1",
+        "card_text": "#2B151E",
         "radius": 20,
         "section_width": "page-width",
         "color_scheme": "scheme-1",
         "padding_top": 48,
-        "padding_bottom": 48
+        "padding_bottom": 48,
+        "image": "shopify://shop_images/lumoro-story-finish.jpg"
       }
     },
     "results": {
       "type": "before-after-slider",
       "settings": {
         "initial_position": 50,
-        "image_radius": 16,
+        "image_radius": 28,
         "show_image_labels": true,
         "before_label": "Before",
         "before_label_vertical": "top",
@@ -545,74 +549,85 @@
         "after_label_vertical": "top",
         "after_label_horizontal": "right",
         "label_inset": 16,
-        "before_caption": "Breakouts & redness",
-        "after_caption": "Clear, glowing skin",
+        "before_caption": "Dull and tarnished",
+        "after_caption": "Restored to a mirror shine",
         "show_content": true,
-        "eyebrow": "Before & after",
-        "heading": "Real results you can see",
-        "description": "<p>Drag the slider to see the difference a consistent routine makes.</p>",
-        "button_label": "",
-        "button_link": "",
-        "stat_1_value": "87%",
-        "stat_1_label": "saw fewer breakouts",
-        "stat_2_value": "92%",
-        "stat_2_label": "said skin looked more even",
-        "stat_3_value": "8 wks",
-        "stat_3_label": "to visible results",
-        "footnote": "Images and results are for illustration.",
+        "eyebrow": "Lifetime care",
+        "heading": "Bring the shine back",
+        "description": "<p>Silver darkens with time, perfume and air. Send your Lumoro piece back to us any time for a free professional clean and polish. Drag the slider to see the difference.</p>",
+        "button_label": "How lifetime care works",
+        "button_link": "shopify://pages/contact",
+        "stat_1_value": "Free",
+        "stat_1_label": "cleaning for life",
+        "stat_2_value": "30 days",
+        "stat_2_label": "free resizing",
+        "stat_3_value": "925",
+        "stat_3_label": "sterling silver",
+        "footnote": "Images are for illustration.",
         "layout": "media_left",
-        "enable_particles": false,
-        "particle_opacity": 16,
+        "enable_particles": true,
+        "particle_opacity": 12,
         "particle_size": 150,
         "particle_speed": 22,
-        "color_scheme": "",
-        "padding_top": 64,
-        "padding_bottom": 64
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "before_image": "shopify://shop_images/lumoro-care-before.jpg",
+        "after_image": "shopify://shop_images/lumoro-care-after.jpg"
       }
     },
     "compare": {
       "type": "comparison-table",
       "blocks": {
-        "row_clean": {
+        "cmp_1": {
           "type": "row",
           "settings": {
-            "feature": "Clean, vegan formula",
-            "ours": "yes",
-            "other_1": "no",
-            "other_2": "some"
-          }
-        },
-        "row_vitc": {
-          "type": "row",
-          "settings": {
-            "feature": "Clinically tested actives",
+            "feature": "Thick gold layer that lasts",
             "ours": "yes",
             "other_1": "no",
             "other_2": "yes"
           }
         },
-        "row_sensitive": {
+        "cmp_2": {
           "type": "row",
           "settings": {
-            "feature": "Safe for sensitive skin",
-            "ours": "yes",
-            "other_1": "some",
-            "other_2": "no"
-          }
-        },
-        "row_fragrance": {
-          "type": "row",
-          "settings": {
-            "feature": "Fragrance free",
+            "feature": "Sterling silver core, nickel free",
             "ours": "yes",
             "other_1": "no",
-            "other_2": "no"
+            "other_2": "yes"
           }
         },
-        "row_price": {
+        "cmp_3": {
           "type": "row",
           "settings": {
-            "feature": "Under $50",
+            "feature": "Gentle on sensitive skin",
+            "ours": "yes",
+            "other_1": "some",
+            "other_2": "yes"
+          }
+        },
+        "cmp_4": {
+          "type": "row",
+          "settings": {
+            "feature": "Made for everyday wear",
+            "ours": "yes",
+            "other_1": "no",
+            "other_2": "yes"
+          }
+        },
+        "cmp_5": {
+          "type": "row",
+          "settings": {
+            "feature": "Hallmarked metal",
+            "ours": "yes",
+            "other_1": "no",
+            "other_2": "yes"
+          }
+        },
+        "cmp_6": {
+          "type": "row",
+          "settings": {
+            "feature": "Most pieces under $200",
             "ours": "yes",
             "other_1": "yes",
             "other_2": "no"
@@ -620,26 +635,26 @@
         }
       },
       "block_order": [
-        "row_clean",
-        "row_vitc",
-        "row_sensitive",
-        "row_fragrance",
-        "row_price"
+        "cmp_1",
+        "cmp_2",
+        "cmp_3",
+        "cmp_4",
+        "cmp_5",
+        "cmp_6"
       ],
       "settings": {
         "intro_position": "side",
-        "heading": "Why it's different",
-        "text": "Clean, effective skincare without the harsh extras — at a fair price.",
-        "product": "",
-        "our_title": "",
-        "other_1_title": "Drugstore brand",
-        "other_2_title": "Luxury brand",
+        "heading": "Why Lumoro",
+        "text": "Real precious metal at an everyday price. Here is how Lumoro compares with plated fashion jewellery and solid gold.",
+        "our_title": "Lumoro",
+        "other_1_title": "Gold plated",
+        "other_2_title": "Solid gold",
         "yes_label": "Yes",
         "no_label": "No",
         "some_label": "Some",
-        "accent_color": "#1f3b1a",
-        "accent_text": "#ffffff",
-        "color_scheme": "scheme-3",
+        "accent_color": "#4A1F2E",
+        "accent_text": "#FFFFFF",
+        "color_scheme": "scheme-7",
         "padding_top": 80,
         "padding_bottom": 80
       }
@@ -653,9 +668,9 @@
             "name": "Jenny W.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Absolutely love this cream! My skin feels so much softer and calmer after just one week of use.</p>",
-            "product": "the-3p-fulfilled-snowboard",
-            "product_title": "Luxury Face Creams",
+            "quote": "<p>I wore the Seraphine earrings on my wedding day and got compliments all night. They were so light I forgot I had them on.</p>",
+            "product": "lumoro-seraphine-chandelier-earrings",
+            "product_title": "",
             "product_link": ""
           }
         },
@@ -665,9 +680,9 @@
             "name": "Marcus T.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Great quality and fast shipping. Will definitely order again.</p>",
-            "product": "",
-            "product_title": "Vitamin C Brightening Serum",
+            "quote": "<p>Bought the Rosalind set for all four bridesmaids. The gift boxes were beautiful and they still wear them every week.</p>",
+            "product": "lumoro-rosalind-mother-of-pearl-pendant-set",
+            "product_title": "",
             "product_link": ""
           }
         },
@@ -677,9 +692,9 @@
             "name": "Sarah L.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Finally found something that works for my sensitive skin. Highly recommend!</p>",
-            "product": "",
-            "product_title": "Gentle Foaming Face Wash",
+            "quote": "<p>The Celeste ring sparkles like crazy. Free resizing made it painless to get the perfect fit.</p>",
+            "product": "lumoro-celeste-halo-ring",
+            "product_title": "",
             "product_link": ""
           }
         },
@@ -689,9 +704,9 @@
             "name": "David R.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Clean ingredients and visible results. Worth every penny.</p>",
-            "product": "",
-            "product_title": "Overnight Repair Night Cream",
+            "quote": "<p>My mum cried when she opened the locket. The engraving is so delicate, it feels like a real heirloom.</p>",
+            "product": "lumoro-juliette-heart-locket",
+            "product_title": "",
             "product_link": ""
           }
         },
@@ -701,9 +716,9 @@
             "name": "Emma K.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Rich but never greasy, and it sinks in fast. A staple in my routine now.</p>",
-            "product": "",
-            "product_title": "Shea Butter Body Lotion",
+            "quote": "<p>I stack the Vivienne band with my engagement ring every day. No tarnish after six months.</p>",
+            "product": "lumoro-vivienne-eternity-band",
+            "product_title": "",
             "product_link": ""
           }
         },
@@ -713,9 +728,9 @@
             "name": "Alex P.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Customer service was excellent and the product exceeded expectations.</p>",
-            "product": "",
-            "product_title": "Rose Water Facial Toner",
+            "quote": "<p>The pearl drops are the prettiest earrings I own. Perfect size for every day, too.</p>",
+            "product": "lumoro-aurelia-pearl-drop-earrings",
+            "product_title": "",
             "product_link": ""
           }
         }
@@ -730,8 +745,8 @@
       ],
       "settings": {
         "section_width": "page-width",
-        "color_scheme": "scheme-2",
-        "heading": "Loved by your skin. Trusted by many.",
+        "color_scheme": "scheme-9",
+        "heading": "Loved by brides and gift-givers",
         "subheading": "",
         "heading_alignment": "center",
         "animation_duration": 36,
@@ -739,8 +754,8 @@
         "show_slider_arrows": true,
         "show_slider_dragger": true,
         "card_gap": 16,
-        "star_color": "#e6b800",
-        "card_background": "#ffffff",
+        "star_color": "#B8924A",
+        "card_background": "#F4E6E1",
         "anchor_id": "reviews",
         "padding_top": 56,
         "padding_bottom": 56
@@ -749,51 +764,51 @@
     "faq": {
       "type": "faq-split-gallery",
       "blocks": {
-        "faq_1": {
+        "faq_entry_kFzm8b": {
           "type": "faq_entry",
           "settings": {
-            "question": "Is it suitable for sensitive skin?",
-            "answer": "<p>Our formulas are dermatologist tested and free from synthetic fragrance. If your skin is very sensitive, patch test first.</p>"
+            "question": "Is your jewellery real silver?",
+            "answer": "<p>Yes. Every piece is solid 925 sterling silver, finished in rhodium, 18k gold vermeil or rose gold. Pearls are freshwater and stones are cubic zirconia.</p>"
           }
         },
-        "faq_2": {
+        "faq_entry_8Dwwtk": {
           "type": "faq_entry",
           "settings": {
-            "question": "When will I see results?",
-            "answer": "<p>Most people notice a difference within 2–4 weeks of daily use.</p>"
+            "question": "Will it tarnish?",
+            "answer": "<p>Our plating protects the silver, and with gentle care your pieces will keep their shine for years. Store them in the pouch provided and keep them away from perfume and water.</p>"
           }
         },
-        "faq_3": {
+        "faq_entry_4hJpy3": {
           "type": "faq_entry",
           "settings": {
-            "question": "Are your products vegan and cruelty free?",
-            "answer": "<p>Yes — every product is vegan and never tested on animals.</p>"
+            "question": "How do I find my ring size?",
+            "answer": "<p>Use our printable ring sizer, or measure a ring that already fits. Between sizes? Choose the larger one. Resizing is free within 30 days.</p>"
           }
         },
-        "faq_4": {
+        "faq_entry_JWRUTt": {
           "type": "faq_entry",
           "settings": {
-            "question": "Can I use it with the rest of my routine?",
-            "answer": "<p>Yes. Apply from thinnest to thickest texture, and finish with SPF in the morning.</p>"
+            "question": "Can I return or exchange?",
+            "answer": "<p>Unworn pieces can be returned within 30 days for a full refund or exchange. Personalised lockets are final sale.</p>"
           }
         },
-        "faq_5": {
+        "faq_entry_wdc7TJ": {
           "type": "faq_entry",
           "settings": {
-            "question": "What is your return policy?",
-            "answer": "<p>Not in love? Return it within 30 days, even if opened.</p>"
+            "question": "Do you gift wrap?",
+            "answer": "<p>Every order arrives in a keepsake box with a satin ribbon. Add a handwritten note at checkout, free of charge.</p>"
           }
         }
       },
       "block_order": [
-        "faq_1",
-        "faq_2",
-        "faq_3",
-        "faq_4",
-        "faq_5"
+        "faq_entry_kFzm8b",
+        "faq_entry_8Dwwtk",
+        "faq_entry_4hJpy3",
+        "faq_entry_JWRUTt",
+        "faq_entry_wdc7TJ"
       ],
       "settings": {
-        "title": "Questions? Answered.",
+        "title": "Questions, answered",
         "anchor_id": "faq",
         "color_scheme": "scheme-2",
         "column_layout": "faq_left",
@@ -803,7 +818,9 @@
         "image_radius": 16,
         "image_scroll_parallax": 32,
         "expand_first_item": true,
-        "allow_collapse_active": false
+        "allow_collapse_active": false,
+        "gallery_image_tall": "shopify://shop_images/lumoro-faq-care-kit.jpg",
+        "gallery_image_front": "shopify://shop_images/lumoro-faq-ring-sizing.jpg"
       }
     },
     "recommendations": {
@@ -816,8 +833,8 @@
         "products_to_show": 4,
         "columns_desktop": 4,
         "add_label": "Add to cart",
-        "cta_color": "#f5c518",
-        "star_color": "#e6b800",
+        "cta_color": "#4A1F2E",
+        "star_color": "#B8924A",
         "section_width": "page-width",
         "color_scheme": "scheme-1",
         "padding_top": 56,
@@ -827,15 +844,15 @@
   },
   "order": [
     "main",
-    "ingredients",
+    "promises",
     "routine",
     "natural_banner",
-    "promises",
     "facts",
-    "results",
     "compare",
+    "results",
     "reviews",
     "faq",
-    "recommendations"
+    "recommendations",
+    "ingredients"
   ]
 }

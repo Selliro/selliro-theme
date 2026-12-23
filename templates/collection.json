@@ -13,11 +13,11 @@
       "type": "collection-hero",
       "settings": {
         "use_collection_image": true,
-        "image": "shopify://shop_images/whispo-collection-hero-flatlay.jpg",
+        "image": "shopify://shop_images/lumoro-hero-velvet-desktop.jpg",
         "height": "medium",
-        "overlay_color": "#000000",
-        "overlay_opacity": 55,
-        "text_color": "#ffffff",
+        "overlay_color": "#4A1F2E",
+        "overlay_opacity": 40,
+        "text_color": "#FFFFFF",
         "alignment": "left",
         "vertical_position": "bottom",
         "title_size": "medium",
@@ -25,11 +25,14 @@
         "radius": 28,
         "show_breadcrumbs": true,
         "show_description": false,
-        "show_count": false,
+        "show_count": true,
         "quick_links": [
-          "moisturizer",
-          "sunscreen",
-          "frontpage"
+          "earrings",
+          "finger-rings",
+          "bracelets",
+          "anklets",
+          "toe-rings",
+          "kids-set"
         ],
         "show_all_link": true,
         "show_link_counts": true
@@ -37,15 +40,58 @@
     },
     "section": {
       "type": "icons-with-text",
-      "disabled": true,
       "settings": {
         "heading": "",
         "alignment": "center",
-        "icon_size": 72,
-        "color_scheme": "scheme-1",
-        "padding_top": 56,
-        "padding_bottom": 56
-      }
+        "icon_size": 56,
+        "color_scheme": "scheme-7",
+        "padding_top": 40,
+        "padding_bottom": 40
+      },
+      "blocks": {
+        "pr_1": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "heading": "Solid 925 silver",
+            "text": "Hallmarked sterling silver, finished in rhodium or 18k gold vermeil.",
+            "link": ""
+          }
+        },
+        "pr_2": {
+          "type": "item",
+          "settings": {
+            "icon": "heart",
+            "heading": "Gentle on skin",
+            "text": "Nickel and lead free, so it is kind to sensitive ears and skin.",
+            "link": ""
+          }
+        },
+        "pr_3": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "heading": "Free resizing",
+            "text": "Rings resized free within 30 days of delivery.",
+            "link": ""
+          }
+        },
+        "pr_4": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "heading": "Gift-ready delivery",
+            "text": "Every order arrives in a velvet box with a polishing cloth.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "pr_1",
+        "pr_2",
+        "pr_3",
+        "pr_4"
+      ]
     },
     "main": {
       "type": "main-collection",
@@ -66,15 +112,15 @@
         "promo_1_enabled": true,
         "promo_1_position": 7,
         "promo_1_span": "1",
-        "promo_1_image": "shopify://shop_images/whispo-collection-promo-essentials.jpg",
-        "promo_1_icon": "leaf",
-        "promo_1_heading": "Skincare essentials",
-        "promo_1_text": "Build a routine that keeps your skin calm, glowing and protected.",
-        "promo_1_button_label": "Shop skincare",
-        "promo_1_link": "shopify://collections/moisturizer",
-        "promo_1_bg_color": "#2f3a24",
-        "promo_1_text_color": "#ffffff",
-        "promo_1_overlay": 70,
+        "promo_1_image": "shopify://shop_images/lumoro-countdown-gift-box.jpg",
+        "promo_1_icon": "gift",
+        "promo_1_heading": "The gift edit",
+        "promo_1_text": "Velvet-boxed and ready to give, with a handwritten note on request.",
+        "promo_1_button_label": "Shop gifts",
+        "promo_1_link": "shopify://collections/all",
+        "promo_1_bg_color": "#4A1F2E",
+        "promo_1_text_color": "#FFFFFF",
+        "promo_1_overlay": 55,
         "promo_2_enabled": false,
         "enable_filtering": true,
         "filter_layout": "sidebar",
