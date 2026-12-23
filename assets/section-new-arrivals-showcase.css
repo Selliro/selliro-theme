@@ -582,7 +582,7 @@ image-loader.image-loader[data-loaded]::before {
   line-height: 1.2;
   text-align: center;
   background: var(--new-arrivals-cta, #f5c518);
-  color: #111;
+  color: var(--new-arrivals-cta-text, #111);
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
