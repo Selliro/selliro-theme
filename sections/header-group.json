@@ -93,7 +93,7 @@
         "menu_position": "left",
         "sticky": "scroll-up",
         "glass_effect": true,
-        "transparent_home": false,
+        "transparent_home": true,
         "padding_block": 18,
         "show_divider": false,
         "menu": "lumoro-main-menu",
