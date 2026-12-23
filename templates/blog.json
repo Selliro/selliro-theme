@@ -11,10 +11,48 @@
   "sections": {
     "main": {
       "type": "blog",
-      "settings": {}
+      "settings": {
+        "eyebrow": "The Lumoro Journal",
+        "description": "<p>Care guides, styling ideas and bridal advice from our atelier.</p>",
+        "show_search": true,
+        "show_tags": true,
+        "per_page": 9,
+        "feature_first": true,
+        "show_view_toggle": true,
+        "default_view": "grid",
+        "columns": 3,
+        "image_ratio": "1",
+        "show_card_tags": true,
+        "show_excerpt": true,
+        "show_author": true,
+        "show_date": true,
+        "show_reading_time": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 24,
+        "padding_bottom": 72
+      }
+    },
+    "journal_shop": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all",
+        "heading": "Shop the journal edit",
+        "limit": 4,
+        "layout": "grid",
+        "columns": 4,
+        "columns_mobile": "2",
+        "image_ratio": "0.8",
+        "show_vendor": false,
+        "show_quick_add": true,
+        "show_view_all": true,
+        "color_scheme": "scheme-2",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "journal_shop"
   ]
 }
