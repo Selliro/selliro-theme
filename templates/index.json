@@ -16,37 +16,39 @@
           "type": "slide",
           "settings": {
             "layout": "full",
-            "overlay_opacity": 35,
-            "eyebrow": "Clean skincare by WHISPO",
-            "heading": "Skin that feels like yours again",
-            "text": "<p>Gentle, plant-powered formulas with dermatologist-tested actives that hydrate, calm and brighten. No parabens, sulfates or synthetic fragrance, just a calmer, brighter complexion you can feel every day.</p>",
+            "overlay_opacity": 10,
+            "eyebrow": "The Heirloom collection",
+            "heading": "Jewellery to treasure, today and always",
+            "text": "<p>Pearls, halos and fine silver, made by hand for the moments you will remember. Every piece arrives gift-ready in a keepsake box.</p>",
             "text_position": "left",
-            "text_tone": "light",
+            "text_tone": "scheme",
             "button_label_1": "Shop the collection",
             "button_link_1": "shopify://collections/all",
-            "button_label_2": "Take the skin quiz",
-            "button_link_2": "shopify://pages/skin-quiz",
+            "button_label_2": "Shop gifts",
+            "button_link_2": "shopify://collections/all",
             "product_position": "right",
             "product_vertical": "bottom",
             "product_lift": 0,
             "product_size": 60,
             "product_style": "cutout",
             "product_mobile": false,
-            "product_fly": true
+            "product_fly": false,
+            "image_1": "shopify://shop_images/lumoro-hero-1-desktop.jpg",
+            "image_mobile": "shopify://shop_images/lumoro-hero-1-mobile.jpg"
           }
         },
         "slide_ca9DCF": {
           "type": "slide",
           "settings": {
             "layout": "split",
-            "overlay_opacity": 35,
-            "eyebrow": "The serum edit",
-            "heading": "Targeted serums for a lit-from-within glow",
-            "text": "<p>Concentrated niacinamide and vitamin C that work beneath the surface to refine pores, fade dark spots and even out tone. A few drops morning and night, and your glow starts to show.</p>",
+            "overlay_opacity": 30,
+            "eyebrow": "Rings & stacks",
+            "heading": "Say yes to a little sparkle",
+            "text": "<p>Halo rings, eternity bands and slim bangles, designed to be stacked and worn every day.</p>",
             "text_position": "center",
             "text_tone": "light",
-            "button_label_1": "Shop serums",
-            "button_link_1": "shopify://collections/serums",
+            "button_label_1": "Shop rings",
+            "button_link_1": "shopify://products/lumoro-celeste-halo-ring",
             "button_label_2": "",
             "button_link_2": "",
             "product_position": "right",
@@ -55,21 +57,23 @@
             "product_size": 85,
             "product_style": "cutout",
             "product_mobile": true,
-            "product_fly": false
+            "product_fly": false,
+            "image_1": "shopify://shop_images/lumoro-hero-2-ring-box.jpg",
+            "image_2": "shopify://shop_images/lumoro-hero-2-bangles.jpg"
           }
         },
         "slide_mkVqxG": {
           "type": "slide",
           "settings": {
             "layout": "full",
-            "overlay_opacity": 35,
-            "eyebrow": "Customer favorites",
-            "heading": "The bestsellers our community swears by",
-            "text": "<p>From our Daily Moisturizing Cream to everyday SPF, these are the formulas customers reorder again and again. One simple routine for skin that looks rested and feels comfortable all day.</p>",
-            "text_position": "left",
+            "overlay_opacity": 20,
+            "eyebrow": "Evening edit",
+            "heading": "Pearls for every chapter",
+            "text": "<p>Layered pearls and engraved lockets that move from wedding day to every day after.</p>",
+            "text_position": "right",
             "text_tone": "light",
-            "button_label_1": "Shop bestsellers",
-            "button_link_1": "shopify://collections/best-sellers",
+            "button_label_1": "Shop pearls",
+            "button_link_1": "shopify://products/lumoro-isadora-layered-pearl-necklace",
             "button_label_2": "",
             "button_link_2": "",
             "product_position": "right",
@@ -78,7 +82,9 @@
             "product_size": 85,
             "product_style": "cutout",
             "product_mobile": true,
-            "product_fly": false
+            "product_fly": false,
+            "image_1": "shopify://shop_images/lumoro-hero-3-desktop.jpg",
+            "image_mobile": "shopify://shop_images/lumoro-hero-3-mobile.jpg"
           }
         }
       },
@@ -132,28 +138,20 @@
         "collection_tab_XBE6wc": {
           "type": "collection_tab",
           "settings": {
-            "label": "New Arrivals",
-            "collection": "new-arrivals"
-          }
-        },
-        "collection_tab_rMcRQt": {
-          "type": "collection_tab",
-          "settings": {
-            "label": "Best Sellers",
-            "collection": "best-sellers"
+            "label": "New in",
+            "collection": "all"
           }
         }
       },
       "block_order": [
-        "collection_tab_XBE6wc",
-        "collection_tab_rMcRQt"
+        "collection_tab_XBE6wc"
       ],
       "settings": {
         "section_width": "page-width",
         "color_scheme": "scheme-1",
         "product_layout": "slider",
         "heading": "New Arrivals",
-        "subheading": "All our new arrivals in a exclusive brand selection",
+        "subheading": "Fresh from the bench: our newest pieces",
         "highlight_word": "Arrivals",
         "highlight_style": "marker",
         "highlight_color": "#f8d12f",
@@ -166,15 +164,14 @@
         "tab_off_text": "#555555",
         "show_promotion": true,
         "promo_width_pct": 25,
-        "promo_media_type": "video_upload",
-        "promo_video_url": "",
+        "promo_media_type": "image",
         "promo_video_autoplay": true,
         "promo_video_loop": true,
         "promo_video_controls": false,
-        "promo_badge": "PROMOTION",
-        "promo_heading": "Glow-up sale",
-        "promo_text": "Up to 30% off cleansers & serums",
-        "promo_btn_text": "Shop sale",
+        "promo_badge": "GIFT SETS",
+        "promo_heading": "Wrapped & ready",
+        "promo_text": "Keepsake boxes on every order",
+        "promo_btn_text": "Shop gifts",
         "promo_url": "shopify://collections/all",
         "product_count": 12,
         "new_window_days": 45,
@@ -190,7 +187,8 @@
         "gap_mobile": 14,
         "gap_desktop": 8,
         "pad_top": 32,
-        "pad_bottom": 32
+        "pad_bottom": 32,
+        "promo_image": "shopify://shop_images/lumoro-countdown-gift-box.jpg"
       }
     },
     "section_cp3z68": {
@@ -199,36 +197,36 @@
         "item_1": {
           "type": "item",
           "settings": {
-            "icon": "natural",
-            "heading": "Natural Ingredients",
-            "text": "Botanicals from small organic farms, chosen for how well they work on skin.",
+            "icon": "shield",
+            "heading": "925 sterling silver",
+            "text": "Solid silver and 18k vermeil, made to last.",
             "link": ""
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
-            "icon": "fragrance-free",
-            "heading": "Fragrance Free",
-            "text": "No synthetic perfumes, just the gentle, natural scent of the plants.",
+            "icon": "allergy-tested",
+            "heading": "Hypoallergenic",
+            "text": "Nickel-free and gentle on sensitive skin.",
             "link": ""
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
-            "icon": "allergy-tested",
-            "heading": "Allergy Tested",
-            "text": "Every formula is patch tested on sensitive skin before it reaches you.",
+            "icon": "recycle",
+            "heading": "Responsibly made",
+            "text": "Recycled silver and conflict-free stones.",
             "link": ""
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
-            "icon": "paraben-free",
-            "heading": "Paraben Free",
-            "text": "Clean preservation systems keep every formula fresh and safe.",
+            "icon": "heart",
+            "heading": "Gift-ready",
+            "text": "Every piece arrives in a keepsake box.",
             "link": ""
           }
         }
@@ -258,29 +256,29 @@
         "feature_HnJpjx": {
           "type": "feature",
           "settings": {
-            "icon_preset": "sun",
-            "title": "Visibly Brighter"
+            "icon_preset": "sparkle",
+            "title": "Hand-set stones"
           }
         },
         "feature_Jdk3PU": {
           "type": "feature",
           "settings": {
-            "icon_preset": "droplet",
-            "title": "Lightweight & Fast-Absorbing"
+            "icon_preset": "heart",
+            "title": "Designed to be passed on"
           }
         },
         "feature_Y8qJiX": {
           "type": "feature",
           "settings": {
-            "icon_preset": "no_bottle",
-            "title": "No Parabens Added"
+            "icon_preset": "shield",
+            "title": "Solid 925 silver"
           }
         },
         "feature_hjE68w": {
           "type": "feature",
           "settings": {
-            "icon_preset": "sprout",
-            "title": "100% Plant-Powered"
+            "icon_preset": "gift",
+            "title": "Keepsake gift box"
           }
         }
       },
@@ -339,13 +337,13 @@
         "image_3_bottom": 0,
         "image_3_left": -1,
         "show_subtitle": true,
-        "subtitle": "Pure and simple",
-        "heading": "Vitamin C Serum for a Brighter, More Even Glow",
+        "subtitle": "Made by hand",
+        "heading": "Heirlooms in the making",
         "heading_size": "medium",
         "heading_weight": "700",
         "heading_max_width": 20,
         "show_description": true,
-        "description": "<p>Our concentrated serum brightens dull skin and evens the look of dark spots with plant-based vitamin C and antioxidants you can feel good about.</p>",
+        "description": "<p>Every Lumoro piece starts as a pencil sketch at our bench. We set each stone and pearl by hand, then polish it until it is ready to be worn for a lifetime and passed on.</p>",
         "description_size": "medium",
         "show_feature_grid": true,
         "feature_columns": "2",
@@ -354,15 +352,15 @@
         "feature_icon_color": "",
         "feature_label_size": 17,
         "show_cta": true,
-        "button_label": "Shop the serum",
-        "button_link": "shopify://products/vitamin-c-brightening-serum",
+        "button_label": "Shop the collection",
+        "button_link": "shopify://collections/all",
         "button_new_tab": false,
         "button_style": "filled",
         "btn_bg": "#f5c518",
         "btn_fg": "#111111",
         "btn_hover_bg": "#ddb015",
         "show_badge": true,
-        "badge_text": "EXPLORE MORE ~ EXPLORE MORE ~",
+        "badge_text": "HANDCRAFTED ~ HANDCRAFTED ~",
         "badge_separator": "sparkle",
         "badge_font": "outfit_n6",
         "badge_center": "arrow",
@@ -380,7 +378,11 @@
         "badge_left": 78,
         "hide_badge_mobile": false,
         "padding_top": 64,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "background_image": "shopify://shop_images/lumoro-collage-background.jpg",
+        "image_1": "shopify://shop_images/lumoro-collage-atelier.jpg",
+        "image_2": "shopify://shop_images/lumoro-collage-pearls.jpg",
+        "image_3": "shopify://shop_images/lumoro-collage-earrings-tray.jpg"
       }
     },
     "ticker_duo_UeLfnF": {
@@ -390,7 +392,7 @@
           "type": "ticker_row",
           "settings": {
             "content_type": "text",
-            "text": "Up to 30% off cleansers and serums",
+            "text": "Free shipping over $75  •  Free resizing within 30 days  •  Gift wrapping included",
             "textarea": "",
             "text_style": "alternate",
             "outline_width": 1,
@@ -420,7 +422,7 @@
           "type": "ticker_row",
           "settings": {
             "content_type": "text",
-            "text": "Face Mask  •  Cleanser  •  Body Care  •  Sun Protection  •  Toner / Mist  •  Skin Care",
+            "text": "Earrings  •  Rings  •  Necklaces  •  Bracelets  •  Anklets  •  Bridal",
             "textarea": "",
             "text_style": "solid",
             "outline_width": 1,
@@ -471,65 +473,65 @@
         "product_card_aHVzPG": {
           "type": "product_card",
           "settings": {
-            "product": "luminous-balance-toner",
+            "product": "lumoro-aurelia-pearl-drop-earrings",
             "column": "left",
             "position": "1",
-            "tag": "Bodycare",
-            "title": "Luminous Balance Toner",
+            "tag": "Earrings",
+            "title": "Aurelia Pearl Drop Earrings",
             "color_scheme": "scheme-4",
-            "description": "Rebalances your skin and refines pores in one sweep.",
+            "description": "A freshwater pearl beneath a crystal stud.",
             "link": ""
           }
         },
         "product_card_YfqGTe": {
           "type": "product_card",
           "settings": {
-            "product": "luxury-face-creams",
+            "product": "lumoro-celeste-halo-ring",
             "column": "left",
             "position": "2",
-            "tag": "Smooth",
-            "title": "Luxury Face Creams",
+            "tag": "Rings",
+            "title": "Celeste Halo Ring",
             "color_scheme": "scheme-4",
-            "description": "Rich, weightless hydration that keeps skin soft all day.",
+            "description": "A brilliant centre stone in a halo of pavé.",
             "link": ""
           }
         },
         "product_card_QkKgCr": {
           "type": "product_card",
           "settings": {
-            "product": "vitamin-c-brightening-serum",
+            "product": "lumoro-isadora-layered-pearl-necklace",
             "column": "middle",
             "position": "1",
-            "tag": "Organic",
-            "title": "Brightening Serum",
+            "tag": "Necklaces",
+            "title": "Isadora Layered Pearl Necklace",
             "color_scheme": "scheme-4",
-            "description": "Vitamin C wakes up dull skin for an even, healthy glow.",
+            "description": "Two fine chains, pre-layered with pearls.",
             "link": ""
           }
         },
         "product_card_crEXxt": {
           "type": "product_card",
           "settings": {
-            "product": "glass-skin-overnight-mask",
+            "product": "lumoro-margot-tennis-bracelet",
             "column": "middle",
             "position": "2",
-            "tag": "Chemical Free",
-            "title": "Glass Skin Overnight Mask",
+            "tag": "Bracelets",
+            "title": "Margot Tennis Bracelet",
             "color_scheme": "scheme-4",
-            "description": "Repairs and plumps while you sleep for smooth, glassy skin.",
+            "description": "An unbroken line of brilliant stones.",
             "link": ""
           }
         },
         "product_card_DMWRwt": {
           "type": "product_card",
           "settings": {
-            "product": "comfort-matte-bullet-lipstick",
+            "product": "lumoro-seraphine-chandelier-earrings",
             "column": "right",
             "position": "2",
-            "tag": "Natural",
-            "title": "Comfort Matte Bullet Lipstick",
+            "tag": "Bridal",
+            "title": "Seraphine Chandelier Earrings",
             "color_scheme": "scheme-4",
-            "description": "Creamy matte color that stays comfortable for hours.",
+            "description": "Cascading crystals and pearls for the aisle.",
             "link": ""
           }
         }
@@ -544,9 +546,9 @@
       "settings": {
         "data_source": "manual",
         "collection": "moisturizer",
-        "title": "Shop by category",
-        "subtitle": "Only the best seller products added recently in our catalog",
-        "highlight_word": "category",
+        "title": "Shop the bridal edit",
+        "subtitle": "Our most-loved pieces for brides, bridesmaids and the people who love them",
+        "highlight_word": "bridal",
         "highlight_style": "marker",
         "highlight_color": "#f8d12f",
         "title_font_size": 38,
@@ -573,19 +575,19 @@
       "type": "countdown-banner",
       "settings": {
         "layout": "collage",
-        "end_date": "2027-2-21",
+        "end_date": "2027-2-14",
         "end_time": "23:59",
         "timer_style": "tiles",
         "show_labels": true,
         "show_end_date": true,
         "after_end": "message",
         "expired_message": "This offer has ended",
-        "eyebrow": "Winter glow sale",
-        "heading": "Your favorites, now for less",
-        "text": "<p>Save up to 25% on everyday skincare essentials. Build a routine that works for your skin before the offer ends.</p>",
-        "button_label": "Shop the sale",
+        "eyebrow": "Valentine's edit",
+        "heading": "Gifts they'll treasure, now for less",
+        "text": "<p>Save up to 20% on pearls, halos and lockets. Order by February 10 for gift-wrapped delivery in time.</p>",
+        "button_label": "Shop the edit",
         "button_link": "shopify://collections/all",
-        "badge_text": "Up to 25% off",
+        "badge_text": "Up to 20% off",
         "image_radius": 24,
         "image_padding": 32,
         "image_parallax": 38,
@@ -600,25 +602,31 @@
         "button_background": "",
         "button_text": "",
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "image_left_1": "shopify://shop_images/lumoro-countdown-gift-box.jpg",
+        "image_left_2": "shopify://shop_images/lumoro-collage-pearls.jpg",
+        "image_right_1": "shopify://shop_images/lumoro-countdown-ring-boxes.jpg",
+        "image_right_2": "shopify://shop_images/lumoro-hero-2-bangles.jpg"
       }
     },
     "bundle_builder_box": {
       "type": "bundle-builder",
       "settings": {
         "eyebrow": "",
-        "heading": "Build your Bundle",
-        "highlight_word": "Bundle",
+        "heading": "Build your gift set",
+        "highlight_word": "gift set",
         "highlight_style": "squiggle",
         "highlight_color": "#f4c9a8",
-        "text": "<p>The choice is yours. With our bundle builder, you can select any combination from our range of products. The easiest way to keep everyone happy.</p>",
+        "text": "<p>Pick any three pieces, from studs to stacking rings, and save 15% on the set. Perfect for bridesmaids.</p>",
         "products": [
-          "luxury-face-creams",
-          "glass-skin-overnight-mask",
-          "luminous-balance-toner",
-          "sun-cream-spf-protection",
-          "rewind-concealer",
-          "daily-moisturizing-cream"
+          "lumoro-aurelia-pearl-drop-earrings",
+          "lumoro-vivienne-eternity-band",
+          "lumoro-elodie-charm-anklet",
+          "lumoro-juliette-heart-locket",
+          "lumoro-isadora-layered-pearl-necklace",
+          "lumoro-amara-stackable-bangle-set",
+          "lumoro-rosalind-mother-of-pearl-pendant-set",
+          "lumoro-celeste-halo-ring"
         ],
         "collection": "",
         "products_limit": 8,
@@ -626,24 +634,24 @@
         "min_items": 3,
         "max_items": 3,
         "tier_1_qty": 3,
-        "tier_1_discount": 30,
+        "tier_1_discount": 15,
         "tier_2_qty": 0,
         "tier_2_discount": 20,
         "tier_3_qty": 0,
         "tier_3_discount": 30,
         "tier_label": "[count] products · [discount]% off",
         "add_property": true,
-        "box_title": "Your bundle",
+        "box_title": "Your gift set",
         "box_position": "left",
         "slots": 3,
         "msg_min": "Add [count] more to proceed and save [discount]",
         "msg_more": "Add [count] more to save [discount]",
         "msg_top": "Your bundle is complete, you're saving [discount]!",
         "msg_max": "You can choose up to [count] products",
-        "cta_label": "Add bundle to cart",
-        "success_label": "Bundle added to cart",
+        "cta_label": "Add set to cart",
+        "success_label": "Gift set added to cart",
         "show_fill": true,
-        "fill_label": "Fill my box",
+        "fill_label": "Fill my set",
         "note": "Discount applied at checkout",
         "color_scheme": "scheme-1",
         "section_width": "page-width",
@@ -694,7 +702,8 @@
         "color_scheme": "",
         "padding_top": 64,
         "padding_bottom": 64
-      }
+      },
+      "disabled": true
     },
     "product_3d_bC9kEE": {
       "type": "product-3d",
@@ -789,7 +798,8 @@
         "anchor_id": "",
         "padding_top": 64,
         "padding_bottom": 64
-      }
+      },
+      "disabled": true
     },
     "product_story_ritual": {
       "type": "product-story",
@@ -864,7 +874,8 @@
         "anchor_id": "",
         "padding_top": 64,
         "padding_bottom": 64
-      }
+      },
+      "disabled": true
     },
     "routine_builder_main": {
       "type": "routine-builder",
@@ -872,119 +883,103 @@
         "blank_skin": {
           "type": "blank",
           "settings": {
-            "before": "My skin feels",
-            "after": ",",
+            "before": "I’m shopping for",
+            "after": "",
             "placeholder": "",
-            "question": "How does your skin feel?",
+            "question": "Who is it for?",
             "allow_multiple": false,
-            "answer_1_label": "dry",
-            "answer_1_color": "#f4c9a0",
+            "answer_1_label": "my partner",
+            "answer_1_color": "#f4d6cf",
             "answer_1_products": [
-              "luxury-face-creams",
-              "glass-skin-overnight-mask"
+              "lumoro-celeste-halo-ring",
+              "lumoro-juliette-heart-locket"
             ],
-            "answer_2_label": "oily",
-            "answer_2_color": "#b9e2c8",
+            "answer_2_label": "my bridesmaids",
+            "answer_2_color": "#ead9bf",
             "answer_2_products": [
-              "luminous-balance-toner",
-              "sun-cream-spf-protection"
+              "lumoro-rosalind-mother-of-pearl-pendant-set",
+              "lumoro-elodie-charm-anklet"
             ],
-            "answer_3_label": "a bit of both",
-            "answer_3_color": "#d9c9f2",
+            "answer_3_label": "my mum",
+            "answer_3_color": "#e3cfe0",
             "answer_3_products": [
-              "luminous-balance-toner",
-              "vitamin-c-brightening-serum"
+              "lumoro-margot-tennis-bracelet",
+              "lumoro-juliette-heart-locket"
             ],
-            "answer_4_label": "sensitive",
-            "answer_4_color": "#f5b8c0",
+            "answer_4_label": "myself",
+            "answer_4_color": "#d9e3d6",
             "answer_4_products": [
-              "luxury-face-creams",
-              "sun-cream-spf-protection"
-            ],
-            "answer_5_label": "",
-            "answer_5_color": "",
-            "answer_5_products": [],
-            "answer_6_label": "",
-            "answer_6_color": "",
-            "answer_6_products": []
+              "lumoro-aurelia-pearl-drop-earrings",
+              "lumoro-isadora-layered-pearl-necklace"
+            ]
           }
         },
         "blank_concern": {
           "type": "blank",
           "settings": {
-            "before": "I'd love to fix",
+            "before": "who loves",
             "after": "",
             "placeholder": "",
-            "question": "What would you like to improve?",
-            "allow_multiple": true,
-            "answer_1_label": "dullness",
-            "answer_1_color": "#ffe08a",
+            "question": "What is their style?",
+            "allow_multiple": false,
+            "answer_1_label": "classic pearls",
+            "answer_1_color": "#f4d6cf",
             "answer_1_products": [
-              "vitamin-c-brightening-serum"
+              "lumoro-aurelia-pearl-drop-earrings",
+              "lumoro-isadora-layered-pearl-necklace"
             ],
-            "answer_2_label": "dryness",
-            "answer_2_color": "#bfe0f5",
+            "answer_2_label": "a little sparkle",
+            "answer_2_color": "#ead9bf",
             "answer_2_products": [
-              "glass-skin-overnight-mask",
-              "luxury-face-creams"
+              "lumoro-margot-tennis-bracelet",
+              "lumoro-celeste-halo-ring"
             ],
-            "answer_3_label": "dark spots",
-            "answer_3_color": "#f2c6a8",
+            "answer_3_label": "dainty pieces",
+            "answer_3_color": "#e3cfe0",
             "answer_3_products": [
-              "vitamin-c-brightening-serum",
-              "rewind-concealer"
+              "lumoro-elodie-charm-anklet",
+              "lumoro-vivienne-eternity-band"
             ],
-            "answer_4_label": "fine lines",
-            "answer_4_color": "#e3cdf0",
+            "answer_4_label": "statement looks",
+            "answer_4_color": "#d9e3d6",
             "answer_4_products": [
-              "glass-skin-overnight-mask"
-            ],
-            "answer_5_label": "sun damage",
-            "answer_5_color": "#ffd2a6",
-            "answer_5_products": [
-              "sun-cream-spf-protection"
-            ],
-            "answer_6_label": "",
-            "answer_6_color": "",
-            "answer_6_products": []
+              "lumoro-seraphine-chandelier-earrings",
+              "lumoro-amara-stackable-bangle-set"
+            ]
           }
         },
         "blank_time": {
           "type": "blank",
           "settings": {
-            "before": "and I have",
-            "after": "for my routine.",
+            "before": "for",
+            "after": ".",
             "placeholder": "",
-            "question": "How much time do you have for your routine?",
+            "question": "What is the occasion?",
             "allow_multiple": false,
-            "answer_1_label": "five minutes",
-            "answer_1_color": "#c9ead9",
+            "answer_1_label": "a wedding",
+            "answer_1_color": "#f4d6cf",
             "answer_1_products": [
-              "sun-cream-spf-protection",
-              "daily-moisturizing-cream"
+              "lumoro-seraphine-chandelier-earrings",
+              "lumoro-margot-tennis-bracelet"
             ],
-            "answer_2_label": "ten minutes",
-            "answer_2_color": "#f8e3b5",
+            "answer_2_label": "an anniversary",
+            "answer_2_color": "#ead9bf",
             "answer_2_products": [
-              "luminous-balance-toner",
-              "vitamin-c-brightening-serum"
+              "lumoro-vivienne-eternity-band",
+              "lumoro-celeste-halo-ring"
             ],
-            "answer_3_label": "all the time in the world",
-            "answer_3_color": "#e6d3f7",
+            "answer_3_label": "a birthday",
+            "answer_3_color": "#e3cfe0",
             "answer_3_products": [
-              "glass-skin-overnight-mask",
-              "luxury-face-creams",
-              "rewind-concealer"
+              "lumoro-juliette-heart-locket",
+              "lumoro-amara-stackable-bangle-set"
             ],
-            "answer_4_label": "",
-            "answer_4_color": "#f5b8c0",
-            "answer_4_products": [],
-            "answer_5_label": "",
-            "answer_5_color": "",
-            "answer_5_products": [],
-            "answer_6_label": "",
-            "answer_6_color": "",
-            "answer_6_products": []
+            "answer_4_label": "just because",
+            "answer_4_color": "#d9e3d6",
+            "answer_4_products": [
+              "lumoro-elodie-charm-anklet",
+              "lumoro-rosalind-mother-of-pearl-pendant-set"
+            ]
           }
         }
       },
@@ -994,19 +989,19 @@
         "blank_time"
       ],
       "settings": {
-        "eyebrow": "Build your routine",
+        "eyebrow": "Gift finder",
         "sentence_font_source": "heading",
         "sentence_font": "playfair_display_n4",
         "sentence_scale": "section",
         "sentence_size": 64,
         "alignment": "center",
         "placeholder": "choose",
-        "hint": "Tap the underlined words to build your routine",
+        "hint": "Tap the underlined words to find the perfect gift",
         "multiple_note": "Pick as many as you like",
         "done_label": "Done",
         "color_scheme": "scheme-1",
         "section_width": "page-width",
-        "palette": "botanical",
+        "palette": "berry",
         "panel_style": "card",
         "accent_color": "#f8d12f",
         "accent_text_color": "#000000",
@@ -1019,29 +1014,30 @@
         "float_tilt": 5,
         "float_speed": 4,
         "floats_mobile": "show",
-        "results_eyebrow": "Made for you",
-        "results_done": "Your routine is ready",
+        "results_eyebrow": "Chosen for them",
+        "results_done": "Your gift picks are ready",
         "scroll_to_results": true,
         "max_results": 8,
         "results_columns": 4,
         "fallback_collection": "all",
         "show_add_all": true,
-        "add_all_label": "Add routine to cart",
+        "add_all_label": "Add all to cart",
         "add_label": "Add to cart",
         "reset_label": "Start over",
         "remember": true,
         "padding_top": 64,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "float_image_1": "shopify://shop_images/lumoro-countdown-ring-boxes.jpg",
+        "float_image_2": "shopify://shop_images/lumoro-collage-pearls.jpg"
       }
     },
     "reveal_image_yFL9GW": {
       "type": "reveal-image",
       "settings": {
-        "media_type": "video",
-        "video_url": "",
-        "heading": "Discover the Collection",
-        "subheading": "Crafted with intention. Worn with purpose.",
-        "button_label": "Shop Now",
+        "media_type": "image",
+        "heading": "The Bridal Collection",
+        "subheading": "Made for the day you say yes, and every day after.",
+        "button_label": "Shop bridal",
         "button_url": "shopify://collections/all",
         "button_style": "solid_dark",
         "text_position": "center",
@@ -1054,7 +1050,8 @@
         "border_radius_end": 0,
         "color_scheme": "scheme-1",
         "padding_top": 64,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "image": "shopify://shop_images/lumoro-reveal-bridal-flatlay.jpg"
       }
     },
     "beauty_bundle_feature_RdWw6Q": {
@@ -1063,12 +1060,12 @@
         "item_69nP8w": {
           "type": "item",
           "settings": {
-            "product": "comfort-matte-bullet-lipstick",
-            "hotspot_x": 26,
-            "hotspot_y": 64,
-            "title": "Face Cream",
-            "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
-            "price": "$100",
+            "product": "lumoro-isadora-layered-pearl-necklace",
+            "hotspot_x": 45,
+            "hotspot_y": 36,
+            "title": "",
+            "description": "Two fine chains, pre-layered with pearls.",
+            "price": "",
             "rating": 5,
             "link": ""
           }
@@ -1076,12 +1073,12 @@
         "item_DBRt88": {
           "type": "item",
           "settings": {
-            "product": "rewind-concealer",
-            "hotspot_x": 37,
-            "hotspot_y": 60,
-            "title": "Body Lotion",
-            "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
-            "price": "$58",
+            "product": "lumoro-seraphine-chandelier-earrings",
+            "hotspot_x": 84,
+            "hotspot_y": 50,
+            "title": "",
+            "description": "Cascading crystals and pearl drops.",
+            "price": "",
             "rating": 5,
             "link": ""
           }
@@ -1089,25 +1086,12 @@
         "item_iH7jaV": {
           "type": "item",
           "settings": {
-            "product": "glass-skin-overnight-mask",
-            "hotspot_x": 56,
-            "hotspot_y": 58,
-            "title": "Face Cream",
-            "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
-            "price": "$100",
-            "rating": 5,
-            "link": ""
-          }
-        },
-        "item_AfnLjM": {
-          "type": "item",
-          "settings": {
-            "product": "sun-cream-spf-protection",
-            "hotspot_x": 78,
-            "hotspot_y": 47,
-            "title": "Face Cream",
-            "description": "A lightweight, deeply nourishing cream that hydrates and soothes.",
-            "price": "$100",
+            "product": "lumoro-margot-tennis-bracelet",
+            "hotspot_x": 58,
+            "hotspot_y": 88,
+            "title": "",
+            "description": "An unbroken line of brilliant stones.",
+            "price": "",
             "rating": 5,
             "link": ""
           }
@@ -1116,25 +1100,25 @@
       "block_order": [
         "item_69nP8w",
         "item_DBRt88",
-        "item_iH7jaV",
-        "item_AfnLjM"
+        "item_iH7jaV"
       ],
       "settings": {
         "image_position": "left",
-        "eyebrow": "Be yourself",
-        "heading": "Beauty Cream Bundles",
-        "subheading": "",
+        "eyebrow": "Shop the look",
+        "heading": "The bridal set",
+        "subheading": "Pearls and crystals that work together from ceremony to first dance.",
         "show_rating": true,
         "divider_style": "lines",
         "max_items": 3,
         "card_background": "#ffffff",
         "card_radius": 14,
-        "button_label": "",
-        "button_link": "",
+        "button_label": "Shop bridal",
+        "button_link": "shopify://collections/all",
         "padding_top": 64,
         "padding_bottom": 64,
         "section_width": "page-width",
-        "color_scheme": ""
+        "color_scheme": "",
+        "image": "shopify://shop_images/lumoro-bridal-set-feature.jpg"
       }
     },
     "b2b_wholesale": {
@@ -1265,7 +1249,8 @@
         "anchor_id": "wholesale",
         "padding_top": 64,
         "padding_bottom": 64
-      }
+      },
+      "disabled": true
     },
     "faq_split_gallery_LpzKU4": {
       "type": "faq-split-gallery",
@@ -1273,36 +1258,36 @@
         "faq_entry_kFzm8b": {
           "type": "faq_entry",
           "settings": {
-            "question": "Dermatologist Approved",
-            "answer": "<p>Formulated and reviewed with dermatologists so you can trust what you put on your skin every day.</p>"
+            "question": "Is your jewellery real silver?",
+            "answer": "<p>Yes. Every piece is solid 925 sterling silver, finished in rhodium, 18k gold vermeil or rose gold. Pearls are freshwater and stones are cubic zirconia.</p>"
           }
         },
         "faq_entry_8Dwwtk": {
           "type": "faq_entry",
           "settings": {
-            "question": "Hypoallergenic Formula",
-            "answer": "<p>Designed to minimize the risk of irritation for sensitive skin.</p>"
+            "question": "Will it tarnish?",
+            "answer": "<p>Our plating protects the silver, and with gentle care your pieces will keep their shine for years. Store them in the pouch provided and keep them away from perfume and water.</p>"
           }
         },
         "faq_entry_4hJpy3": {
           "type": "faq_entry",
           "settings": {
-            "question": "Eco-Friendly Ingredients",
-            "answer": "<p>We prioritize responsibly sourced ingredients and mindful packaging where possible.</p>"
+            "question": "How do I find my ring size?",
+            "answer": "<p>Use our printable ring sizer, or measure a ring that already fits. Between sizes? Choose the larger one. Resizing is free within 30 days.</p>"
           }
         },
         "faq_entry_JWRUTt": {
           "type": "faq_entry",
           "settings": {
-            "question": "Suitable For All Skin Types",
-            "answer": "<p>Balanced for everyday use across normal, dry, and combination skin.</p>"
+            "question": "Can I return or exchange?",
+            "answer": "<p>Unworn pieces can be returned within 30 days for a full refund or exchange. Personalised lockets are final sale.</p>"
           }
         },
         "faq_entry_wdc7TJ": {
           "type": "faq_entry",
           "settings": {
-            "question": "Works on every skin type",
-            "answer": "<p>Our routine is built to layer cleanly and absorb without heaviness.</p>"
+            "question": "Do you gift wrap?",
+            "answer": "<p>Every order arrives in a keepsake box with a satin ribbon. Add a handwritten note at checkout, free of charge.</p>"
           }
         }
       },
@@ -1314,7 +1299,7 @@
         "faq_entry_wdc7TJ"
       ],
       "settings": {
-        "title": "Frequently Asked Questions",
+        "title": "Questions, answered",
         "anchor_id": "faq",
         "color_scheme": "scheme-2",
         "column_layout": "faq_left",
@@ -1324,7 +1309,9 @@
         "image_radius": 16,
         "image_scroll_parallax": 44,
         "expand_first_item": true,
-        "allow_collapse_active": false
+        "allow_collapse_active": false,
+        "gallery_image_tall": "shopify://shop_images/lumoro-faq-care-kit.jpg",
+        "gallery_image_front": "shopify://shop_images/lumoro-faq-ring-sizing.jpg"
       }
     },
     "client_trust_testimonials_D4AhAL": {
@@ -1336,9 +1323,9 @@
             "name": "Jenny W.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Absolutely love this cream! My skin feels so much softer and calmer after just one week of use.</p>",
-            "product": "",
-            "product_title": "Luxury Face Creams",
+            "quote": "<p>I wore the Seraphine earrings on my wedding day and got compliments all night. They were so light I forgot I had them on.</p>",
+            "product": "lumoro-seraphine-chandelier-earrings",
+            "product_title": "",
             "product_link": ""
           }
         },
@@ -1348,9 +1335,9 @@
             "name": "Marcus T.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Great quality and fast shipping. Will definitely order again.</p>",
-            "product": "",
-            "product_title": "Vitamin C Brightening Serum",
+            "quote": "<p>Bought the Rosalind set for all four bridesmaids. The gift boxes were beautiful and they still wear them every week.</p>",
+            "product": "lumoro-rosalind-mother-of-pearl-pendant-set",
+            "product_title": "",
             "product_link": ""
           }
         },
@@ -1360,9 +1347,9 @@
             "name": "Sarah L.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Finally found something that works for my sensitive skin. Highly recommend!</p>",
-            "product": "",
-            "product_title": "Gentle Foaming Face Wash",
+            "quote": "<p>The Celeste ring sparkles like crazy. Free resizing made it painless to get the perfect fit.</p>",
+            "product": "lumoro-celeste-halo-ring",
+            "product_title": "",
             "product_link": ""
           }
         },
@@ -1372,9 +1359,9 @@
             "name": "David R.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Clean ingredients and visible results. Worth every penny.</p>",
-            "product": "",
-            "product_title": "Overnight Repair Night Cream",
+            "quote": "<p>My mum cried when she opened the locket. The engraving is so delicate, it feels like a real heirloom.</p>",
+            "product": "lumoro-juliette-heart-locket",
+            "product_title": "",
             "product_link": ""
           }
         },
@@ -1384,9 +1371,9 @@
             "name": "Emma K.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Rich but never greasy, and it sinks in fast. A staple in my routine now.</p>",
-            "product": "",
-            "product_title": "Shea Butter Body Lotion",
+            "quote": "<p>I stack the Vivienne band with my engagement ring every day. No tarnish after six months.</p>",
+            "product": "lumoro-vivienne-eternity-band",
+            "product_title": "",
             "product_link": ""
           }
         },
@@ -1396,9 +1383,9 @@
             "name": "Alex P.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>Customer service was excellent and the product exceeded expectations.</p>",
-            "product": "",
-            "product_title": "Rose Water Facial Toner",
+            "quote": "<p>The pearl drops are the prettiest earrings I own. Perfect size for every day, too.</p>",
+            "product": "lumoro-aurelia-pearl-drop-earrings",
+            "product_title": "",
             "product_link": ""
           }
         }
@@ -1414,7 +1401,7 @@
       "settings": {
         "section_width": "page-width",
         "color_scheme": "scheme-2",
-        "heading": "Why Our Clients Trust Us",
+        "heading": "Loved by brides and gift-givers",
         "subheading": "",
         "heading_alignment": "center",
         "animation_duration": 36,
@@ -1435,14 +1422,14 @@
         "store_1": {
           "type": "store",
           "settings": {
-            "name": "Linden Row Beauty Hall",
-            "store_type": "Flagship store",
-            "badge": "Skin lab",
+            "name": "Lumoro Atelier",
+            "store_type": "Flagship boutique",
+            "badge": "Bridal suite",
             "address": "12 Linden Row\nLondon W1",
             "phone": "+44 20 7946 0123",
             "email": "",
             "hours": "Mon–Sat: 10:00–20:00\nSun: 12:00–18:00",
-            "services": "Free skin consultation, Facials, Click & collect",
+            "services": "Bridal styling, Ring sizing, Click & collect",
             "latitude": "51.5154",
             "longitude": "-0.1320",
             "map_query": ""
@@ -1451,14 +1438,14 @@
         "store_2": {
           "type": "store",
           "settings": {
-            "name": "Saltmarsh Spa",
-            "store_type": "Partner spa",
+            "name": "Lumoro at Rosewood Arcade",
+            "store_type": "Boutique",
             "badge": "New",
             "address": "48 Marlowe Gardens\nLondon SW7",
             "phone": "+44 20 7946 0789",
             "email": "",
             "hours": "Tue–Sat: 09:00–20:00\nSun: 10:00–16:00\nMon: Closed",
-            "services": "Signature facials, Skin consultation",
+            "services": "Ring sizing, Gift wrapping",
             "latitude": "51.5066",
             "longitude": "-0.1790",
             "map_query": ""
@@ -1467,14 +1454,14 @@
         "store_3": {
           "type": "store",
           "settings": {
-            "name": "Meadow & Mortar Apothecary",
+            "name": "Hollis & Vane Jewellers",
             "store_type": "Stockist",
             "badge": "",
             "address": "5 Orchard Yard\nLondon N1",
             "phone": "+44 20 7946 0321",
             "email": "",
             "hours": "Mon–Sat: 08:30–21:00\nSun: 10:00–18:00",
-            "services": "",
+            "services": "Click & collect",
             "latitude": "51.5364",
             "longitude": "-0.1031",
             "map_query": ""
@@ -1488,8 +1475,8 @@
       ],
       "settings": {
         "eyebrow": "Visit us",
-        "heading": "Find a store near you",
-        "text": "<p>Try our bestsellers in person, book a free skin consultation and pick up online orders at our stores and partner spas.</p>",
+        "heading": "Try it on in person",
+        "text": "<p>See our collections up close, get your ring size measured and book a bridal styling appointment.</p>",
         "show_search": true,
         "show_locate": true,
         "show_filters": true,
@@ -1625,30 +1612,31 @@
         "color_scheme": "",
         "padding_top": 64,
         "padding_bottom": 64
-      }
+      },
+      "disabled": true
     }
   },
   "order": [
     "slideshow_AnCCTe",
-    "product_list_fa6P9H",
-    "new_arrivals_showcase_6GTQmq",
     "section_cp3z68",
+    "featured_collection_grid_LHPfHM",
+    "new_arrivals_showcase_6GTQmq",
     "image_text_collage_bBArGe",
     "ticker_duo_UeLfnF",
-    "featured_collection_grid_LHPfHM",
     "countdown_banner_bf",
     "bundle_builder_box",
+    "reveal_image_yFL9GW",
+    "beauty_bundle_feature_RdWw6Q",
+    "routine_builder_main",
+    "client_trust_testimonials_D4AhAL",
+    "faq_split_gallery_LpzKU4",
+    "store_locator",
+    "marquee_xXM4Hr",
+    "product_list_fa6P9H",
     "before_after_slider_CUEk9V",
     "product_3d_bC9kEE",
     "product_story_ritual",
-    "routine_builder_main",
-    "reveal_image_yFL9GW",
-    "beauty_bundle_feature_RdWw6Q",
     "b2b_wholesale",
-    "faq_split_gallery_LpzKU4",
-    "client_trust_testimonials_D4AhAL",
-    "store_locator",
-    "marquee_xXM4Hr",
     "featured_blog_posts_8riExY"
   ]
 }
