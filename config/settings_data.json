@@ -281,6 +281,74 @@
             "input": "#2E2E2E",
             "input_text": "#FFFFFF"
           }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#F5F5F2",
+            "background_gradient": "",
+            "text": "#1A1A1A",
+            "heading": "#000000",
+            "accent": "#FAD02C",
+            "accent_text": "#000000",
+            "border": "#E2E2DC",
+            "button": "#000000",
+            "button_text": "#FFFFFF",
+            "secondary_button": "#FFFFFF",
+            "secondary_button_text": "#000000",
+            "input": "#FFFFFF",
+            "input_text": "#1A1A1A"
+          }
+        },
+        "scheme-7": {
+          "settings": {
+            "background": "#EEF1EA",
+            "background_gradient": "",
+            "text": "#1F2A1C",
+            "heading": "#141C12",
+            "accent": "#FAD02C",
+            "accent_text": "#000000",
+            "border": "#D6DCCF",
+            "button": "#141C12",
+            "button_text": "#FFFFFF",
+            "secondary_button": "#FFFFFF",
+            "secondary_button_text": "#141C12",
+            "input": "#FFFFFF",
+            "input_text": "#1F2A1C"
+          }
+        },
+        "scheme-8": {
+          "settings": {
+            "background": "#222222",
+            "background_gradient": "",
+            "text": "#F2F2F2",
+            "heading": "#FFFFFF",
+            "accent": "#FAD02C",
+            "accent_text": "#000000",
+            "border": "#3A3A3A",
+            "button": "#FAD02C",
+            "button_text": "#000000",
+            "secondary_button": "#222222",
+            "secondary_button_text": "#FFFFFF",
+            "input": "#2E2E2E",
+            "input_text": "#FFFFFF"
+          }
+        },
+        "scheme-9": {
+          "settings": {
+            "background": "#FFFFFF",
+            "background_gradient": "",
+            "text": "#1A1A1A",
+            "heading": "#000000",
+            "accent": "#FAD02C",
+            "accent_text": "#000000",
+            "border": "#E6E6E6",
+            "button": "#000000",
+            "button_text": "#FFFFFF",
+            "secondary_button": "#FFFFFF",
+            "secondary_button_text": "#000000",
+            "input": "#FFFFFF",
+            "input_text": "#1A1A1A"
+          }
         }
       },
       "type_heading_font": "fraunces_n6",
