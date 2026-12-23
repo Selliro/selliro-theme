@@ -18,6 +18,7 @@
             "layout": "full",
             "image_1": "shopify://shop_images/lumoro-hero-velvet-desktop.jpg",
             "image_mobile": "shopify://shop_images/lumoro-hero-velvet-mobile.jpg",
+            "video_1": "shopify://files/videos/slider_banner_ring.mp4",
             "overlay_opacity": 10,
             "eyebrow": "The Heirloom collection",
             "heading": "Made to be treasured",
@@ -1319,64 +1320,64 @@
           "type": "logo",
           "settings": {
             "name": "925 sterling silver",
-            "link": "",
-            "icon": "gem"
+            "icon": "gem",
+            "link": ""
           }
         },
         "logo_2": {
           "type": "logo",
           "settings": {
             "name": "Hypoallergenic",
-            "link": "",
-            "icon": "allergy-tested"
+            "icon": "allergy-tested",
+            "link": ""
           }
         },
         "logo_3": {
           "type": "logo",
           "settings": {
             "name": "Hand finished",
-            "link": "",
-            "icon": "sparkle"
+            "icon": "sparkle",
+            "link": ""
           }
         },
         "logo_4": {
           "type": "logo",
           "settings": {
             "name": "Free resizing",
-            "link": "",
-            "icon": "ring"
+            "icon": "ring",
+            "link": ""
           }
         },
         "logo_5": {
           "type": "logo",
           "settings": {
             "name": "Gift-ready boxes",
-            "link": "",
-            "icon": "gift"
+            "icon": "gift",
+            "link": ""
           }
         },
         "logo_6": {
           "type": "logo",
           "settings": {
             "name": "Lifetime care",
-            "link": "",
-            "icon": "infinity"
+            "icon": "infinity",
+            "link": ""
           }
         },
         "logo_7": {
           "type": "logo",
           "settings": {
             "name": "Free shipping over $60",
-            "link": "",
-            "icon": "truck"
+            "icon": "truck",
+            "link": ""
           }
         },
         "logo_8": {
           "type": "logo",
           "settings": {
             "name": "Made to be treasured",
-            "link": "",
-            "icon": "heart"
+            "icon": "heart",
+            "link": ""
           }
         }
       },
