@@ -8,8 +8,8 @@
   plus assets: section-new-arrivals-showcase.css, new-arrivals-components.js, new-arrivals-showcase.js, image-loader.js.
 
   @param {product} product - The product to render
-  @param {string} [accent] - Quick add button color (default: #f5c518)
-  @param {string} [star_color] - Star rating color (default: #e6b800)
+  @param {string} [accent] - Quick add button color (default: the theme's product card button color)
+  @param {string} [star_color] - Star rating color (default: the theme's product card star color)
   @param {number} [new_days] - Products created within this many days get the "New" badge (default: 45)
   @param {string} [new_label] - "New" badge text
   @param {string} [add_label] - Quick add button label
@@ -26,14 +26,14 @@
 {%- enddoc -%}
 {%- liquid
   assign heading_level = heading_level | default: 'h3'
-  assign accent = accent | default: '#f5c518'
+  assign accent = accent | default: settings.card_button_color | default: '#f5c518'
   # Quick add label: dark on light button colors, white on dark ones
   assign accent_text = '#111111'
   assign accent_brightness = accent | color_brightness
   if accent_brightness < 150
     assign accent_text = '#ffffff'
   endif
-  assign star_color = star_color | default: '#e6b800'
+  assign star_color = star_color | default: settings.card_star_color | default: '#e6b800'
   assign new_days = new_days | default: 45
   assign new_label = new_label | default: 'New'
   assign add_label = add_label | default: 'Add to cart'

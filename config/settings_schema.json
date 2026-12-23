@@ -494,6 +494,19 @@
         "label": "t:settings_schema.quick_view.benefits",
         "info": "t:settings_schema.quick_view.benefits_info",
         "default": "Clean, skin-loving formula\nDermatologist tested, gentle on sensitive skin\nVegan and cruelty free\nFree from parabens and sulfates"
+      },
+      {
+        "type": "color",
+        "id": "card_button_color",
+        "label": "t:settings_schema.quick_view.card_button_color",
+        "info": "t:settings_schema.quick_view.card_button_color_info",
+        "default": "#f5c518"
+      },
+      {
+        "type": "color",
+        "id": "card_star_color",
+        "label": "t:settings_schema.quick_view.card_star_color",
+        "default": "#e6b800"
       }
     ]
   },

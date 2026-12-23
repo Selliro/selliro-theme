@@ -215,7 +215,10 @@
       "name": "Quick view",
       "show_benefits": "Show key benefits",
       "benefits": "Key benefits",
-      "benefits_info": "One benefit per line. A product's own list in the custom.benefits metafield (multi-line text) replaces this."
+      "benefits_info": "One benefit per line. A product's own list in the custom.benefits metafield (multi-line text) replaces this.",
+      "card_button_color": "Product card button color",
+      "card_button_color_info": "The Add to cart and Choose options button on product cards in collections, search and featured collections. Text turns white on dark colors.",
+      "card_star_color": "Product card star color"
     },
     "search": {
       "name": "Search",

@@ -202,7 +202,9 @@
       "lumoro-bella-beaded-anklet"
     ],
     "quick_view_benefits": true,
-    "quick_view_benefits_text": "Solid 925 sterling silver\nNickel free and gentle on sensitive skin\nHand-finished and hallmarked\nArrives gift-ready in a velvet box"
+    "quick_view_benefits_text": "Solid 925 sterling silver\nNickel free and gentle on sensitive skin\nHand-finished and hallmarked\nArrives gift-ready in a velvet box",
+    "card_button_color": "#4A1F2E",
+    "card_star_color": "#B8924A"
   },
   "presets": {
     "Whispo": {
@@ -578,7 +580,9 @@
         "lumoro-bella-beaded-anklet"
       ],
       "quick_view_benefits": true,
-      "quick_view_benefits_text": "Solid 925 sterling silver\nNickel free and gentle on sensitive skin\nHand-finished and hallmarked\nArrives gift-ready in a velvet box"
+      "quick_view_benefits_text": "Solid 925 sterling silver\nNickel free and gentle on sensitive skin\nHand-finished and hallmarked\nArrives gift-ready in a velvet box",
+      "card_button_color": "#4A1F2E",
+      "card_star_color": "#B8924A"
     }
   }
 }
