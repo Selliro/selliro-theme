@@ -1,0 +1,436 @@
+{%- comment -%}
+  Whispo — try the look. A turning ring of styled looks (cut-out images on a soft stage). The front look's pieces
+  are listed beside it in an "In this look" panel with option pickers, and the whole look can be added to the cart
+  in one go. "View look" opens a larger view with numbered pins that point to each piece.
+  Each look is a block: a transparent image (PNG cut-out works best), a name and up to four products with pins.
+  Phones get a simple line carousel. Autoplay pauses on hover and stops once the shopper takes over.
+  Reduced motion: no autoplay, no spring or blur; looks change instantly.
+  Styles: assets/section-try-the-look.css. Script: assets/try-the-look.js.
+{%- endcomment -%}
+
+{%- liquid
+  assign looks = section.blocks | where: 'type', 'look'
+  assign look_count = looks.size
+  assign discount = section.settings.bundle_discount | default: 0
+-%}
+
+{{ 'section-try-the-look.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'try-the-look.js' | asset_url }}" type="module"></script>
+
+<div
+  class="ttl-section color-{{ section.settings.color_scheme }}"
+  style="--ttl-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)); --ttl-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));"
+>
+  <try-the-look
+    class="ttl ttl--{{ section.settings.stage_height }} ttl--layout-{{ section.settings.layout }}{% if section.settings.depth_blur %} ttl--blur{% endif %}"
+    data-section-id="{{ section.id }}"
+    data-autoplay="{{ section.settings.autoplay }}"
+    data-speed="{{ section.settings.autoplay_speed }}"
+    data-layout="{{ section.settings.layout }}"
+    data-cursor="{{ section.settings.custom_cursor }}"
+    data-discount="{{ discount }}"
+    data-required="{{ section.settings.required_options | escape }}"
+    data-money-format="{{ shop.money_format | escape }}"
+    data-cart-url="{{ routes.cart_url }}"
+    data-cart-add-url="{{ routes.cart_add_url }}"
+    data-text-pick="{{ 'try_the_look.pick_for' | t: items: '[items]' | escape }}"
+    data-text-added="{{ 'try_the_look.added' | t | escape }}"
+    data-text-added-all="{{ 'try_the_look.added_all' | t | escape }}"
+    data-text-sold-out="{{ 'try_the_look.sold_out' | t | escape }}"
+    data-text-error="{{ 'try_the_look.error' | t | escape }}"
+    data-text-count="{{ 'try_the_look.look_count' | t: current: '[current]', total: '[total]' | escape }}"
+    data-text-drag="{{ 'try_the_look.drag' | t | escape }}"
+    data-text-view="{{ 'try_the_look.view' | t | escape }}"
+    data-text-save="{{ 'try_the_look.save' | t: amount: '[amount]' | escape }}"
+  >
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="ttl__head page-width">
+        {%- if section.settings.eyebrow != blank -%}<p class="ttl__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="ttl__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="ttl__text rte">{{ section.settings.text }}</div>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if look_count == 0 -%}
+      <div class="ttl__body page-width">
+        <p class="ttl__empty">{{ 'try_the_look.empty' | t }}</p>
+      </div>
+    {%- else -%}
+      <div class="ttl__body page-width">
+        <div
+          class="ttl__stage"
+          tabindex="0"
+          role="region"
+          aria-roledescription="{{ 'try_the_look.carousel' | t | escape }}"
+          aria-label="{% if section.settings.heading != blank %}{{ section.settings.heading | escape }}{% else %}{{ 'try_the_look.carousel' | t | escape }}{% endif %}"
+        >
+          <div class="ttl__floor" aria-hidden="true"></div>
+          <div class="ttl__ring">
+            {%- for block in looks -%}
+              {%- liquid
+                assign look_name = 'try_the_look.look_fallback' | t: index: forloop.index
+                if block.settings.name != blank
+                  assign look_name = block.settings.name
+                endif
+              -%}
+              <button
+                type="button"
+                class="ttl__fig{% if forloop.first %} is-front{% endif %}"
+                data-index="{{ forloop.index0 }}"
+                data-name="{{ block.settings.name | escape }}"
+                aria-label="{{ 'try_the_look.view_named' | t: name: look_name | escape }}"
+                {{ block.shopify_attributes }}
+              >
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 320px, 60vw', loading: 'lazy', class: 'ttl__fig-img', alt: '', draggable: 'false' }}
+                {%- else -%}
+                  <span class="ttl__fig-placeholder">{{ 'product-apparel-1' | placeholder_svg_tag: 'ttl__fig-img' }}</span>
+                {%- endif -%}
+              </button>
+            {%- endfor -%}
+          </div>
+          <div class="ttl__sweep" aria-hidden="true"></div>
+
+          <div class="ttl__ui ttl__caption">
+            <p class="ttl__count" aria-live="off">
+              <span data-ttl-count>01</span><span class="ttl__count-sep" aria-hidden="true">/</span><span>{{ look_count | prepend: '0' | slice: -2, 2 }}</span>
+            </p>
+            {%- assign first_name = looks.first.settings.name | default: '' -%}
+            <p class="ttl__name" data-ttl-name>{{ first_name | escape }}</p>
+            <button type="button" class="ttl__view-btn" data-ttl-open>
+              <span>{{ 'try_the_look.view_look' | t }}</span>
+              <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14"><path d="M5 2h7v7M12 2 2 12" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </button>
+          </div>
+
+          {%- if look_count > 1 -%}
+            <div class="ttl__ui ttl__controls">
+              <button type="button" class="ttl__arrow" data-ttl-prev aria-label="{{ 'try_the_look.previous' | t | escape }}">
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+              <div class="ttl__ticks" role="group" aria-label="{{ 'try_the_look.choose_look' | t | escape }}">
+                {%- for block in looks -%}
+                  <button
+                    type="button"
+                    class="ttl__tick{% if forloop.first %} is-active{% endif %}"
+                    data-ttl-go="{{ forloop.index0 }}"
+                    aria-label="{{ 'try_the_look.go_to' | t: index: forloop.index | escape }}"
+                    {% if forloop.first %}aria-current="true"{% endif %}
+                  >
+                    <span class="ttl__tick-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                    <span class="ttl__tick-bar" aria-hidden="true"><span class="ttl__tick-fill"></span></span>
+                  </button>
+                {%- endfor -%}
+              </div>
+              <button type="button" class="ttl__arrow" data-ttl-next aria-label="{{ 'try_the_look.next' | t | escape }}">
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+              {%- if section.settings.autoplay -%}
+                <button
+                  type="button"
+                  class="ttl__play"
+                  data-ttl-play
+                  aria-pressed="false"
+                  aria-label="{{ 'try_the_look.pause' | t | escape }}"
+                  data-label-pause="{{ 'try_the_look.pause' | t | escape }}"
+                  data-label-play="{{ 'try_the_look.play' | t | escape }}"
+                >
+                  <svg class="ttl__icon-pause" aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12"><path d="M3 2v8M9 2v8" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <svg class="ttl__icon-play" aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>
+                </button>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.custom_cursor -%}
+            <span class="ttl__cursor" aria-hidden="true"><span data-ttl-cursor>{{ 'try_the_look.drag' | t }}</span></span>
+          {%- endif -%}
+        </div>
+
+        <aside class="ttl__panel color-{{ section.settings.panel_color_scheme }}" aria-label="{{ section.settings.panel_heading | escape }}">
+          {%- for block in looks -%}
+            {%- liquid
+              assign look_index = forloop.index0
+              assign total = 0
+              assign piece_count = 0
+              for n in (1..4)
+                assign key = 'product_' | append: n
+                assign p = block.settings[key]
+                if p != blank
+                  assign total = total | plus: p.selected_or_first_available_variant.price
+                  assign piece_count = piece_count | plus: 1
+                endif
+              endfor
+              assign off = total | times: discount | divided_by: 100
+              assign bundle_total = total | minus: off
+            -%}
+            <div class="ttl__look" data-look-panel="{{ look_index }}"{% unless forloop.first %} hidden{% endunless %}>
+              <div class="ttl__panel-head">
+                {%- if section.settings.panel_heading != blank -%}
+                  <h3 class="ttl__panel-title">{{ section.settings.panel_heading | escape }}</h3>
+                {%- endif -%}
+                <p class="ttl__panel-meta">
+                  {%- if block.settings.name != blank -%}<span>{{ block.settings.name | escape }}</span>{%- endif -%}
+                  {%- if piece_count > 0 -%}<span>{{ 'try_the_look.pieces' | t: count: piece_count }}</span>{%- endif -%}
+                </p>
+              </div>
+
+              {%- if piece_count == 0 -%}
+                <p class="ttl__empty">{{ 'try_the_look.no_products' | t }}</p>
+              {%- else -%}
+                <ol class="ttl__items">
+                  {%- for n in (1..4) -%}
+                    {%- liquid
+                      assign key = 'product_' | append: n
+                      assign p = block.settings[key]
+                    -%}
+                    {%- if p != blank -%}
+                      {%- assign v0 = p.selected_or_first_available_variant -%}
+                      <li class="ttl__item" data-ttl-item data-pin="{{ n }}" data-title="{{ p.title | escape }}" data-price="{{ v0.price }}">
+                        <span class="ttl__item-num" aria-hidden="true">{{ n }}</span>
+                        <a class="ttl__item-media" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+                          {%- if p.featured_image != blank -%}
+                            {{ p.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 100, height: 100 }}
+                          {%- else -%}
+                            {{ 'product-1' | placeholder_svg_tag }}
+                          {%- endif -%}
+                        </a>
+                        <div class="ttl__item-info">
+                          {%- if section.settings.show_vendor and p.vendor != blank -%}<p class="ttl__item-vendor">{{ p.vendor | escape }}</p>{%- endif -%}
+                          <a class="ttl__item-title" href="{{ p.url }}">{{ p.title | escape }}</a>
+                          <p class="ttl__item-price">
+                            <span data-ttl-price>{{ v0.price | money }}</span>
+                            <span class="ttl__item-choice" data-ttl-choice></span>
+                          </p>
+                        </div>
+                        {%- if p.has_only_default_variant -%}
+                          <button
+                            type="button"
+                            class="ttl__item-add"
+                            data-ttl-add
+                            data-variant-id="{{ v0.id }}"
+                            {% unless v0.available %}disabled{% endunless %}
+                            aria-label="{{ 'try_the_look.add_named' | t: title: p.title | escape }}"
+                          >
+                            {%- if v0.available -%}{{ 'try_the_look.add' | t }}{%- else -%}{{ 'try_the_look.sold_out' | t }}{%- endif -%}
+                          </button>
+                        {%- else -%}
+                          <button
+                            type="button"
+                            class="ttl__item-toggle"
+                            data-ttl-toggle
+                            aria-expanded="false"
+                            aria-controls="TtlOpts-{{ section.id }}-{{ look_index }}-{{ n }}"
+                            aria-label="{{ 'try_the_look.choose' | t: title: p.title | escape }}"
+                          >
+                            <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg>
+                          </button>
+                          <div class="ttl__opts" id="TtlOpts-{{ section.id }}-{{ look_index }}-{{ n }}" hidden>
+                            {%- for option in p.options_with_values -%}
+                              <fieldset class="ttl__opt" data-option-index="{{ forloop.index0 }}" data-option-name="{{ option.name | escape }}">
+                                <legend class="ttl__opt-name">{{ option.name | escape }}</legend>
+                                <div class="ttl__pills">
+                                  {%- for value in option.values -%}
+                                    <button type="button" class="ttl__pill" data-value="{{ value | escape }}" aria-pressed="false">{{ value | escape }}</button>
+                                  {%- endfor -%}
+                                </div>
+                              </fieldset>
+                            {%- endfor -%}
+                            <button type="button" class="ttl__opts-add button" data-ttl-add disabled>
+                              {{ 'try_the_look.add_to_cart' | t }}
+                            </button>
+                          </div>
+                          <script type="application/json" data-ttl-variants>
+                            {"selected": {{ v0.options | json }}, "variants": [{%- for v in p.variants -%}{"id":{{ v.id }},"available":{{ v.available | json }},"price":{{ v.price }},"options":{{ v.options | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}
+                          </script>
+                        {%- endif -%}
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ol>
+
+                <div class="ttl__bundle">
+                  {%- if section.settings.show_bundle -%}
+                    <div class="ttl__bundle-row">
+                      <span class="ttl__bundle-label">{{ section.settings.bundle_label | escape }}</span>
+                      <span class="ttl__bundle-price">
+                        {%- if discount > 0 -%}<s data-ttl-total>{{ total | money }}</s>{%- endif -%}
+                        <strong data-ttl-bundle>{{ bundle_total | money }}</strong>
+                      </span>
+                    </div>
+                    {%- if discount > 0 -%}
+                      {%- assign off_money = off | money -%}
+                      <p class="ttl__bundle-save" data-ttl-save>{{ 'try_the_look.save' | t: amount: off_money }}</p>
+                    {%- endif -%}
+                    {%- if section.settings.bundle_note != blank -%}
+                      <p class="ttl__bundle-note">{{ section.settings.bundle_note | escape }}</p>
+                    {%- endif -%}
+                  {%- endif -%}
+                  <button type="button" class="ttl__add-all button" data-ttl-add-all>
+                    <span data-ttl-add-all-label>{{ 'try_the_look.add_all' | t }}</span>
+                  </button>
+                  <p class="ttl__msg" data-ttl-msg role="status" aria-live="polite"></p>
+                  <a class="ttl__cart-link" href="{{ routes.cart_url }}" data-ttl-cart-link hidden>{{ 'try_the_look.view_cart' | t }}</a>
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </aside>
+      </div>
+
+      <dialog class="ttl__dialog color-{{ section.settings.panel_color_scheme }}" aria-label="{{ 'try_the_look.view_look' | t | escape }}">
+        <button type="button" class="ttl__dialog-close" data-ttl-close aria-label="{{ 'try_the_look.close' | t | escape }}">
+          <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        {%- for block in looks -%}
+          <div class="ttl__view" data-look-view="{{ forloop.index0 }}" hidden>
+            <figure class="ttl__view-figure">
+              <div class="ttl__view-frame">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '(min-width: 750px) 420px, 80vw', loading: 'lazy', class: 'ttl__view-img', alt: block.settings.image.alt | default: block.settings.name }}
+                {%- else -%}
+                  {{ 'product-apparel-1' | placeholder_svg_tag: 'ttl__view-img' }}
+                {%- endif -%}
+                {%- for n in (1..4) -%}
+                  {%- liquid
+                    assign key = 'product_' | append: n
+                    assign p = block.settings[key]
+                    assign kx = 'pin_' | append: n | append: '_x'
+                    assign ky = 'pin_' | append: n | append: '_y'
+                  -%}
+                  {%- if p != blank -%}
+                    <button
+                      type="button"
+                      class="ttl__pin"
+                      data-pin="{{ n }}"
+                      style="--x: {{ block.settings[kx] }}%; --y: {{ block.settings[ky] }}%;"
+                      aria-label="{{ 'try_the_look.pin_label' | t: index: n, title: p.title | escape }}"
+                    >{{ n }}</button>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </figure>
+            <div class="ttl__view-info">
+              {%- if block.settings.tag != blank -%}<p class="ttl__eyebrow">{{ block.settings.tag | escape }}</p>{%- endif -%}
+              {%- if block.settings.name != blank -%}<h3 class="ttl__view-title">{{ block.settings.name | escape }}</h3>{%- endif -%}
+              <ol class="ttl__legend">
+                {%- for n in (1..4) -%}
+                  {%- liquid
+                    assign key = 'product_' | append: n
+                    assign p = block.settings[key]
+                  -%}
+                  {%- if p != blank -%}
+                    <li>
+                      <button type="button" class="ttl__legend-item" data-pin="{{ n }}">
+                        <span class="ttl__item-num" aria-hidden="true">{{ n }}</span>
+                        <span class="ttl__legend-title">{{ p.title | escape }}</span>
+                        <span class="ttl__legend-price">{{ p.price | money }}</span>
+                      </button>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ol>
+              <button type="button" class="button ttl__view-shop" data-ttl-close data-ttl-focus-panel>{{ 'try_the_look.shop_pieces' | t }}</button>
+            </div>
+          </div>
+        {%- endfor -%}
+      </dialog>
+    {%- endif -%}
+  </try-the-look>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.try_the_look.name",
+  "tag": "section",
+  "class": "try-the-look-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 8,
+  "settings": [
+    { "type": "header", "content": "t:sections.try_the_look.content" },
+    { "type": "text", "id": "eyebrow", "label": "t:sections.try_the_look.eyebrow", "default": "Style it your way" },
+    { "type": "text", "id": "heading", "label": "t:sections.try_the_look.heading", "default": "Try the look" },
+    { "type": "richtext", "id": "text", "label": "t:sections.try_the_look.text", "default": "<p>Turn through our styled looks and take home every piece in one go.</p>" },
+    { "type": "text", "id": "panel_heading", "label": "t:sections.try_the_look.panel_heading", "default": "In this look" },
+    { "type": "checkbox", "id": "show_vendor", "label": "t:sections.try_the_look.show_vendor", "default": false },
+    { "type": "text", "id": "required_options", "label": "t:sections.try_the_look.required_options", "info": "t:sections.try_the_look.required_options_info", "default": "Size, Length" },
+    { "type": "header", "content": "t:sections.try_the_look.carousel" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.try_the_look.layout",
+      "info": "t:sections.try_the_look.layout_info",
+      "options": [
+        { "value": "ring", "label": "t:sections.try_the_look.layout_ring" },
+        { "value": "line", "label": "t:sections.try_the_look.layout_line" }
+      ],
+      "default": "ring"
+    },
+    {
+      "type": "select",
+      "id": "stage_height",
+      "label": "t:sections.try_the_look.stage_height",
+      "options": [
+        { "value": "small", "label": "t:sections.try_the_look.height_small" },
+        { "value": "medium", "label": "t:sections.try_the_look.height_medium" },
+        { "value": "large", "label": "t:sections.try_the_look.height_large" }
+      ],
+      "default": "medium"
+    },
+    { "type": "checkbox", "id": "autoplay", "label": "t:sections.try_the_look.autoplay", "info": "t:sections.try_the_look.autoplay_info", "default": true },
+    { "type": "range", "id": "autoplay_speed", "label": "t:sections.try_the_look.autoplay_speed", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5 },
+    { "type": "checkbox", "id": "depth_blur", "label": "t:sections.try_the_look.depth_blur", "default": true },
+    { "type": "checkbox", "id": "custom_cursor", "label": "t:sections.try_the_look.custom_cursor", "info": "t:sections.try_the_look.custom_cursor_info", "default": true },
+    { "type": "header", "content": "t:sections.try_the_look.bundle" },
+    { "type": "checkbox", "id": "show_bundle", "label": "t:sections.try_the_look.show_bundle", "default": true },
+    { "type": "text", "id": "bundle_label", "label": "t:sections.try_the_look.bundle_label", "default": "Complete the look" },
+    { "type": "range", "id": "bundle_discount", "label": "t:sections.try_the_look.bundle_discount", "info": "t:sections.try_the_look.bundle_discount_info", "min": 0, "max": 30, "step": 1, "unit": "%", "default": 0 },
+    { "type": "text", "id": "bundle_note", "label": "t:sections.try_the_look.bundle_note" },
+    { "type": "header", "content": "t:sections.try_the_look.colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.try_the_look.color_scheme", "default": "scheme-2" },
+    { "type": "color_scheme", "id": "panel_color_scheme", "label": "t:sections.try_the_look.panel_color_scheme", "default": "scheme-1" },
+    { "type": "header", "content": "t:sections.try_the_look.padding" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.try_the_look.padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.try_the_look.padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "t:sections.try_the_look.look",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "t:sections.try_the_look.look_image", "info": "t:sections.try_the_look.look_image_info" },
+        { "type": "text", "id": "name", "label": "t:sections.try_the_look.look_name", "default": "Evening glow" },
+        { "type": "text", "id": "tag", "label": "t:sections.try_the_look.look_tag" },
+        { "type": "header", "content": "t:sections.try_the_look.piece_1" },
+        { "type": "product", "id": "product_1", "label": "t:sections.try_the_look.product" },
+        { "type": "range", "id": "pin_1_x", "label": "t:sections.try_the_look.pin_x", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "pin_1_y", "label": "t:sections.try_the_look.pin_y", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 15 },
+        { "type": "header", "content": "t:sections.try_the_look.piece_2" },
+        { "type": "product", "id": "product_2", "label": "t:sections.try_the_look.product" },
+        { "type": "range", "id": "pin_2_x", "label": "t:sections.try_the_look.pin_x", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 45 },
+        { "type": "range", "id": "pin_2_y", "label": "t:sections.try_the_look.pin_y", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 40 },
+        { "type": "header", "content": "t:sections.try_the_look.piece_3" },
+        { "type": "product", "id": "product_3", "label": "t:sections.try_the_look.product" },
+        { "type": "range", "id": "pin_3_x", "label": "t:sections.try_the_look.pin_x", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "pin_3_y", "label": "t:sections.try_the_look.pin_y", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 88 },
+        { "type": "header", "content": "t:sections.try_the_look.piece_4" },
+        { "type": "product", "id": "product_4", "label": "t:sections.try_the_look.product" },
+        { "type": "range", "id": "pin_4_x", "label": "t:sections.try_the_look.pin_x", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 70 },
+        { "type": "range", "id": "pin_4_y", "label": "t:sections.try_the_look.pin_y", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 60 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.try_the_look.name",
+      "blocks": [
+        { "type": "look", "settings": { "name": "Evening glow" } },
+        { "type": "look", "settings": { "name": "Soft gold" } },
+        { "type": "look", "settings": { "name": "Everyday stack" } },
+        { "type": "look", "settings": { "name": "Pearl classic" } },
+        { "type": "look", "settings": { "name": "After dark" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

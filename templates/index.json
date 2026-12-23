@@ -1757,6 +1757,161 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "try_the_look_lumoro": {
+      "type": "try-the-look",
+      "blocks": {
+        "look_lumoro_1": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/lumoro-look-1.png",
+            "name": "Pearl gala",
+            "tag": "Evening",
+            "product_1": "lumoro-isadora-layered-pearl-necklace",
+            "pin_1_x": 42,
+            "pin_1_y": 33,
+            "product_2": "lumoro-seraphine-chandelier-earrings",
+            "pin_2_x": 52,
+            "pin_2_y": 12,
+            "product_3": "lumoro-margot-tennis-bracelet",
+            "pin_3_x": 48,
+            "pin_3_y": 88,
+            "product_4": "",
+            "pin_4_x": 50,
+            "pin_4_y": 50
+          }
+        },
+        "look_lumoro_2": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/lumoro-look-2.png",
+            "name": "Moonlit pearl",
+            "tag": "Bridal",
+            "product_1": "lumoro-rosalind-mother-of-pearl-pendant-set",
+            "pin_1_x": 47,
+            "pin_1_y": 45,
+            "product_2": "lumoro-aurelia-pearl-drop-earrings",
+            "pin_2_x": 45,
+            "pin_2_y": 12,
+            "product_3": "lumoro-clara-pearl-chain-bracelet",
+            "pin_3_x": 45,
+            "pin_3_y": 87,
+            "product_4": "",
+            "pin_4_x": 50,
+            "pin_4_y": 50
+          }
+        },
+        "look_lumoro_3": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/lumoro-look-3.png",
+            "name": "Golden keepsake",
+            "tag": "Gifting",
+            "product_1": "lumoro-juliette-heart-locket",
+            "pin_1_x": 46,
+            "pin_1_y": 42,
+            "product_2": "lumoro-lune-crescent-huggie-hoops",
+            "pin_2_x": 44,
+            "pin_2_y": 9,
+            "product_3": "lumoro-nova-twisted-band-duo",
+            "pin_3_x": 46,
+            "pin_3_y": 90,
+            "product_4": "",
+            "pin_4_x": 50,
+            "pin_4_y": 50
+          }
+        },
+        "look_lumoro_4": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/lumoro-look-4.png",
+            "name": "After dark",
+            "tag": "Night out",
+            "product_1": "lumoro-rosalind-mother-of-pearl-pendant-set",
+            "pin_1_x": 46,
+            "pin_1_y": 55,
+            "product_2": "lumoro-rosa-blush-stone-studs",
+            "pin_2_x": 47,
+            "pin_2_y": 10,
+            "product_3": "lumoro-vivienne-eternity-band",
+            "pin_3_x": 46,
+            "pin_3_y": 91,
+            "product_4": "",
+            "pin_4_x": 50,
+            "pin_4_y": 50
+          }
+        },
+        "look_lumoro_5": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/lumoro-look-5.png",
+            "name": "Everyday stack",
+            "tag": "Daywear",
+            "product_1": "lumoro-juliette-heart-locket",
+            "pin_1_x": 45,
+            "pin_1_y": 35,
+            "product_2": "lumoro-stella-star-charm-bracelet",
+            "pin_2_x": 84,
+            "pin_2_y": 21,
+            "product_3": "lumoro-amara-stackable-bangle-set",
+            "pin_3_x": 47,
+            "pin_3_y": 88,
+            "product_4": "",
+            "pin_4_x": 50,
+            "pin_4_y": 50
+          }
+        },
+        "look_lumoro_6": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/lumoro-look-6.png",
+            "name": "Soft romance",
+            "tag": "Date night",
+            "product_1": "lumoro-isadora-layered-pearl-necklace",
+            "pin_1_x": 24,
+            "pin_1_y": 45,
+            "product_2": "lumoro-odette-pearl-threader-earrings",
+            "pin_2_x": 47,
+            "pin_2_y": 16,
+            "product_3": "lumoro-fleur-floral-cluster-ring",
+            "pin_3_x": 58,
+            "pin_3_y": 91,
+            "product_4": "",
+            "pin_4_x": 50,
+            "pin_4_y": 50
+          }
+        }
+      },
+      "block_order": [
+        "look_lumoro_1",
+        "look_lumoro_2",
+        "look_lumoro_3",
+        "look_lumoro_4",
+        "look_lumoro_5",
+        "look_lumoro_6"
+      ],
+      "settings": {
+        "eyebrow": "Styled by Lumoro",
+        "heading": "Try the look",
+        "text": "<p>Turn through our styled looks, then take home every piece in one go.</p>",
+        "panel_heading": "In this look",
+        "show_vendor": false,
+        "required_options": "Size, Length",
+        "layout": "ring",
+        "stage_height": "medium",
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "depth_blur": true,
+        "custom_cursor": true,
+        "show_bundle": true,
+        "bundle_label": "Complete the look",
+        "bundle_discount": 0,
+        "bundle_note": "Free shipping on orders over $60",
+        "color_scheme": "scheme-2",
+        "panel_color_scheme": "scheme-1",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
     }
   },
   "order": [
@@ -1768,6 +1923,7 @@
     "spotlight_lumoro",
     "product_story_ritual",
     "image_text_collage_bBArGe",
+    "try_the_look_lumoro",
     "reveal_image_yFL9GW",
     "bundle_builder_box",
     "comparison_everyday",

@@ -791,5 +791,41 @@
       "other": "{{ count }} stores"
     },
     "use_location": "Use my location"
+  },
+  "try_the_look": {
+    "carousel": "Looks",
+    "choose_look": "Choose a look",
+    "look_fallback": "Look {{ index }}",
+    "look_count": "Look {{ current }} of {{ total }}",
+    "view_look": "View look",
+    "view_named": "View look: {{ name }}",
+    "drag": "Drag",
+    "view": "View",
+    "previous": "Previous look",
+    "next": "Next look",
+    "go_to": "Go to look {{ index }}",
+    "pause": "Pause autoplay",
+    "play": "Play autoplay",
+    "pieces": {
+      "one": "{{ count }} piece",
+      "other": "{{ count }} pieces"
+    },
+    "choose": "Choose options for {{ title }}",
+    "add": "Add",
+    "add_named": "Add {{ title }} to cart",
+    "add_to_cart": "Add to cart",
+    "added": "Added",
+    "add_all": "Add full look to cart",
+    "added_all": "Look added to your cart",
+    "pick_for": "Choose an option for: {{ items }}",
+    "view_cart": "View cart",
+    "sold_out": "Sold out",
+    "error": "Couldn't add to cart. Please try again.",
+    "close": "Close",
+    "save": "You save {{ amount }}",
+    "pin_label": "Piece {{ index }}: {{ title }}",
+    "shop_pieces": "Shop the pieces",
+    "empty": "Add looks to show them here.",
+    "no_products": "Choose products for this look in the theme editor."
   }
 }
