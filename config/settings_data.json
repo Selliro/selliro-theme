@@ -204,7 +204,10 @@
     "quick_view_benefits": true,
     "quick_view_benefits_text": "Solid 925 sterling silver\nNickel free and gentle on sensitive skin\nHand-finished and hallmarked\nArrives gift-ready in a velvet box",
     "card_button_color": "#4A1F2E",
-    "card_star_color": "#B8924A"
+    "card_star_color": "#B8924A",
+    "search_recently_viewed": true,
+    "search_popular_terms": "Pearl earrings, Engagement ring, Tennis bracelet, Huggie hoops, Anklet",
+    "search_trending_collection": "earrings"
   },
   "presets": {
     "Whispo": {
@@ -582,7 +585,10 @@
       "quick_view_benefits": true,
       "quick_view_benefits_text": "Solid 925 sterling silver\nNickel free and gentle on sensitive skin\nHand-finished and hallmarked\nArrives gift-ready in a velvet box",
       "card_button_color": "#4A1F2E",
-      "card_star_color": "#B8924A"
+      "card_star_color": "#B8924A",
+      "search_recently_viewed": true,
+      "search_popular_terms": "Pearl earrings, Engagement ring, Tennis bracelet, Huggie hoops, Anklet",
+      "search_trending_collection": "earrings"
     }
   }
 }

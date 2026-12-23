@@ -104,7 +104,7 @@
         "cta_style": "secondary",
         "cta_icon": true,
         "show_search": true,
-        "search_menu": "",
+        "search_menu": "lumoro-footer-shop",
         "show_country": false,
         "show_flags": true,
         "show_language": false,
