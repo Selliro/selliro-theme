@@ -115,7 +115,7 @@
           "type": "ticker_row",
           "settings": {
             "content_type": "text",
-            "text": "Free shipping over $75  •  Free resizing within 30 days  •  Gift wrapping included",
+            "text": "Free shipping over $60  •  Free resizing within 30 days  •  Gift wrapping included",
             "textarea": "",
             "text_style": "alternate",
             "outline_width": 1,
@@ -1319,56 +1319,64 @@
           "type": "logo",
           "settings": {
             "name": "925 sterling silver",
-            "link": ""
+            "link": "",
+            "icon": "gem"
           }
         },
         "logo_2": {
           "type": "logo",
           "settings": {
             "name": "Hypoallergenic",
-            "link": ""
+            "link": "",
+            "icon": "allergy-tested"
           }
         },
         "logo_3": {
           "type": "logo",
           "settings": {
             "name": "Hand finished",
-            "link": ""
+            "link": "",
+            "icon": "sparkle"
           }
         },
         "logo_4": {
           "type": "logo",
           "settings": {
             "name": "Free resizing",
-            "link": ""
+            "link": "",
+            "icon": "ring"
           }
         },
         "logo_5": {
           "type": "logo",
           "settings": {
             "name": "Gift-ready boxes",
-            "link": ""
+            "link": "",
+            "icon": "gift"
           }
         },
         "logo_6": {
           "type": "logo",
           "settings": {
             "name": "Lifetime care",
-            "link": ""
+            "link": "",
+            "icon": "infinity"
           }
         },
         "logo_7": {
           "type": "logo",
           "settings": {
-            "name": "Free shipping over $75",
-            "link": ""
+            "name": "Free shipping over $60",
+            "link": "",
+            "icon": "truck"
           }
         },
         "logo_8": {
           "type": "logo",
           "settings": {
             "name": "Made to be treasured",
-            "link": ""
+            "link": "",
+            "icon": "heart"
           }
         }
       },
@@ -1383,8 +1391,8 @@
         "logo_8"
       ],
       "settings": {
-        "heading": "As featured in",
-        "logo_height": 36,
+        "heading": "The Lumoro promise",
+        "logo_height": 32,
         "speed": 30,
         "page_width": true,
         "show_dividers": true,

@@ -32,6 +32,11 @@
         {%- if block.settings.image != blank -%}
           {%- assign image_alt = block.settings.image.alt | default: block.settings.name -%}
           {{ block.settings.image | image_url: width: 480 | image_tag: widths: '160, 240, 320, 480', sizes: '200px', loading: 'lazy', class: 'logo-marquee__image', alt: image_alt }}
+        {%- elsif block.settings.icon != blank and block.settings.icon != 'none' -%}
+          <span class="logo-marquee__badge">
+            {%- render 'icon', name: block.settings.icon, class: 'logo-marquee__icon' -%}
+            <span class="logo-marquee__name">{{ block.settings.name | escape }}</span>
+          </span>
         {%- else -%}
           <span class="logo-marquee__name">{{ block.settings.name | escape }}</span>
         {%- endif -%}
@@ -85,6 +90,7 @@
       "settings": [
         { "type": "image_picker", "id": "image", "label": "t:sections.logo_marquee.blocks.logo.image" },
         { "type": "text", "id": "name", "label": "t:sections.logo_marquee.blocks.logo.name_label", "info": "t:sections.logo_marquee.blocks.logo.name_info", "default": "Brand" },
+        { "type": "select", "id": "icon", "label": "t:sections.logo_marquee.blocks.logo.icon", "info": "t:sections.logo_marquee.blocks.logo.icon_info", "options": [{ "value": "none", "label": "t:sections.logo_marquee.blocks.logo.icon_none" }, { "value": "gem", "label": "t:sections.logo_marquee.blocks.logo.icon_gem" }, { "value": "ring", "label": "t:sections.logo_marquee.blocks.logo.icon_ring" }, { "value": "infinity", "label": "t:sections.logo_marquee.blocks.logo.icon_infinity" }, { "value": "shield", "label": "t:sections.logo_marquee.blocks.logo.icon_shield" }, { "value": "sparkle", "label": "t:sections.logo_marquee.blocks.logo.icon_sparkle" }, { "value": "heart", "label": "t:sections.logo_marquee.blocks.logo.icon_heart" }, { "value": "gift", "label": "t:sections.logo_marquee.blocks.logo.icon_gift" }, { "value": "truck", "label": "t:sections.logo_marquee.blocks.logo.icon_truck" }, { "value": "return", "label": "t:sections.logo_marquee.blocks.logo.icon_return" }, { "value": "leaf", "label": "t:sections.logo_marquee.blocks.logo.icon_leaf" }, { "value": "star", "label": "t:sections.logo_marquee.blocks.logo.icon_star" }, { "value": "clock", "label": "t:sections.logo_marquee.blocks.logo.icon_clock" }, { "value": "allergy-tested", "label": "t:sections.logo_marquee.blocks.logo.icon_allergy_tested" }], "default": "none" },
         { "type": "url", "id": "link", "label": "t:sections.logo_marquee.blocks.logo.link" }
       ]
     }

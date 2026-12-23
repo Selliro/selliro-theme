@@ -938,6 +938,22 @@
           "image": "Logo",
           "name_label": "Name",
           "name_info": "Shown when there is no logo image, and used as its description.",
+          "icon": "Icon",
+          "icon_info": "Shown next to the name when there is no logo image.",
+          "icon_none": "None",
+          "icon_gem": "Gem",
+          "icon_ring": "Ring",
+          "icon_infinity": "Infinity",
+          "icon_shield": "Shield",
+          "icon_sparkle": "Sparkle",
+          "icon_heart": "Heart",
+          "icon_gift": "Gift",
+          "icon_truck": "Delivery",
+          "icon_return": "Returns",
+          "icon_leaf": "Leaf",
+          "icon_star": "Star",
+          "icon_clock": "Clock",
+          "icon_allergy_tested": "Skin safe",
           "link": "Link"
         }
       }

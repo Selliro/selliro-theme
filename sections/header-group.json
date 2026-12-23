@@ -17,7 +17,7 @@
         "announcement_ship": {
           "type": "announcement",
           "settings": {
-            "text": "Free shipping on orders over $75",
+            "text": "Free shipping on orders over $60",
             "link": "shopify://collections/all",
             "icon_name": "truck"
           }

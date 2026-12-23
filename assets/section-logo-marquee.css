@@ -82,6 +82,23 @@
   white-space: nowrap;
 }
 
+.logo-marquee__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.logo-marquee__icon {
+  flex: none;
+  width: calc(var(--logo-height, 36px) * 0.8);
+  height: calc(var(--logo-height, 36px) * 0.8);
+  color: rgb(var(--color-text-rgb) / 0.85);
+}
+
+.logo-marquee__badge .logo-marquee__name {
+  color: rgb(var(--color-text-rgb) / 0.85);
+}
+
 .logo-marquee__link {
   display: inline-flex;
   color: inherit;
