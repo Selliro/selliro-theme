@@ -1291,9 +1291,9 @@
       "settings": {
         "blog": "journal",
         "heading": "From the Journal",
-        "layout_mode": "grid",
-        "grid_columns": 4,
-        "mobile_columns": "2",
+        "layout_mode": "carousel",
+        "grid_columns": 3,
+        "mobile_columns": "1",
         "mobile_slides_per_view": "1.1",
         "tablet_slides_per_view": "2.1",
         "desktop_slides_per_view": "3",
