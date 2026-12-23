@@ -1,0 +1,181 @@
+{%- comment -%}
+  Whispo — spotlight reveal. A darkened photo with a soft pool of light that follows the pointer (drag on touch)
+  and reveals the full-colour image underneath, like a jeweller's lamp. When nobody is pointing, the light drifts
+  slowly on its own. An optional second "revealed" image shows only inside the light (for example an empty tray
+  that fills with jewellery). Optional twinkling glints sit in the lit layer, so they only sparkle under the light.
+  Reduced motion: the light rests at its start position and does not drift or twinkle.
+  Styles: assets/section-spotlight-reveal.css. Script: assets/spotlight-reveal.js.
+{%- endcomment -%}
+
+{%- liquid
+  assign darkness = section.settings.darkness | divided_by: 100.0
+  assign softness = section.settings.softness | divided_by: 100.0
+  assign core = 1 | minus: softness | times: 0.85 | plus: 0.05
+  assign text_pos = section.settings.text_position | default: 'left'
+  assign text_vpos = section.settings.text_vertical | default: 'middle'
+  assign lit_image = section.settings.image_lit | default: section.settings.image
+  assign has_content = false
+  if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.text != blank or section.settings.button_label != blank
+    assign has_content = true
+  endif
+-%}
+
+{{ 'section-spotlight-reveal.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'spotlight-reveal.js' | asset_url }}" type="module"></script>
+
+{%- capture picture_sources -%}
+  {%- if section.settings.image_mobile != blank -%}
+    <source media="(max-width: 749px)" srcset="{{ section.settings.image_mobile | image_url: width: 750 }} 750w, {{ section.settings.image_mobile | image_url: width: 1100 }} 1100w" sizes="100vw">
+  {%- endif -%}
+{%- endcapture -%}
+
+<div
+  class="spotlight-section color-{{ section.settings.color_scheme }}{% unless section.settings.full_width %} page-width{% endunless %}"
+  style="--sl-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1)); --sl-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));"
+>
+  <spotlight-reveal
+    class="spotlight spotlight--{{ section.settings.height }} spotlight--text-{{ text_pos }} spotlight--v-{{ text_vpos }}"
+    data-drift="{{ section.settings.auto_drift }}"
+    data-start-x="{{ section.settings.start_x }}"
+    data-start-y="{{ section.settings.start_y }}"
+    style="--sl-x: {{ section.settings.start_x }}%; --sl-y: {{ section.settings.start_y }}%; --sl-size: {{ section.settings.spotlight_size }}px; --sl-core: {{ core }}; --sl-dark: {{ darkness }}; --sl-glow: {{ section.settings.glow_color }}; --sl-radius: {{ section.settings.corner_radius }}px;"
+    {{ section.shopify_attributes }}
+  >
+    <div class="spotlight__stage">
+      {%- if section.settings.image != blank -%}
+        <picture class="spotlight__layer spotlight__layer--base">
+          {{ picture_sources }}
+          {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', loading: 'lazy', class: 'spotlight__img', alt: section.settings.image.alt }}
+        </picture>
+      {%- else -%}
+        <div class="spotlight__layer spotlight__layer--base spotlight__placeholder">
+          {{ 'hero-apparel-1' | placeholder_svg_tag: 'spotlight__img' }}
+        </div>
+      {%- endif -%}
+
+      <div class="spotlight__shade" aria-hidden="true"></div>
+
+      <div class="spotlight__lit" aria-hidden="true">
+        {%- if lit_image != blank -%}
+          <picture class="spotlight__layer">
+            {%- if section.settings.image_lit == blank -%}{{ picture_sources }}{%- endif -%}
+            {{ lit_image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', loading: 'lazy', class: 'spotlight__img', alt: '' }}
+          </picture>
+        {%- else -%}
+          <div class="spotlight__layer spotlight__placeholder">
+            {{ 'hero-apparel-1' | placeholder_svg_tag: 'spotlight__img' }}
+          </div>
+        {%- endif -%}
+        <div class="spotlight__glow"></div>
+        {%- if section.settings.show_sparkles -%}
+          {%- assign glints = '18,30|34,62|52,22|63,71|71,38|82,58|88,24|44,44|26,80' | split: '|' -%}
+          {%- for glint in glints -%}
+            {%- assign xy = glint | split: ',' -%}
+            <svg class="spotlight__glint" style="left: {{ xy[0] }}%; top: {{ xy[1] }}%; --glint-delay: {{ forloop.index0 | times: 0.47 }}s;" viewBox="0 0 24 24" focusable="false"><path d="M12 1.5c.5 5.4 3.6 8.8 10.5 10.5-6.9 1.7-10 5.1-10.5 10.5C11.5 17.1 8.4 13.7 1.5 12 8.4 10.3 11.5 6.9 12 1.5Z"/></svg>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      <div class="spotlight__scrim" aria-hidden="true"></div>
+
+      {%- if has_content -%}
+        <div class="spotlight__content">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="spotlight__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="spotlight__heading">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <div class="spotlight__text rte">{{ section.settings.text }}</div>
+          {%- endif -%}
+          {%- if section.settings.button_label != blank -%}
+            <a class="button spotlight__button"{% if section.settings.button_link != blank %} href="{{ section.settings.button_link }}"{% else %} role="link" aria-disabled="true"{% endif %}>
+              {{- section.settings.button_label | escape -}}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.hint != blank -%}
+            <p class="spotlight__hint">
+              {%- render 'icon', name: 'sparkle', class: 'spotlight__hint-icon' -%}
+              <span>{{ section.settings.hint | escape }}</span>
+            </p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </spotlight-reveal>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.spotlight_reveal.name",
+  "tag": "section",
+  "class": "spotlight-reveal-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "header", "content": "t:sections.spotlight_reveal.media" },
+    { "type": "image_picker", "id": "image", "label": "t:sections.spotlight_reveal.image", "info": "t:sections.spotlight_reveal.image_info" },
+    { "type": "image_picker", "id": "image_mobile", "label": "t:sections.spotlight_reveal.image_mobile" },
+    { "type": "image_picker", "id": "image_lit", "label": "t:sections.spotlight_reveal.image_lit", "info": "t:sections.spotlight_reveal.image_lit_info" },
+    { "type": "header", "content": "t:sections.spotlight_reveal.spotlight" },
+    { "type": "range", "id": "darkness", "label": "t:sections.spotlight_reveal.darkness", "min": 30, "max": 90, "step": 5, "unit": "%", "default": 70 },
+    { "type": "range", "id": "spotlight_size", "label": "t:sections.spotlight_reveal.spotlight_size", "min": 120, "max": 480, "step": 20, "unit": "px", "default": 260 },
+    { "type": "range", "id": "softness", "label": "t:sections.spotlight_reveal.softness", "min": 0, "max": 100, "step": 10, "unit": "%", "default": 60 },
+    { "type": "color", "id": "glow_color", "label": "t:sections.spotlight_reveal.glow_color", "default": "#f3e3c3" },
+    { "type": "checkbox", "id": "show_sparkles", "label": "t:sections.spotlight_reveal.show_sparkles", "default": true },
+    { "type": "checkbox", "id": "auto_drift", "label": "t:sections.spotlight_reveal.auto_drift", "info": "t:sections.spotlight_reveal.auto_drift_info", "default": true },
+    { "type": "range", "id": "start_x", "label": "t:sections.spotlight_reveal.start_x", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 65 },
+    { "type": "range", "id": "start_y", "label": "t:sections.spotlight_reveal.start_y", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "header", "content": "t:sections.spotlight_reveal.content" },
+    { "type": "text", "id": "eyebrow", "label": "t:sections.spotlight_reveal.eyebrow", "default": "Under the light" },
+    { "type": "text", "id": "heading", "label": "t:sections.spotlight_reveal.heading", "default": "Find your sparkle" },
+    { "type": "richtext", "id": "text", "label": "t:sections.spotlight_reveal.text", "default": "<p>Move across the image to see every detail come to life.</p>" },
+    { "type": "text", "id": "button_label", "label": "t:sections.spotlight_reveal.button_label", "default": "Shop now" },
+    { "type": "url", "id": "button_link", "label": "t:sections.spotlight_reveal.button_link" },
+    { "type": "text", "id": "hint", "label": "t:sections.spotlight_reveal.hint", "default": "Move to explore" },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "t:sections.spotlight_reveal.text_position",
+      "options": [
+        { "value": "left", "label": "t:sections.spotlight_reveal.left" },
+        { "value": "center", "label": "t:sections.spotlight_reveal.center" },
+        { "value": "right", "label": "t:sections.spotlight_reveal.right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "text_vertical",
+      "label": "t:sections.spotlight_reveal.text_vertical",
+      "options": [
+        { "value": "top", "label": "t:sections.spotlight_reveal.top" },
+        { "value": "middle", "label": "t:sections.spotlight_reveal.middle" },
+        { "value": "bottom", "label": "t:sections.spotlight_reveal.bottom" }
+      ],
+      "default": "middle"
+    },
+    { "type": "header", "content": "t:sections.spotlight_reveal.layout" },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:sections.spotlight_reveal.height",
+      "options": [
+        { "value": "small", "label": "t:sections.spotlight_reveal.height_small" },
+        { "value": "medium", "label": "t:sections.spotlight_reveal.height_medium" },
+        { "value": "large", "label": "t:sections.spotlight_reveal.height_large" },
+        { "value": "full", "label": "t:sections.spotlight_reveal.height_full" }
+      ],
+      "default": "large"
+    },
+    { "type": "checkbox", "id": "full_width", "label": "t:sections.spotlight_reveal.full_width", "default": true },
+    { "type": "range", "id": "corner_radius", "label": "t:sections.spotlight_reveal.corner_radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.spotlight_reveal.color_scheme", "info": "t:sections.spotlight_reveal.color_scheme_info", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.main_collection.padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.main_collection.padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "presets": [
+    { "name": "t:sections.spotlight_reveal.name" }
+  ]
+}
+{% endschema %}
