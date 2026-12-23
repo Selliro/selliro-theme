@@ -721,6 +721,90 @@
         "padding_bottom": 104
       }
     },
+    "comparison_everyday": {
+      "type": "comparison-table",
+      "blocks": {
+        "cmp_1": {
+          "type": "row",
+          "settings": {
+            "feature": "Thick gold layer that lasts",
+            "ours": "yes",
+            "other_1": "no",
+            "other_2": "yes"
+          }
+        },
+        "cmp_2": {
+          "type": "row",
+          "settings": {
+            "feature": "Sterling silver core, nickel free",
+            "ours": "yes",
+            "other_1": "no",
+            "other_2": "yes"
+          }
+        },
+        "cmp_3": {
+          "type": "row",
+          "settings": {
+            "feature": "Gentle on sensitive skin",
+            "ours": "yes",
+            "other_1": "some",
+            "other_2": "yes"
+          }
+        },
+        "cmp_4": {
+          "type": "row",
+          "settings": {
+            "feature": "Made for everyday wear",
+            "ours": "yes",
+            "other_1": "no",
+            "other_2": "yes"
+          }
+        },
+        "cmp_5": {
+          "type": "row",
+          "settings": {
+            "feature": "Hallmarked metal",
+            "ours": "yes",
+            "other_1": "no",
+            "other_2": "yes"
+          }
+        },
+        "cmp_6": {
+          "type": "row",
+          "settings": {
+            "feature": "Most pieces under $200",
+            "ours": "yes",
+            "other_1": "yes",
+            "other_2": "no"
+          }
+        }
+      },
+      "block_order": [
+        "cmp_1",
+        "cmp_2",
+        "cmp_3",
+        "cmp_4",
+        "cmp_5",
+        "cmp_6"
+      ],
+      "settings": {
+        "intro_position": "side",
+        "heading": "Demi-fine, explained",
+        "text": "Real precious metal at an everyday price. Here is how Lumoro compares with plated fashion jewellery and solid gold.",
+        "product": "",
+        "our_title": "Lumoro vermeil",
+        "other_1_title": "Gold plated",
+        "other_2_title": "Solid gold",
+        "yes_label": "Yes",
+        "no_label": "No",
+        "some_label": "Some",
+        "accent_color": "#4a1f2e",
+        "accent_text": "#ffffff",
+        "color_scheme": "scheme-7",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
     "countdown_banner_bf": {
       "type": "countdown-banner",
       "settings": {
@@ -1129,7 +1213,7 @@
         "subheading": "",
         "heading_alignment": "left",
         "animation_duration": 36,
-        "layout_mode": "slider",
+        "layout_mode": "marquee",
         "show_slider_arrows": true,
         "show_slider_dragger": true,
         "card_gap": 16,
@@ -1307,90 +1391,6 @@
         "color_scheme": "scheme-4",
         "padding_top": 28,
         "padding_bottom": 28
-      }
-    },
-    "comparison_everyday": {
-      "type": "comparison-table",
-      "blocks": {
-        "cmp_1": {
-          "type": "row",
-          "settings": {
-            "feature": "Thick gold layer that lasts",
-            "ours": "yes",
-            "other_1": "no",
-            "other_2": "yes"
-          }
-        },
-        "cmp_2": {
-          "type": "row",
-          "settings": {
-            "feature": "Sterling silver core, nickel free",
-            "ours": "yes",
-            "other_1": "no",
-            "other_2": "yes"
-          }
-        },
-        "cmp_3": {
-          "type": "row",
-          "settings": {
-            "feature": "Gentle on sensitive skin",
-            "ours": "yes",
-            "other_1": "some",
-            "other_2": "yes"
-          }
-        },
-        "cmp_4": {
-          "type": "row",
-          "settings": {
-            "feature": "Made for everyday wear",
-            "ours": "yes",
-            "other_1": "no",
-            "other_2": "yes"
-          }
-        },
-        "cmp_5": {
-          "type": "row",
-          "settings": {
-            "feature": "Hallmarked metal",
-            "ours": "yes",
-            "other_1": "no",
-            "other_2": "yes"
-          }
-        },
-        "cmp_6": {
-          "type": "row",
-          "settings": {
-            "feature": "Most pieces under $200",
-            "ours": "yes",
-            "other_1": "yes",
-            "other_2": "no"
-          }
-        }
-      },
-      "block_order": [
-        "cmp_1",
-        "cmp_2",
-        "cmp_3",
-        "cmp_4",
-        "cmp_5",
-        "cmp_6"
-      ],
-      "settings": {
-        "intro_position": "side",
-        "heading": "Demi-fine, explained",
-        "text": "Real precious metal at an everyday price. Here is how Lumoro compares with plated fashion jewellery and solid gold.",
-        "product": "",
-        "our_title": "Lumoro vermeil",
-        "other_1_title": "Gold plated",
-        "other_2_title": "Solid gold",
-        "yes_label": "Yes",
-        "no_label": "No",
-        "some_label": "Some",
-        "accent_color": "#4a1f2e",
-        "accent_text": "#ffffff",
-        "color_scheme": "scheme-7",
-        "padding_top": 80,
-        "padding_bottom": 80
       }
     },
     "store_locator": {
