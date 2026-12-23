@@ -613,7 +613,7 @@
         "button_label": "Shop the collection",
         "button_link": "shopify://collections/all",
         "button_new_tab": false,
-        "button_style": "outline",
+        "button_style": "filled",
         "btn_bg": "#4a1f2e",
         "btn_fg": "#ffffff",
         "btn_hover_bg": "#2b151e",

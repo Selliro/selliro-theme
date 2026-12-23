@@ -428,7 +428,13 @@
 }
 
 .itc__btn--outline {
+  /* Outline: the button colour becomes the text and border, so the label stays readable on any background */
+  color: var(--itc-btn-bg, #f5c518);
   background-color: transparent;
+}
+
+.itc__btn--outline:hover {
+  color: var(--itc-btn-fg, #111111);
 }
 
 .itc__btn:hover {
