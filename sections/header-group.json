@@ -25,7 +25,7 @@
         "announcement_wrap": {
           "type": "announcement",
           "settings": {
-            "text": "Complimentary gift wrapping on every order",
+            "text": "Free gift wrapping on every order",
             "link": "shopify://collections/all",
             "icon_name": "gift"
           }
@@ -45,16 +45,17 @@
         "announcement_resize"
       ],
       "settings": {
-        "style": "slideshow",
+        "style": "row",
+        "design": "elegant",
         "show_pause": false,
         "autoplay": true,
         "autoplay_speed": 5,
         "marquee_speed": 8,
         "full_width": true,
         "uppercase": false,
-        "bold": false,
+        "bold": true,
         "padding_block": 10,
-        "color_scheme": "scheme-4"
+        "color_scheme": "scheme-5"
       }
     },
     "header": {

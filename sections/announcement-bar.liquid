@@ -6,6 +6,8 @@
   (separators) are left out here. Style "Carousel": all announcements run in one continuous line; the script
   repeats them until one pass is wider than the bar, so the loop never shows a gap; hover or focus pauses it;
   reduced motion shows them static. A pause / play button is optional (setting).
+  Style "Row": all announcements side by side on wide screens (1200px and up); smaller screens get the slide.
+  Design "Elegant": small spaced capitals, icons and separators in the scheme's accent color, a soft sheen.
   Each announcement can have a link and an icon: a theme icon (follows the text color) or an uploaded image.
 
   Files: assets/section-announcement-bar.css, assets/announcement-bar.js.
@@ -29,6 +31,11 @@
     assign style = 'static'
   endif
   assign show_pause = section.settings.show_pause
+  assign row = false
+  if style == 'row'
+    assign row = true
+    assign style = 'slideshow'
+  endif
 -%}
 
 {%- if count > 0 -%}
@@ -91,7 +98,7 @@
   {%- endcapture -%}
 
   <announcement-bar
-    class="announcement-bar announcement-bar--{{ style }}{% if section.settings.uppercase %} announcement-bar--uppercase{% endif %}{% unless section.settings.bold %} announcement-bar--regular{% endunless %} color-{{ section.settings.color_scheme }}"
+    class="announcement-bar announcement-bar--{{ style }}{% if row %} announcement-bar--row{% endif %}{% if section.settings.design == 'elegant' %} announcement-bar--elegant{% endif %}{% if section.settings.uppercase %} announcement-bar--uppercase{% endif %}{% unless section.settings.bold %} announcement-bar--regular{% endunless %} color-{{ section.settings.color_scheme }}"
     data-style="{{ style }}"
     data-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
     {% if section.settings.autoplay %}
@@ -176,9 +183,21 @@
       "info": "t:sections.announcement_bar.style_info",
       "options": [
         { "value": "marquee", "label": "t:sections.announcement_bar.style_marquee" },
-        { "value": "slideshow", "label": "t:sections.announcement_bar.style_slideshow" }
+        { "value": "slideshow", "label": "t:sections.announcement_bar.style_slideshow" },
+        { "value": "row", "label": "t:sections.announcement_bar.style_row" }
       ],
       "default": "marquee"
+    },
+    {
+      "type": "select",
+      "id": "design",
+      "label": "t:sections.announcement_bar.design",
+      "info": "t:sections.announcement_bar.design_info",
+      "options": [
+        { "value": "simple", "label": "t:sections.announcement_bar.design_simple" },
+        { "value": "elegant", "label": "t:sections.announcement_bar.design_elegant" }
+      ],
+      "default": "simple"
     },
     {
       "type": "checkbox",

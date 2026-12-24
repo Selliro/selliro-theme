@@ -18,11 +18,13 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
   large word above or below the footer, at full width or page width, with a 50–100% "visible part" slider. [a5eda29, 8dca963, 6760c57]
 - **Preset: Lumoro** in `config/settings_data.json`, for jewellery stores. [efbd8a8 onwards]
 - **Logo marquee:** optional icon per item (`icon` setting on the logo block). [1ca59eb]
+- **Announcement bar:** "Row" style (all announcements side by side from 1200px, slides below that) and an "Elegant"
+  design (small capitals, accent colour icons and separators, soft sheen). Defaults keep the 1.0.0 look.
 - **Icons:** gem, ring and infinity in `snippets/icon.liquid`. [1ca59eb]
 - **Theme settings:** product card button colour and star colour (`card_button_color`, `card_star_color`); the
   defaults are the 1.0.0 colours. Two new global settings, which
   Shopify counts as a major change. [feae4b4]
-- 113 new English strings for the items above (31 storefront, 82 theme editor).
+- 118 new English strings for the items above (31 storefront, 87 theme editor).
 
 ### Changed
 - **Routine builder:** the result message now reads "Your picks are ready", so it suits any kind of store. [efbd8a8]
@@ -48,6 +50,8 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 
 ### Fixed
 All screen sizes
+- Bundle builder: the page could scroll sideways (32px on phones) until its slide-in panel had appeared. The Contact
+  page uses the same animation and gets the same guard.
 - Testimonials: two copies on one page shared one slider's settings. [5f26d3a]
 - Beauty bundle feature: a second copy on the page stopped its script. [d459f2d]
 - Featured collection grid: descriptions were cut in the middle of a word. [1cd4a37]

@@ -9,6 +9,8 @@
      2. Slideshow (stacked slides, slide-up transition, buttons)
      3. Scrolling line (marquee)
      4. Single announcement
+     5. Elegant design
+     6. Row (all announcements side by side)
    ============================================================================== */
 
 /* ==============================================================================
@@ -252,4 +254,79 @@
 .announcement-bar__item--icon .announcement-bar__icon {
   width: 20px;
   height: 20px;
+}
+
+/* ==============================================================================
+   5. Elegant design (section setting "Design")
+   ============================================================================== */
+.announcement-bar--elegant {
+  background:
+    radial-gradient(60% 160% at 50% 0%, rgb(var(--color-accent-rgb) / 0.16), transparent 70%),
+    var(--color-background);
+  box-shadow: inset 0 -1px rgb(var(--color-accent-rgb) / 0.28);
+  font-size: 0.6875rem;
+}
+
+.announcement-bar--elegant .announcement-bar__content {
+  gap: 0.625rem;
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.announcement-bar--elegant :is(.announcement-bar__icon--svg, .announcement-bar__arrow, .announcement-bar__button) {
+  color: var(--color-accent);
+}
+
+@media screen and (min-width: 750px) {
+  .announcement-bar--elegant {
+    font-size: 0.75rem;
+  }
+
+  .announcement-bar--elegant .announcement-bar__content {
+    letter-spacing: 0.14em;
+  }
+
+  /* Buttons sit next to the message instead of at the far edges of the screen */
+  .announcement-bar--elegant.announcement-bar--slideshow .announcement-bar__slides {
+    flex: 0 1 36rem;
+  }
+}
+
+/* ==============================================================================
+   6. Row (section setting "Style"): from 1200px every announcement shows, with a small diamond in between.
+   Below that the bar works as the slideshow.
+   ============================================================================== */
+@media screen and (min-width: 1200px) {
+  .announcement-bar--row .announcement-bar__button {
+    display: none;
+  }
+
+  .announcement-bar--row .announcement-bar__inner .announcement-bar__slides {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.5rem, 3vw, 4rem);
+  }
+
+  .announcement-bar--row .announcement-bar__slides > .announcement-bar__item {
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 4rem);
+    visibility: visible;
+    animation: none;
+  }
+
+  .announcement-bar--row .announcement-bar__item + .announcement-bar__item::before {
+    content: '';
+    flex: none;
+    width: 5px;
+    height: 5px;
+    background: var(--color-accent);
+    rotate: 45deg;
+  }
+
+  .announcement-bar--row .announcement-bar__arrow {
+    display: none;
+  }
 }
