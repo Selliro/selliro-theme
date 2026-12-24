@@ -957,8 +957,7 @@ image-loader.image-loader[data-loaded]::before {
 }
 
 @media (hover: none) {
-  .new-arrivals-card--has-gallery .new-arrivals-card__gallery-bar,
-  .new-arrivals-card__gallery-bar--single {
+  .new-arrivals-card--has-gallery .new-arrivals-card__gallery-bar {
     opacity: 0.85;
   }
 }
@@ -1038,6 +1037,14 @@ image-loader.image-loader[data-loaded]::before {
 .new-arrivals-card__tag--new {
   background: #dcfce7;
   color: #166534;
+}
+
+/* Phones: one badge per photo, the discount, or Sale, or New */
+@media screen and (max-width: 749px) {
+  .new-arrivals-card__tag--sale:has(~ .new-arrivals-card__tag--percent),
+  .new-arrivals-card__tag--sale ~ .new-arrivals-card__tag--new {
+    display: none;
+  }
 }
 
 /* Discount, e.g. "14% off": solid so it stands out next to the Sale tag */

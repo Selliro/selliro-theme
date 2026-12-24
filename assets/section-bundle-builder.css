@@ -978,12 +978,6 @@ body:has(.bb__bar:not([hidden])) .progress-wrap {
     box-shadow: none;
   }
 
-  /* One badge per photo: the discount, or Sale, or New */
-  .bb-card .new-arrivals-card__tag--sale:has(~ .new-arrivals-card__tag--percent),
-  .bb-card .new-arrivals-card__tag--sale ~ .new-arrivals-card__tag--new {
-    display: none;
-  }
-
   .bb-card .new-arrivals-card__title {
     display: -webkit-box;
     overflow: hidden;

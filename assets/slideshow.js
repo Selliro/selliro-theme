@@ -33,6 +33,8 @@ class SlideshowComponent extends Component {
   /** @type {number | null} */
   #touchX = null;
 
+  #touchY = 0;
+
   setup() {
     const { previous, next, pause, track } = this.refs;
     this.#index = Math.max(0, this.#slides().findIndex((slide) => slide.hasAttribute('data-active')));
@@ -77,12 +79,17 @@ class SlideshowComponent extends Component {
 
     // Swipe on touch screens
     if (track) {
-      this.on('touchstart', (event) => (this.#touchX = event.touches[0].clientX), { target: track, passive: true });
+      this.on('touchstart', (event) => {
+        this.#touchX = event.touches[0].clientX;
+        this.#touchY = event.touches[0].clientY;
+      }, { target: track, passive: true });
       this.on('touchend', (event) => {
         if (this.#touchX === null) return;
         const delta = event.changedTouches[0].clientX - this.#touchX;
+        const deltaY = event.changedTouches[0].clientY - this.#touchY;
         this.#touchX = null;
-        if (Math.abs(delta) > 50) this.go(this.#index + (delta < 0 ? 1 : -1), true);
+        // Scrolling the page at a slight angle is not a swipe
+        if (Math.abs(delta) > 50 && Math.abs(delta) > Math.abs(deltaY)) this.go(this.#index + (delta < 0 ? 1 : -1), true);
       }, { target: track });
     }
 

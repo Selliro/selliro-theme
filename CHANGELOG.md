@@ -33,6 +33,7 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 - **Theme settings:** product card button colour and star colour (`card_button_color`, `card_star_color`); the
   defaults are the 1.0.0 colours. Two new global settings, which
   Shopify counts as a major change. [feae4b4]
+- **Featured blog posts:** the tag on the photo uses the theme's product card button colour (yellow in Whispo, as before).
 - 130 new English strings for the items above (32 storefront, 98 theme editor).
 
 ### Changed
@@ -57,6 +58,10 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 - **Collection page on tablets:** at most three columns, and the four-column button is hidden. [782e138]
 - **Bundle builder on phones:** the "Add to bundle" button sits under the options instead of over the photo, lined up
   across the row; one badge per photo; options stay on one line that slides sideways; no gallery line on the photo.
+- **Back to top button on phones** shows only while scrolling back up, so it no longer covers buttons and text.
+- **Product cards on phones:** one badge per photo (the discount, or Sale, or New), and no line under a single photo on
+  touch screens.
+- **Comparison table on phones:** larger column names, clear of the icon.
 - **Snippet:** `text-excerpt` shortens text without cutting a word (developer only). [1cd4a37]
 
 ### Fixed
@@ -79,6 +84,8 @@ Tablets
 
 Phones
 - Header logo was off centre. [535e40e]
+- Before/after slider: the page could not be scrolled with a finger on the photo.
+- Slideshow: scrolling the page at a slight angle could change the slide.
 - Bundle builder: the back to top button covered "View box" in the bar at the bottom of the screen.
 - Ticker cut off the tails of g, p and y; gaps in photo and collection grids; "View all" and 404 search button
   alignment. [535e40e]

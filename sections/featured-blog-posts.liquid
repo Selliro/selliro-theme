@@ -15,6 +15,14 @@
   endif
 
   assign rendered_count = 0
+
+  # Tag on the photo: the theme's product card button color, with a label that reads on it
+  assign badge_color = settings.card_button_color | default: '#f4c500'
+  assign badge_text = '#111111'
+  assign badge_brightness = badge_color | color_brightness
+  if badge_brightness < 150
+    assign badge_text = '#ffffff'
+  endif
 %}
 
 {{ 'section-featured-blog-posts-v2.css' | asset_url | stylesheet_tag }}
@@ -32,6 +40,8 @@
     --fbp-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
     --fbp-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
     --fbp-gap: {{ section.settings.card_gap }}px;
+    --fbp-badge: {{ badge_color }};
+    --fbp-badge-text: {{ badge_text }};
     --fbp-grid-columns: {{ grid_columns }};
     --fbp-mobile-columns: {{ mobile_columns }};
     --fbp-carousel-min: {{ carousel_card_min }}rem;

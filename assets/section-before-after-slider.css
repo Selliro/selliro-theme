@@ -54,7 +54,8 @@
   width: 100%;
   container-type: inline-size;
   container-name: beforeafter;
-  touch-action: none;
+  /* Sideways moves the divider, up and down scrolls the page */
+  touch-action: pan-y;
   user-select: none;
 }
 

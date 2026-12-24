@@ -329,8 +329,8 @@ svg.featured-blog-posts-v2__media {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: #f4c500;
-  color: #111;
+  background: var(--fbp-badge, #f4c500);
+  color: var(--fbp-badge-text, #111);
   border-radius: 999px;
   padding: 0.2rem 0.55rem;
 }
