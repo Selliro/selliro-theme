@@ -154,15 +154,15 @@
         "uppercase": true,
         "text_style": "solid",
         "animate": true,
-        "color_scheme": "scheme-1",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "color_scheme": "scheme-4",
+        "padding_top": 24,
+        "padding_bottom": 40
       }
     }
   },
   "order": [
     "social_gallery",
-    "big_text",
-    "footer"
+    "footer",
+    "big_text"
   ]
 }
