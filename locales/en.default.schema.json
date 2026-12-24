@@ -1185,7 +1185,16 @@
       "text_style": "Text style",
       "style_solid": "Solid",
       "style_outline": "Outline",
-      "animate": "Rise into view on scroll"
+      "animate": "Rise into view on scroll",
+      "visible_part": "Visible part of text",
+      "visible_part_info": "75% and half cut off the bottom of the letters. Bottom padding is then not used.",
+      "visible_full": "Full text",
+      "visible_75": "75%",
+      "visible_half": "Half",
+      "position": "Position",
+      "position_info": "Applies when the section is in the footer group.",
+      "position_above": "Above footer",
+      "position_below": "Below footer"
     }
   },
   "bundle_builder": {

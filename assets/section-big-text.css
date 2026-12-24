@@ -54,6 +54,27 @@
   }
 }
 
+/* Visible part (--big-text-show, 0-1): the line keeps only the top of the letters and ends flush with the edge
+   below. clip-path leaves room at the sides and top, so only the bottom is cut. */
+.big-text--cut {
+  padding-block-end: 0;
+}
+
+.big-text--cut .big-text__line {
+  height: calc(var(--big-text-show, 1) * 0.95em + 0.25em);
+  clip-path: inset(-1em -1em 0);
+}
+
+.big-text--cut .big-text__fit--uppercase .big-text__line {
+  height: calc(var(--big-text-show, 1) * 0.65em + 0.12em);
+}
+
+@supports (text-box: trim-both cap alphabetic) {
+  .big-text--cut .big-text__fit--uppercase .big-text__line {
+    height: calc(var(--big-text-show, 1) * 1cap);
+  }
+}
+
 /* The fill is painted over the inner half of the line, which hides overlapping shapes inside the letters */
 @supports (-webkit-text-stroke: 1px currentcolor) and (paint-order: stroke fill) {
   .big-text--outline .big-text__line {

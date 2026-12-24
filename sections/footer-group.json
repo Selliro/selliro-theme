@@ -153,6 +153,8 @@
         "text": "Lumoro",
         "uppercase": true,
         "text_style": "solid",
+        "visible_part": "100",
+        "position": "below",
         "animate": true,
         "color_scheme": "scheme-4",
         "padding_top": 24,
