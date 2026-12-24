@@ -4,13 +4,75 @@ All notable changes to the Whispo theme are recorded here (for the team). Mercha
 `docs/release-notes/`. Versions follow [Semantic Versioning](https://semver.org) as Shopify asks for themes; see
 `docs/VERSIONING.md`. Bump with `npm run version:patch | version:minor | version:major`.
 
-## [Unreleased]
+Theme code only: everything in the two sections below reaches every merchant, whichever preset they use. Content,
+colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET.md`. Base: `whispo-1.0` at `00e09de`
+(the submitted 1.0.0). Commit ids are in brackets. Which version a change goes in: `docs/VERSIONING.md`.
+
+## [2.0.0] – Unreleased (new sections and features)
 
 ### Added
+- **Section: Try the look** (`sections/try-the-look.liquid`, `assets/try-the-look.js`,
+  `assets/section-try-the-look.css`). A turning ring of styled looks, up to 4 products per look, pins on the photo,
+  option pickers and "Add full look to cart". Works with reduced motion. [1dc2c2f, f3ec14f]
+- **Section: Big text** (`sections/big-text.liquid`, `assets/big-text.js`, `assets/section-big-text.css`). A
+  full-width word above or below the footer, with a 50–100% "visible part" slider. [a5eda29, 8dca963, 6760c57]
+- **Preset: Lumoro** in `config/settings_data.json`, for jewellery stores. [efbd8a8 onwards]
+- **Logo marquee:** optional icon per item (`icon` setting on the logo block). [1ca59eb]
+- **Icons:** gem, ring and infinity in `snippets/icon.liquid`. [1ca59eb]
+- **Theme settings:** product card button colour and star colour (`card_button_color`, `card_star_color`); the
+  defaults are the 1.0.0 colours. Two new global settings, which
+  Shopify counts as a major change. [feae4b4]
+- 110 new English strings for the items above (31 storefront, 79 theme editor).
 
 ### Changed
+- **Routine builder:** the result message now reads "Your picks are ready", so it suits any kind of store. [efbd8a8]
+- The Whispo preset has colour schemes 6–9 as well: Shopify requires every preset to have the same scheme ids. Its
+  schemes 1–5 are unchanged. [830a8e6]
+
+### Notes
+- The Spotlight reveal section was added and removed again during development; it is not part of any release.
+
+## [1.1.0] – Unreleased (fixes and small improvements)
+
+### Changed
+- **Products per page** (collection page) moves in steps of 1 instead of 4. Range is still 8–48. [1cd4a37]
+- **Accent colours:** text on a merchant's accent colour turns white when the accent is dark, in Product story,
+  Routine steps, Contact, Timeline, 3D product, Wholesale, Theme features, New arrivals and Store locator.
+  [9f7e9c9, d459f2d]
+- **Muted text** is darker (75% instead of 60%) across the theme, for readability. [d459f2d]
+- **Glass panels** (drawers, pop-ups, sticky bars) are solid on phones. [5e1899f]
+- **Featured collection grid:** cards using the "Top right" photo and "soft" gradient get a light tint behind the
+  text. This also changes the Whispo look slightly. [1cd4a37]
+- **Collection page on tablets:** at most three columns, and the four-column button is hidden. [782e138]
+- **Snippet:** `text-excerpt` shortens text without cutting a word (developer only). [1cd4a37]
 
 ### Fixed
+All screen sizes
+- Testimonials: two copies on one page shared one slider's settings. [5f26d3a]
+- Beauty bundle feature: a second copy on the page stopped its script. [d459f2d]
+- Featured collection grid: descriptions were cut in the middle of a word. [1cd4a37]
+- Image with text collage: the badge arrow was invisible when it matched its background; the outline button now uses
+  the button colour for its label. [1cd4a37, f206d03]
+- Product gallery: a product with one photo left an empty thumbnail column. [782e138]
+- Quick view and featured collection grid: words ran together where the description had line breaks. [535e40e]
+
+Tablets
+- A single card or photo no longer sits alone on the last row (products, collections, posts, social gallery). [782e138]
+- Countdown banner photos, cart columns and bundle builder cards were squeezed at 990–1199px. [782e138]
+- Product names were cut off in Product story and covered by the button in Pair it with. [782e138, 5e1899f]
+
+Phones
+- Header logo was off centre. [535e40e]
+- Ticker cut off the tails of g, p and y; gaps in photo and collection grids; "View all" and 404 search button
+  alignment. [535e40e]
+- iPhone and iPad: the page zoomed in when tapping a field (fields are now 16px). [5e1899f, 782e138]
+- iPhone: see-through panels in iOS 17 and older. [5e1899f]
+- iPhone: page jumps in Reveal image as the browser bar hides, and gaps in the FAQ gallery's photo movement. [5e1899f]
+- Search and blog pages wider than the screen on small phones; Contact topic field style; Routine builder question
+  overlapping its box. [5e1899f]
+
+### Update safety (both versions, Shopify's rules for automatic updates)
+- No setting id or type removed or changed, no section or block removed, no range narrowed.
 
 ## [1.0.0] – Unreleased (first Theme Store submission)
 
