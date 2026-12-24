@@ -462,7 +462,12 @@
   .ttl__view-btn { padding: 8px 12px; }
   .ttl__tick-num { display: none; }
   .ttl__tick-bar { width: 18px; }
-  .ttl__controls { gap: 4px; max-width: calc(100% - 24px); }
+  .ttl__controls { gap: 2px; max-width: calc(100% - 16px); }
+  .ttl__ticks { flex: none; gap: 0; }
+  .ttl__arrow,
+  .ttl__play { width: 40px; height: 40px; }
+  /* The window scrolls on phones: the close button stays in its corner */
+  .ttl__dialog-close { position: sticky; right: auto; margin: 0 14px -40px auto; }
   .ttl__view { grid-template-columns: minmax(0, 1fr); }
   .ttl__view-frame { width: min(100%, 260px); }
   .ttl__view-img { max-height: 50dvh; }

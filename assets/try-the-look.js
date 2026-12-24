@@ -390,7 +390,11 @@
       };
       stage.addEventListener('pointerup', release);
       stage.addEventListener('pointercancel', release);
-      stage.addEventListener('lostpointercapture', release);
+      // Touch starts out captured by the photo under the finger. Moving that capture to the stage makes the photo send
+      // its own lostpointercapture, which bubbles up here: only the stage losing it means the drag is over.
+      stage.addEventListener('lostpointercapture', (e) => {
+        if (e.target === stage) release(e);
+      });
 
       this.ring.addEventListener('click', (e) => {
         const fig = e.target.closest('.ttl__fig');
