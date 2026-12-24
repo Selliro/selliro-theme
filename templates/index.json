@@ -17,11 +17,11 @@
           "settings": {
             "layout": "full",
             "image_1": "shopify://shop_images/lumoro-hero-velvet-desktop.jpg",
-            "image_mobile": "shopify://shop_images/lumoro-hero-velvet-mobile.jpg",
+            "image_mobile": "shopify://shop_images/lumoro-hero-velvet-mobile-2.jpg",
             "overlay_opacity": 10,
             "eyebrow": "The Heirloom collection",
             "heading": "Made to be treasured",
-            "text": "<p>Pearls, halos and fine silver, finished by hand for the moments you will remember.</p>",
+            "text": "<p>Pearls, halos and fine silver, finished by hand.</p>",
             "text_position": "left",
             "text_tone": "light",
             "button_label_1": "Shop the collection",
