@@ -58,7 +58,7 @@
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <bundle-builder
   id="BundleBuilder-{{ section.id }}"
-  class="bb bb--box-{{ section.settings.box_position }}{% if mobile_carousel %} bb--mobile-carousel{% endif %} {{ section.settings.section_width }} color-{{ section.settings.color_scheme }}"
+  class="bb bb--box-{{ section.settings.box_position }}{% if mobile_carousel %} bb--mobile-carousel{% endif %}{% if section.settings.options_display == 'one' %} bb--options-one{% endif %} {{ section.settings.section_width }} color-{{ section.settings.color_scheme }}"
   data-section-id="{{ section.id }}"
   data-reveal
   data-new-arrivals-root
@@ -120,14 +120,18 @@
             if product.has_only_default_variant == false
               assign multi = true
             endif
+            assign swap_options = false
+            if section.settings.options_display == 'one' and product.options.size > 1
+              assign swap_options = true
+            endif
             assign bundle_aria_label = 'bundle_builder.add_aria' | t: title: product.title
           -%}
           <li class="bb-card" data-reveal-card data-bb-card data-product-id="{{ product.id }}">
             {%- capture swatches_markup -%}
               {%- if multi -%}
-                <div class="bb-card__options">
+                <div class="bb-card__options{% if swap_options %} bb-card__options--swap{% endif %}">
                   {%- for option in product.options_with_values -%}
-                    <fieldset class="bb-opt" data-bb-option="{{ forloop.index0 }}">
+                    <fieldset class="bb-opt{% if forloop.first %} is-current{% endif %}" data-bb-option="{{ forloop.index0 }}" data-name="{{ option.name | escape }}">
                       <legend class="bb-opt__label">
                         {{ option.name | escape }}: <span data-bb-option-value>{{ option.selected_value | escape }}</span>
                       </legend>
@@ -162,6 +166,14 @@
                       </div>
                     </fieldset>
                   {%- endfor -%}
+                  {%- if swap_options -%}
+                    {%- comment -%} One option at a time: this button shows the next one in the same place (its text is set by the script) {%- endcomment -%}
+                    <button type="button" class="bb-swap" data-bb-swap>
+                      <span class="visually-hidden">{{ 'bundle_builder.show_option' | t }}</span>
+                      <span class="bb-swap__text" data-bb-swap-text>{{ product.options[1] | escape }}</span>
+                      <svg class="bb-swap__icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 5.5h10M10 3l2.5 2.5L10 8M13.5 10.5h-10M6 8l-2.5 2.5L6 13"/></svg>
+                    </button>
+                  {%- endif -%}
                 </div>
               {%- endif -%}
             {%- endcapture -%}
@@ -691,6 +703,23 @@
       "max": 4,
       "step": 1,
       "default": 3
+    },
+    {
+      "type": "select",
+      "id": "options_display",
+      "label": "t:bundle_builder.options_display",
+      "info": "t:bundle_builder.options_display_info",
+      "options": [
+        {
+          "value": "all",
+          "label": "t:bundle_builder.options_all"
+        },
+        {
+          "value": "one",
+          "label": "t:bundle_builder.options_one"
+        }
+      ],
+      "default": "all"
     },
     {
       "type": "select",

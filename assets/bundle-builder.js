@@ -205,6 +205,31 @@
         const label = group.querySelector('[data-bb-option-value]');
         if (label) label.textContent = chosen[gi] || '';
       });
+      this.updateSwap(card);
+    }
+
+    /** Product options → One at a time: the button names the option that comes next, with its value ("Size: 5"). */
+    updateSwap(card) {
+      const button = card.querySelector('[data-bb-swap]');
+      if (!button) return;
+      const next = this.nextOption(card);
+      const checked = next.querySelector('[data-bb-swatch]:checked');
+      const swatch = checked?.closest('.bb-swatch');
+      // Colors are already shown on the photo: the name alone keeps the button short
+      const value = checked && swatch.classList.contains('bb-swatch--pill') ? `: ${checked.value}` : '';
+      button.querySelector('[data-bb-swap-text]').textContent = `${next.dataset.name}${value}`;
+      button.classList.toggle('is-unavailable', !!swatch?.classList.contains('is-unavailable'));
+    }
+
+    nextOption(card) {
+      const groups = Array.from(card.querySelectorAll('[data-bb-option]'));
+      return groups[(groups.findIndex((g) => g.classList.contains('is-current')) + 1) % groups.length];
+    }
+
+    swapOption(card) {
+      const next = this.nextOption(card);
+      card.querySelectorAll('[data-bb-option]').forEach((group) => group.classList.toggle('is-current', group === next));
+      this.updateSwap(card);
     }
 
     lineForProduct(productId) {
@@ -243,6 +268,9 @@
 
       const step = t.closest('[data-bb-step]');
       if (step) return this.step(step.dataset.key, Number(step.dataset.bbStep));
+
+      const swap = t.closest('[data-bb-swap]');
+      if (swap) return this.swapOption(swap.closest('[data-bb-card]'));
 
       const slide = t.closest('[data-bb-slide]');
       if (slide) return this.goToSlide(this.slide + Number(slide.dataset.bbSlide));

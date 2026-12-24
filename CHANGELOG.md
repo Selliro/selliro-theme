@@ -26,12 +26,14 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
   covers the media on phones. The default is the 1.0.0 layout.
 - **Bundle builder:** "Mobile layout" option, Grid (default) or Carousel: one large card at a time with swipe, arrows and
   a count; every option stays visible. Swiping no longer flips through a card's photos there.
+- **Bundle builder:** "Product options" setting, Show all (default) or One at a time: a button in the card's right corner
+  switches to the next option in the same place, so every card keeps the same height.
 - **Header:** separate vertical padding for phones (`padding_block_mobile`, 0–32px, default 14px).
 - **Icons:** gem, ring and infinity in `snippets/icon.liquid`. [1ca59eb]
 - **Theme settings:** product card button colour and star colour (`card_button_color`, `card_star_color`); the
   defaults are the 1.0.0 colours. Two new global settings, which
   Shopify counts as a major change. [feae4b4]
-- 125 new English strings for the items above (31 storefront, 94 theme editor).
+- 130 new English strings for the items above (32 storefront, 98 theme editor).
 
 ### Changed
 - **Routine builder:** the result message now reads "Your picks are ready", so it suits any kind of store. [efbd8a8]

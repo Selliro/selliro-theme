@@ -1145,3 +1145,104 @@ body:has(.bb__bar:not([hidden])) .progress-wrap {
     text-align: center;
   }
 }
+
+/* Product options → One at a time: the options share one place, so a card with a finish and a size is as tall as a card
+   with only a finish. The button in the right corner shows the next option */
+.bb--options-one .bb-card__options {
+  position: relative;
+  container-type: inline-size;
+}
+
+/* Color dots and size pills take the same height, so do cards with one or the other */
+.bb--options-one .bb-opt__values {
+  align-items: center;
+  min-height: 2.25rem;
+}
+
+/* Narrow cards: slimmer pills, so five sizes stay on one line */
+@container (max-width: 230px) {
+  .bb.bb--options-one .bb-card .bb-opt__values {
+    gap: 0.25rem;
+  }
+
+  .bb.bb--options-one .bb-card .bb-swatch--pill {
+    min-width: 2.1rem;
+    padding-inline: 0.45rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .bb--mobile-carousel.bb--options-one .bb-opt__values {
+    min-height: calc(2.5rem + 6px);
+  }
+}
+
+.bb-card .bb-card__options--swap .bb-opt {
+  grid-area: 1 / 1;
+}
+
+.bb-card .bb-card__options--swap .bb-opt:not(.is-current) {
+  visibility: hidden;
+}
+
+.bb-card .bb-card__options--swap .bb-opt__label {
+  max-width: 58%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bb-swap {
+  position: absolute;
+  top: -0.3rem;
+  inset-inline-end: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 42%;
+  min-height: 1.75rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--bb-line-strong);
+  border-radius: 999px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+/* A larger area to tap than the button shows */
+.bb-swap::after {
+  content: '';
+  position: absolute;
+  inset: -0.5rem -0.5rem -0.35rem;
+}
+
+.bb-swap:hover {
+  border-color: var(--color-text);
+}
+
+.bb-swap:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.bb-swap__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.bb-swap.is-unavailable .bb-swap__text {
+  text-decoration: line-through;
+}
+
+.bb-swap__icon {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+}

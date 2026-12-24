@@ -1207,6 +1207,10 @@
     }
   },
   "bundle_builder": {
+    "options_display": "Product options",
+    "options_display_info": "One at a time keeps every card the same height: an icon switches to the next option.",
+    "options_all": "Show all",
+    "options_one": "One at a time",
     "mobile_layout": "Mobile layout",
     "mobile_grid": "Grid",
     "mobile_carousel": "Carousel",

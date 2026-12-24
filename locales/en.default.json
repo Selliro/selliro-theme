@@ -547,6 +547,7 @@
     "empty_slot": "Empty slot",
     "items_count": "Items: {{ count }}",
     "savings": "You save",
+    "show_option": "Show option:",
     "total": "Total",
     "view_bundle": "View box"
   },
