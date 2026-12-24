@@ -242,7 +242,7 @@
   white-space: nowrap;
 }
 
-@media screen and (max-width: 749px) {
+@media screen and (max-width: 1199px) {
   .pstory__product-title {
     display: -webkit-box;
     line-height: 1.3;

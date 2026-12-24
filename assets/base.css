@@ -1032,8 +1032,8 @@ html.has-dialog {
   font-size: var(--text-sm);
 }
 
-/* iPhones zoom the page when a field under 16px gets focus */
-@media screen and (max-width: 749px) {
+/* iPhones and iPads zoom the page when a field under 16px gets focus */
+@media screen and (max-width: 749px), (pointer: coarse) {
   .quantity--small .quantity__input {
     font-size: 1rem;
   }

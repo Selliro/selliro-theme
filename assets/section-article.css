@@ -740,6 +740,13 @@
   list-style: none;
 }
 
+/* Exactly three posts share one row from tablet size up */
+@media screen and (min-width: 750px) {
+  .article__related-grid[role='list']:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 400px));
+  }
+}
+
 .article__related-card {
   display: flex;
   flex-direction: column;

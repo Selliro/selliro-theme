@@ -102,6 +102,13 @@
   }
 }
 
+/* Beside the summary there is room for two cards; three would squeeze the names and the button */
+@media screen and (min-width: 990px) and (max-width: 1199px) {
+  .bb__grid.bb__grid {
+    grid-template-columns: repeat(min(var(--bb-cols, 3), 2), minmax(0, 1fr));
+  }
+}
+
 @media screen and (min-width: 1200px) {
   .bb__grid {
     grid-template-columns: repeat(var(--bb-cols, 3), minmax(0, 1fr));

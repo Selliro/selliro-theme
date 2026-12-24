@@ -921,6 +921,14 @@
   }
 }
 
+/* Landscape tablets: a slimmer summary leaves the product names room */
+@media screen and (min-width: 990px) and (max-width: 1199px) {
+  .cart-items--page .cart-items__layout {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: 2rem;
+  }
+}
+
 .cart-items--page .cart-items__list {
   border-top: 1px solid var(--color-border);
 }
@@ -1005,6 +1013,13 @@
     grid-row: 1;
     grid-column: 4;
     font-size: var(--text-md);
+  }
+}
+
+@media screen and (min-width: 990px) and (max-width: 1199px) {
+  .cart-items--page :is(.cart-items__head, .cart-line) {
+    grid-template-columns: 96px minmax(0, 1fr) 9.25rem 4.75rem;
+    column-gap: 1rem;
   }
 }
 

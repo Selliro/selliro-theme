@@ -159,8 +159,8 @@
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* iPhones zoom the page when a field under 16px gets focus */
-@media screen and (max-width: 749px) {
+/* iPhones and iPads zoom the page when a field under 16px gets focus */
+@media screen and (max-width: 749px), (pointer: coarse) {
   .sl__search-input {
     font-size: 1rem;
   }

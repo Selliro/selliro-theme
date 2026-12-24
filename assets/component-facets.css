@@ -170,6 +170,18 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
   }
 }
 
+/* Tablets: at most three columns, as four beside the filters leaves the cards too narrow. The button for four is
+   hidden, and assets/facets.js marks three as the current choice. */
+@media screen and (min-width: 750px) and (max-width: 1199px) {
+  facet-filters .product-grid.product-grid {
+    grid-template-columns: repeat(min(var(--columns, 4), 3), minmax(0, 1fr));
+  }
+
+  .facets__density-button[data-columns='4'] {
+    display: none;
+  }
+}
+
 .facets__sort {
   display: flex;
   align-items: center;
@@ -188,8 +200,8 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
   font-size: var(--text-sm);
 }
 
-/* iPhones zoom the page when a field under 16px gets focus */
-@media screen and (max-width: 749px) {
+/* iPhones and iPads zoom the page when a field under 16px gets focus */
+@media screen and (max-width: 749px), (pointer: coarse) {
   .facets__sort-select {
     font-size: 1rem;
   }

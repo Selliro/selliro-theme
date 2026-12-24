@@ -228,6 +228,11 @@
   .product-grid {
     grid-template-columns: repeat(min(var(--columns, 4), 3), minmax(0, 1fr));
   }
+
+  /* Exactly four cards fit one row, so none is left alone below */
+  .product-grid:not(.featured-collection__list--carousel):has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(min(var(--columns, 4), 4), minmax(0, 1fr));
+  }
 }
 
 @media screen and (min-width: 990px) {

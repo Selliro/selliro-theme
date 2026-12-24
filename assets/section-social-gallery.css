@@ -287,6 +287,11 @@ body[data-footer-reveal] .section-social-gallery {
   .social-gallery__grid {
     grid-template-columns: repeat(min(var(--social-columns, 5), 4), minmax(0, 1fr));
   }
+
+  /* Exactly five photos fit one row, so none is left alone below */
+  .social-gallery__grid:has(> :nth-child(5):last-child) {
+    grid-template-columns: repeat(var(--social-columns, 5), minmax(0, 1fr));
+  }
 }
 
 @media screen and (min-width: 990px) {

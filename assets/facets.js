@@ -17,6 +17,7 @@ import { debounce, parseHTML } from '@whispo/utilities';
 
 const COLUMNS_KEY = 'whispo:collection-columns';
 const phone = window.matchMedia('(max-width: 749px)');
+const tablet = window.matchMedia('(min-width: 750px) and (max-width: 1199px)');
 
 class FacetFilters extends Component {
   /** @type {AbortController | null} */
@@ -86,11 +87,14 @@ class FacetFilters extends Component {
       this.#markColumns();
     });
     this.on('change', () => this.#markColumns(), { target: phone });
+    this.on('change', () => this.#markColumns(), { target: tablet });
   }
 
   #markColumns() {
     const property = phone.matches ? '--columns-mobile' : '--columns';
-    const current = this.style.getPropertyValue(property).trim();
+    let current = this.style.getPropertyValue(property).trim();
+    /* Tablets show three columns at most (assets/component-facets.css) */
+    if (tablet.matches && Number(current) > 3) current = '3';
     this.querySelectorAll('[data-columns]').forEach((button) => {
       button.setAttribute('aria-pressed', String(/** @type {HTMLElement} */ (button).dataset.columns === current));
     });

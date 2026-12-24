@@ -13,6 +13,13 @@
   min-height: var(--cdb-min-height, 620px);
 }
 
+/* Landscape tablets: a narrower text column, so the photos are not cut down to slivers */
+@media screen and (min-width: 990px) and (max-width: 1199px) {
+  .cdb__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem) minmax(0, 1fr);
+  }
+}
+
 /* ---------------------------------------------------------------- content */
 
 .cdb__content {

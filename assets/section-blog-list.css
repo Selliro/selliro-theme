@@ -607,6 +607,23 @@
   }
 }
 
+/* Tablets, two columns: a post left alone in the last row fills it, photo beside the text. The featured post has a
+   row of its own, so with it the leftover post is an even one. */
+@media screen and (min-width: 750px) and (max-width: 1099px) {
+  blog-list-view:not([data-view='list']) .blog-list__grid:has(> .blog-list__item--featured) > :nth-child(even):last-child,
+  blog-list-view:not([data-view='list']) .blog-list__grid:not(:has(> .blog-list__item--featured)) > :nth-child(odd):last-child {
+    grid-column: 1 / -1;
+  }
+
+  blog-list-view:not([data-view='list']) .blog-list__grid:has(> .blog-list__item--featured) > :nth-child(even):last-child .blog-card,
+  blog-list-view:not([data-view='list']) .blog-list__grid:not(:has(> .blog-list__item--featured)) > :nth-child(odd):last-child .blog-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
 /* ==============================================================================
    9. List view: one post per row (the featured one too). Image left on tablet and desktop; compact rows with a
    square thumbnail on phones.

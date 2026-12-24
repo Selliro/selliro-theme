@@ -482,8 +482,8 @@
   font-size: 0.9375rem;
 }
 
-/* iPhones zoom the page when a field under 16px gets focus */
-@media screen and (max-width: 749px) {
+/* iPhones and iPads zoom the page when a field under 16px gets focus */
+@media screen and (max-width: 749px), (pointer: coarse) {
   .tf__search-input {
     font-size: 1rem;
   }
