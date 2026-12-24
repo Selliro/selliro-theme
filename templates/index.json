@@ -68,6 +68,7 @@
           "type": "slide",
           "settings": {
             "layout": "split",
+            "split_mobile": "beside",
             "image_1": "shopify://shop_images/lumoro-hero-velvet-mobile.jpg",
             "video_1": "shopify://files/videos/lumoro-hero-split-pearls.mp4",
             "image_2": "shopify://shop_images/lumoro-hero-3-split.jpg",

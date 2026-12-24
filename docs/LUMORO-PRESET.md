@@ -19,7 +19,7 @@ Planned release: **2.0.0**, together with the new sections it uses.
 
 | Page | What is different from Whispo |
 |---|---|
-| Home | New section order; hero slider with 2 slides, the second split between a video and a photo (a third is hidden), with a phone photo that keeps the jewellery above the text; Try the look and comparison table added; wholesale, 3D product, store locator, featured collection and beauty bundle feature hidden |
+| Home | New section order; hero slider with 2 slides, the second split between a video and a photo, side by side on phones (a third is hidden), with a phone photo that keeps the jewellery above the text; Try the look and comparison table added; wholesale, 3D product, store locator, featured collection and beauty bundle feature hidden |
 | Product | Care steps ("Keep it shining"), jewellery specs, comparison and FAQ; ingredients hidden |
 | Collection | Velvet hero, promise strip, gift tile, 23 products per page so every row is full |
 | Cart | Promise strip and jewellery suggestions |

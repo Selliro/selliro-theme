@@ -364,6 +364,43 @@
     width: 100%;
     justify-content: center;
   }
+
+  /* Split on mobile → Side by side: both media share the top, the text has its own space below */
+  .slideshow__slide--beside {
+    grid-template-rows: minmax(0, 1fr) auto;
+    background: var(--slideshow-text-bg, #1a1a1a);
+  }
+
+  .slideshow__slide--beside:not(.slideshow__slide--light) {
+    --slideshow-text-bg: var(--color-background);
+  }
+
+  .slideshow__slide--beside .slideshow__media-wrap {
+    position: relative;
+    inset: auto;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+    overflow: hidden;
+  }
+
+  /* The media fade into the colour behind the text */
+  .slideshow__slide--beside .slideshow__media-wrap::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    height: 4rem;
+    background: linear-gradient(to top, var(--slideshow-text-bg, #1a1a1a), transparent);
+    pointer-events: none;
+  }
+
+  .slideshow__slide--beside .slideshow__overlay {
+    display: none;
+  }
+
+  .slideshow__slide--beside .slideshow__content {
+    padding-top: 1.5rem;
+  }
 }
 
 /* ------------------------------------------------------------------------------

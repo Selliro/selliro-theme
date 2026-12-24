@@ -20,11 +20,13 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 - **Logo marquee:** optional icon per item (`icon` setting on the logo block). [1ca59eb]
 - **Announcement bar:** "Row" style (all announcements side by side from 1200px, slides below that) and an "Elegant"
   design (small capitals, accent colour icons and separators, soft sheen). Defaults keep the 1.0.0 look.
+- **Slideshow:** split slides get a "Split on mobile" option: side by side with the text below, so the text no longer
+  covers the media on phones. The default is the 1.0.0 layout.
 - **Icons:** gem, ring and infinity in `snippets/icon.liquid`. [1ca59eb]
 - **Theme settings:** product card button colour and star colour (`card_button_color`, `card_star_color`); the
   defaults are the 1.0.0 colours. Two new global settings, which
   Shopify counts as a major change. [feae4b4]
-- 118 new English strings for the items above (31 storefront, 87 theme editor).
+- 121 new English strings for the items above (31 storefront, 90 theme editor).
 
 ### Changed
 - **Routine builder:** the result message now reads "Your picks are ready", so it suits any kind of store. [efbd8a8]

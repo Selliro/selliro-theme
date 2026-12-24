@@ -20,6 +20,9 @@
     --slideshow-padding-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
     --slideshow-padding-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
     --slideshow-speed: {{ section.settings.autoplay_speed }}s;
+    {%- comment -%} Behind white text below the media on phones: the scheme's background when it is dark enough {%- endcomment -%}
+    {%- assign scheme_brightness = section.settings.color_scheme.settings.background | color_brightness %}
+    --slideshow-text-bg: {% if scheme_brightness < 110 %}{{ section.settings.color_scheme.settings.background }}{% else %}#1a1a1a{% endif %};
   }
 {% endstyle %}
 
@@ -52,7 +55,7 @@
             endif
           -%}
           <div
-            class="slideshow__slide slideshow__slide--{{ s.layout }} slideshow__slide--text-{{ s.text_position }}{% if s.text_tone == 'light' %} slideshow__slide--light{% endif %}"
+            class="slideshow__slide slideshow__slide--{{ s.layout }}{% if s.layout == 'split' and s.split_mobile == 'beside' %} slideshow__slide--beside{% endif %} slideshow__slide--text-{{ s.text_position }}{% if s.text_tone == 'light' %} slideshow__slide--light{% endif %}"
             role="group"
             aria-roledescription="{{ 'accessibility.slide' | t }}"
             aria-label="{{ 'accessibility.slide_of' | t: index: forloop.index, count: count }}"
@@ -76,6 +79,9 @@
                   assign sizes = '100vw'
                   if s.layout == 'split'
                     assign sizes = '(min-width: 750px) 50vw, 100vw'
+                    if s.split_mobile == 'beside'
+                      assign sizes = '50vw'
+                    endif
                   endif
                 -%}
                 <div class="slideshow__media media">
@@ -299,6 +305,17 @@
             { "value": "split", "label": "t:sections.slideshow.blocks.slide.layout_split" }
           ],
           "default": "full"
+        },
+        {
+          "type": "select",
+          "id": "split_mobile",
+          "label": "t:sections.slideshow.blocks.slide.split_mobile",
+          "options": [
+            { "value": "stacked", "label": "t:sections.slideshow.blocks.slide.split_stacked" },
+            { "value": "beside", "label": "t:sections.slideshow.blocks.slide.split_beside" }
+          ],
+          "default": "stacked",
+          "visible_if": "{{ block.settings.layout == 'split' }}"
         },
         { "type": "image_picker", "id": "image_1", "label": "t:sections.slideshow.blocks.slide.image_1" },
         { "type": "image_picker", "id": "image_mobile", "label": "t:sections.slideshow.blocks.slide.image_mobile" },
