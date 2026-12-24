@@ -1,0 +1,33 @@
+{%- doc -%}
+  Shortens plain text to a number of characters without cutting a word in half.
+
+  @param {string} text - Plain text or HTML (tags are removed)
+  @param {number} length - Longest length in characters
+
+  @example
+  {% render 'text-excerpt', text: product.description, length: 90 %}
+{%- enddoc -%}
+{%- liquid
+  assign plain = text | replace: '</', ' </' | strip_html | strip_newlines | strip
+  if plain.size > length
+    assign short = plain | truncate: length, ''
+    assign next_char = plain | slice: short.size, 1
+    assign end_char = short | slice: -1, 1
+    unless next_char == ' ' or end_char == ' '
+      assign words = short | split: ' '
+      if words.size > 1
+        assign tail_size = words.last.size
+        assign keep = short.size | minus: tail_size
+        assign short = short | slice: 0, keep
+      endif
+    endunless
+    assign short = short | strip
+    assign last_char = short | slice: -1, 1
+    if last_char == ',' or last_char == '.' or last_char == ';' or last_char == ':'
+      assign keep = short.size | minus: 1
+      assign short = short | slice: 0, keep
+    endif
+    assign plain = short | append: '…'
+  endif
+  echo plain
+-%}

@@ -229,6 +229,7 @@
     --itc-badge-bg: {{ section.settings.badge_bg | default: '#f2c419' }};
     --itc-badge-fg: {{ section.settings.badge_fg | default: '#1a1a1a' }};
     --itc-badge-inner: {{ section.settings.badge_inner_color | default: '#ffffff' }};
+    {% if section.settings.badge_inner_color == section.settings.badge_fg %}--itc-badge-center-fg: {{ section.settings.badge_bg | default: '#f2c419' }};{% endif %}
     --itc-badge-size: {{ section.settings.badge_size | default: 28 }}%;
     --itc-badge-top: {{ section.settings.badge_top | default: 50 }}%;
     --itc-badge-left: {{ section.settings.badge_left | default: 78 }}%;

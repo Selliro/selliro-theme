@@ -99,7 +99,7 @@
         "show_banner": false,
         "show_description": true,
         "show_image": false,
-        "products_per_page": 24,
+        "products_per_page": 23,
         "card_style": "showcase",
         "add_label": "Add to cart",
         "columns": 4,

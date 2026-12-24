@@ -573,7 +573,7 @@ a.itc-badge:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--itc-badge-fg, #1a1a1a);
+  color: var(--itc-badge-center-fg, var(--itc-badge-fg, #1a1a1a));
   background: var(--itc-badge-inner, #ffffff);
   box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.35);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);

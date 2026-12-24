@@ -285,7 +285,7 @@
         "card_gradient_color": "#f4e6e1",
         "card_gradient_color_tall": "#f4e6e1",
         "card_body_alignment": "bottom",
-        "small_card_image": "cover",
+        "small_card_image": "corner",
         "show_tag": true,
         "tag_source": "product_type",
         "show_description": true,
