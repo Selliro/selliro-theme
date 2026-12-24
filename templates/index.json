@@ -871,6 +871,7 @@
         "accent_text_color": "#ffffff",
         "card_radius": 18,
         "columns_desktop": 3,
+        "mobile_layout": "carousel",
         "columns_mobile": "2",
         "image_ratio": "4 / 5",
         "show_compare_price": true,
