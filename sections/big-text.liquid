@@ -1,0 +1,48 @@
+{%- comment -%}
+  Whispo — big text. One line of text (the shop name when left empty) sized to fill the full width of the screen,
+  usually placed just above the footer. CSS gives a close size from the number of letters; assets/big-text.js then
+  fits it exactly and re-fits on resize. Works without script. Styles: assets/section-big-text.css.
+{%- endcomment -%}
+
+{%- comment -%} 1. CSS and JS {%- endcomment -%}
+{{ 'section-big-text.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'big-text.js' | asset_url }}" type="module"></script>
+{%- liquid
+  assign big_text = section.settings.text | strip | default: shop.name
+  assign letters = big_text.size | at_least: 1
+-%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
+    --section-padding-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
+    --big-text-letters: {{ letters }};
+  }
+{% endstyle %}
+
+{%- comment -%} 2. Liquid {%- endcomment -%}
+<div class="big-text big-text--{{ section.settings.text_style }} color-{{ section.settings.color_scheme }}">
+  <big-text
+    class="big-text__fit{% if section.settings.uppercase %} big-text__fit--uppercase{% endif %}"
+    {% if section.settings.animate %}data-animate{% endif %}
+  >
+    <p class="big-text__line"><span class="big-text__text" data-big-text>{{ big_text | escape }}</span></p>
+  </big-text>
+</div>
+
+{%- comment -%} 3. Schema {%- endcomment -%}
+{% schema %}
+{
+  "name": "t:sections.big_text.name",
+  "settings": [
+    { "type": "text", "id": "text", "label": "t:sections.big_text.text", "info": "t:sections.big_text.text_info" },
+    { "type": "checkbox", "id": "uppercase", "label": "t:sections.big_text.uppercase", "default": true },
+    { "type": "select", "id": "text_style", "label": "t:sections.big_text.text_style", "options": [{ "value": "solid", "label": "t:sections.big_text.style_solid" }, { "value": "outline", "label": "t:sections.big_text.style_outline" }], "default": "solid" },
+    { "type": "checkbox", "id": "animate", "label": "t:sections.big_text.animate", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.main_collection.color_scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.main_collection.padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.main_collection.padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "disabled_on": { "groups": ["header"] },
+  "presets": [{ "name": "t:sections.big_text.name" }]
+}
+{% endschema %}

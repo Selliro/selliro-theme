@@ -1,0 +1,74 @@
+/* ==============================================================================
+   Whispo — big text (sections/big-text.liquid)
+   --big-text-letters gives a first size close to the final one; assets/big-text.js sets the exact
+   --big-text-size. The background and z-index keep it above the footer that waits under the page.
+   ============================================================================== */
+.big-text {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--section-padding-top, 40px) var(--section-padding-bottom, 40px);
+  overflow: hidden;
+  background: var(--gradient-background, var(--color-background));
+}
+
+.big-text__fit {
+  display: block;
+  margin-inline: clamp(0.75rem, 2vw, 2rem);
+  container-type: inline-size;
+}
+
+.big-text__line {
+  margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: var(--big-text-size, min(calc(140cqi / var(--big-text-letters)), 70vh));
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.big-text__fit--uppercase .big-text__line {
+  text-transform: uppercase;
+}
+
+.big-text__text {
+  display: inline-block;
+}
+
+/* Capitals have no tails, so the space around them can be trimmed to the letters themselves */
+@supports (text-box: trim-both cap alphabetic) {
+  .big-text__fit--uppercase .big-text__text {
+    text-box: trim-both cap alphabetic;
+  }
+
+  .big-text__fit--uppercase .big-text__line {
+    line-height: 0;
+  }
+
+  .big-text__fit--uppercase .big-text__text {
+    line-height: 1;
+  }
+}
+
+@supports (-webkit-text-stroke: 1px currentcolor) {
+  .big-text--outline .big-text__line {
+    color: transparent;
+    -webkit-text-stroke: clamp(1px, 0.12vw, 2px) var(--color-heading);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .big-text__fit[data-waiting] .big-text__text {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+
+  .big-text__fit[data-animate] .big-text__text {
+    transition:
+      opacity 0.7s ease,
+      transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
