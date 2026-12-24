@@ -55,8 +55,14 @@ class RevealImage extends HTMLElement {
     if (this._raf)      cancelAnimationFrame(this._raf);
   }
 
+  /* The pin is 100vh tall. On phones that stays the same while the browser bar shows and hides (innerHeight does
+     not), so the page never jumps halfway through the animation. */
+  _viewHeight() {
+    return (this._pin && this._pin.offsetHeight) || window.innerHeight;
+  }
+
   _setHeight() {
-    this.style.height = (window.innerHeight + this._sd) + 'px';
+    this.style.height = (this._viewHeight() + this._sd) + 'px';
   }
 
   _ease(t) {
@@ -92,7 +98,7 @@ class RevealImage extends HTMLElement {
   _update() {
     if (!this._pin) return;
     var top = this.getBoundingClientRect().top;
-    var vh  = window.innerHeight;
+    var vh  = this._viewHeight();
     var sd  = this._sd;
 
     if (top >= vh) {

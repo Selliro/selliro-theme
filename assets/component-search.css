@@ -27,6 +27,7 @@
 
 .search-modal::backdrop {
   background: rgb(18 16 14 / 0.42);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -676,6 +677,7 @@ predictive-search[aria-busy='true'] .predictive-search {
   /* Centered page header, like the collection and blog pages: eyebrow, the search terms as the title, the result
      count, then a pill-shaped search field with the button inside */
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* never wider than the page on small phones */
   justify-items: center;
   gap: 0.75rem;
   margin-bottom: clamp(2rem, 4vw, 3.25rem);

@@ -38,6 +38,7 @@
    ============================================================================== */
 .blog-list__hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   padding: clamp(1.5rem, 4vw, 3.5rem);
   border: 1px solid var(--blog-line);

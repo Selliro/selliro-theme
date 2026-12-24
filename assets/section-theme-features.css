@@ -394,6 +394,7 @@
   border: 1px solid var(--tf-line);
   border-radius: 999px;
   background: color-mix(in srgb, var(--color-background) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   box-shadow: 0 14px 36px -28px rgb(0 0 0 / 0.45);
 }
@@ -479,6 +480,13 @@
   color: inherit;
   font: inherit;
   font-size: 0.9375rem;
+}
+
+/* iPhones zoom the page when a field under 16px gets focus */
+@media screen and (max-width: 749px) {
+  .tf__search-input {
+    font-size: 1rem;
+  }
 }
 
 .tf__search-input:focus-visible {
@@ -589,6 +597,7 @@
   left: 0.85rem;
   background: rgb(255 255 255 / 0.92);
   color: #161616;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   box-shadow: 0 4px 14px -6px rgb(0 0 0 / 0.3);
 }

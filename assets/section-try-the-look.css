@@ -139,6 +139,7 @@
   border-radius: 999px;
   border: 1px solid rgb(var(--color-text-rgb) / 0.25);
   background: rgb(var(--color-background-rgb) / 0.75);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: inherit;
   font: inherit;
@@ -159,6 +160,7 @@
   padding: 6px;
   border-radius: 999px;
   background: rgb(var(--color-background-rgb) / 0.7);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.06);
 }

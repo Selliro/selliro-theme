@@ -1652,6 +1652,21 @@ pair-with-carousel[data-overflow] .pair-with__nav {
   .pair-with--carousel .pair-with__list[role='list'] {
     grid-auto-columns: 88%;
   }
+
+  /* The button goes under the name, so the name has room and is never covered on small phones */
+  .pair-with__item {
+    grid-template-columns: 72px minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+
+  .pair-with__image {
+    grid-row: 1 / span 2;
+  }
+
+  .pair-with__item > :is(.pair-with__form, .pair-with__button, .pair-with__sold-out) {
+    grid-column: 2;
+    justify-self: start;
+  }
 }
 
 /* ==============================================================================
