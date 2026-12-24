@@ -208,7 +208,7 @@
                       {%- endif -%}
                     </h3>
                     {%- if block_product != blank -%}
-                      <p class="featured-collection-grid__card-desc">{{ block_product.description | strip_html | truncate: section.settings.description_length }}</p>
+                      <p class="featured-collection-grid__card-desc">{{ block_product.description | replace: '</', ' </' | strip_html | strip | truncate: section.settings.description_length }}</p>
                     {%- elsif block.settings.description != blank -%}
                       <p class="featured-collection-grid__card-desc">{{ block.settings.description }}</p>
                     {%- endif -%}
@@ -263,7 +263,7 @@
                 {%- if section.settings.show_description -%}
                   <p class="featured-collection-grid__card-desc">
                     {%- if product != blank -%}
-                      {{ product.description | strip_html | truncate: section.settings.description_length }}
+                      {{ product.description | replace: '</', ' </' | strip_html | strip | truncate: section.settings.description_length }}
                     {%- endif -%}
                   </p>
                 {%- endif -%}
@@ -326,7 +326,7 @@
                       {%- endif -%}
                     </h3>
                     {%- if block_product != blank -%}
-                      <p class="featured-collection-grid__card-desc">{{ block_product.description | strip_html | truncate: section.settings.description_length }}</p>
+                      <p class="featured-collection-grid__card-desc">{{ block_product.description | replace: '</', ' </' | strip_html | strip | truncate: section.settings.description_length }}</p>
                     {%- elsif block.settings.description != blank -%}
                       <p class="featured-collection-grid__card-desc">{{ block.settings.description }}</p>
                     {%- endif -%}
@@ -381,7 +381,7 @@
                 {%- if section.settings.show_description -%}
                   <p class="featured-collection-grid__card-desc">
                     {%- if product != blank -%}
-                      {{ product.description | strip_html | truncate: section.settings.description_length }}
+                      {{ product.description | replace: '</', ' </' | strip_html | strip | truncate: section.settings.description_length }}
                     {%- else -%}
                       Add a short description for this card.
                     {%- endif -%}
@@ -441,7 +441,7 @@
                   {%- endif -%}
                 </h3>
                 {%- if block_product != blank -%}
-                  <p class="featured-collection-grid__card-desc">{{ block_product.description | strip_html | truncate: section.settings.description_length_large }}</p>
+                  <p class="featured-collection-grid__card-desc">{{ block_product.description | replace: '</', ' </' | strip_html | strip | truncate: section.settings.description_length_large }}</p>
                 {%- elsif block.settings.description != blank -%}
                   <p class="featured-collection-grid__card-desc">{{ block.settings.description }}</p>
                 {%- endif -%}
@@ -491,7 +491,7 @@
             {%- if section.settings.show_description -%}
               <p class="featured-collection-grid__card-desc">
                 {%- if product != blank -%}
-                  {{ product.description | strip_html | truncate: section.settings.description_length_large }}
+                  {{ product.description | replace: '</', ' </' | strip_html | strip | truncate: section.settings.description_length_large }}
                 {%- else -%}
                   Add a short description for this card.
                 {%- endif -%}

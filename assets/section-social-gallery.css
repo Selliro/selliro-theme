@@ -300,6 +300,17 @@ body[data-footer-reveal] .section-social-gallery {
   height: auto;
 }
 
+/* Phones, two columns: with an odd number of photos the last one fills its row instead of leaving a gap */
+@media screen and (max-width: 749px) {
+  .social-gallery--phone-2 .social-gallery__grid > :nth-child(odd):last-child {
+    grid-column: 1 / -1;
+  }
+
+  .social-gallery--phone-2 .social-gallery__grid > :nth-child(odd):last-child .social-gallery__media {
+    aspect-ratio: 8 / 5;
+  }
+}
+
 /* ==============================================================================
    5. Reduced motion: the strip stands still and can be swiped or scrolled instead
    ============================================================================== */

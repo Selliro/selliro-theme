@@ -443,3 +443,14 @@
     translate: none;
   }
 }
+
+/* Phones: product names use up to two lines instead of being cut off */
+@media screen and (max-width: 640px) {
+  .featured-collection-grid__card-title {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}

@@ -726,7 +726,18 @@ facet-filters:defined .facet:has([data-facet-more][aria-expanded='false']) .face
   font-weight: var(--font-body-weight-bold);
   text-decoration: none;
   text-shadow: none;
+  white-space: nowrap;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@media screen and (max-width: 749px) {
+  .collection-promo__content {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .collection-promo__button {
+    padding-inline: 1.1rem;
+  }
 }
 
 .collection-promo__button:hover {

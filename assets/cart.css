@@ -822,6 +822,13 @@
   margin-top: 0.5rem;
 }
 
+@media screen and (max-width: 749px) {
+  .cart-items--page .cart-empty__actions {
+    display: grid;
+    width: min(100%, 18rem);
+  }
+}
+
 /* The drawer only links back to shopping */
 .cart-items--drawer .cart-empty__text,
 .cart-items--drawer .cart-empty__actions .button--secondary {

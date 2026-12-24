@@ -242,6 +242,17 @@
   white-space: nowrap;
 }
 
+@media screen and (max-width: 749px) {
+  .pstory__product-title {
+    display: -webkit-box;
+    line-height: 1.3;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
+
 .pstory__product-title:hover {
   text-decoration: underline;
 }

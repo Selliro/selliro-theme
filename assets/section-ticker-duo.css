@@ -58,6 +58,8 @@
   text-transform: var(--text-transform, uppercase);
   text-wrap: var(--text-wrap, nowrap);
   color: var(--color, inherit);
+  /* The rows clip what overflows: room for the tails of g, p and y when the line height is tight */
+  padding-block: 0.12em;
 }
 
 .ticker-duo__text--long {

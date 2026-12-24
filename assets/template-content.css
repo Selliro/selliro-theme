@@ -147,7 +147,6 @@
 }
 
 .not-found__search {
-  gap: 0.5rem;
   width: min(100%, 32rem);
 }
 

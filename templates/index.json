@@ -309,7 +309,7 @@
         "item_2": {
           "type": "item",
           "settings": {
-            "icon": "allergy-tested",
+            "icon": "leaf",
             "heading": "Hypoallergenic",
             "text": "Nickel-free and gentle on sensitive skin.",
             "link": ""
