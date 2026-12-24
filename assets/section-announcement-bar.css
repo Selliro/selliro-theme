@@ -293,6 +293,31 @@
   }
 }
 
+/* Carousel: a small diamond before every announcement, so the spacing is even all the way round the loop */
+.announcement-bar--elegant.announcement-bar--marquee .announcement-bar__run {
+  gap: 2.5rem;
+  padding-inline-end: 2.5rem;
+}
+
+.announcement-bar--elegant.announcement-bar--marquee .announcement-bar__item {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.announcement-bar--elegant.announcement-bar--marquee .announcement-bar__item:not(.announcement-bar__item--icon)::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: var(--color-accent);
+  rotate: 45deg;
+}
+
+.announcement-bar--elegant.announcement-bar--marquee .announcement-bar__arrow {
+  display: none;
+}
+
 /* ==============================================================================
    6. Row (section setting "Style"): from 1200px every announcement shows, with a small diamond in between.
    Below that the bar works as the slideshow.

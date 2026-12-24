@@ -19,13 +19,13 @@ Planned release: **2.0.0**, together with the new sections it uses.
 
 | Page | What is different from Whispo |
 |---|---|
-| Home | New section order; Try the look and comparison table added; wholesale, 3D product, store locator, featured collection and beauty bundle feature hidden |
+| Home | New section order; hero slider with 2 slides (a third is hidden); Try the look and comparison table added; wholesale, 3D product, store locator, featured collection and beauty bundle feature hidden |
 | Product | Care steps ("Keep it shining"), jewellery specs, comparison and FAQ; ingredients hidden |
 | Collection | Velvet hero, promise strip, gift tile, 23 products per page so every row is full |
 | Cart | Promise strip and jewellery suggestions |
 | Search, journal, article | A row of products added; jewellery search suggestions |
 | Contact, collections list, 404 | Jewellery text and images |
-| Header and footer | Plum announcement bar (Row style, Elegant design), transparent header, Lumoro menus and logo, Big text section (page width) in the footer group |
+| Header and footer | Plum announcement bar (moving Carousel style, Elegant design), transparent header, Lumoro menus and logo, Big text section (page width) in the footer group |
 
 ## Demo store content (not in the theme files)
 

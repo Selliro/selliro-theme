@@ -65,6 +65,7 @@
         },
         "slide_mkVqxG": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "layout": "full",
             "image_1": "shopify://shop_images/lumoro-hero-3-desktop.jpg",

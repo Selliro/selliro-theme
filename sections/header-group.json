@@ -45,7 +45,7 @@
         "announcement_resize"
       ],
       "settings": {
-        "style": "row",
+        "style": "marquee",
         "design": "elegant",
         "show_pause": false,
         "autoplay": true,
