@@ -1180,7 +1180,10 @@
     "big_text": {
       "name": "Big text",
       "text": "Text",
-      "text_info": "Fills the full width. One or two words work best. Leave empty to show your store name.",
+      "width": "Width",
+      "width_full": "Full width",
+      "width_page": "Page width",
+      "text_info": "Fills the chosen width. One or two words work best. Leave empty to show your store name.",
       "uppercase": "Uppercase",
       "text_style": "Text style",
       "style_solid": "Solid",

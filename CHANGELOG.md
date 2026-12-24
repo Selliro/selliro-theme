@@ -14,15 +14,15 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 - **Section: Try the look** (`sections/try-the-look.liquid`, `assets/try-the-look.js`,
   `assets/section-try-the-look.css`). A turning ring of styled looks, up to 4 products per look, pins on the photo,
   option pickers and "Add full look to cart". Works with reduced motion. [1dc2c2f, f3ec14f]
-- **Section: Big text** (`sections/big-text.liquid`, `assets/big-text.js`, `assets/section-big-text.css`). A
-  full-width word above or below the footer, with a 50–100% "visible part" slider. [a5eda29, 8dca963, 6760c57]
+- **Section: Big text** (`sections/big-text.liquid`, `assets/big-text.js`, `assets/section-big-text.css`). One
+  large word above or below the footer, at full width or page width, with a 50–100% "visible part" slider. [a5eda29, 8dca963, 6760c57]
 - **Preset: Lumoro** in `config/settings_data.json`, for jewellery stores. [efbd8a8 onwards]
 - **Logo marquee:** optional icon per item (`icon` setting on the logo block). [1ca59eb]
 - **Icons:** gem, ring and infinity in `snippets/icon.liquid`. [1ca59eb]
 - **Theme settings:** product card button colour and star colour (`card_button_color`, `card_star_color`); the
   defaults are the 1.0.0 colours. Two new global settings, which
   Shopify counts as a major change. [feae4b4]
-- 110 new English strings for the items above (31 storefront, 79 theme editor).
+- 113 new English strings for the items above (31 storefront, 82 theme editor).
 
 ### Changed
 - **Routine builder:** the result message now reads "Your picks are ready", so it suits any kind of store. [efbd8a8]

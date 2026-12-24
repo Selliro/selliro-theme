@@ -17,6 +17,11 @@
   container-type: inline-size;
 }
 
+/* Width → Page width: the container already has the side margin */
+.big-text > .page-width > .big-text__fit {
+  margin-inline: 0;
+}
+
 .big-text__line {
   margin: 0;
   color: var(--color-heading);

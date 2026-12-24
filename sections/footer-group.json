@@ -154,6 +154,7 @@
         "text": "Lumoro",
         "uppercase": true,
         "text_style": "solid",
+        "section_width": "page-width",
         "visible_part": 80,
         "position": "below",
         "animate": false,

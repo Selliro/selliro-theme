@@ -1,6 +1,6 @@
 {%- comment -%}
-  Whispo — big text. One line of text (the shop name when left empty) sized to fill the full width of the screen,
-  usually placed just above the footer. CSS gives a close size from the number of letters; assets/big-text.js then
+  Whispo — big text. One line of text (the shop name when left empty) sized to fill the full width of the screen
+  or the page width (same edges as the header and footer content), usually placed just above the footer. CSS gives a close size from the number of letters; assets/big-text.js then
   fits it exactly and re-fits on resize. Works without script. Styles: assets/section-big-text.css.
   Position: in the footer group the section goes above or below the footer (flex order on <body>), wherever it sits
   in the list. Visible part: the bottom of the letters can be cut off, so they seem to rise from the edge below.
@@ -32,12 +32,14 @@
 
 {%- comment -%} 2. Liquid {%- endcomment -%}
 <div class="big-text big-text--{{ section.settings.text_style }}{% if section.settings.visible_part < 100 %} big-text--cut{% endif %} color-{{ section.settings.color_scheme }}">
+  {%- if section.settings.section_width == 'page-width' %}<div class="page-width">{% endif %}
   <big-text
     class="big-text__fit{% if section.settings.uppercase %} big-text__fit--uppercase{% endif %}"
     {% if section.settings.animate %}data-animate{% endif %}
   >
     <p class="big-text__line"><span class="big-text__text" data-big-text>{{ big_text | escape }}</span></p>
   </big-text>
+  {%- if section.settings.section_width == 'page-width' %}</div>{% endif %}
 </div>
 
 {%- comment -%} 3. Schema {%- endcomment -%}
@@ -48,6 +50,7 @@
     { "type": "text", "id": "text", "label": "t:sections.big_text.text", "info": "t:sections.big_text.text_info" },
     { "type": "checkbox", "id": "uppercase", "label": "t:sections.big_text.uppercase", "default": true },
     { "type": "select", "id": "text_style", "label": "t:sections.big_text.text_style", "options": [{ "value": "solid", "label": "t:sections.big_text.style_solid" }, { "value": "outline", "label": "t:sections.big_text.style_outline" }], "default": "solid" },
+    { "type": "select", "id": "section_width", "label": "t:sections.big_text.width", "options": [{ "value": "full-width", "label": "t:sections.big_text.width_full" }, { "value": "page-width", "label": "t:sections.big_text.width_page" }], "default": "full-width" },
     { "type": "range", "id": "visible_part", "label": "t:sections.big_text.visible_part", "info": "t:sections.big_text.visible_part_info", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
     { "type": "select", "id": "position", "label": "t:sections.big_text.position", "info": "t:sections.big_text.position_info", "options": [{ "value": "above", "label": "t:sections.big_text.position_above" }, { "value": "below", "label": "t:sections.big_text.position_below" }], "default": "above" },
     { "type": "checkbox", "id": "animate", "label": "t:sections.big_text.animate", "default": true },
