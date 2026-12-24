@@ -18,7 +18,7 @@
     --section-padding-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
     --section-padding-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
     --big-text-letters: {{ letters }};
-    --big-text-show: {{ section.settings.visible_part | default: '100' | divided_by: 100.0 }};
+    --big-text-show: {{ section.settings.visible_part | default: 100 | divided_by: 100.0 }};
     {%- if section.location == 'footer' and section.settings.position == 'below' %}
       order: 2;
     {%- endif %}
@@ -31,7 +31,7 @@
 {% endstyle %}
 
 {%- comment -%} 2. Liquid {%- endcomment -%}
-<div class="big-text big-text--{{ section.settings.text_style }}{% if section.settings.visible_part != '100' %} big-text--cut{% endif %} color-{{ section.settings.color_scheme }}">
+<div class="big-text big-text--{{ section.settings.text_style }}{% if section.settings.visible_part < 100 %} big-text--cut{% endif %} color-{{ section.settings.color_scheme }}">
   <big-text
     class="big-text__fit{% if section.settings.uppercase %} big-text__fit--uppercase{% endif %}"
     {% if section.settings.animate %}data-animate{% endif %}
@@ -48,7 +48,7 @@
     { "type": "text", "id": "text", "label": "t:sections.big_text.text", "info": "t:sections.big_text.text_info" },
     { "type": "checkbox", "id": "uppercase", "label": "t:sections.big_text.uppercase", "default": true },
     { "type": "select", "id": "text_style", "label": "t:sections.big_text.text_style", "options": [{ "value": "solid", "label": "t:sections.big_text.style_solid" }, { "value": "outline", "label": "t:sections.big_text.style_outline" }], "default": "solid" },
-    { "type": "select", "id": "visible_part", "label": "t:sections.big_text.visible_part", "info": "t:sections.big_text.visible_part_info", "options": [{ "value": "100", "label": "t:sections.big_text.visible_full" }, { "value": "75", "label": "t:sections.big_text.visible_75" }, { "value": "50", "label": "t:sections.big_text.visible_half" }], "default": "100" },
+    { "type": "range", "id": "visible_part", "label": "t:sections.big_text.visible_part", "info": "t:sections.big_text.visible_part_info", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
     { "type": "select", "id": "position", "label": "t:sections.big_text.position", "info": "t:sections.big_text.position_info", "options": [{ "value": "above", "label": "t:sections.big_text.position_above" }, { "value": "below", "label": "t:sections.big_text.position_below" }], "default": "above" },
     { "type": "checkbox", "id": "animate", "label": "t:sections.big_text.animate", "default": true },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.main_collection.color_scheme", "default": "scheme-1" },
