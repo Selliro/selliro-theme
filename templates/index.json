@@ -39,6 +39,7 @@
         },
         "slide_ca9DCF": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "layout": "split",
             "image_1": "shopify://shop_images/lumoro-story-finish.jpg",
@@ -65,16 +66,16 @@
         },
         "slide_mkVqxG": {
           "type": "slide",
-          "disabled": true,
           "settings": {
-            "layout": "full",
-            "image_1": "shopify://shop_images/lumoro-hero-3-desktop.jpg",
-            "image_mobile": "shopify://shop_images/lumoro-hero-3-mobile.jpg",
+            "layout": "split",
+            "image_1": "shopify://shop_images/lumoro-hero-velvet-mobile.jpg",
+            "video_1": "shopify://files/videos/lumoro-hero-split-pearls.mp4",
+            "image_2": "shopify://shop_images/lumoro-hero-3-split.jpg",
             "overlay_opacity": 40,
             "eyebrow": "Evening edit",
             "heading": "Pearls for every chapter",
-            "text": "<p>Layered pearls and engraved lockets that move from wedding day to every day after.</p>",
-            "text_position": "right",
+            "text": "<p>Layered pearls and engraved lockets.</p>",
+            "text_position": "center",
             "text_tone": "light",
             "button_label_1": "Shop pearls",
             "button_link_1": "shopify://products/lumoro-isadora-layered-pearl-necklace",
