@@ -50,6 +50,7 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 
 ### Fixed
 All screen sizes
+- Slideshow: with "Text position" set to Right, the lines stayed left-aligned and missed the page margin.
 - Bundle builder: the page could scroll sideways (32px on phones) until its slide-in panel had appeared. The Contact
   page uses the same animation and gets the same guard.
 - Testimonials: two copies on one page shared one slider's settings. [5f26d3a]
