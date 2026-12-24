@@ -142,6 +142,14 @@
   padding-block: var(--header-padding-block, 14px);
 }
 
+/* Phones have their own padding; the 44px buttons set the smallest height */
+@media screen and (max-width: 749px) {
+  .header__inner {
+    min-height: 44px;
+    padding-block: var(--header-padding-block-mobile, 14px);
+  }
+}
+
 .header__start {
   grid-area: start;
   justify-self: start;

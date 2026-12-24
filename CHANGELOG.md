@@ -22,11 +22,12 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
   design (small capitals, accent colour icons and separators, soft sheen). Defaults keep the 1.0.0 look.
 - **Slideshow:** split slides get a "Split on mobile" option: side by side with the text below, so the text no longer
   covers the media on phones. The default is the 1.0.0 layout.
+- **Header:** separate vertical padding for phones (`padding_block_mobile`, 0–32px, default 14px).
 - **Icons:** gem, ring and infinity in `snippets/icon.liquid`. [1ca59eb]
 - **Theme settings:** product card button colour and star colour (`card_button_color`, `card_star_color`); the
   defaults are the 1.0.0 colours. Two new global settings, which
   Shopify counts as a major change. [feae4b4]
-- 121 new English strings for the items above (31 storefront, 90 theme editor).
+- 122 new English strings for the items above (31 storefront, 91 theme editor).
 
 ### Changed
 - **Routine builder:** the result message now reads "Your picks are ready", so it suits any kind of store. [efbd8a8]
@@ -48,6 +49,8 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 - **Featured collection grid:** cards using the "Top right" photo and "soft" gradient get a light tint behind the
   text. This also changes the Whispo look slightly. [1cd4a37]
 - **Collection page on tablets:** at most three columns, and the four-column button is hidden. [782e138]
+- **Bundle builder on phones:** the "Add to bundle" button sits under the options instead of over the photo, lined up
+  across the row; one badge per photo; options stay on one line that slides sideways; no gallery line on the photo.
 - **Snippet:** `text-excerpt` shortens text without cutting a word (developer only). [1cd4a37]
 
 ### Fixed
@@ -70,6 +73,7 @@ Tablets
 
 Phones
 - Header logo was off centre. [535e40e]
+- Bundle builder: the back to top button covered "View box" in the bar at the bottom of the screen.
 - Ticker cut off the tails of g, p and y; gaps in photo and collection grids; "View all" and 404 search button
   alignment. [535e40e]
 - iPhone and iPad: the page zoomed in when tapping a field (fields are now 16px). [5e1899f, 782e138]

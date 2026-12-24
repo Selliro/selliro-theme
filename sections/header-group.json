@@ -96,6 +96,7 @@
         "glass_effect": true,
         "transparent_home": true,
         "padding_block": 18,
+        "padding_block_mobile": 6,
         "show_divider": false,
         "menu": "lumoro-main-menu",
         "submenu_style": "mega",

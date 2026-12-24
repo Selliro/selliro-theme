@@ -25,6 +25,7 @@
 {% style %}
   #shopify-section-{{ section.id }} {
     --header-padding-block: {{ section.settings.padding_block }}px;
+    --header-padding-block-mobile: {{ section.settings.padding_block_mobile }}px;
   }
 {% endstyle %}
 
@@ -520,6 +521,16 @@
       "id": "padding_block",
       "label": "t:sections.header.padding_block",
       "min": 4,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "padding_block_mobile",
+      "label": "t:sections.header.padding_block_mobile",
+      "min": 0,
       "max": 32,
       "step": 2,
       "unit": "px",

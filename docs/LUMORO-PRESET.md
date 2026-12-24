@@ -25,7 +25,7 @@ Planned release: **2.0.0**, together with the new sections it uses.
 | Cart | Promise strip and jewellery suggestions |
 | Search, journal, article | A row of products added; jewellery search suggestions |
 | Contact, collections list, 404 | Jewellery text and images |
-| Header and footer | Plum announcement bar (moving Carousel style, Elegant design), transparent header, Lumoro menus and logo, Big text section (page width) in the footer group |
+| Header and footer | Plum announcement bar (moving Carousel style, Elegant design), transparent header (slimmer on phones), Lumoro menus and logo, Big text section (page width) in the footer group |
 
 ## Demo store content (not in the theme files)
 

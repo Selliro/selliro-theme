@@ -728,6 +728,11 @@
   display: none;
 }
 
+/* The back to top button (assets/base.css) sits in the same corner: it steps aside while the bar is showing */
+body:has(.bb__bar:not([hidden])) .progress-wrap {
+  visibility: hidden;
+}
+
 @keyframes bb-bar-in {
   from {
     transform: translateY(120%);
@@ -930,12 +935,103 @@
 }
 
 
-/* Two cards per row on phones: keep "+ Add to bundle" on one line */
+/* Phones, two cards per row: the photo stays clear and everything else stacks under it in the same order on every
+   card (title, price, options, button), with the button lined up along the bottom of the row */
 @media screen and (max-width: 749px) {
+  /* The add button sits inside the photo box: open that box up so the button can go below the options */
+  .bb-card .new-arrivals-card__media {
+    display: contents;
+  }
+
+  .bb-card .new-arrivals-card__media-link {
+    position: relative;
+    inset: auto;
+    flex: none;
+    aspect-ratio: 1;
+  }
+
+  .bb-card .new-arrivals-card__gallery-bar {
+    display: none;
+  }
+
+  .bb-card .new-arrivals-card__body {
+    order: 1;
+    min-width: 0;
+    padding: 0.7rem 0.7rem 0.75rem;
+  }
+
+  .bb-card .new-arrivals-card .new-arrivals-card__quick-add {
+    order: 2;
+    position: static;
+    padding: 0 0.7rem 0.7rem;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
   .bb-card .new-arrivals-card__quick-add-btn.new-arrivals-card__quick-add-btn--bundle {
     gap: 0.35rem;
-    padding-inline: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem;
     font-size: 0.75rem;
     letter-spacing: 0.01em;
+    box-shadow: none;
+  }
+
+  /* One badge per photo: the discount, or Sale, or New */
+  .bb-card .new-arrivals-card__tag--sale:has(~ .new-arrivals-card__tag--percent),
+  .bb-card .new-arrivals-card__tag--sale ~ .new-arrivals-card__tag--new {
+    display: none;
+  }
+
+  .bb-card .new-arrivals-card__title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.875rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .bb-card .new-arrivals-card__price {
+    font-size: 0.875rem;
+  }
+
+  .bb-card .bb-card__options {
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .bb-card .bb-opt__label {
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+  }
+
+  /* Options stay on one line and slide sideways when they don't fit, out to the edges of the card */
+  .bb-card .bb-opt__values {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    margin-inline: -0.7rem;
+    padding: 3px 1.6rem 3px 0.7rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 0.7rem;
+    scrollbar-width: none;
+    /* Fades the option at the edge, a hint that the row slides (the end padding keeps the last one clear of it) */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.6rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.6rem), transparent);
+  }
+
+  .bb-card .bb-opt__values::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bb-card .bb-swatch {
+    flex: none;
+  }
+
+  .bb-card .bb-swatch--pill {
+    min-width: 2.35rem;
+    padding-inline: 0.6rem;
+    font-size: 0.75rem;
   }
 }
