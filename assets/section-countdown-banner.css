@@ -196,7 +196,7 @@
 
 .cdb__timer--tiles .cdb__label {
   font-size: clamp(0.6875rem, 0.85vw, 0.8125rem);
-  color: rgb(var(--color-text-rgb) / 0.62);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 .cdb__timer--tiles .cdb__sep {
@@ -208,7 +208,7 @@
 .cdb__ends {
   margin: -0.25rem 0 0;
   font-size: 0.875rem;
-  color: rgb(var(--color-text-rgb) / 0.62);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 .cdb__expired {

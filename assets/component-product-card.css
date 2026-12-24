@@ -123,7 +123,7 @@
 }
 
 .product-card__vendor {
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -183,7 +183,7 @@
 }
 
 .product-card__rating-count {
-  color: rgb(var(--color-text-rgb) / 0.6);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-weight: var(--font-body-weight);
 }
 
@@ -208,7 +208,7 @@
 }
 
 .product-card__swatch-more {
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-xs);
 }
 

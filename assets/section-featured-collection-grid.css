@@ -33,7 +33,7 @@
   margin: 0;
   font-weight: 400;
   line-height: 1.55;
-  color: rgb(var(--color-text-rgb) / 0.62);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 /* ─── Main grid ─────────────────────────────────────────────── */

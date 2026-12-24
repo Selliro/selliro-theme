@@ -17,7 +17,7 @@
       "type": "featured-collection",
       "settings": {
         "collection": "all",
-        "heading": "",
+        "heading": "Loved right now",
         "limit": 4,
         "layout": "grid",
         "columns": 4,

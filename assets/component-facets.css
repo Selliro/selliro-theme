@@ -144,7 +144,7 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
   border: 0;
   border-radius: 50%;
   background: none;
-  color: rgb(var(--color-text-rgb) / 0.45);
+  color: rgb(var(--color-text-rgb) / 0.65);
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -491,13 +491,13 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
   position: absolute;
   bottom: 0.75rem;
   left: 0.85rem;
-  color: rgb(var(--color-text-rgb) / 0.6);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-sm);
 }
 
 .facet__hint {
   padding: 0.5rem 0 1rem;
-  color: rgb(var(--color-text-rgb) / 0.6);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-xs);
 }
 
@@ -576,7 +576,7 @@ facet-filters:defined .facet:has([data-facet-more][aria-expanded='false']) .face
 }
 
 .facet-chip__label {
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 .facet-chip .icon {

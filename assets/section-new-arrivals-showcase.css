@@ -198,7 +198,7 @@ image-loader.image-loader[data-loaded]::before {
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.55;
-  color: rgb(var(--color-text-rgb) / 0.62);
+  color: rgb(var(--color-text-rgb) / 0.75);
   max-width: 34rem;
 }
 
@@ -1206,7 +1206,7 @@ image-loader.image-loader[data-loaded]::before {
 
 .new-arrivals-card__swatch-more {
   font-size: 0.75rem;
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 .new-arrivals-card__price {

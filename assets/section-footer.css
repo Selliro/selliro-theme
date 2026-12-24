@@ -167,7 +167,7 @@
 
 .footer-block__note {
   font-size: var(--text-xs);
-  color: rgb(var(--color-text-rgb) / 0.62);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 .footer-block__note a,

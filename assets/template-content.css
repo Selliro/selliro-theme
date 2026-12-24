@@ -135,7 +135,6 @@
   font-size: clamp(5rem, 3rem + 10vw, 11rem);
   line-height: 0.9;
   letter-spacing: -0.04em;
-  -webkit-text-stroke: 2px var(--color-heading);
 }
 
 .not-found__title {
@@ -148,6 +147,7 @@
 }
 
 .not-found__search {
+  gap: 0.5rem;
   width: min(100%, 32rem);
 }
 
@@ -252,7 +252,7 @@
 
 .article-card__meta,
 .article-card__author {
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -309,7 +309,7 @@
 
 .article-page__meta,
 .article-page__author {
-  color: rgb(var(--color-text-rgb) / 0.68);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-sm);
 }
 
@@ -374,7 +374,7 @@
 }
 
 .article-comments__note {
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-xs);
 }
 
@@ -437,7 +437,7 @@
 
 .collection-card__count {
   grid-row: 2;
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-sm);
 }
 
@@ -519,7 +519,7 @@
 
 .password-page__footer {
   padding-block: 1.5rem;
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-xs);
   text-align: center;
 }
@@ -563,7 +563,7 @@
 }
 
 .password-form__admin {
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-xs);
   text-align: center;
 }

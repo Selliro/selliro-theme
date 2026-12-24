@@ -39,7 +39,7 @@
           "type": "tags",
           "settings": {
             "source": "manual",
-            "tags": "Bestseller, Clean formula, Vegan, Cruelty free",
+            "tags": "925 silver, Nickel free, Hand-finished, Gift-ready",
             "limit": 4,
             "highlight_first": true
           }
@@ -309,6 +309,7 @@
         "step_cleanse": {
           "type": "step",
           "settings": {
+            "image": "shopify://shop_images/lumoro-collage-earrings-tray.jpg",
             "title": "Put it on last",
             "text": "Add jewellery after perfume, lotion and hairspray, so they never coat the metal.",
             "duration": "Daily",
@@ -320,6 +321,7 @@
         "step_tone": {
           "type": "step",
           "settings": {
+            "image": "shopify://shop_images/lumoro-care-after.jpg",
             "title": "Wipe after wearing",
             "text": "Give each piece a quick wipe with the soft polishing cloth from your box.",
             "duration": "10 sec",
@@ -331,6 +333,7 @@
         "step_serum": {
           "type": "step",
           "settings": {
+            "image": "shopify://shop_images/lumoro-faq-care-kit.jpg",
             "title": "Store it separately",
             "text": "Keep pieces in their pouch or a lined box, away from air and moisture.",
             "duration": "Overnight",
@@ -342,6 +345,7 @@
         "step_moisturize": {
           "type": "step",
           "settings": {
+            "image": "shopify://shop_images/lumoro-care-before.jpg",
             "title": "Polish when it dulls",
             "text": "Use the cloth for a quick shine, or send it to us for a free professional clean.",
             "duration": "Any time",

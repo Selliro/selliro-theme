@@ -113,7 +113,7 @@
 }
 
 .search-modal__input::placeholder {
-  color: rgb(var(--color-text-rgb) / 0.48);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 .search-modal__input:focus-visible {
@@ -524,7 +524,7 @@ predictive-search[aria-busy='true'] .predictive-search {
   font-weight: var(--font-body-weight-bold);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 /* Product results: image cards like "Trending now", two across on phones and four on desktop */
@@ -624,7 +624,7 @@ predictive-search[aria-busy='true'] .predictive-search {
   font-size: 0.6875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgb(var(--color-text-rgb) / 0.62);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 /* Full names on up to two lines instead of being cut off */
@@ -798,12 +798,12 @@ predictive-search[aria-busy='true'] .predictive-search {
 .search-result-card__type {
   font-family: var(--font-heading);
   font-size: var(--h4);
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 .search-result-card__eyebrow {
   padding: 0.85rem 0.9rem 0;
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;

@@ -36,7 +36,7 @@
   max-width: 34rem;
   font-size: 0.9375rem;
   line-height: 1.55;
-  color: rgb(var(--color-text-rgb) / 0.62);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 /* Showcase cards sit closer together, like the New Arrivals row */

@@ -1053,7 +1053,7 @@ html.has-dialog {
 }
 
 .price--sold-out .price__current {
-  color: rgb(var(--color-text-rgb) / 0.6);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 .badge {
@@ -1158,7 +1158,7 @@ a.pagination__item:hover {
 }
 
 .newsletter-form__input::placeholder {
-  color: rgb(var(--color-text-rgb) / 0.6);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 .newsletter-form__input:focus-visible {
