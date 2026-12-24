@@ -25,12 +25,13 @@
   font-style: var(--font-heading-style);
   font-weight: var(--font-heading-weight);
   letter-spacing: -0.02em;
-  line-height: 0.9;
+  line-height: 1.25;
   text-align: center;
   white-space: nowrap;
 }
 
 .big-text__fit--uppercase .big-text__line {
+  line-height: 0.9;
   text-transform: uppercase;
 }
 
@@ -53,10 +54,12 @@
   }
 }
 
-@supports (-webkit-text-stroke: 1px currentcolor) {
+/* The fill is painted over the inner half of the line, which hides overlapping shapes inside the letters */
+@supports (-webkit-text-stroke: 1px currentcolor) and (paint-order: stroke fill) {
   .big-text--outline .big-text__line {
-    color: transparent;
-    -webkit-text-stroke: clamp(1px, 0.12vw, 2px) var(--color-heading);
+    color: var(--color-background);
+    -webkit-text-stroke: clamp(2px, 0.24vw, 4px) var(--color-heading);
+    paint-order: stroke fill;
   }
 }
 
