@@ -62,8 +62,9 @@
         "heading": "Shine with us on Instagram",
         "text": "Styling ideas, bridal stories and a first look at new pieces. Tag us to be featured.",
         "button_label": "Follow us",
-        "profile_link": "",
         "header_alignment": "split",
+        "instagram_handle": "",
+        "profile_link": "",
         "layout": "grid",
         "image_shape": "portrait",
         "image_height": 420,
@@ -89,18 +90,8 @@
           "type": "brand",
           "settings": {
             "use_theme_logo": true,
-            "logo": "",
             "text": "<p>Demi-fine jewellery, hand-finished to be treasured, for every chapter from first dates to forever.</p>",
             "show_social": true
-          }
-        },
-        "newsletter": {
-          "type": "newsletter",
-          "settings": {
-            "heading": "Join the Lumoro list for first looks and private offers.",
-            "text": "<p>New collections, styling notes and member-only offers, once a month.</p>",
-            "button_label": "Subscribe",
-            "note": "<p>By subscribing you agree to receive marketing emails. Unsubscribe at any time.</p>"
           }
         },
         "menu_shop": {
@@ -123,6 +114,15 @@
             "heading": "Help",
             "menu": "lumoro-footer-help"
           }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Join the Lumoro list for first looks and private offers.",
+            "text": "<p>New collections, styling notes and member-only offers, once a month.</p>",
+            "button_label": "Subscribe",
+            "note": "<p>By subscribing you agree to receive marketing emails. Unsubscribe at any time.</p>"
+          }
         }
       },
       "block_order": [
@@ -137,6 +137,7 @@
         "logo_width": 140,
         "show_country": true,
         "show_language": true,
+        "show_follow_on_shop": true,
         "show_payment_icons": true,
         "show_policies": true,
         "show_back_to_top": true,
@@ -153,9 +154,9 @@
         "text": "Lumoro",
         "uppercase": true,
         "text_style": "solid",
-        "visible_part": 100,
+        "visible_part": 85,
         "position": "below",
-        "animate": true,
+        "animate": false,
         "color_scheme": "scheme-4",
         "padding_top": 24,
         "padding_bottom": 40
