@@ -1035,3 +1035,113 @@ body:has(.bb__bar:not([hidden])) .progress-wrap {
     font-size: 0.75rem;
   }
 }
+
+/* Mobile layout → Carousel: one large card at a time with the next one showing at the edge. Cards are as tall as
+   their own options need, so a product with fewer options leaves no gap above its button */
+.bb__products {
+  min-width: 0;
+}
+
+.bb__nav {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .bb--mobile-carousel .bb__grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-inline: calc(var(--page-margin) * -1);
+    padding: 3px var(--page-margin);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .bb--mobile-carousel .bb__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bb--mobile-carousel .bb__grid > .bb-card {
+    flex: 0 0 min(82%, 22rem);
+    height: auto;
+    scroll-snap-align: center;
+  }
+
+  .bb--mobile-carousel .bb-card .new-arrivals-card__media-link {
+    aspect-ratio: 5 / 4;
+  }
+
+  .bb--mobile-carousel .bb-card .new-arrivals-card__body {
+    padding: 0.9rem 1rem;
+  }
+
+  .bb--mobile-carousel .bb-card .new-arrivals-card .new-arrivals-card__quick-add {
+    padding: 0 1rem 1rem;
+  }
+
+  .bb--mobile-carousel .bb-card .new-arrivals-card__quick-add-btn.new-arrivals-card__quick-add-btn--bundle {
+    gap: 0.5rem;
+    min-height: 3rem;
+    font-size: 0.9375rem;
+  }
+
+  .bb--mobile-carousel .bb-card .new-arrivals-card__title,
+  .bb--mobile-carousel .bb-card .new-arrivals-card__price {
+    font-size: 1rem;
+  }
+
+  .bb--mobile-carousel .bb-card .bb-opt__label {
+    font-size: 0.8125rem;
+  }
+
+  /* Room for every option here: they wrap instead of sliding inside a card that slides itself */
+  .bb--mobile-carousel .bb-card .bb-opt__values {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding: 3px 0;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .bb--mobile-carousel .bb-card .bb-swatch--pill {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .bb__nav:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.9rem;
+  }
+
+  .bb__nav-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--bb-line-strong);
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .bb__nav-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .bb__nav-count {
+    min-width: 3rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+}

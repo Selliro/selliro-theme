@@ -1207,6 +1207,9 @@
     }
   },
   "bundle_builder": {
+    "mobile_layout": "Mobile layout",
+    "mobile_grid": "Grid",
+    "mobile_carousel": "Carousel",
     "add_property": "Group bundle items in the cart",
     "add_property_info": "Adds a hidden “_bundle” property to each item.",
     "box": "Box",

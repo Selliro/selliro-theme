@@ -78,6 +78,8 @@
       link.addEventListener(
         'touchmove',
         function (e) {
+          // Cards in a swipe carousel: the finger moves the carousel, not the images
+          if (link.closest('[data-no-touch-scrub]')) return;
           link.setAttribute('data-scrubbing', '');
           if (e.touches && e.touches[0]) setActive(pickIndex(e.touches[0].clientX));
         },

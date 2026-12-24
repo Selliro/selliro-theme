@@ -33,6 +33,13 @@
   endfor
 
   assign image_ratio = section.settings.image_ratio | default: '1 / 1'
+
+  assign mobile_carousel = false
+  assign card_sizes = '(min-width: 1200px) 22vw, (min-width: 750px) 30vw, 50vw'
+  if section.settings.mobile_layout == 'carousel'
+    assign mobile_carousel = true
+    assign card_sizes = '(min-width: 1200px) 22vw, (min-width: 750px) 30vw, 82vw'
+  endif
 -%}
 
 {% style %}
@@ -51,7 +58,7 @@
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <bundle-builder
   id="BundleBuilder-{{ section.id }}"
-  class="bb bb--box-{{ section.settings.box_position }} {{ section.settings.section_width }} color-{{ section.settings.color_scheme }}"
+  class="bb bb--box-{{ section.settings.box_position }}{% if mobile_carousel %} bb--mobile-carousel{% endif %} {{ section.settings.section_width }} color-{{ section.settings.color_scheme }}"
   data-section-id="{{ section.id }}"
   data-reveal
   data-new-arrivals-root
@@ -104,7 +111,8 @@
 
   <div class="bb__layout">
     {%- comment -%} Product grid {%- endcomment -%}
-    <ul class="bb__grid list-unstyled" role="list">
+    <div class="bb__products">
+    <ul class="bb__grid list-unstyled" role="list" data-bb-track{% if mobile_carousel %} data-no-touch-scrub{% endif %}>
       {%- if source_products != blank and source_products.size > 0 -%}
         {%- for product in source_products limit: limit -%}
           {%- liquid
@@ -165,7 +173,7 @@
               bundle_aria: bundle_aria_label,
               extra: swatches_markup,
               swatches: false,
-              image_sizes: '(min-width: 1200px) 22vw, (min-width: 750px) 30vw, 50vw'
+              image_sizes: card_sizes
             -%}
             <script type="application/json" data-bb-product>
               {
@@ -210,6 +218,19 @@
         {%- endfor -%}
       {%- endif -%}
     </ul>
+    {%- if mobile_carousel -%}
+      {%- comment -%} Phones: arrows and position under the carousel (shown by the script when there is more than one card) {%- endcomment -%}
+      <div class="bb__nav" data-bb-nav hidden>
+        <button type="button" class="bb__nav-btn" data-bb-slide="-1" aria-label="{{ 'cart_drawer_plus.previous' | t | escape }}">
+          {%- render 'icon', name: 'chevron-left' -%}
+        </button>
+        <span class="bb__nav-count" aria-hidden="true"><span data-bb-slide-now>1</span> / <span data-bb-slide-total></span></span>
+        <button type="button" class="bb__nav-btn" data-bb-slide="1" aria-label="{{ 'cart_drawer_plus.next' | t | escape }}">
+          {%- render 'icon', name: 'chevron-right' -%}
+        </button>
+      </div>
+    {%- endif -%}
+    </div>
 
     {%- comment -%} The box {%- endcomment -%}
     <aside class="bb__box" data-reveal-slide="{{ section.settings.box_position }}" id="BbBox-{{ section.id }}" aria-labelledby="BbBoxTitle-{{ section.id }}" data-bb-box>
@@ -673,8 +694,25 @@
     },
     {
       "type": "select",
+      "id": "mobile_layout",
+      "label": "t:bundle_builder.mobile_layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:bundle_builder.mobile_grid"
+        },
+        {
+          "value": "carousel",
+          "label": "t:bundle_builder.mobile_carousel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
       "id": "columns_mobile",
       "label": "t:settings.mobile_columns",
+      "visible_if": "{{ section.settings.mobile_layout == 'grid' }}",
       "options": [
         {
           "value": "1",

@@ -103,12 +103,57 @@
 
       this.cards.forEach((card) => this.markAvailability(card));
       this.render();
-
+      this.setupCarousel();
     }
 
     disconnectedCallback() {
       this.barIo?.disconnect();
+      cancelAnimationFrame(this.slideRaf);
       clearTimeout(this.successTimer);
+    }
+
+    /* ---------------------------------------------------------------- phone carousel */
+
+    /** Mobile layout → Carousel: the track scrolls natively (CSS scroll snap); this only drives the arrows and count. */
+    setupCarousel() {
+      this.track = this.querySelector('[data-bb-track]');
+      this.nav = this.querySelector('[data-bb-nav]');
+      if (!this.track || !this.nav || this.cards.length < 2) return;
+      this.nav.hidden = false;
+      this.nav.querySelector('[data-bb-slide-total]').textContent = String(this.cards.length);
+      this.track.addEventListener(
+        'scroll',
+        () => {
+          cancelAnimationFrame(this.slideRaf);
+          this.slideRaf = requestAnimationFrame(() => this.updateSlide());
+        },
+        { passive: true }
+      );
+      this.updateSlide();
+    }
+
+    /** Distance from the middle of the track to the middle of a card, in px. */
+    slideOffset(card) {
+      const t = this.track.getBoundingClientRect();
+      const c = card.getBoundingClientRect();
+      return c.left + c.width / 2 - (t.left + t.width / 2);
+    }
+
+    updateSlide() {
+      const distances = this.cards.map((card) => Math.abs(this.slideOffset(card)));
+      this.slide = distances.indexOf(Math.min(...distances));
+      // Where more than one card fits, the first and last can't reach the middle: the ends of the track count as theirs
+      const scrolled = Math.abs(this.track.scrollLeft);
+      if (scrolled < 2) this.slide = 0;
+      else if (scrolled > this.track.scrollWidth - this.track.clientWidth - 2) this.slide = this.cards.length - 1;
+      this.nav.querySelector('[data-bb-slide-now]').textContent = String(this.slide + 1);
+      this.nav.querySelector('[data-bb-slide="-1"]').disabled = this.slide === 0;
+      this.nav.querySelector('[data-bb-slide="1"]').disabled = this.slide === this.cards.length - 1;
+    }
+
+    goToSlide(index) {
+      const card = this.cards[Math.max(0, Math.min(this.cards.length - 1, index))];
+      this.track.scrollBy({ left: this.slideOffset(card), behavior: reducedMotion() ? 'auto' : 'smooth' });
     }
 
     /* ---------------------------------------------------------------- helpers */
@@ -198,6 +243,9 @@
 
       const step = t.closest('[data-bb-step]');
       if (step) return this.step(step.dataset.key, Number(step.dataset.bbStep));
+
+      const slide = t.closest('[data-bb-slide]');
+      if (slide) return this.goToSlide(this.slide + Number(slide.dataset.bbSlide));
 
       if (t.closest('[data-bb-fill-btn]')) return this.autoFill();
       if (t.closest('[data-bb-cta]')) return this.addToCart();
