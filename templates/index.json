@@ -931,6 +931,7 @@
         "item_DBRt88",
         "item_iH7jaV"
       ],
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/lumoro-bridal-set-feature.jpg",
         "image_position": "right",
