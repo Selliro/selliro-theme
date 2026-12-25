@@ -128,7 +128,7 @@
 {%- endcapture -%}
 
 <social-gallery
-  class="social-gallery social-gallery--{{ section.settings.layout }} color-{{ section.settings.color_scheme }}"
+  class="social-gallery social-gallery--{{ section.settings.layout }} social-gallery--phone-{{ section.settings.columns_mobile }} color-{{ section.settings.color_scheme }}"
   {% if section.settings.direction == 'right' %}
     data-direction="right"
   {% endif %}

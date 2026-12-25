@@ -144,7 +144,7 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
   border: 0;
   border-radius: 50%;
   background: none;
-  color: rgb(var(--color-text-rgb) / 0.45);
+  color: rgb(var(--color-text-rgb) / 0.65);
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -170,6 +170,18 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
   }
 }
 
+/* Tablets: at most three columns, as four beside the filters leaves the cards too narrow. The button for four is
+   hidden, and assets/facets.js marks three as the current choice. */
+@media screen and (min-width: 750px) and (max-width: 1199px) {
+  facet-filters .product-grid.product-grid {
+    grid-template-columns: repeat(min(var(--columns, 4), 3), minmax(0, 1fr));
+  }
+
+  .facets__density-button[data-columns='4'] {
+    display: none;
+  }
+}
+
 .facets__sort {
   display: flex;
   align-items: center;
@@ -186,6 +198,13 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
   min-height: 40px;
   padding-block: 0.4rem;
   font-size: var(--text-sm);
+}
+
+/* iPhones and iPads zoom the page when a field under 16px gets focus */
+@media screen and (max-width: 749px), (pointer: coarse) {
+  .facets__sort-select {
+    font-size: 1rem;
+  }
 }
 
 @media screen and (max-width: 749px) {
@@ -491,13 +510,13 @@ facet-filters[aria-busy='true'] [data-facets-update='results'] {
   position: absolute;
   bottom: 0.75rem;
   left: 0.85rem;
-  color: rgb(var(--color-text-rgb) / 0.6);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-sm);
 }
 
 .facet__hint {
   padding: 0.5rem 0 1rem;
-  color: rgb(var(--color-text-rgb) / 0.6);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-xs);
 }
 
@@ -576,7 +595,7 @@ facet-filters:defined .facet:has([data-facet-more][aria-expanded='false']) .face
 }
 
 .facet-chip__label {
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 .facet-chip .icon {
@@ -726,7 +745,18 @@ facet-filters:defined .facet:has([data-facet-more][aria-expanded='false']) .face
   font-weight: var(--font-body-weight-bold);
   text-decoration: none;
   text-shadow: none;
+  white-space: nowrap;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@media screen and (max-width: 749px) {
+  .collection-promo__content {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .collection-promo__button {
+    padding-inline: 1.1rem;
+  }
 }
 
 .collection-promo__button:hover {

@@ -16,6 +16,7 @@
     --new-arrivals-tab-idle-bg: {{ section.settings.tab_off_bg }};
     --new-arrivals-tab-idle-fg: {{ section.settings.tab_off_text }};
     --new-arrivals-cta: {{ section.settings.cta_yellow }};
+    --new-arrivals-cta-text: {% assign cta_brightness = section.settings.cta_yellow | default: '#f5c518' | color_brightness %}{% if cta_brightness < 150 %}#ffffff{% else %}#111111{% endif %};
     --new-arrivals-promo-width: {{ section.settings.promo_width_pct }}%;
   }
   /* section-background needs a positioned parent since we removed the .section class */

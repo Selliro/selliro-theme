@@ -287,6 +287,11 @@ body[data-footer-reveal] .section-social-gallery {
   .social-gallery__grid {
     grid-template-columns: repeat(min(var(--social-columns, 5), 4), minmax(0, 1fr));
   }
+
+  /* Exactly five photos fit one row, so none is left alone below */
+  .social-gallery__grid:has(> :nth-child(5):last-child) {
+    grid-template-columns: repeat(var(--social-columns, 5), minmax(0, 1fr));
+  }
 }
 
 @media screen and (min-width: 990px) {
@@ -298,6 +303,17 @@ body[data-footer-reveal] .section-social-gallery {
 .social-gallery--grid .social-gallery__media {
   width: 100%;
   height: auto;
+}
+
+/* Phones, two columns: with an odd number of photos the last one fills its row instead of leaving a gap */
+@media screen and (max-width: 749px) {
+  .social-gallery--phone-2 .social-gallery__grid > :nth-child(odd):last-child {
+    grid-column: 1 / -1;
+  }
+
+  .social-gallery--phone-2 .social-gallery__grid > :nth-child(odd):last-child .social-gallery__media {
+    aspect-ratio: 8 / 5;
+  }
 }
 
 /* ==============================================================================

@@ -307,6 +307,7 @@
   background: var(--rb-glass);
   border: 1px solid rgb(255 255 255 / 0.9);
   box-shadow: 0 8px 24px -14px color-mix(in srgb, var(--rb-g1) 60%, transparent);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   font-size: 0.75rem;
   font-weight: 700;
@@ -662,15 +663,14 @@
 
 .rb__tray {
   position: relative;
-  display: grid;
-  justify-items: inherit;
-  gap: 1rem;
+  min-width: 0; /* a fieldset otherwise grows as wide as the answers that scroll inside it */
   max-width: 54rem;
   margin: 0;
   padding: 1.35rem 1.5rem 1.5rem;
   border: 1px solid rgb(255 255 255 / 0.95);
   border-radius: calc(var(--rb-radius, 18px) * 1.35);
   background: color-mix(in srgb, var(--rb-surface) 84%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
   backdrop-filter: blur(16px) saturate(1.3);
   box-shadow:
     0 2px 6px rgb(0 0 0 / 0.04),
@@ -703,9 +703,11 @@
 }
 
 .rb__tray-legend {
-  /* float + full width keeps the legend inside the box instead of on its border */
+  /* float + full width keeps the legend inside the box instead of on its border. Safari only does this when the
+     fieldset is a plain block, not a grid. */
   float: left;
   width: 100%;
+  margin-block-end: 1rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -741,6 +743,7 @@
 }
 
 .rb__options {
+  clear: both;
   display: flex;
   flex-wrap: wrap;
   justify-content: inherit;
@@ -749,6 +752,10 @@
 
 .rb--align-center .rb__options {
   justify-content: center;
+}
+
+.rb--align-center .rb__done {
+  margin-inline: auto;
 }
 
 .rb__option {
@@ -841,6 +848,8 @@
 }
 
 .rb__done {
+  display: block;
+  margin: 1rem 0 0;
   min-height: 2.9rem;
   padding: 0 1.8rem;
   border: 0;
@@ -888,6 +897,7 @@
   border: 1px solid rgb(255 255 255 / 0.9);
   border-radius: clamp(20px, 2.4vw, 32px);
   background: var(--rb-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
   backdrop-filter: blur(18px) saturate(1.2);
   box-shadow: 0 40px 80px -52px color-mix(in srgb, var(--rb-g1) 60%, rgb(0 0 0 / 0.4));
 }
@@ -1424,7 +1434,6 @@
 
   .rb__tray {
     width: 100%;
-    grid-template-columns: minmax(0, 1fr);
     padding: 1.15rem 1rem 1rem;
   }
 

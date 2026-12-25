@@ -394,6 +394,7 @@
   border: 1px solid var(--tf-line);
   border-radius: 999px;
   background: color-mix(in srgb, var(--color-background) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   box-shadow: 0 14px 36px -28px rgb(0 0 0 / 0.45);
 }
@@ -451,7 +452,7 @@
 
 .tf__chip.is-active .tf__chip-count {
   background: var(--tf-accent);
-  color: #111;
+  color: var(--tf-accent-text, #111);
 }
 
 .tf__search {
@@ -479,6 +480,13 @@
   color: inherit;
   font: inherit;
   font-size: 0.9375rem;
+}
+
+/* iPhones and iPads zoom the page when a field under 16px gets focus */
+@media screen and (max-width: 749px), (pointer: coarse) {
+  .tf__search-input {
+    font-size: 1rem;
+  }
 }
 
 .tf__search-input:focus-visible {
@@ -589,6 +597,7 @@
   left: 0.85rem;
   background: rgb(255 255 255 / 0.92);
   color: #161616;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   box-shadow: 0 4px 14px -6px rgb(0 0 0 / 0.3);
 }
@@ -601,7 +610,7 @@
 
 .tf__badge--new {
   background: var(--tf-accent);
-  color: #111;
+  color: var(--tf-accent-text, #111);
 }
 
 .tf__badge--unique {
@@ -762,7 +771,7 @@
   padding: 0 1.75rem;
   border-radius: 999px;
   background: var(--tf-accent);
-  color: #111;
+  color: var(--tf-accent-text, #111);
   font-weight: 700;
   text-decoration: none;
   transition: translate 0.3s var(--tf-ease), box-shadow 0.3s;

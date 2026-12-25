@@ -225,103 +225,75 @@
 
 {%- if layout_mode == 'slider' -%}
   <script>
-    var clientTrustSectionId = 'ClientTrustTestimonials-{{ section.id }}';
-    var clientTrustGap = {{ section.settings.card_gap | default: 16 }};
-    var clientTrustShowArrows = {{ section.settings.show_slider_arrows | json }};
-    var clientTrustShowProgress = {{ section.settings.show_slider_dragger | json }};
-    var clientTrustMaxInitAttempts = 40;
-    var clientTrustInitRetryDelay = 120;
+    (function () {
+      {%- comment -%} Scoped per section so two copies on one page keep their own settings {%- endcomment -%}
+      var sectionId = 'ClientTrustTestimonials-{{ section.id }}';
+      var gap = {{ section.settings.card_gap | default: 16 }};
+      var showArrows = {{ section.settings.show_slider_arrows | json }};
+      var showProgress = {{ section.settings.show_slider_dragger | json }};
+      var maxAttempts = 40;
+      var retryDelay = 120;
 
-    function updateClientTrustSliderProgress(swiper, progressEl) {
-      if (!progressEl) return;
-      var progress = typeof swiper.progress === 'number' && isFinite(swiper.progress) ? swiper.progress : 0;
-      var minFill = 0.08;
-      progressEl.style.transform = 'scaleX(' + (minFill + (1 - minFill) * progress) + ')';
-    }
-
-    function createClientTrustSwiper(sectionEl) {
-      var swiperEl = sectionEl.querySelector('[data-client-trust-swiper]');
-      if (!(swiperEl instanceof HTMLElement)) return;
-      if (swiperEl.dataset.swiperInitialized === 'true') return;
-
-      var prevEl = sectionEl.querySelector('[data-client-trust-swiper-prev]');
-      var nextEl = sectionEl.querySelector('[data-client-trust-swiper-next]');
-      var progressEl = sectionEl.querySelector('[data-client-trust-swiper-progress]');
-
-      new window.Swiper(swiperEl, {
-        slidesPerView: 1.08,
-        spaceBetween: clientTrustGap,
-        loop: false,
-        watchOverflow: true,
-        mousewheel: { forceToAxis: true, thresholdDelta: 12, releaseOnEdges: true },
-        breakpoints: {
-          750: {
-            slidesPerView: 2,
-            spaceBetween: clientTrustGap
-          },
-          990: {
-            slidesPerView: 3,
-            spaceBetween: clientTrustGap
-          }
-        },
-        on: {
-          init: function (swiper) {
-            if (clientTrustShowProgress) updateClientTrustSliderProgress(swiper, progressEl);
-          },
-          progress: function (swiper) {
-            if (clientTrustShowProgress) updateClientTrustSliderProgress(swiper, progressEl);
-          },
-          slideChange: function (swiper) {
-            if (clientTrustShowProgress) updateClientTrustSliderProgress(swiper, progressEl);
-          },
-          resize: function (swiper) {
-            if (clientTrustShowProgress) updateClientTrustSliderProgress(swiper, progressEl);
-          }
-        },
-        navigation:
-          clientTrustShowArrows && prevEl && nextEl
-            ? {
-                prevEl: prevEl,
-                nextEl: nextEl
-              }
-            : undefined
-      });
-
-      swiperEl.dataset.swiperInitialized = 'true';
-    }
-
-    function initializeClientTrustSlider(attempt) {
-      var sectionEl = document.getElementById(clientTrustSectionId);
-      if (!sectionEl) return;
-
-      if (typeof window === 'undefined' || typeof window.Swiper !== 'function') {
-        if (attempt >= clientTrustMaxInitAttempts) return;
-        window.setTimeout(function () {
-          initializeClientTrustSlider(attempt + 1);
-        }, clientTrustInitRetryDelay);
-        return;
+      function updateProgress(swiper, progressEl) {
+        if (!showProgress || !progressEl) return;
+        var progress = typeof swiper.progress === 'number' && isFinite(swiper.progress) ? swiper.progress : 0;
+        var minFill = 0.08;
+        progressEl.style.transform = 'scaleX(' + (minFill + (1 - minFill) * progress) + ')';
       }
 
-      createClientTrustSwiper(sectionEl);
-    }
+      function createSwiper(sectionEl) {
+        var swiperEl = sectionEl.querySelector('[data-client-trust-swiper]');
+        if (!(swiperEl instanceof HTMLElement)) return;
+        if (swiperEl.dataset.swiperInitialized === 'true') return;
 
-    function onClientTrustSectionLoad(event) {
-      if (!event || !event.target) return;
-      if (!(event.target instanceof Element)) return;
-      if (event.target.id !== clientTrustSectionId) return;
-      initializeClientTrustSlider(0);
-    }
+        var prevEl = sectionEl.querySelector('[data-client-trust-swiper-prev]');
+        var nextEl = sectionEl.querySelector('[data-client-trust-swiper-next]');
+        var progressEl = sectionEl.querySelector('[data-client-trust-swiper-progress]');
+        var onProgress = function (swiper) {
+          updateProgress(swiper, progressEl);
+        };
 
-    function bootClientTrustSlider() {
-      initializeClientTrustSlider(0);
-      document.addEventListener('shopify:section:load', onClientTrustSectionLoad);
-    }
+        new window.Swiper(swiperEl, {
+          slidesPerView: 1.08,
+          spaceBetween: gap,
+          loop: false,
+          watchOverflow: true,
+          mousewheel: { forceToAxis: true, thresholdDelta: 12, releaseOnEdges: true },
+          breakpoints: {
+            750: { slidesPerView: 2, spaceBetween: gap },
+            990: { slidesPerView: 3, spaceBetween: gap }
+          },
+          on: { init: onProgress, progress: onProgress, slideChange: onProgress, resize: onProgress },
+          navigation: showArrows && prevEl && nextEl ? { prevEl: prevEl, nextEl: nextEl } : undefined
+        });
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', bootClientTrustSlider, { once: true });
-    } else {
-      bootClientTrustSlider();
-    }
+        swiperEl.dataset.swiperInitialized = 'true';
+      }
+
+      function init(attempt) {
+        var sectionEl = document.getElementById(sectionId);
+        if (!sectionEl) return;
+
+        if (typeof window.Swiper !== 'function') {
+          if (attempt >= maxAttempts) return;
+          window.setTimeout(function () {
+            init(attempt + 1);
+          }, retryDelay);
+          return;
+        }
+
+        createSwiper(sectionEl);
+      }
+
+      {%- comment -%} The theme editor re-runs this script when the section reloads, so no extra listener is needed {%- endcomment -%}
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          init(0);
+        }, { once: true });
+      } else {
+        init(0);
+      }
+    })();
   </script>
 {%- endif -%}
 

@@ -51,7 +51,9 @@
         const normalized = (centerY - vh * 0.5) / (vh * 0.65);
         const clamped = Math.max(-1, Math.min(1, normalized));
         const direction = index === 0 ? -1 : 1;
-        const yPx = clamped * intensity * direction;
+        /* Small frames (phones) have less spare image above and below than the chosen movement */
+        const spare = Math.max(0, (media.offsetHeight - fig.clientHeight) / 2 - 1);
+        const yPx = clamped * Math.min(intensity, spare) * direction;
 
         /* Keep image vertically centered in frame while parallax shifts (full cover, no gaps) */
         media.style.transform = `translate3d(0, calc(-50% + ${yPx}px), 0)`;

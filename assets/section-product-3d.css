@@ -318,6 +318,7 @@
   padding: 0.45rem 0.85rem 0.45rem 0.5rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--color-background) 80%, transparent);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   font-size: 0.75rem;
   color: var(--color-text);
@@ -387,6 +388,7 @@
   border: 1px solid color-mix(in srgb, var(--p3d-ink) 14%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--p3d-stage) 70%, transparent);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   font-size: 0.72rem;
   font-weight: 600;
@@ -460,6 +462,7 @@
   border: 1px solid color-mix(in srgb, var(--p3d-ink) 12%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--p3d-stage) 75%, transparent);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   translate: -50% 0;
   overflow-x: auto;
@@ -587,7 +590,7 @@
 
 .p3d__hotspot.is-active .p3d__hotspot-num {
   background: var(--p3d-accent);
-  color: #111;
+  color: var(--p3d-accent-text, #111);
   scale: 1.12;
 }
 
@@ -678,7 +681,7 @@
 
 .p3d__feature.is-active .p3d__feature-num {
   background: var(--p3d-accent);
-  color: #111;
+  color: var(--p3d-accent-text, #111);
 }
 
 .p3d__feature-copy {

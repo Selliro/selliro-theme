@@ -112,3 +112,9 @@
 .sr-anim.is-in [data-reveal-fade='first'] {
   transition-delay: 0s;
 }
+
+/* Slide-in items wait 48px to the side: without this the page could scroll sideways until they arrive.
+   clip (not hidden) keeps sticky content inside the section working. */
+[data-reveal]:has([data-reveal-slide]) {
+  overflow-x: clip;
+}

@@ -13,6 +13,13 @@
   min-height: var(--cdb-min-height, 620px);
 }
 
+/* Landscape tablets: a narrower text column, so the photos are not cut down to slivers */
+@media screen and (min-width: 990px) and (max-width: 1199px) {
+  .cdb__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem) minmax(0, 1fr);
+  }
+}
+
 /* ---------------------------------------------------------------- content */
 
 .cdb__content {
@@ -196,7 +203,7 @@
 
 .cdb__timer--tiles .cdb__label {
   font-size: clamp(0.6875rem, 0.85vw, 0.8125rem);
-  color: rgb(var(--color-text-rgb) / 0.62);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 .cdb__timer--tiles .cdb__sep {
@@ -208,7 +215,7 @@
 .cdb__ends {
   margin: -0.25rem 0 0;
   font-size: 0.875rem;
-  color: rgb(var(--color-text-rgb) / 0.62);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 .cdb__expired {

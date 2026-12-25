@@ -122,6 +122,7 @@
                 assign desktop_gutter = '24rem'
               endif
               capture card_sizes
+                echo '(min-width: 990px) and (max-width: 1199px) calc((100vw - ' | append: desktop_gutter | append: ') / ' | append: tablet_columns | append: '), '
                 echo '(min-width: 990px) calc((min(100vw, ' | append: settings.page_width | append: ') - ' | append: desktop_gutter | append: ') / ' | append: section.settings.columns | append: '), '
                 echo '(min-width: 750px) calc((100vw - 5rem) / ' | append: tablet_columns | append: '), '
                 echo 'calc((100vw - 2.5rem) / ' | append: section.settings.columns_mobile | append: ')'
@@ -192,7 +193,7 @@
       "type": "header",
       "content": "t:sections.main_collection.grid"
     },
-    { "type": "range", "id": "products_per_page", "label": "t:sections.main_collection.products_per_page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "range", "id": "products_per_page", "label": "t:sections.main_collection.products_per_page", "min": 8, "max": 48, "step": 1, "default": 24 },
     {
       "type": "select",
       "id": "card_style",

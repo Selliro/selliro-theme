@@ -31,6 +31,8 @@
     if (!viewport || !handle) return;
 
     let dragging = false;
+    let waiting = false;
+    let startX = 0;
     const frame = root.querySelector('.before-after-slider__frame');
     const tags = Array.from(root.querySelectorAll('[data-before-after-tag]'));
 
@@ -83,12 +85,20 @@
      */
     function onPointerMove(e) {
       if (!dragging) return;
+      if (waiting) {
+        if (Math.abs(e.clientX - startX) < 6) return;
+        waiting = false;
+      }
       setSplit(percentFromClientX(e.clientX));
     }
 
-    function onPointerUp() {
+    /** @param {PointerEvent} e */
+    function onPointerUp(e) {
       if (!dragging) return;
       dragging = false;
+      // A tap on the photo moves the divider there; a cancelled touch was the page scrolling
+      if (waiting && e.type === 'pointerup') setSplit(percentFromClientX(e.clientX));
+      waiting = false;
       document.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('pointerup', onPointerUp);
       document.removeEventListener('pointercancel', onPointerUp);
@@ -100,12 +110,15 @@
     function onPointerDown(e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       dragging = true;
+      // A finger on the photo may be about to scroll the page: the divider waits for a sideways move
+      waiting = e.pointerType !== 'mouse' && !handle.contains(e.target);
+      startX = e.clientX;
       document.addEventListener('pointermove', onPointerMove);
       document.addEventListener('pointerup', onPointerUp);
       document.addEventListener('pointercancel', onPointerUp);
-      setSplit(percentFromClientX(e.clientX));
-      if (handle !== e.target && !handle.contains(e.target)) {
-        handle.focus();
+      if (!waiting) setSplit(percentFromClientX(e.clientX));
+      if (!waiting && !handle.contains(e.target)) {
+        handle.focus({ preventScroll: true });
       }
     }
 

@@ -33,7 +33,7 @@
   margin: 0;
   font-weight: 400;
   line-height: 1.55;
-  color: rgb(var(--color-text-rgb) / 0.62);
+  color: rgb(var(--color-text-rgb) / 0.75);
 }
 
 /* ─── Main grid ─────────────────────────────────────────────── */
@@ -441,5 +441,16 @@
   .sr-anim .featured-collection-grid__card-body {
     opacity: 1;
     translate: none;
+  }
+}
+
+/* Phones: product names use up to two lines instead of being cut off */
+@media screen and (max-width: 640px) {
+  .featured-collection-grid__card-title {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 }

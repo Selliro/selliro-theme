@@ -159,6 +159,13 @@
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* iPhones and iPads zoom the page when a field under 16px gets focus */
+@media screen and (max-width: 749px), (pointer: coarse) {
+  .sl__search-input {
+    font-size: 1rem;
+  }
+}
+
 .sl__search-input::placeholder {
   color: var(--sl-muted);
 }
@@ -385,7 +392,7 @@
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
   background: var(--sl-accent, #f8d12f);
-  color: #111;
+  color: var(--sl-accent-text, #111);
   letter-spacing: 0.04em;
 }
 
@@ -622,7 +629,7 @@
   height: 2.5rem;
   border-radius: 50%;
   background: var(--sl-accent, #f8d12f);
-  color: #111;
+  color: var(--sl-accent-text, #111);
 }
 
 .sl__map-card-text {

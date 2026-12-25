@@ -76,7 +76,7 @@
         {%- render 'price', product: product, variant: current_variant, size: 'large' -%}
       </div>
       {%- if product.description != blank -%}
-        <p class="quick-view__description">{{ product.description | strip_html | truncatewords: 32 }}</p>
+        <p class="quick-view__description">{{ product.description | replace: '</', ' </' | strip_html | truncatewords: 32 }}</p>
       {%- endif -%}
 
       {%- comment -%} Key benefits: the product's custom.benefits metafield, else Theme settings → Quick view {%- endcomment -%}

@@ -123,7 +123,7 @@
 }
 
 .product-card__vendor {
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -183,7 +183,7 @@
 }
 
 .product-card__rating-count {
-  color: rgb(var(--color-text-rgb) / 0.6);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-weight: var(--font-body-weight);
 }
 
@@ -208,7 +208,7 @@
 }
 
 .product-card__swatch-more {
-  color: rgb(var(--color-text-rgb) / 0.65);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-xs);
 }
 
@@ -227,6 +227,11 @@
 @media screen and (min-width: 750px) {
   .product-grid {
     grid-template-columns: repeat(min(var(--columns, 4), 3), minmax(0, 1fr));
+  }
+
+  /* Exactly four cards fit one row, so none is left alone below */
+  .product-grid:not(.featured-collection__list--carousel):has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(min(var(--columns, 4), 4), minmax(0, 1fr));
   }
 }
 

@@ -2,7 +2,8 @@
  * Whispo — back to top button with scroll progress, and the footer zone (layout/theme.liquid).
  * Styles: assets/base.css §21.
  *
- *  - #BackToTop appears after 100px of scrolling (.active-progress). Its ring fills as the page is
+ *  - #BackToTop appears after 100px of scrolling (.active-progress). On phones, where it would cover buttons and text,
+ *    it shows only while the shopper scrolls back up. Its ring fills as the page is
  *    scrolled. A click scrolls to the top (instantly for reduced motion) and moves focus to the main
  *    content, so keyboard users carry on from the top. It is only focusable while visible.
  *  - html[data-footer-zone] is set while the footer is on screen (the main content's bottom edge is above the
@@ -17,6 +18,9 @@ if (button && path instanceof SVGPathElement) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
   let active = false;
+  const phone = window.matchMedia('(max-width: 749px)');
+  let lastTop = window.scrollY;
+  let goingUp = false;
 
   path.style.strokeDasharray = `${length} ${length}`;
   path.style.strokeDashoffset = String(length);
@@ -28,7 +32,12 @@ if (button && path instanceof SVGPathElement) {
     const progress = range > 0 ? Math.min(top / range, 1) : 0;
     path.style.strokeDashoffset = String(length * (1 - progress));
 
-    const shouldShow = top > 100;
+    // A few pixels either way don't count (a finger resting on the page, the browser bar moving)
+    if (Math.abs(top - lastTop) > 8) {
+      goingUp = top < lastTop;
+      lastTop = top;
+    }
+    const shouldShow = top > 100 && (goingUp || !phone.matches);
     if (shouldShow !== active) {
       active = shouldShow;
       button.classList.toggle('active-progress', active);

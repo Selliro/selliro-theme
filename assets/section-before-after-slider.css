@@ -54,7 +54,8 @@
   width: 100%;
   container-type: inline-size;
   container-name: beforeafter;
-  touch-action: none;
+  /* Sideways moves the divider, up and down scrolls the page */
+  touch-action: pan-y;
   user-select: none;
 }
 
@@ -411,7 +412,7 @@
 
 .before-after-slider__footnote {
   margin: -0.25rem 0 0;
-  color: rgb(var(--color-text-rgb) / 0.55);
+  color: rgb(var(--color-text-rgb) / 0.75);
   font-size: var(--text-xs);
 }
 

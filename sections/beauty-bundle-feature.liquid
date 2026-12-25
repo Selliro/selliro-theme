@@ -196,6 +196,8 @@
 </shop-the-look>
 
 <script>
+  (function () {
+  // Own scope: a second copy of the section on the page would otherwise declare the class twice and fail
   class ShopTheLook extends HTMLElement {
     connectedCallback() {
       this.hotspots = Array.from(this.querySelectorAll('.shop-the-look__hotspot'));
@@ -440,6 +442,7 @@
   if (!customElements.get('shop-the-look')) {
     customElements.define('shop-the-look', ShopTheLook);
   }
+  })();
 </script>
 
 {% schema %} 

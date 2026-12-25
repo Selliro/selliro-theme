@@ -116,6 +116,14 @@ svg.reveal-image__media {
   pointer-events: auto;
 }
 
+/* Keeps the text and button above the browser bar on phones */
+@supports (height: 100svh) {
+  .reveal-image__content {
+    bottom: auto;
+    height: 100svh;
+  }
+}
+
 /* Horizontal alignment */
 .reveal-image__content--left   { align-items: flex-start; text-align: left; }
 .reveal-image__content--center { align-items: center;     text-align: center; }

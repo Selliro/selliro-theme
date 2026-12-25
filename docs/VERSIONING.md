@@ -26,6 +26,17 @@ etc.) comes with the first update after Whispo is published.
 | **Minor** 1.Y.0 | New, backwards-compatible features | A new section or block (e.g. the Contact page section), a new setting, a new layout option, a visual redesign of a section without schema changes |
 | **Patch** 1.0.Z | Fixes only | Bug fixes, mobile layout fixes, performance and accessibility improvements, translation fixes |
 
+### Our rule (decided 2026-12-24)
+
+| Release | What goes in it |
+|---|---|
+| **1.1.0**, then 1.2.0 … | Bug fixes, code fixes and small improvements |
+| **2.0.0**, then 3.0.0 … | New sections, new features, new presets and big code changes |
+
+This is stricter than Shopify's table above, which would allow 1.0.1 for fixes only and 1.1.0 for a new section. A
+fix can always go in a bigger release; a new section never goes in a fixes release. Whether merchants get an
+automatic update depends on what changed (below), not on the number.
+
 ### Manual vs automatic updates for merchants
 
 Shopify installs an update **automatically** for merchants who haven't edited the theme code, unless the update

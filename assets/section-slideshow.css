@@ -247,6 +247,21 @@
   justify-content: flex-end;
 }
 
+/* Right: every line ends at the page margin. Phones keep all slides on the left (see below). */
+@media screen and (min-width: 750px) {
+  .slideshow__slide--text-right .slideshow__content {
+    text-align: end;
+  }
+
+  .slideshow__slide--text-right .slideshow__text {
+    justify-items: end;
+  }
+
+  .slideshow__slide--text-right .slideshow__buttons {
+    justify-content: flex-end;
+  }
+}
+
 @media screen and (max-width: 749px) {
   .slideshow__content {
     align-items: flex-end;

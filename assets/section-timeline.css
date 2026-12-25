@@ -206,7 +206,7 @@
 }
 
 :is(.tl__item.is-active, .tl__item.is-seen) .tl__marker {
-  color: #111;
+  color: var(--tl-accent-text, #111);
   background: var(--tl-accent);
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--tl-accent) 25%, transparent);
 }
@@ -424,7 +424,7 @@
 }
 
 .tl__arrow:hover:not(:disabled) {
-  color: #111;
+  color: var(--tl-accent-text, #111);
   border-color: var(--tl-accent);
   background: var(--tl-accent);
 }

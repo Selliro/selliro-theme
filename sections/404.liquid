@@ -16,7 +16,7 @@
       <label for="NotFoundSearch" class="visually-hidden">{{ 'search.placeholder' | t }}</label>
       {%- render 'icon', name: 'search', class: 'search-page__icon' -%}
       <input id="NotFoundSearch" class="search-page__input" type="search" name="q" placeholder="{{ 'search.placeholder' | t }}">
-      <button type="submit" class="button">{{ 'search.submit' | t }}</button>
+      <button type="submit" class="button search-page__submit">{{ 'search.submit' | t }}</button>
     </form>
     <a href="{{ routes.all_products_collection_url }}" class="link">{{ 'cart.continue_shopping' | t }}</a>
   </div>

@@ -213,6 +213,13 @@
   font-size: var(--text-sm);
 }
 
+/* iPhones and iPads zoom the page when a field under 16px gets focus */
+@media screen and (max-width: 749px), (pointer: coarse) {
+  .coll-list__sort-select {
+    font-size: 1rem;
+  }
+}
+
 @media screen and (max-width: 749px) {
   .coll-list__sort label {
     position: absolute;
@@ -326,6 +333,7 @@
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: var(--font-heading-weight);
   line-height: 1;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   transition: scale 0.9s var(--coll-ease);
 }
@@ -460,6 +468,20 @@
   line-clamp: 3;
 }
 
+/* Phones, two columns: a card left alone in the last row fills it. The large first card takes a row of its own,
+   so with it the leftover card is an even one. */
+@media screen and (max-width: 749px) {
+  .coll-list--phone-2 .coll-list__grid--editorial:not([data-plain]) > .coll-list__item:nth-child(even):last-child,
+  .coll-list--phone-2 .coll-list__grid:not(.coll-list__grid--editorial) > .coll-list__item:nth-child(odd):last-child {
+    grid-column: 1 / -1;
+  }
+
+  .coll-list--phone-2 .coll-list__grid--editorial:not([data-plain]) > .coll-list__item:nth-child(even):last-child .coll-card__media,
+  .coll-list--phone-2 .coll-list__grid:not(.coll-list__grid--editorial) > .coll-list__item:nth-child(odd):last-child .coll-card__media {
+    aspect-ratio: 2 / 1;
+  }
+}
+
 @media screen and (min-width: 750px) and (max-width: 989px) {
   .coll-list__grid--editorial:not([data-plain]) .coll-list__item--featured .coll-card {
     display: grid;
@@ -473,6 +495,24 @@
   .coll-list__grid--editorial:not([data-plain]) .coll-list__item--featured .coll-card__body {
     justify-content: center;
     gap: 0.625rem;
+    padding: 2rem;
+  }
+
+  /* A card left alone in the last row fills it, photo beside the text */
+  .coll-list__grid--editorial:not([data-plain]) > .coll-list__item:nth-child(even):last-child,
+  .coll-list__grid:not(.coll-list__grid--editorial) > .coll-list__item:nth-child(odd):last-child {
+    grid-column: 1 / -1;
+  }
+
+  .coll-list__grid--editorial:not([data-plain]) > .coll-list__item:nth-child(even):last-child .coll-card,
+  .coll-list__grid:not(.coll-list__grid--editorial) > .coll-list__item:nth-child(odd):last-child .coll-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .coll-list__grid--editorial:not([data-plain]) > .coll-list__item:nth-child(even):last-child .coll-card__body,
+  .coll-list__grid:not(.coll-list__grid--editorial) > .coll-list__item:nth-child(odd):last-child .coll-card__body {
+    justify-content: center;
     padding: 2rem;
   }
 }
@@ -504,6 +544,7 @@
     border-radius: calc(var(--coll-radius) - 2px);
     background: rgb(255 255 255 / 0.86);
     box-shadow: 0 18px 40px -28px rgb(40 30 20 / 0.5);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
   }
 }

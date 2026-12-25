@@ -106,7 +106,7 @@
   padding: 0.4rem 0.85rem;
   border-radius: 999px;
   background: var(--ctc-accent);
-  color: #111;
+  color: var(--ctc-accent-text, #111);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -307,6 +307,18 @@
 
 .ctc__input[aria-invalid='true'] {
   border-color: #c0362c;
+}
+
+/* Safari ignores the height and padding of a select unless its own look is turned off */
+.ctc__select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-inline-end: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' stroke='%23161616' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  text-overflow: ellipsis;
+  cursor: pointer;
 }
 
 .ctc__textarea {

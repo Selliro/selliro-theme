@@ -23,6 +23,7 @@
     --sl-pad-top: calc({{ section.settings.padding_top }}px * var(--section-padding-scale, 1));
     --sl-pad-bottom: calc({{ section.settings.padding_bottom }}px * var(--section-padding-scale, 1));
     --sl-accent: {{ section.settings.accent_color | default: '#f8d12f' }};
+    --sl-accent-text: {% assign accent_brightness = section.settings.accent_color | default: '#f8d12f' | color_brightness %}{% if accent_brightness < 150 %}#ffffff{% else %}#111111{% endif %};
     --sl-radius: {{ section.settings.radius }}px;
     --sl-map-height: {{ section.settings.map_height }}px;
   }

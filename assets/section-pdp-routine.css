@@ -94,7 +94,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #111;
+  color: var(--pdp-rt-accent-text, #111);
   background: var(--pdp-rt-accent);
 }
 
@@ -223,7 +223,7 @@
   border-radius: 50%;
   font-size: 0.8125rem;
   font-weight: 700;
-  color: #111;
+  color: var(--pdp-rt-accent-text, #111);
   background: var(--pdp-rt-accent);
   box-shadow: 0 0 0 6px var(--color-background);
 }
