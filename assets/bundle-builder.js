@@ -211,14 +211,31 @@
     /** Product options → One at a time: the button names the option that comes next, with its value ("Size: 5"). */
     updateSwap(card) {
       const button = card.querySelector('[data-bb-swap]');
-      if (!button) return;
-      const next = this.nextOption(card);
-      const checked = next.querySelector('[data-bb-swatch]:checked');
+      if (button) {
+        const next = this.nextOption(card);
+        const { value, unavailable } = this.optionState(next);
+        button.querySelector('[data-bb-swap-text]').textContent = `${next.dataset.name}${value}`;
+        button.classList.toggle('is-unavailable', unavailable);
+      }
+      // Three options: a tab for each
+      const groups = card.querySelectorAll('[data-bb-option]');
+      card.querySelectorAll('[data-bb-tab]').forEach((tab, i) => {
+        const { value, unavailable } = this.optionState(groups[i]);
+        tab.querySelector('[data-bb-tab-value]').textContent = value;
+        tab.classList.toggle('is-unavailable', unavailable);
+        tab.setAttribute('aria-pressed', String(groups[i].classList.contains('is-current')));
+      });
+    }
+
+    /** Chosen value of an option as button text, and whether it can't be bought with the other choices. */
+    optionState(group) {
+      const checked = group.querySelector('[data-bb-swatch]:checked');
       const swatch = checked?.closest('.bb-swatch');
-      // Colors are already shown on the photo: the name alone keeps the button short
-      const value = checked && swatch.classList.contains('bb-swatch--pill') ? `: ${checked.value}` : '';
-      button.querySelector('[data-bb-swap-text]').textContent = `${next.dataset.name}${value}`;
-      button.classList.toggle('is-unavailable', !!swatch?.classList.contains('is-unavailable'));
+      return {
+        // Colors are already shown on the photo: the name alone keeps the button short
+        value: checked && swatch.classList.contains('bb-swatch--pill') ? `: ${checked.value}` : '',
+        unavailable: !!swatch?.classList.contains('is-unavailable'),
+      };
     }
 
     nextOption(card) {
@@ -226,8 +243,8 @@
       return groups[(groups.findIndex((g) => g.classList.contains('is-current')) + 1) % groups.length];
     }
 
-    swapOption(card) {
-      const next = this.nextOption(card);
+    /** Show one option of the card (the next one by default). */
+    swapOption(card, next = this.nextOption(card)) {
       card.querySelectorAll('[data-bb-option]').forEach((group) => group.classList.toggle('is-current', group === next));
       this.updateSwap(card);
     }
@@ -271,6 +288,12 @@
 
       const swap = t.closest('[data-bb-swap]');
       if (swap) return this.swapOption(swap.closest('[data-bb-card]'));
+
+      const tab = t.closest('[data-bb-tab]');
+      if (tab) {
+        const card = tab.closest('[data-bb-card]');
+        return this.swapOption(card, card.querySelectorAll('[data-bb-option]')[Number(tab.dataset.bbTab)]);
+      }
 
       const slide = t.closest('[data-bb-slide]');
       if (slide) return this.goToSlide(this.slide + Number(slide.dataset.bbSlide));

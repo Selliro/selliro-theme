@@ -1240,3 +1240,84 @@ body:has(.bb__bar:not([hidden])) .progress-wrap {
   width: 0.875rem;
   height: 0.875rem;
 }
+
+/* Three options: tabs take the place of the option's name, so the card is as tall as one with a single option */
+.bb-card .bb-card__options--tabs {
+  gap: 0;
+}
+
+.bb-card .bb-card__options--tabs .bb-opt {
+  grid-area: 2 / 1;
+}
+
+.bb-card .bb-card__options--tabs .bb-opt__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.bb-tabs {
+  display: flex;
+  gap: 0.9rem;
+  min-width: 0;
+  margin-bottom: 0.3rem;
+}
+
+.bb-tab {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bb-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+/* A larger area to tap than the text */
+.bb-tab::after {
+  content: '';
+  position: absolute;
+  inset: -0.6rem -0.45rem -0.35rem;
+}
+
+.bb-tab__text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-bottom: 1.5px solid transparent;
+}
+
+.bb-tab[aria-pressed='true'] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.bb-tab[aria-pressed='true'] .bb-tab__text {
+  border-bottom-color: currentcolor;
+}
+
+.bb-tab:hover {
+  color: var(--color-text);
+}
+
+.bb-tab:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.bb-tab.is-unavailable .bb-tab__value {
+  text-decoration: line-through;
+}
+
+/* Narrow cards: the names alone */
+@container (max-width: 230px) {
+  .bb-tab__value {
+    display: none;
+  }
+}

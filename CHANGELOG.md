@@ -27,7 +27,8 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 - **Bundle builder:** "Mobile layout" option, Grid (default) or Carousel: one large card at a time with swipe, arrows and
   a count; every option stays visible. Swiping no longer flips through a card's photos there.
 - **Bundle builder:** "Product options" setting, Show all (default) or One at a time: a button in the card's right corner
-  switches to the next option in the same place, so every card keeps the same height.
+  switches to the next option in the same place, so every card keeps the same height. Products with three options get a
+  tab for each, with the chosen size or length on it.
 - **Header:** separate vertical padding for phones (`padding_block_mobile`, 0–32px, default 14px).
 - **Icons:** gem, ring and infinity in `snippets/icon.liquid`. [1ca59eb]
 - **Theme settings:** product card button colour and star colour (`card_button_color`, `card_star_color`); the
@@ -66,6 +67,8 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 
 ### Fixed
 All screen sizes
+- Countdown banner: the timer stood still when the end date was typed without a leading zero (2027-2-14). It also ran an hour
+  long, with the next day's date, when the clocks go forward before the end date.
 - Slideshow: with "Text position" set to Right, the lines stayed left-aligned and missed the page margin.
 - Bundle builder: the page could scroll sideways (32px on phones) until its slide-in panel had appeared. The Contact
   page uses the same animation and gets the same guard.

@@ -121,15 +121,31 @@
               assign multi = true
             endif
             assign swap_options = false
+            assign tab_options = false
             if section.settings.options_display == 'one' and product.options.size > 1
-              assign swap_options = true
+              if product.options.size > 2
+                assign tab_options = true
+              else
+                assign swap_options = true
+              endif
             endif
             assign bundle_aria_label = 'bundle_builder.add_aria' | t: title: product.title
           -%}
           <li class="bb-card" data-reveal-card data-bb-card data-product-id="{{ product.id }}">
             {%- capture swatches_markup -%}
               {%- if multi -%}
-                <div class="bb-card__options{% if swap_options %} bb-card__options--swap{% endif %}">
+                <div class="bb-card__options{% if swap_options %} bb-card__options--swap{% elsif tab_options %} bb-card__options--swap bb-card__options--tabs{% endif %}">
+                  {%- if tab_options -%}
+                    {%- comment -%} Three options, one at a time: a tab for each, with its chosen value (kept up to date by the script) {%- endcomment -%}
+                    <div class="bb-tabs">
+                      {%- for option in product.options_with_values -%}
+                        <button type="button" class="bb-tab" data-bb-tab="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+                          <span class="visually-hidden">{{ 'bundle_builder.show_option' | t }}</span>
+                          <span class="bb-tab__text">{{ option.name | escape }}<span class="bb-tab__value" data-bb-tab-value></span></span>
+                        </button>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
                   {%- for option in product.options_with_values -%}
                     <fieldset class="bb-opt{% if forloop.first %} is-current{% endif %}" data-bb-option="{{ forloop.index0 }}" data-name="{{ option.name | escape }}">
                       <legend class="bb-opt__label">
