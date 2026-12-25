@@ -1,7 +1,8 @@
 /**
  * Countdown banner — <countdown-banner> (sections/countdown-banner.liquid)
  *
- * Counts down to data-end (ISO date with the store's timezone offset) once a second.
+ * Counts down to data-end (Unix time in seconds, worked out by Shopify, so a date typed as 2027-2-14 works as well as
+ * 2027-02-14) once a second.
  * The server renders the starting values, so nothing jumps when the script loads.
  * When time is up, data-after-end decides: 'message' (swap the timer for the message),
  * 'hide' (hide the whole section) or 'zeros' (keep 00 : 00 : 00 : 00).
@@ -15,8 +16,8 @@
   class CountdownBanner extends HTMLElement {
     connectedCallback() {
       this.initParallax();
-      this.end = Date.parse(this.dataset.end || '');
-      if (Number.isNaN(this.end)) return;
+      this.end = Number(this.dataset.end) * 1000;
+      if (!this.end) return;
       this.nums = {};
       this.querySelectorAll('[data-cdb]').forEach((el) => (this.nums[el.dataset.cdb] = el));
       this.timer = this.querySelector('.cdb__timer');

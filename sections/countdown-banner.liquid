@@ -26,12 +26,16 @@
   assign remaining = 0
 
   if end_date != blank
-    # Store timezone offset, e.g. +0530 → +05:30
+    # Store timezone offset, e.g. +0530 → +05:30. Read twice: today's offset first, then the one in force on the end
+    # date, which differs when the clocks change in between
     assign tz = 'now' | date: '%z'
-    assign tz_hours = tz | slice: 0, 3
-    assign tz_minutes = tz | slice: 3, 2
-    assign tz_offset = tz_hours | append: ':' | append: tz_minutes
-    assign end_iso = end_date | append: 'T' | append: end_time | append: ':00' | append: tz_offset
+    for pass in (1..2)
+      assign tz_hours = tz | slice: 0, 3
+      assign tz_minutes = tz | slice: 3, 2
+      assign tz_offset = tz_hours | append: ':' | append: tz_minutes
+      assign end_iso = end_date | append: 'T' | append: end_time | append: ':00' | append: tz_offset
+      assign tz = end_iso | date: '%z'
+    endfor
     assign end_epoch = end_iso | date: '%s' | plus: 0
     if end_epoch > 0
       assign has_end = true
@@ -87,7 +91,7 @@
 <countdown-banner
   id="CountdownBanner-{{ section.id }}"
   class="cdb cdb--{{ layout }} {{ section.settings.section_width | default: 'full-width' }} color-{{ section.settings.color_scheme }}{% if section.settings.mobile_images == 'hide' %} cdb--mobile-no-images{% endif %}{% if section.settings.button_background != blank %} cdb--custom-btn{% endif %}{% if is_expired %} is-expired{% endif %}"
-  {% if has_end %}data-end="{{ end_iso }}"{% endif %}
+  {% if has_end %}data-end="{{ end_epoch }}"{% endif %}
   data-after-end="{{ expired_action }}"
   data-reveal
   style="padding-top: calc({{ section.settings.padding_top | default: 0 }}px * var(--section-padding-scale, 1)); padding-bottom: calc({{ section.settings.padding_bottom | default: 0 }}px * var(--section-padding-scale, 1));"
