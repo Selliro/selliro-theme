@@ -1,7 +1,7 @@
 {%- comment -%}
   Countdown banner
   A sale banner with a live countdown to a date: small heading, heading, the timer (days : hrs : min : sec),
-  text and a button, framed by images.
+  text and a button, framed by images or muted looping videos.
 
   Layouts
   - Split: one tall image on each side, running to the section edges.
@@ -106,9 +106,20 @@
           endif
           assign key = 'image_left_' | append: n
           assign img = section.settings[key]
+          assign video_key = 'video_left_' | append: n
+          assign vid = section.settings[video_key]
         -%}
         <div class="cdb__card cdb__card--{{ n }}" data-reveal-card>
-          {%- if img != blank -%}
+          {%- if vid != blank -%}
+            {%- comment -%} Downloads and plays only near the screen; reduced motion keeps the still (assets/theme.js) {%- endcomment -%}
+            {{
+              vid
+              | video_tag: autoplay: false, muted: true, loop: true, playsinline: true, controls: false, preload: 'none', image_size: '1200x', class: 'cdb__img cdb__img--video', aria-hidden: 'true'
+              | replace: '<img ', '<img alt="" loading="lazy" '
+              | replace: '<video ', '<video data-autoplay-visible '
+              | replace: ' poster=', ' data-poster='
+            }}
+          {%- elsif img != blank -%}
             {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '240, 360, 480, 720, 960, 1200, 1400', sizes: img_sizes, class: 'cdb__img' }}
           {%- else -%}
             {{ 'lifestyle-1' | placeholder_svg_tag: 'cdb__img cdb__img--placeholder' }}
@@ -204,9 +215,20 @@
           endif
           assign key = 'image_right_' | append: n
           assign img = section.settings[key]
+          assign video_key = 'video_right_' | append: n
+          assign vid = section.settings[video_key]
         -%}
         <div class="cdb__card cdb__card--{{ n }}" data-reveal-card>
-          {%- if img != blank -%}
+          {%- if vid != blank -%}
+            {%- comment -%} Downloads and plays only near the screen; reduced motion keeps the still (assets/theme.js) {%- endcomment -%}
+            {{
+              vid
+              | video_tag: autoplay: false, muted: true, loop: true, playsinline: true, controls: false, preload: 'none', image_size: '1200x', class: 'cdb__img cdb__img--video', aria-hidden: 'true'
+              | replace: '<img ', '<img alt="" loading="lazy" '
+              | replace: '<video ', '<video data-autoplay-visible '
+              | replace: ' poster=', ' data-poster='
+            }}
+          {%- elsif img != blank -%}
             {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '240, 360, 480, 720, 960, 1200, 1400', sizes: img_sizes, class: 'cdb__img' }}
           {%- else -%}
             {{ 'lifestyle-2' | placeholder_svg_tag: 'cdb__img cdb__img--placeholder' }}
@@ -343,6 +365,12 @@
       "label": "t:countdown_banner.left_image"
     },
     {
+      "type": "video",
+      "id": "video_left_1",
+      "label": "t:countdown_banner.left_video",
+      "info": "t:sections.slideshow.blocks.slide.video_info"
+    },
+    {
       "type": "text",
       "id": "badge_text",
       "label": "t:countdown_banner.badge_text",
@@ -356,14 +384,32 @@
       "visible_if": "{{ section.settings.layout != 'split' }}"
     },
     {
+      "type": "video",
+      "id": "video_left_2",
+      "label": "t:countdown_banner.left_video_2",
+      "visible_if": "{{ section.settings.layout != 'split' }}"
+    },
+    {
       "type": "image_picker",
       "id": "image_right_1",
       "label": "t:countdown_banner.right_image"
     },
     {
+      "type": "video",
+      "id": "video_right_1",
+      "label": "t:countdown_banner.right_video",
+      "info": "t:sections.slideshow.blocks.slide.video_info"
+    },
+    {
       "type": "image_picker",
       "id": "image_right_2",
       "label": "t:countdown_banner.right_image_2",
+      "visible_if": "{{ section.settings.layout != 'split' }}"
+    },
+    {
+      "type": "video",
+      "id": "video_right_2",
+      "label": "t:countdown_banner.right_video_2",
       "visible_if": "{{ section.settings.layout != 'split' }}"
     },
     {

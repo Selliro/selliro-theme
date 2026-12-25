@@ -29,13 +29,14 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 - **Bundle builder:** "Product options" setting, Show all (default) or One at a time: a button in the card's right corner
   switches to the next option in the same place, so every card keeps the same height. Products with three options get a
   tab for each, with the chosen size or length on it.
+- **Countdown banner:** a video option beside every image (muted, on a loop, loads only near the screen).
 - **Header:** separate vertical padding for phones (`padding_block_mobile`, 0–32px, default 14px).
 - **Icons:** gem, ring and infinity in `snippets/icon.liquid`. [1ca59eb]
 - **Theme settings:** product card button colour and star colour (`card_button_color`, `card_star_color`); the
   defaults are the 1.0.0 colours. Two new global settings, which
   Shopify counts as a major change. [feae4b4]
 - **Featured blog posts:** the tag on the photo uses the theme's product card button colour (yellow in Whispo, as before).
-- 130 new English strings for the items above (32 storefront, 98 theme editor).
+- 134 new English strings for the items above (32 storefront, 102 theme editor).
 
 ### Changed
 - **Routine builder:** the result message now reads "Your picks are ready", so it suits any kind of store. [efbd8a8]
