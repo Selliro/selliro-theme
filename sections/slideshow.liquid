@@ -55,7 +55,7 @@
             endif
           -%}
           <div
-            class="slideshow__slide slideshow__slide--{{ s.layout }}{% if s.layout == 'split' and s.split_mobile == 'beside' %} slideshow__slide--beside{% endif %} slideshow__slide--text-{{ s.text_position }}{% if s.text_tone == 'light' %} slideshow__slide--light{% endif %}"
+            class="slideshow__slide slideshow__slide--{{ s.layout }}{% if s.layout == 'split' and s.split_mobile == 'beside' %} slideshow__slide--beside{% endif %} slideshow__slide--text-{{ s.text_position }}{% if s.text_tone == 'light' %} slideshow__slide--light{% endif %}{% if s.image_focus == 'left' or s.image_focus == 'right' %} slideshow__slide--focus-{{ s.image_focus }}{% endif %}"
             role="group"
             aria-roledescription="{{ 'accessibility.slide' | t }}"
             aria-label="{{ 'accessibility.slide_of' | t: index: forloop.index, count: count }}"
@@ -318,6 +318,19 @@
           "visible_if": "{{ block.settings.layout == 'split' }}"
         },
         { "type": "image_picker", "id": "image_1", "label": "t:sections.slideshow.blocks.slide.image_1" },
+        {
+          "type": "select",
+          "id": "image_focus",
+          "label": "t:sections.slideshow.blocks.slide.image_focus",
+          "info": "t:sections.slideshow.blocks.slide.image_focus_info",
+          "options": [
+            { "value": "center", "label": "t:options.center" },
+            { "value": "left", "label": "t:options.left" },
+            { "value": "right", "label": "t:options.right" }
+          ],
+          "default": "center",
+          "visible_if": "{{ block.settings.layout == 'full' }}"
+        },
         { "type": "image_picker", "id": "image_mobile", "label": "t:sections.slideshow.blocks.slide.image_mobile" },
         { "type": "video", "id": "video_1", "label": "t:sections.slideshow.blocks.slide.video_1", "info": "t:sections.slideshow.blocks.slide.video_info" },
         { "type": "image_picker", "id": "image_2", "label": "t:sections.slideshow.blocks.slide.image_2", "info": "t:sections.slideshow.blocks.slide.second_info" },

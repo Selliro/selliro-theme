@@ -989,6 +989,8 @@
           "layout": "Layout",
           "layout_full": "Full image",
           "layout_split": "Split (two media)",
+          "image_focus": "Image focus",
+          "image_focus_info": "The side that stays in view when the image is cropped on tablets and desktop. A focal point set on the image is used first.",
           "split_mobile": "Split on mobile",
           "split_stacked": "Stacked, text over the media",
           "split_beside": "Side by side, text below",

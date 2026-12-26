@@ -24,9 +24,11 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 - **Announcement bar:** "Row" style (all announcements side by side from 1200px, slides below that) and an "Elegant"
   design (small capitals, accent colour icons and separators, soft sheen). Defaults keep the 1.0.0 look.
 - **Slideshow:** split slides get a "Split on mobile" option: side by side with the text below, so the text no longer
-  covers the media on phones. The default is the 1.0.0 layout.
+  covers the media on phones and upright tablets; on wider screens a centred text keeps clear of the products. The
+  default is the 1.0.0 layout.
 - **Collection hero:** "Collection photo" blocks set a wide photo and an optional phone photo for each collection; with one,
   the banner grows with the screen. "Text on mobile" setting: over the photo (default, as 1.0.0) or below it.
+- **Slideshow:** "Image focus" setting per slide: Center (default), Left or Right.
 - **Bundle builder:** "Mobile layout" option, Grid (default) or Carousel: one large card at a time with swipe, arrows and
   a count; every option stays visible. Swiping no longer flips through a card's photos there.
 - **Bundle builder:** "Product options" setting, Show all (default) or One at a time: a button in the card's right corner

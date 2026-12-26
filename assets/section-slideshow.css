@@ -329,6 +329,54 @@
   --button-border: rgb(255 255 255 / 0.8);
 }
 
+/* Split with "Side by side" and centred text: each half shows more of its inner side, which moves the product away from
+   the text in the middle. A focal point set on the image still wins. */
+@media screen and (min-width: 990px), screen and (min-width: 750px) and (orientation: landscape) {
+  .slideshow__slide--beside.slideshow__slide--text-center .slideshow__media:first-child :is(img, video) {
+    object-position: 78% 50%;
+  }
+
+  .slideshow__slide--beside.slideshow__slide--text-center .slideshow__media:nth-child(2) :is(img, video) {
+    object-position: 22% 50%;
+  }
+
+  /* Image focus: the side that stays in view when a full-width image is cropped */
+  .slideshow__slide--full.slideshow__slide--focus-left .slideshow__media :is(img, video) {
+    object-position: 0% 50%;
+  }
+
+  .slideshow__slide--full.slideshow__slide--focus-right .slideshow__media :is(img, video) {
+    object-position: 100% 50%;
+  }
+}
+
+/* Smaller screens: a narrower text block, so it stays between the two products */
+@media screen and (min-width: 990px) and (max-width: 1399px), screen and (min-width: 750px) and (max-width: 989px) and (orientation: landscape) {
+  .slideshow__slide--beside.slideshow__slide--text-center .slideshow__heading {
+    font-size: min(3.6vw, var(--slideshow-heading, 64px));
+  }
+
+  .slideshow__slide--beside.slideshow__slide--text-center .slideshow__body {
+    max-width: 24vw;
+    text-wrap: balance;
+  }
+
+  .slideshow__slide--beside.slideshow__slide--text-center .slideshow__buttons {
+    max-width: 36vw;
+    justify-content: center;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .slideshow__slide--beside.slideshow__slide--text-center .slideshow__media:first-child :is(img, video) {
+    object-position: 100% 50%;
+  }
+
+  .slideshow__slide--beside.slideshow__slide--text-center .slideshow__media:nth-child(2) :is(img, video) {
+    object-position: 0% 50%;
+  }
+}
+
 /* Mobile: every slide's text sits left (or centred) above the controls; buttons stack full width so labels of
    different lengths line up */
 @media screen and (max-width: 749px) {
@@ -364,8 +412,11 @@
     width: 100%;
     justify-content: center;
   }
+}
 
-  /* Split on mobile → Side by side: both media share the top, the text has its own space below */
+/* Split on mobile → Side by side: both media share the top, the text has its own space below. Upright tablets too,
+   where the halves are too narrow to hold the media and the text together */
+@media screen and (max-width: 749px), screen and (max-width: 989px) and (orientation: portrait) {
   .slideshow__slide--beside {
     grid-template-rows: minmax(0, 1fr) auto;
     background: var(--slideshow-text-bg, #1a1a1a);

@@ -19,7 +19,7 @@ Planned release: **2.0.0**, together with the new sections it uses.
 
 | Page | What is different from Whispo |
 |---|---|
-| Home | New section order; hero slider with 2 slides, the second split between a video and a photo, side by side on phones (a third is hidden), with a phone photo that keeps the jewellery above the text; Try the look and comparison table added; wholesale, 3D product, store locator, featured collection and beauty bundle feature hidden; gift set cards in a carousel on phones, with one option showing at a time |
+| Home | New section order; hero slider with 2 slides, the second split between two silk scenes (AI pictures modelled on client products, `lumoro-silk-*.jpg`), side by side on phones and upright tablets (a third is hidden), with a phone photo that keeps the jewellery above the text; Try the look and comparison table added; wholesale, 3D product, store locator, featured collection and beauty bundle feature hidden; gift set cards in a carousel on phones, with one option showing at a time |
 | Product | Care steps ("Keep it shining"), jewellery specs, comparison and FAQ; ingredients hidden |
 | Collection | One velvet scene per collection (AI pictures modelled on client products, `lumoro-scene-*.jpg`), text below it on phones, promise strip, gift tile, 23 products per page so every row is full |
 | Cart | Promise strip and jewellery suggestions |
@@ -35,8 +35,7 @@ Planned release: **2.0.0**, together with the new sections it uses.
 - Product photos: 59 photos (2 or 3 per product) from the client's Silvoro catalogue with new backgrounds, used with the
   client's approval. Products were renamed and described to match on 2026-12-26; their links (handles) did not change.
 - Main banner (`lumoro-banner-rosalind-desktop/phone.jpg`) and Try the look busts (`lumoro-bust-1..6.png`) are AI-generated
-  pictures of the client's pieces on the earlier velvet and busts (2026-12-26). Still to
-  come: AI pictures for the second slide and the collection banners.
+  pictures of the client's pieces on the earlier velvet and busts (2026-12-26).
 - Page review (2026-12-26): the earlier jewellery pictures in the second slide, collage, countdown, gift finder, menu,
   gift card, product page and footer gallery were replaced with the client's product photos
   (`lumoro-<handle>-N.jpg`, `lumoro-isadora-evening.jpg`). The gift finder uses its custom blush palette. The workshop,
