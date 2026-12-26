@@ -83,6 +83,11 @@
   border-radius: 14px;
 }
 
+/* A card with its own image takes its colour scheme, so the text can be light on a dark picture */
+.featured-collection-grid__card--own-image {
+  background-color: var(--color-background);
+}
+
 .featured-collection-grid__card-link {
   position: absolute;
   inset: 0;
@@ -339,6 +344,20 @@
   .featured-collection-grid__card-desc,
   .featured-collection-grid__card-body--tall .featured-collection-grid__card-desc {
     max-width: none;
+  }
+}
+
+/* Own images keep their upper part in view, where the text on desktop leaves room for the product */
+@media screen and (max-width: 1024px) {
+  .featured-collection-grid__card--own-image .featured-collection-grid__card-image {
+    object-position: center top;
+  }
+}
+
+/* Small laptops: equal small cards, so the narrow ones don't cut the product */
+@media screen and (min-width: 1025px) and (max-width: 1299px) {
+  .featured-collection-grid__col .featured-collection-grid__card--half.featured-collection-grid__card--own-image:is(:first-child, :last-child) {
+    flex: 1 1 0;
   }
 }
 

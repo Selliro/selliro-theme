@@ -172,16 +172,16 @@
             {%- for block in section.blocks -%}
               {%- if block.settings.column == 'left' and block.settings.position == pos -%}
                 {%- assign block_product = block.settings.product -%}
-                <div data-reveal-card class="featured-collection-grid__card featured-collection-grid__card--half color-{{ block.settings.color_scheme }}" style="{% if block.settings.card_bg_color != blank %}background-color: {{ block.settings.card_bg_color }};{% endif %}{% if block.settings.card_text_color != blank %}--featured-collection-grid-card-text: {{ block.settings.card_text_color }};{% endif %}" {{ block.shopify_attributes }}>
+                <div data-reveal-card class="featured-collection-grid__card featured-collection-grid__card--half color-{{ block.settings.color_scheme }}{% if block.settings.image != blank %} featured-collection-grid__card--own-image{% endif %}" style="{% if block.settings.card_bg_color != blank %}background-color: {{ block.settings.card_bg_color }};{% endif %}{% if block.settings.card_text_color != blank %}--featured-collection-grid-card-text: {{ block.settings.card_text_color }};{% endif %}" {{ block.shopify_attributes }}>
                   {%- if block_product != blank -%}
                     <a class="featured-collection-grid__card-link" href="{{ block_product.url }}" aria-label="{{ block_product.title | escape }}"></a>
                   {%- elsif block.settings.link != blank -%}
                     <a class="featured-collection-grid__card-link" href="{{ block.settings.link }}" aria-label="{% if block.settings.title != blank %}{{ block.settings.title | escape }}{% else %}{{ 'content.view_item' | t | escape }}{% endif %}"></a>
                   {%- endif -%}
                   {%- comment -%} Tiny copy of the photo, blurred behind it in the "Top right" image layout {%- endcomment -%}
-                  {%- assign fcg_img = block.settings.image -%}{%- if block_product != blank and block_product.featured_image != blank -%}{%- assign fcg_img = block_product.featured_image -%}{%- endif -%}
+                  {%- assign fcg_img = block.settings.image | default: block_product.featured_image -%}
                   <div class="featured-collection-grid__card-image-wrap"{% if fcg_img != blank %} style="--fcg-backdrop: url({{ fcg_img | image_url: width: 100 }});"{% endif %}>
-                    {%- if block_product != blank and block_product.featured_image != blank -%}
+                    {%- if block.settings.image == blank and block_product != blank and block_product.featured_image != blank -%}
                       {{ block_product.featured_image | image_url: width: 1400 | image_tag:
                         loading: 'lazy',
                         widths: '400, 600, 800, 1000, 1200, 1400',
@@ -290,16 +290,16 @@
             {%- for block in section.blocks -%}
               {%- if block.settings.column == 'middle' and block.settings.position == pos -%}
                 {%- assign block_product = block.settings.product -%}
-                <div data-reveal-card class="featured-collection-grid__card featured-collection-grid__card--half color-{{ block.settings.color_scheme }}" style="{% if block.settings.card_bg_color != blank %}background-color: {{ block.settings.card_bg_color }};{% endif %}{% if block.settings.card_text_color != blank %}--featured-collection-grid-card-text: {{ block.settings.card_text_color }};{% endif %}" {{ block.shopify_attributes }}>
+                <div data-reveal-card class="featured-collection-grid__card featured-collection-grid__card--half color-{{ block.settings.color_scheme }}{% if block.settings.image != blank %} featured-collection-grid__card--own-image{% endif %}" style="{% if block.settings.card_bg_color != blank %}background-color: {{ block.settings.card_bg_color }};{% endif %}{% if block.settings.card_text_color != blank %}--featured-collection-grid-card-text: {{ block.settings.card_text_color }};{% endif %}" {{ block.shopify_attributes }}>
                   {%- if block_product != blank -%}
                     <a class="featured-collection-grid__card-link" href="{{ block_product.url }}" aria-label="{{ block_product.title | escape }}"></a>
                   {%- elsif block.settings.link != blank -%}
                     <a class="featured-collection-grid__card-link" href="{{ block.settings.link }}" aria-label="{% if block.settings.title != blank %}{{ block.settings.title | escape }}{% else %}{{ 'content.view_item' | t | escape }}{% endif %}"></a>
                   {%- endif -%}
                   {%- comment -%} Tiny copy of the photo, blurred behind it in the "Top right" image layout {%- endcomment -%}
-                  {%- assign fcg_img = block.settings.image -%}{%- if block_product != blank and block_product.featured_image != blank -%}{%- assign fcg_img = block_product.featured_image -%}{%- endif -%}
+                  {%- assign fcg_img = block.settings.image | default: block_product.featured_image -%}
                   <div class="featured-collection-grid__card-image-wrap"{% if fcg_img != blank %} style="--fcg-backdrop: url({{ fcg_img | image_url: width: 100 }});"{% endif %}>
-                    {%- if block_product != blank and block_product.featured_image != blank -%}
+                    {%- if block.settings.image == blank and block_product != blank and block_product.featured_image != blank -%}
                       {{ block_product.featured_image | image_url: width: 1400 | image_tag:
                         loading: 'lazy',
                         widths: '400, 600, 800, 1000, 1200, 1400',
@@ -409,14 +409,14 @@
         {%- for block in section.blocks -%}
           {%- if block.settings.column == 'right' -%}
             {%- assign block_product = block.settings.product -%}
-            <div data-reveal-card class="featured-collection-grid__card featured-collection-grid__card--tall color-{{ block.settings.color_scheme }}" style="{% if block.settings.card_bg_color != blank %}background-color: {{ block.settings.card_bg_color }};{% endif %}{% if block.settings.card_text_color != blank %}--featured-collection-grid-card-text: {{ block.settings.card_text_color }};{% endif %}" {{ block.shopify_attributes }}>
+            <div data-reveal-card class="featured-collection-grid__card featured-collection-grid__card--tall color-{{ block.settings.color_scheme }}{% if block.settings.image != blank %} featured-collection-grid__card--own-image{% endif %}" style="{% if block.settings.card_bg_color != blank %}background-color: {{ block.settings.card_bg_color }};{% endif %}{% if block.settings.card_text_color != blank %}--featured-collection-grid-card-text: {{ block.settings.card_text_color }};{% endif %}" {{ block.shopify_attributes }}>
               {%- if block_product != blank -%}
                 <a class="featured-collection-grid__card-link" href="{{ block_product.url }}" aria-label="{{ block_product.title | escape }}"></a>
               {%- elsif block.settings.link != blank -%}
                 <a class="featured-collection-grid__card-link" href="{{ block.settings.link }}" aria-label="{% if block.settings.title != blank %}{{ block.settings.title | escape }}{% else %}{{ 'content.view_item' | t | escape }}{% endif %}"></a>
               {%- endif -%}
               <div class="featured-collection-grid__card-image-wrap">
-                {%- if block_product != blank and block_product.featured_image != blank -%}
+                {%- if block.settings.image == blank and block_product != blank and block_product.featured_image != blank -%}
                   {{ block_product.featured_image | image_url: width: 1400 | image_tag:
                     loading: 'lazy',
                     widths: '700, 1000, 1400', sizes: '(min-width: 750px) 50vw, 100vw',
@@ -772,7 +772,8 @@
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Product image"
+          "label": "Card image",
+          "info": "Replaces the product's own photo. Under the photo on phones and tablets, the card uses its color scheme."
         },
         {
           "type": "text",

@@ -203,9 +203,10 @@
             "product": "lumoro-aurelia-pearl-drop-earrings",
             "column": "left",
             "position": "1",
+            "image": "shopify://shop_images/lumoro-card-aurelia.jpg",
             "tag": "Earrings",
             "title": "Aurelia Pearl Drop Earrings",
-            "color_scheme": "scheme-4",
+            "color_scheme": "scheme-5",
             "description": "A pearl in bloom above an aqua crystal.",
             "link": ""
           }
@@ -216,9 +217,10 @@
             "product": "lumoro-celeste-halo-ring",
             "column": "left",
             "position": "2",
+            "image": "shopify://shop_images/lumoro-card-celeste.jpg",
             "tag": "Rings",
             "title": "Celeste Halo Ring",
-            "color_scheme": "scheme-4",
+            "color_scheme": "scheme-5",
             "description": "A bright centre stone in a floral halo.",
             "link": ""
           }
@@ -229,9 +231,10 @@
             "product": "lumoro-isadora-layered-pearl-necklace",
             "column": "middle",
             "position": "1",
+            "image": "shopify://shop_images/lumoro-card-isadora.jpg",
             "tag": "Necklaces",
             "title": "Isadora Layered Beaded Necklace",
-            "color_scheme": "scheme-4",
+            "color_scheme": "scheme-5",
             "description": "Two slim gold strands with violet beads.",
             "link": ""
           }
@@ -242,9 +245,10 @@
             "product": "lumoro-margot-tennis-bracelet",
             "column": "middle",
             "position": "2",
+            "image": "shopify://shop_images/lumoro-card-margot.jpg",
             "tag": "Bracelets",
             "title": "Margot Tennis Bracelet",
-            "color_scheme": "scheme-4",
+            "color_scheme": "scheme-5",
             "description": "A line of sparkling crystal flowers.",
             "link": ""
           }
@@ -255,9 +259,10 @@
             "product": "lumoro-seraphine-chandelier-earrings",
             "column": "right",
             "position": "2",
+            "image": "shopify://shop_images/lumoro-card-seraphine.jpg",
             "tag": "Bridal",
             "title": "Seraphine Crystal Drop Earrings",
-            "color_scheme": "scheme-4",
+            "color_scheme": "scheme-5",
             "description": "Pink and clear blossoms on a golden stem.",
             "link": ""
           }
@@ -286,10 +291,10 @@
         "section_width": "page-width",
         "tall_card_side": "left",
         "card_gradient": "soft",
-        "card_gradient_color": "#f4e6e1",
-        "card_gradient_color_tall": "#f4e6e1",
+        "card_gradient_color": "#1f0c14",
+        "card_gradient_color_tall": "#1f0c14",
         "card_body_alignment": "bottom",
-        "small_card_image": "corner",
+        "small_card_image": "cover",
         "show_tag": true,
         "tag_source": "product_type",
         "show_description": true,

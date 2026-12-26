@@ -29,6 +29,8 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 - **Collection hero:** "Collection photo" blocks set a wide photo and an optional phone photo for each collection; with one,
   the banner grows with the screen. "Text on mobile" setting: over the photo (default, as 1.0.0) or below it.
 - **Slideshow:** "Image focus" setting per slide: Center (default), Left or Right.
+- **Featured collection grid:** a card's own image now replaces the product photo (before, it only showed without a product).
+  Such a card takes its colour scheme's background; without an own image nothing changes.
 - **Bundle builder:** "Mobile layout" option, Grid (default) or Carousel: one large card at a time with swipe, arrows and
   a count; every option stays visible. Swiping no longer flips through a card's photos there.
 - **Bundle builder:** "Product options" setting, Show all (default) or One at a time: a button in the card's right corner
