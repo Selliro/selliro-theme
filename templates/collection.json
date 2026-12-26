@@ -16,7 +16,7 @@
         "image": "shopify://shop_images/lumoro-banner-rosalind-desktop.jpg",
         "height": "medium",
         "overlay_color": "#4A1F2E",
-        "overlay_opacity": 40,
+        "overlay_opacity": 60,
         "text_color": "#FFFFFF",
         "alignment": "left",
         "vertical_position": "bottom",
@@ -28,6 +28,7 @@
         "show_count": true,
         "quick_links": [
           "earrings",
+          "necklaces",
           "finger-rings",
           "bracelets",
           "anklets",

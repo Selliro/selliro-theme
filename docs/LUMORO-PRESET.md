@@ -29,7 +29,7 @@ Planned release: **2.0.0**, together with the new sections it uses.
 
 ## Demo store content (not in the theme files)
 
-- 27 products, 6 collections, menus, metal swatches and 4 journal posts.
+- 27 products, 7 collections (Necklaces added 2026-12-26), menus, metal swatches and 4 journal posts.
 - Store currency is INR since 2026-12-26. Prices follow the client's own prices; crossed-out prices are demo content.
   Free shipping texts, the cart bar and the delivery rates all use ₹1,999.
 - Product photos: 59 photos (2 or 3 per product) from the client's Silvoro catalogue with new backgrounds, used with the
