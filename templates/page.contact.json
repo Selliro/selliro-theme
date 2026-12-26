@@ -79,7 +79,7 @@
         "form_text": "<p>Tell us what you need and the right person in our atelier will get back to you.</p>",
         "show_page_content": false,
         "show_phone": true,
-        "topics": "General question\nOrder & delivery\nRing sizing & resizing\nReturns & exchanges\nLifetime cleaning & repairs\nEngraving & custom pieces\nWholesale & press",
+        "topics": "General question\nOrder & delivery\nRing sizing & resizing\nReturns & exchanges\nLifetime cleaning & repairs\nCustom pieces\nWholesale & press",
         "show_order": true,
         "label_name": "Your name",
         "label_email": "Email",

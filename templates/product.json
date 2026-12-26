@@ -309,7 +309,7 @@
         "step_cleanse": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/lumoro-collage-earrings-tray.jpg",
+            "image": "shopify://shop_images/lumoro-odette-pearl-threader-earrings-2.jpg",
             "title": "Put it on last",
             "text": "Add jewellery after perfume, lotion and hairspray, so they never coat the metal.",
             "duration": "Daily",
@@ -382,7 +382,7 @@
     "natural_banner": {
       "type": "reveal-image",
       "settings": {
-        "media_type": "video",
+        "media_type": "image",
         "video_url": "",
         "heading": "Finished by hand",
         "subheading": "Every Lumoro piece is cast in 925 sterling silver, set by hand and polished three times before it reaches you.",
@@ -390,17 +390,17 @@
         "button_url": "",
         "button_style": "outline_light",
         "text_position": "center",
-        "text_vertical": "middle",
+        "text_vertical": "bottom",
         "scroll_distance": 800,
         "start_inset": 30,
         "start_inset_h": 30,
-        "overlay_opacity": 35,
+        "overlay_opacity": 55,
         "border_radius_start": 20,
         "border_radius_end": 0,
         "color_scheme": "scheme-1",
         "padding_top": 0,
         "padding_bottom": 0,
-        "image": "shopify://shop_images/lumoro-reveal-bridal-flatlay.jpg",
+        "image": "shopify://shop_images/lumoro-story-bench.jpg",
         "video": "shopify://files/videos/lumoro-reveal-bridal.mp4"
       }
     },
@@ -478,7 +478,7 @@
           "type": "row",
           "settings": {
             "label": "Finishes",
-            "value": "Silver, 18k gold vermeil, rose gold",
+            "value": "Silver, gold or rose gold, by piece",
             "indent": false
           }
         },
@@ -486,7 +486,7 @@
           "type": "row",
           "settings": {
             "label": "Stones",
-            "value": "Cubic zirconia or freshwater pearl",
+            "value": "Crystal, pearl, bead or enamel, by piece",
             "indent": false
           }
         },
@@ -529,7 +529,7 @@
         "eyebrow": "The details",
         "heading": "",
         "text": "<p>Fine materials, finished by hand and made to be worn for years.</p>",
-        "note": "Stones are cubic zirconia and pearls are freshwater. Sizes vary by piece.",
+        "note": "Stones, beads, pearls and sizes vary by piece. See the description for yours.",
         "card_background": "#F4E6E1",
         "card_text": "#2B151E",
         "radius": 20,
@@ -537,7 +537,7 @@
         "color_scheme": "scheme-1",
         "padding_top": 48,
         "padding_bottom": 48,
-        "image": "shopify://shop_images/lumoro-story-finish.jpg"
+        "image": ""
       }
     },
     "results": {

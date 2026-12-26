@@ -35,8 +35,12 @@ Planned release: **2.0.0**, together with the new sections it uses.
 - Product photos: 59 photos (2 or 3 per product) from the client's Silvoro catalogue with new backgrounds, used with the
   client's approval. Products were renamed and described to match on 2026-12-26; their links (handles) did not change.
 - Main banner (`lumoro-banner-rosalind-desktop/phone.jpg`) and Try the look busts (`lumoro-bust-1..6.png`) are AI-generated
-  pictures of the client's pieces on the earlier velvet and busts (2026-12-26). The second slide and the four collection
-  banners still show the earlier jewellery until their new pictures are made.
+  pictures of the client's pieces on the earlier velvet and busts (2026-12-26). Still to
+  come: AI pictures for the second slide and the collection banners.
+- Page review (2026-12-26): the earlier jewellery pictures in the second slide, collage, countdown, gift finder, menu,
+  gift card, product page and footer gallery were replaced with the client's product photos
+  (`lumoro-<handle>-N.jpg`, `lumoro-isadora-evening.jpg`). The gift finder uses its custom blush palette. The workshop,
+  care and packaging pictures stay, as they are general illustrations. Hidden sections were not changed.
 
 ## Before the release
 
