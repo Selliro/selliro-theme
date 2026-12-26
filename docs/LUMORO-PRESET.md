@@ -32,8 +32,9 @@ Planned release: **2.0.0**, together with the new sections it uses.
 - 27 products, 6 collections, menus, metal swatches and 4 journal posts.
 - Product photos: 59 photos (2 or 3 per product) from the client's Silvoro catalogue with new backgrounds, used with the
   client's approval. Products were renamed and described to match on 2026-12-26; their links (handles) did not change.
-- Banner, slider and Try the look images were generated for this demo and still show the earlier jewellery. Hand-made
-  versions with the client's pieces were live briefly on 2026-12-26 and taken back; better ones are being made.
+- Main banner (`lumoro-banner-rosalind-desktop/phone.jpg`) and Try the look busts (`lumoro-bust-1..6.png`) are AI-generated
+  pictures of the client's pieces on the earlier velvet and busts (2026-12-26). The second slide and the four collection
+  banners still show the earlier jewellery until their new pictures are made.
 
 ## Before the release
 
