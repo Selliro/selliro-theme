@@ -277,7 +277,7 @@
         {%- for block in looks -%}
           <div class="ttl__view" data-look-view="{{ forloop.index0 }}" hidden>
             <figure class="ttl__view-figure">
-              <div class="ttl__view-frame">
+              <div class="ttl__view-frame"{% if block.settings.image %} style="--ttl-ratio: {{ block.settings.image.aspect_ratio }}"{% endif %}>
                 {%- if block.settings.image != blank -%}
                   {{ block.settings.image | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '(min-width: 750px) 420px, 80vw', loading: 'lazy', class: 'ttl__view-img', alt: block.settings.image.alt | default: block.settings.name }}
                 {%- else -%}
