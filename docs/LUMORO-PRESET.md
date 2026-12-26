@@ -21,7 +21,7 @@ Planned release: **2.0.0**, together with the new sections it uses.
 |---|---|
 | Home | New section order; hero slider with 2 slides, the second split between a video and a photo, side by side on phones (a third is hidden), with a phone photo that keeps the jewellery above the text; Try the look and comparison table added; wholesale, 3D product, store locator, featured collection and beauty bundle feature hidden; gift set cards in a carousel on phones, with one option showing at a time |
 | Product | Care steps ("Keep it shining"), jewellery specs, comparison and FAQ; ingredients hidden |
-| Collection | Photos beside text hero on plum, with a pair of client product photos for each collection, promise strip, gift tile, 23 products per page so every row is full |
+| Collection | One velvet scene per collection (AI pictures modelled on client products, `lumoro-scene-*.jpg`), text below it on phones, promise strip, gift tile, 23 products per page so every row is full |
 | Cart | Promise strip and jewellery suggestions |
 | Search, journal, article | A row of products added; jewellery search suggestions |
 | Contact, collections list, 404 | Jewellery text and images |

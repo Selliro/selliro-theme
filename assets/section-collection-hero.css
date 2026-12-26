@@ -32,6 +32,10 @@
   animation: ch-settle 1.6s var(--ch-ease) forwards;
 }
 
+.ch__media picture {
+  display: contents;
+}
+
 .ch__img--placeholder {
   background: rgb(var(--color-text-rgb) / 0.08);
   fill: rgb(var(--color-text-rgb) / 0.25);
@@ -236,94 +240,49 @@
   opacity: 0.8;
 }
 
-/* ---------------------------------------------- layout: photos beside text
-   The photos keep a near-square shape at every width, so the product stays whole and sharp and needs no overlay. */
-.ch--split .ch__banner {
-  flex-direction: column;
-  min-height: 0;
-  background: var(--ch-overlay-color, #000);
-}
-
-.ch--split .ch__media {
-  position: relative;
-  inset: auto;
-  z-index: 0;
-  display: grid;
-  width: 100%;
-  aspect-ratio: 6 / 5;
-}
-
-.ch--split .ch__photo {
-  display: block;
-  min-width: 0;
-  min-height: 0;
-  height: 100%;
-  overflow: hidden;
-}
-
-.ch--split .ch__photo .ch__img {
-  display: block;
-}
-
-.ch--split .ch__photo--second {
-  display: none;
-}
-
-.ch--split .ch__content {
-  padding-block: 1.5rem 1.75rem;
-}
-
+/* A wide photo picked for the collection: the banner grows with the screen so the photo is never cut to a thin strip */
 @media (min-width: 750px) {
-  .ch--split .ch__banner {
-    flex-direction: row-reverse;
+  .ch--scene .ch__banner {
     min-height: min(var(--ch-min, 30rem), 26rem);
   }
 
-  .ch--split .ch__media {
-    flex: 0 0 56%;
-    width: 56%;
-    aspect-ratio: auto;
-  }
-
-  .ch--split .ch__photo {
-    position: relative;
-  }
-
-  .ch--split .ch__photo .ch__img {
-    position: absolute;
-    inset: 0;
-  }
-
-  .ch--split .ch__content {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: none;
-    margin: 0;
+  .ch--scene .ch__content {
     padding-block: 2.5rem;
-    padding-inline: max(var(--page-margin), calc((100vw - var(--page-width)) / 2 + var(--page-margin))) 2rem;
-  }
-
-  .ch--split .ch__title {
-    font-size: clamp(2.75rem, 5vw, 4.75rem);
   }
 }
 
 @media (min-width: 990px) {
-  .ch--split .ch__banner {
-    min-height: var(--ch-min, 30rem);
+  .ch--scene .ch__banner {
+    min-height: max(var(--ch-min, 30rem), 31vw);
   }
 }
 
-/* Two photos only where each still has room to stay near-square */
-@media (min-width: 1200px) {
-  .ch--split.ch--two .ch__media {
-    flex-basis: 64%;
-    width: 64%;
-    grid-template-columns: 1fr 1fr;
+/* Phones: photo on top, text on a plain panel in the overlay color */
+@media (max-width: 749px) {
+  .ch--below .ch__banner {
+    flex-direction: column;
+    min-height: 0;
+    background: var(--ch-overlay-color, #000);
   }
 
-  .ch--split .ch__photo--second {
-    display: block;
+  .ch--below .ch__media {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    aspect-ratio: 6 / 5;
+  }
+
+  .ch--below .ch__media .ch__img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .ch--below .ch__overlay {
+    display: none;
+  }
+
+  .ch--below .ch__content {
+    padding-block: 1.5rem 1.75rem;
   }
 }
 

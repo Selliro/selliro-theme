@@ -12,88 +12,88 @@
     "collection_hero": {
       "type": "collection-hero",
       "blocks": {
-        "photos_all": {
-          "type": "photos",
+        "photo_all": {
+          "type": "photo",
           "settings": {
             "collection": "",
-            "image_1": "shopify://shop_images/lumoro-rosalind-mother-of-pearl-pendant-set-2.jpg",
-            "image_2": "shopify://shop_images/lumoro-celeste-halo-ring-2.jpg"
+            "image": "shopify://shop_images/lumoro-scene-all.jpg",
+            "image_mobile": "shopify://shop_images/lumoro-scene-all-phone.jpg"
           }
         },
-        "photos_earrings": {
-          "type": "photos",
+        "photo_earrings": {
+          "type": "photo",
           "settings": {
             "collection": "earrings",
-            "image_1": "shopify://shop_images/lumoro-aurelia-pearl-drop-earrings-2.jpg",
-            "image_2": "shopify://shop_images/lumoro-seraphine-chandelier-earrings-2.jpg"
+            "image": "shopify://shop_images/lumoro-scene-earrings.jpg",
+            "image_mobile": "shopify://shop_images/lumoro-scene-earrings-phone.jpg"
           }
         },
-        "photos_necklaces": {
-          "type": "photos",
+        "photo_necklaces": {
+          "type": "photo",
           "settings": {
             "collection": "necklaces",
-            "image_1": "shopify://shop_images/lumoro-rosalind-mother-of-pearl-pendant-set-3.jpg",
-            "image_2": "shopify://shop_images/lumoro-juliette-heart-locket-2.jpg"
+            "image": "shopify://shop_images/lumoro-scene-necklaces.jpg",
+            "image_mobile": "shopify://shop_images/lumoro-scene-necklaces-phone.jpg"
           }
         },
-        "photos_finger_rings": {
-          "type": "photos",
+        "photo_finger_rings": {
+          "type": "photo",
           "settings": {
             "collection": "finger-rings",
-            "image_1": "shopify://shop_images/lumoro-vivienne-eternity-band-2.jpg",
-            "image_2": "shopify://shop_images/lumoro-celeste-halo-ring-2.jpg"
+            "image": "shopify://shop_images/lumoro-scene-finger-rings.jpg",
+            "image_mobile": "shopify://shop_images/lumoro-scene-finger-rings-phone.jpg"
           }
         },
-        "photos_bracelets": {
-          "type": "photos",
+        "photo_bracelets": {
+          "type": "photo",
           "settings": {
             "collection": "bracelets",
-            "image_1": "shopify://shop_images/lumoro-amara-stackable-bangle-set-2.jpg",
-            "image_2": "shopify://shop_images/lumoro-margot-tennis-bracelet-2.jpg"
+            "image": "shopify://shop_images/lumoro-scene-bracelets.jpg",
+            "image_mobile": "shopify://shop_images/lumoro-scene-bracelets-phone.jpg"
           }
         },
-        "photos_anklets": {
-          "type": "photos",
+        "photo_anklets": {
+          "type": "photo",
           "settings": {
             "collection": "anklets",
-            "image_1": "shopify://shop_images/lumoro-marina-pearl-anklet-2.jpg",
-            "image_2": "shopify://shop_images/lumoro-luna-double-chain-anklet-2.jpg"
+            "image": "shopify://shop_images/lumoro-scene-anklets.jpg",
+            "image_mobile": "shopify://shop_images/lumoro-scene-anklets-phone.jpg"
           }
         },
-        "photos_toe_rings": {
-          "type": "photos",
+        "photo_toe_rings": {
+          "type": "photo",
           "settings": {
             "collection": "toe-rings",
-            "image_1": "shopify://shop_images/lumoro-mira-stackable-toe-ring-set-2.jpg",
-            "image_2": "shopify://shop_images/lumoro-lila-flower-toe-rings-2.jpg"
+            "image": "shopify://shop_images/lumoro-scene-toe-rings.jpg",
+            "image_mobile": "shopify://shop_images/lumoro-scene-toe-rings-phone.jpg"
           }
         },
-        "photos_kids_set": {
-          "type": "photos",
+        "photo_kids_set": {
+          "type": "photo",
           "settings": {
             "collection": "kids-set",
-            "image_1": "shopify://shop_images/lumoro-daisy-kids-bracelet-ring-set-2.jpg",
-            "image_2": "shopify://shop_images/lumoro-pip-butterfly-kids-set-2.jpg"
+            "image": "shopify://shop_images/lumoro-scene-kids-set.jpg",
+            "image_mobile": "shopify://shop_images/lumoro-scene-kids-set-phone.jpg"
           }
         }
       },
       "block_order": [
-        "photos_all",
-        "photos_earrings",
-        "photos_necklaces",
-        "photos_finger_rings",
-        "photos_bracelets",
-        "photos_anklets",
-        "photos_toe_rings",
-        "photos_kids_set"
+        "photo_all",
+        "photo_earrings",
+        "photo_necklaces",
+        "photo_finger_rings",
+        "photo_bracelets",
+        "photo_anklets",
+        "photo_toe_rings",
+        "photo_kids_set"
       ],
       "settings": {
-        "layout": "split",
         "use_collection_image": true,
         "image": "shopify://shop_images/lumoro-banner-rosalind-desktop.jpg",
         "height": "medium",
+        "mobile_text": "below",
         "overlay_color": "#4A1F2E",
-        "overlay_opacity": 60,
+        "overlay_opacity": 10,
         "text_color": "#FFFFFF",
         "alignment": "left",
         "vertical_position": "bottom",
