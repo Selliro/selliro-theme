@@ -73,10 +73,14 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 - **Product cards on phones:** one badge per photo (the discount, or Sale, or New), and no line under a single photo on
   touch screens.
 - **Comparison table on phones:** larger column names, clear of the icon.
+- **Slideshow on upright tablets:** a slide with a phone image shows it there too, with the text at the bottom, instead of
+  a narrow strip of the wide image.
+- **New arrivals on phones and tablets:** the promotion image is taller and centred, so the product shows above the text.
 - **Snippet:** `text-excerpt` shortens text without cutting a word (developer only). [1cd4a37]
 
 ### Fixed
 All screen sizes
+- Image with text collage: the large photo loaded too small a file and looked soft.
 - Countdown banner: the timer stood still when the end date was typed without a leading zero (2027-2-14). It also ran an hour
   long, with the next day's date, when the clocks go forward before the end date.
 - Slideshow: with "Text position" set to Right, the lines stayed left-aligned and missed the page margin.

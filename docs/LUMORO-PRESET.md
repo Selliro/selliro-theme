@@ -19,7 +19,7 @@ Planned release: **2.0.0**, together with the new sections it uses.
 
 | Page | What is different from Whispo |
 |---|---|
-| Home | New section order; hero slider with 2 slides, the second split between two silk scenes (AI pictures modelled on client products, `lumoro-silk-*.jpg`), side by side on phones and upright tablets (a third is hidden), with a phone photo that keeps the jewellery above the text; Try the look and comparison table added; wholesale, 3D product, store locator, featured collection and beauty bundle feature hidden; gift set cards in a carousel on phones, with one option showing at a time |
+| Home | New section order; hero slider with 2 slides, the second split between two silk scenes (AI pictures modelled on client products, `lumoro-silk-*.jpg`; the earrings one is also the New arrivals tile, in place of the video), side by side on phones and upright tablets (a third is hidden), with a phone photo that keeps the jewellery above the text; Try the look and comparison table added; wholesale, 3D product, store locator, featured collection and beauty bundle feature hidden; gift set cards in a carousel on phones, with one option showing at a time |
 | Product | Care steps ("Keep it shining"), jewellery specs, comparison and FAQ; ingredients hidden |
 | Collection | One velvet scene per collection (AI pictures modelled on client products, `lumoro-scene-*.jpg`), text below it on phones, promise strip, gift tile, 23 products per page so every row is full |
 | Cart | Promise strip and jewellery suggestions |
