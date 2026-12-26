@@ -268,6 +268,13 @@
   }
 }
 
+/* Upright tablets show the phone image too, so the text sits at the bottom as on phones */
+@media screen and (max-width: 989px) and (orientation: portrait) {
+  .slideshow__slide--full.slideshow__slide--phone-image .slideshow__content {
+    align-items: flex-end;
+  }
+}
+
 .slideshow__text {
   display: grid;
   justify-items: start;

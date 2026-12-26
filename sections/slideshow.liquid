@@ -52,7 +52,7 @@
             endif
           -%}
           <div
-            class="slideshow__slide slideshow__slide--{{ s.layout }} slideshow__slide--text-{{ s.text_position }}{% if s.text_tone == 'light' %} slideshow__slide--light{% endif %}"
+            class="slideshow__slide slideshow__slide--{{ s.layout }} slideshow__slide--text-{{ s.text_position }}{% if s.text_tone == 'light' %} slideshow__slide--light{% endif %}{% if s.image_mobile != blank and s.image_1 != blank and s.video_1 == blank %} slideshow__slide--phone-image{% endif %}"
             role="group"
             aria-roledescription="{{ 'accessibility.slide' | t }}"
             aria-label="{{ 'accessibility.slide_of' | t: index: forloop.index, count: count }}"
@@ -112,7 +112,7 @@
                           assign mobile_srcset = mobile_srcset | append: url | append: ' ' | append: w | append: 'w'
                           assign mobile_height = s.image_mobile.width | divided_by: s.image_mobile.aspect_ratio | round
                         -%}
-                        <source media="(max-width: 749px)" srcset="{{ mobile_srcset }}" sizes="100vw" width="{{ s.image_mobile.width }}" height="{{ mobile_height }}">
+                        <source media="(max-width: 749px), (max-width: 989px) and (orientation: portrait)" srcset="{{ mobile_srcset }}" sizes="100vw" width="{{ s.image_mobile.width }}" height="{{ mobile_height }}">
                         {%- assign image_alt = media_image.alt | default: '' -%}
                         {{ media_image | image_url: width: 2800 | image_tag: widths: '750, 1100, 1500, 1900, 2400, 2800', sizes: sizes, loading: loading, fetchpriority: image_priority, alt: image_alt }}
                       </picture>

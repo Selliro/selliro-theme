@@ -468,6 +468,23 @@ image-loader.image-loader[data-loaded]::before {
   }
 }
 
+/* Stacked above the products: an image tile tall enough to show the product with the text under it */
+@media (max-width: 989px) {
+  .new-arrivals-showcase__promo:has(.new-arrivals-showcase__promo-img) {
+    aspect-ratio: 4 / 5;
+  }
+
+  .new-arrivals-showcase__promo-img {
+    object-position: center;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 989px) {
+  .new-arrivals-showcase__promo:has(.new-arrivals-showcase__promo-img) {
+    aspect-ratio: 3 / 2;
+  }
+}
+
 /* ---- Promo entrance (added by new-arrivals-showcase.js; content always shows without JS) */
 .na-promo-w {
   display: inline-block;
