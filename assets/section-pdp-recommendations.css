@@ -48,6 +48,13 @@
   }
 }
 
+/* Tablet grid: no single card alone on the last row */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .pdp-recs--grid .pdp-recs__item:last-child:nth-child(3n + 1):not(:first-child) {
+    display: none;
+  }
+}
+
 /* Phones: swipeable row, next card peeking */
 @media screen and (max-width: 749px) {
   .pdp-recs__grid {

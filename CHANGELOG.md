@@ -81,6 +81,7 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
 ### Fixed
 All screen sizes
 - Image with text collage: the large photo loaded too small a file and looked soft.
+- Product recommendations on tablets: no single card alone on the last row.
 - Countdown banner: the timer stood still when the end date was typed without a leading zero (2027-2-14). It also ran an hour
   long, with the next day's date, when the clocks go forward before the end date.
 - Slideshow: with "Text position" set to Right, the lines stayed left-aligned and missed the page margin.
