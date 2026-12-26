@@ -32,7 +32,9 @@ Planned release: **2.0.0**, together with the new sections it uses.
 - 27 products, 6 collections, menus, metal swatches and 4 journal posts.
 - Product photos: 59 photos (2 or 3 per product) from the client's Silvoro catalogue with new backgrounds, used with the
   client's approval. Products were renamed and described to match on 2026-12-26; their links (handles) did not change.
-- Banner, slider and Try the look images were generated for this demo and still show the earlier jewellery.
+- Try the look: six pictures (`lumoro-styled-look-1.png` to `-6.png`, 900 × 1600) made from the same client photos, each
+  showing the three products listed beside it. Looks 1 and 5 were renamed "Midnight gala" and "Everyday shine".
+- Banner and slider images were generated for this demo and still show the earlier jewellery.
 
 ## Before the release
 

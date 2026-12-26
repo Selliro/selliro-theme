@@ -15,7 +15,8 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
   `assets/section-try-the-look.css`). A turning ring of styled looks, up to 4 products per look, pins on the photo,
   option pickers and "Add full look to cart". Works with reduced motion. [1dc2c2f, f3ec14f] Later corrected during
   development: dragging with a finger stopped after a few pixels; the close button of "View look" scrolled away and the
-  arrows were too small on phones.
+  arrows were too small on phones; the pins in "View look" sat beside the jewellery when the picture was shrunk to fit
+  a small screen.
 - **Section: Big text** (`sections/big-text.liquid`, `assets/big-text.js`, `assets/section-big-text.css`). One
   large word above or below the footer, at full width or page width, with a 50–100% "visible part" slider. [a5eda29, 8dca963, 6760c57]
 - **Preset: Lumoro** in `config/settings_data.json`, for jewellery stores. [efbd8a8 onwards]
