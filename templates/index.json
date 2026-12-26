@@ -48,7 +48,7 @@
             "overlay_opacity": 45,
             "eyebrow": "Rings & stacks",
             "heading": "Say yes to a little sparkle",
-            "text": "<p>Halo rings, eternity bands and slim bangles, designed to be stacked and worn every day.</p>",
+            "text": "<p>Halo rings, wrap rings and fine chain bracelets, designed to be layered and worn every day.</p>",
             "text_position": "center",
             "text_tone": "light",
             "button_label_1": "Shop rings",
@@ -75,11 +75,11 @@
             "overlay_opacity": 40,
             "eyebrow": "Evening edit",
             "heading": "Pearls for every chapter",
-            "text": "<p>Layered pearls and engraved lockets.</p>",
+            "text": "<p>Pearl drops, blossoms and open hearts.</p>",
             "text_position": "center",
             "text_tone": "light",
             "button_label_1": "Shop pearls",
-            "button_link_1": "shopify://products/lumoro-isadora-layered-pearl-necklace",
+            "button_link_1": "shopify://products/lumoro-aurelia-pearl-drop-earrings",
             "button_label_2": "",
             "button_link_2": "",
             "product_position": "right",
@@ -205,7 +205,7 @@
             "tag": "Earrings",
             "title": "Aurelia Pearl Drop Earrings",
             "color_scheme": "scheme-4",
-            "description": "A freshwater pearl beneath a crystal stud.",
+            "description": "A pearl in bloom above an aqua crystal.",
             "link": ""
           }
         },
@@ -218,7 +218,7 @@
             "tag": "Rings",
             "title": "Celeste Halo Ring",
             "color_scheme": "scheme-4",
-            "description": "A brilliant centre stone in a halo of pavé.",
+            "description": "A bright centre stone in a floral halo.",
             "link": ""
           }
         },
@@ -229,9 +229,9 @@
             "column": "middle",
             "position": "1",
             "tag": "Necklaces",
-            "title": "Isadora Layered Pearl Necklace",
+            "title": "Isadora Layered Beaded Necklace",
             "color_scheme": "scheme-4",
-            "description": "Two fine chains, pre-layered with pearls.",
+            "description": "Two slim gold strands with violet beads.",
             "link": ""
           }
         },
@@ -244,7 +244,7 @@
             "tag": "Bracelets",
             "title": "Margot Tennis Bracelet",
             "color_scheme": "scheme-4",
-            "description": "An unbroken line of brilliant stones.",
+            "description": "A line of sparkling crystal flowers.",
             "link": ""
           }
         },
@@ -255,9 +255,9 @@
             "column": "right",
             "position": "2",
             "tag": "Bridal",
-            "title": "Seraphine Chandelier Earrings",
+            "title": "Seraphine Crystal Drop Earrings",
             "color_scheme": "scheme-4",
-            "description": "Cascading crystals and pearls for the aisle.",
+            "description": "Pink and clear blossoms on a golden stem.",
             "link": ""
           }
         }
@@ -977,7 +977,7 @@
         "expired_message": "This offer has ended",
         "eyebrow": "Valentine's edit",
         "heading": "Gifts they'll treasure, now for less",
-        "text": "<p>Save up to 20% on pearls, halos and lockets. Order by February 10 for gift-wrapped delivery in time.</p>",
+        "text": "<p>Save up to 20% on pearls, halos and heart pendants. Order by February 10 for gift-wrapped delivery in time.</p>",
         "button_label": "Shop the edit",
         "button_link": "shopify://collections/all",
         "image_left_1": "shopify://shop_images/lumoro-countdown-gift-box.jpg",
@@ -1052,7 +1052,7 @@
             "hotspot_x": 45,
             "hotspot_y": 36,
             "title": "",
-            "description": "Two fine chains, pre-layered with pearls.",
+            "description": "Two slim gold strands with violet beads.",
             "price": "",
             "rating": 5,
             "link": ""
@@ -1078,7 +1078,7 @@
             "hotspot_x": 58,
             "hotspot_y": 88,
             "title": "",
-            "description": "An unbroken line of brilliant stones.",
+            "description": "A line of sparkling crystal flowers.",
             "price": "",
             "rating": 5,
             "link": ""
@@ -1327,7 +1327,7 @@
             "name": "David R.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>My mum cried when she opened the locket. The engraving is so delicate, it feels like a real heirloom.</p>",
+            "quote": "<p>My mum cried when she opened the heart necklace. It is so delicate, it feels like a real heirloom.</p>",
             "product": "lumoro-juliette-heart-locket",
             "product_title": "",
             "product_link": ""
@@ -1339,7 +1339,7 @@
             "name": "Emma K.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>I stack the Vivienne band with my engagement ring every day. No tarnish after six months.</p>",
+            "quote": "<p>I wear the Vivienne ring with my engagement ring every day. No tarnish after six months.</p>",
             "product": "lumoro-vivienne-eternity-band",
             "product_title": "",
             "product_link": ""
@@ -1412,7 +1412,7 @@
           "type": "faq_entry",
           "settings": {
             "question": "Can I return or exchange?",
-            "answer": "<p>Unworn pieces can be returned within 30 days for a full refund or exchange. Personalised lockets are final sale.</p>"
+            "answer": "<p>Unworn pieces can be returned within 30 days for a full refund or exchange.</p>"
           }
         },
         "faq_entry_wdc7TJ": {

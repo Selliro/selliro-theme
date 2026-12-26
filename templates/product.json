@@ -708,7 +708,7 @@
             "name": "David R.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>My mum cried when she opened the locket. The engraving is so delicate, it feels like a real heirloom.</p>",
+            "quote": "<p>My mum cried when she opened the heart necklace. It is so delicate, it feels like a real heirloom.</p>",
             "product": "lumoro-juliette-heart-locket",
             "product_title": "",
             "product_link": ""
@@ -720,7 +720,7 @@
             "name": "Emma K.",
             "verified_label": "Verified Buyer",
             "rating": 5,
-            "quote": "<p>I stack the Vivienne band with my engagement ring every day. No tarnish after six months.</p>",
+            "quote": "<p>I wear the Vivienne ring with my engagement ring every day. No tarnish after six months.</p>",
             "product": "lumoro-vivienne-eternity-band",
             "product_title": "",
             "product_link": ""
@@ -793,7 +793,7 @@
           "type": "faq_entry",
           "settings": {
             "question": "Can I return or exchange?",
-            "answer": "<p>Unworn pieces can be returned within 30 days for a full refund or exchange. Personalised lockets are final sale.</p>"
+            "answer": "<p>Unworn pieces can be returned within 30 days for a full refund or exchange.</p>"
           }
         },
         "faq_entry_wdc7TJ": {

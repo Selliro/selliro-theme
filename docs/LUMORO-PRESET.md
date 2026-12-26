@@ -30,7 +30,9 @@ Planned release: **2.0.0**, together with the new sections it uses.
 ## Demo store content (not in the theme files)
 
 - 27 products, 6 collections, menus, metal swatches and 4 journal posts.
-- Images were generated for this demo.
+- Product photos: 59 photos (2 or 3 per product) from the client's Silvoro catalogue with new backgrounds, used with the
+  client's approval. Products were renamed and described to match on 2026-12-26; their links (handles) did not change.
+- Banner, slider and Try the look images were generated for this demo and still show the earlier jewellery.
 
 ## Before the release
 
@@ -42,5 +44,6 @@ These files currently hold Lumoro's content on this branch. **Whispo must stay t
 - [ ] Set `current` in `config/settings_data.json` back to Whispo.
 - [ ] Add `listings` to `THEME_DIRS` in `scripts/package-theme.mjs`.
 - [ ] Test the Whispo look with the new code on phone, tablet and desktop.
+- [ ] Have the client's written approval for the product photos ready, in case Shopify asks.
 - [ ] Demo store: remove apps, confirm the Contact page address, check the gift set discount works.
 - [ ] Partner Dashboard: demo store link and password with the ZIP; fill in the Lumoro listing after approval.
