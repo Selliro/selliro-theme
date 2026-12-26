@@ -10,7 +10,7 @@
 {%- enddoc -%}
 {%- liquid
   assign show = false
-  if settings.cart_free_shipping and cart.item_count > 0 and cart.currency.iso_code == shop.currency
+  if settings.cart_free_shipping and settings.cart_free_shipping_threshold > 0 and cart.item_count > 0 and cart.currency.iso_code == shop.currency
     assign show = true
   endif
 -%}

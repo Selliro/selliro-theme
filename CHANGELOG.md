@@ -18,6 +18,8 @@ Commit ids in brackets under 1.1.0 are on the `lumoro-preset` branch, where the 
 features and the Lumoro preset stay on that branch for 2.0.0.
 
 ### Changed
+- **Free shipping amount** (Theme settings → Cart) is a number box instead of a slider that stopped at 300, so stores in
+  rupees, yen and similar currencies can enter their real amount. Saved values are kept.
 - **Products per page** (collection page) moves in steps of 1 instead of 4. Range is still 8–48. [1cd4a37]
 - **Accent colours:** text on a merchant's accent colour turns white when the accent is dark, in Product story,
   Routine steps, Contact, Timeline, 3D product, Wholesale, Theme features, New arrivals and Store locator.
