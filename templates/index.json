@@ -16,8 +16,8 @@
           "type": "slide",
           "settings": {
             "layout": "full",
-            "image_1": "shopify://shop_images/lumoro-hero-velvet-desktop.jpg",
-            "image_mobile": "shopify://shop_images/lumoro-hero-velvet-mobile-2.jpg",
+            "image_1": "shopify://shop_images/lumoro-hero-rosalind-desktop.jpg",
+            "image_mobile": "shopify://shop_images/lumoro-hero-rosalind-mobile.jpg",
             "overlay_opacity": 10,
             "eyebrow": "The Heirloom collection",
             "heading": "Made to be treasured",
@@ -69,9 +69,9 @@
           "settings": {
             "layout": "split",
             "split_mobile": "beside",
-            "image_1": "shopify://shop_images/lumoro-hero-velvet-mobile.jpg",
-            "video_1": "shopify://files/videos/lumoro-hero-split-pearls.mp4",
-            "image_2": "shopify://shop_images/lumoro-hero-3-split.jpg",
+            "image_1": "shopify://shop_images/lumoro-hero-rosalind-poster.jpg",
+            "video_1": "shopify://files/videos/lumoro-hero-split-rosalind.mp4",
+            "image_2": "shopify://shop_images/lumoro-hero-juliette-split.jpg",
             "overlay_opacity": 40,
             "eyebrow": "Evening edit",
             "heading": "Pearls for every chapter",
