@@ -17,7 +17,7 @@
         "announcement_ship": {
           "type": "announcement",
           "settings": {
-            "text": "Free shipping on orders over $60",
+            "text": "Free shipping on orders over ₹1,999",
             "link": "shopify://collections/all",
             "icon_name": "truck"
           }

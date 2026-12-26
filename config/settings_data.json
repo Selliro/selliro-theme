@@ -192,7 +192,7 @@
     "logo": "shopify://shop_images/lumoro-logo-plum.png",
     "logo_inverse": "shopify://shop_images/lumoro-logo-noir-inverse.png",
     "cart_free_shipping": true,
-    "cart_free_shipping_threshold": 60,
+    "cart_free_shipping_threshold": 1999,
     "cart_recommendations": true,
     "cart_recommendations_heading": "Complete the look",
     "cart_recommendations_products": [
@@ -573,7 +573,7 @@
       "search_show_price": true,
       "custom_cursor": false,
       "cart_free_shipping": true,
-      "cart_free_shipping_threshold": 60,
+      "cart_free_shipping_threshold": 1999,
       "cart_recommendations": true,
       "cart_recommendations_heading": "Complete the look",
       "cart_recommendations_products": [

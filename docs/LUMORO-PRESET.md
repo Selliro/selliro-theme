@@ -12,7 +12,7 @@ Planned release: **2.0.0**, together with the new sections it uses.
 | Colours | Blush, champagne and plum, 9 schemes | Unchanged from 1.0.0 |
 | Page width | 1440px | 1840px |
 | Shapes | Pill buttons, 28px card corners | 14px buttons, 20px card corners |
-| Cart | Free shipping bar from $60, "Complete the look" | Theme defaults |
+| Cart | Free shipping bar from ₹1,999, "Complete the look" | Theme defaults |
 | Product cards | Plum button, antique gold stars | Theme defaults |
 
 ## Demo pages (JSON templates and section groups)
@@ -30,6 +30,8 @@ Planned release: **2.0.0**, together with the new sections it uses.
 ## Demo store content (not in the theme files)
 
 - 27 products, 6 collections, menus, metal swatches and 4 journal posts.
+- Store currency is INR since 2026-12-26. Prices follow the client's own prices; crossed-out prices are demo content.
+  Free shipping texts, the cart bar and the delivery rates all use ₹1,999.
 - Product photos: 59 photos (2 or 3 per product) from the client's Silvoro catalogue with new backgrounds, used with the
   client's approval. Products were renamed and described to match on 2026-12-26; their links (handles) did not change.
 - Main banner (`lumoro-banner-rosalind-desktop/phone.jpg`) and Try the look busts (`lumoro-bust-1..6.png`) are AI-generated

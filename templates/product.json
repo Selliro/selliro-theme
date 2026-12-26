@@ -176,7 +176,7 @@
           "settings": {
             "heading": "Shipping and returns",
             "icon": "truck",
-            "content": "<p>Free shipping on orders over $60, in a velvet gift box with a polishing cloth. Not in love? Return unworn pieces within 30 days for a full refund.</p>",
+            "content": "<p>Free shipping on orders over ₹1,999, in a velvet gift box with a polishing cloth. Not in love? Return unworn pieces within 30 days for a full refund.</p>",
             "page": "",
             "open": false
           }
@@ -186,7 +186,7 @@
           "settings": {
             "icon_1": "truck",
             "title_1": "Free shipping in a gift box",
-            "text_1": "Free delivery in a velvet gift box on orders over $60.",
+            "text_1": "Free delivery in a velvet gift box on orders over ₹1,999.",
             "icon_2": "sparkle",
             "title_2": "Free cleaning for life",
             "text_2": "Send your piece back any time for a professional clean and polish."
@@ -631,7 +631,7 @@
         "cmp_6": {
           "type": "row",
           "settings": {
-            "feature": "Most pieces under $200",
+            "feature": "Most pieces under ₹3,500",
             "ours": "yes",
             "other_1": "yes",
             "other_2": "no"

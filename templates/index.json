@@ -118,7 +118,7 @@
           "type": "ticker_row",
           "settings": {
             "content_type": "text",
-            "text": "Free shipping over $60  •  Free resizing within 30 days  •  Gift wrapping included",
+            "text": "Free shipping over ₹1,999  •  Free resizing within 30 days  •  Gift wrapping included",
             "textarea": "",
             "text_style": "alternate",
             "outline_width": 1,
@@ -789,7 +789,7 @@
         "custom_cursor": true,
         "show_bundle": true,
         "bundle_label": "Complete the look",
-        "bundle_note": "Free shipping on orders over $60",
+        "bundle_note": "Free shipping on orders over ₹1,999",
         "color_scheme": "scheme-2",
         "panel_color_scheme": "scheme-1",
         "padding_top": 72,
@@ -931,7 +931,7 @@
         "cmp_6": {
           "type": "row",
           "settings": {
-            "feature": "Most pieces under $200",
+            "feature": "Most pieces under ₹3,500",
             "ours": "yes",
             "other_1": "yes",
             "other_2": "no"
@@ -1526,7 +1526,7 @@
         "logo_7": {
           "type": "logo",
           "settings": {
-            "name": "Free shipping over $60",
+            "name": "Free shipping over ₹1,999",
             "icon": "truck",
             "link": ""
           }
