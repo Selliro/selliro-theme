@@ -25,6 +25,9 @@ colours and page layouts of the Lumoro preset are tracked in `docs/LUMORO-PRESET
   design (small capitals, accent colour icons and separators, soft sheen). Defaults keep the 1.0.0 look.
 - **Slideshow:** split slides get a "Split on mobile" option: side by side with the text below, so the text no longer
   covers the media on phones. The default is the 1.0.0 layout.
+- **Collection hero:** "Photos beside text" layout: the title on a plain panel beside one photo (two from 1200px), near-square
+  at every width and without an overlay. "Collection photos" blocks pick the photos for each collection; each photo's
+  focal point is respected. The default is the 1.0.0 full-width photo.
 - **Bundle builder:** "Mobile layout" option, Grid (default) or Carousel: one large card at a time with swipe, arrows and
   a count; every option stays visible. Swiping no longer flips through a card's photos there.
 - **Bundle builder:** "Product options" setting, Show all (default) or One at a time: a button in the card's right corner

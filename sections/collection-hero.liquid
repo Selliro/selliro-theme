@@ -3,6 +3,8 @@
   Full-width image banner for collection pages: breadcrumbs, collection title, optional description
   and product count, plus a row of quick links to sibling collections (with product counts).
   Uses the collection's own image when it has one, otherwise the fallback image.
+  Layout "split" puts the text on a plain panel beside one or two photos. A "Collection photos" block picks the
+  photos for one collection; without a block the collection image and a product photo are used.
 {%- endcomment -%}
 
 {{ 'section-collection-hero.css' | asset_url | stylesheet_tag }}
@@ -14,6 +16,34 @@
     assign hero_image = hero_collection.featured_image
   endif
   assign hero_title = hero_collection.title
+  assign hero_split = false
+  if section.settings.layout == 'split'
+    assign hero_split = true
+    assign photo_1 = nil
+    assign photo_2 = nil
+    for block in section.blocks
+      if block.settings.collection != blank and block.settings.collection.handle == hero_collection.handle
+        assign photo_1 = block.settings.image_1
+        assign photo_2 = block.settings.image_2
+        break
+      elsif block.settings.collection == blank and hero_collection.handle == 'all'
+        assign photo_1 = block.settings.image_1
+        assign photo_2 = block.settings.image_2
+        break
+      endif
+    endfor
+    if photo_1 == blank
+      assign photo_1 = hero_image
+      if photo_2 == blank
+        for item in hero_collection.products limit: 4
+          if item.featured_image != blank and item.featured_image.src != photo_1.src
+            assign photo_2 = item.featured_image
+            break
+          endif
+        endfor
+      endif
+    endif
+  endif
   assign overlay = section.settings.overlay_opacity | times: 0.01
 
   case section.settings.height
@@ -38,11 +68,40 @@
 
 <div
   id="CollectionHero-{{ section.id }}"
-  class="ch ch--{{ section.settings.alignment }} ch--v-{{ section.settings.vertical_position }} ch--title-{{ section.settings.title_size }}{% if section.settings.rounded_bottom %} ch--rounded{% endif %}"
+  class="ch ch--{{ section.settings.alignment }} ch--v-{{ section.settings.vertical_position }} ch--title-{{ section.settings.title_size }}{% if section.settings.rounded_bottom %} ch--rounded{% endif %}{% if hero_split %} ch--split{% if photo_2 != blank %} ch--two{% endif %}{% endif %}"
 >
   <div class="ch__banner">
     <div class="ch__media" aria-hidden="true">
-      {%- if hero_image != blank -%}
+      {%- if hero_split and photo_1 != blank -%}
+        <span class="ch__photo">
+          {{-
+            photo_1
+            | image_url: width: 2000
+            | image_tag:
+              loading: 'eager',
+              fetchpriority: 'high',
+              preload: true,
+              widths: '400, 600, 800, 1000, 1200, 1600, 2000',
+              sizes: '(min-width: 1200px) 32vw, (min-width: 750px) 56vw, 100vw',
+              alt: '',
+              class: 'ch__img'
+          -}}
+        </span>
+        {%- if photo_2 != blank -%}
+          <span class="ch__photo ch__photo--second">
+            {{-
+              photo_2
+              | image_url: width: 2000
+              | image_tag:
+                loading: 'lazy',
+                widths: '400, 600, 800, 1000, 1200, 1600, 2000',
+                sizes: '32vw',
+                alt: '',
+                class: 'ch__img'
+            -}}
+          </span>
+        {%- endif -%}
+      {%- elsif hero_image != blank -%}
         {{
           hero_image
           | image_url: width: 3000
@@ -58,7 +117,7 @@
       {%- else -%}
         {{ 'lifestyle-2' | placeholder_svg_tag: 'ch__img ch__img--placeholder' }}
       {%- endif -%}
-      <span class="ch__overlay"></span>
+      {%- unless hero_split -%}<span class="ch__overlay"></span>{%- endunless -%}
     </div>
 
     <div class="ch__content page-width">
@@ -128,6 +187,23 @@
   },
   "settings": [
     {
+      "type": "select",
+      "id": "layout",
+      "label": "t:settings.layout",
+      "info": "t:collection_hero.layout_info",
+      "options": [
+        {
+          "value": "cover",
+          "label": "t:collection_hero.layout_cover"
+        },
+        {
+          "value": "split",
+          "label": "t:collection_hero.layout_split"
+        }
+      ],
+      "default": "cover"
+    },
+    {
       "type": "header",
       "content": "t:content.image"
     },
@@ -165,7 +241,7 @@
     {
       "type": "color",
       "id": "overlay_color",
-      "label": "t:settings.overlay",
+      "label": "t:collection_hero.overlay_color",
       "default": "#000000"
     },
     {
@@ -176,7 +252,8 @@
       "max": 90,
       "step": 5,
       "unit": "%",
-      "default": 55
+      "default": 55,
+      "visible_if": "{{ section.settings.layout != 'split' }}"
     },
     {
       "type": "color",
@@ -297,6 +374,36 @@
       "id": "show_link_counts",
       "label": "t:collection_hero.show_counts",
       "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photos",
+      "name": "t:collection_hero.photos",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:collection_hero.photos_info"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:collection_hero.photos_collection",
+          "info": "t:collection_hero.photos_collection_info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "t:collection_hero.photo_1",
+          "info": "t:collection_hero.photo_1_info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "t:collection_hero.photo_2",
+          "info": "t:collection_hero.photo_2_info"
+        }
+      ]
     }
   ],
   "presets": [
